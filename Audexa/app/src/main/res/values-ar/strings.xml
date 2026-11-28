@@ -184,6 +184,7 @@
     <string name="language_page_subtitle">اختر لغة بودكاستاتك. تُضاف لغات جديدة مع الوقت.</string>
     <string name="language_description">اختر لغتك المفضلة.</string>
     <string name="language_note">يستغرق تجهيز الحلقة الأولى بلغة جديدة بضع دقائق. اللغات المميزة بـ Beta جديدة وما زالت قيد التحسين. الراديو متاح بالإنجليزية، بالإضافة إلى أي محطة مدرجة ضمن لغات الراديو.</string>
+    <string name="language_interest_note">اللغات المميزة بعلامة «قريباً» غير متاحة بعد. نسجّل اللغة التي تختارها، دون اسمك، لنقرر ما سنضيفه لاحقاً.</string>
     <string name="language_list_offline_note">تعذّر الوصول إلى الخادم، لذا قد تكون هذه القائمة قديمة.</string>
     <string name="selected">محدد</string>
 

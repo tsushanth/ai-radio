@@ -184,6 +184,7 @@
     <string name="language_page_subtitle">选择你的播客语言。我们会陆续添加更多语言。</string>
     <string name="language_description">选择你喜欢的播客语言。</string>
     <string name="language_note">新语言的第一集需要几分钟来准备。标有 Beta 的语言是新上线的，仍在不断完善。电台默认为英语，另外还包括“电台语言”中列出的所有电台。</string>
+    <string name="language_interest_note">标有“即将推出”的语言暂时还不能使用。我们会记录你选了哪一种（不含你的姓名），用来决定接下来添加哪些语言。</string>
     <string name="language_list_offline_note">无法连接服务器，因此此列表可能不是最新的。</string>
     <string name="selected">已选择</string>
 

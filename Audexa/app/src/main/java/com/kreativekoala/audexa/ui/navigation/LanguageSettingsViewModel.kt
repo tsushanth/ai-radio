@@ -50,6 +50,7 @@ class LanguageSettingsViewModel @Inject constructor(
         viewModelScope.launch {
             briefingManager.logEvent(BriefingManager.EVENT_LANGUAGE_PICKED, lang = language.code)
             if (language.podcastAvailable) preferencesManager.setPreferredLanguage(language.code)
+            else com.kreativekoala.audexa.data.model.LanguageInterest.track(language, preferencesManager.preferredLanguage.first()) // demand only: the language in use stays
         }
     }
 

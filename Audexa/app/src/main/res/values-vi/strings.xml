@@ -184,6 +184,7 @@
     <string name="language_page_subtitle">Chọn ngôn ngữ cho podcast của bạn. Các ngôn ngữ mới sẽ được bổ sung dần.</string>
     <string name="language_description">Chọn ngôn ngữ bạn muốn dùng.</string>
     <string name="language_note">Tập đầu tiên bằng ngôn ngữ mới cần vài phút để chuẩn bị. Các ngôn ngữ có nhãn Beta là mới và vẫn đang được cải thiện. Radio phát bằng tiếng Anh, cùng với mọi đài được liệt kê trong Ngôn ngữ Radio.</string>
+    <string name="language_interest_note">Các ngôn ngữ có nhãn “Sắp ra mắt” hiện chưa khả dụng. Chúng mình ghi lại ngôn ngữ bạn chọn, không kèm tên của bạn, để quyết định sẽ thêm gì tiếp theo.</string>
     <string name="language_list_offline_note">Không thể kết nối máy chủ, nên danh sách này có thể đã cũ.</string>
     <string name="selected">Đã chọn</string>
 

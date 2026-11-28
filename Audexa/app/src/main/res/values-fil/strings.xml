@@ -184,6 +184,7 @@
     <string name="language_page_subtitle">Piliin ang wika para sa iyong mga podcast. May mga bagong wikang idinaragdag paglipas ng panahon.</string>
     <string name="language_description">Piliin ang iyong gustong wika.</string>
     <string name="language_note">Ilang minuto bago maihanda ang unang episode sa bagong wika. Ang mga wikang may markang Beta ay bago pa at pinapahusay pa. Nasa English ang Radio, kasama ang anumang istasyong nakalista sa Mga Wika ng Radio.</string>
+    <string name="language_interest_note">Hindi pa available ang mga wikang may markang “Malapit na”. Itinatala namin kung alin ang pipiliin mo, nang walang pangalan mo, para mapagdesisyunan kung ano ang idaragdag namin sa susunod.</string>
     <string name="language_list_offline_note">Hindi maabot ang server, kaya maaaring luma na ang listahang ito.</string>
     <string name="selected">Napili</string>
 

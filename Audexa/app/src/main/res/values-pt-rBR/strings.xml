@@ -184,6 +184,7 @@
     <string name="language_page_subtitle">Escolha o idioma dos seus podcasts. Novos idiomas são adicionados com o tempo.</string>
     <string name="language_description">Escolha seu idioma preferido.</string>
     <string name="language_note">O primeiro episódio em um novo idioma leva alguns minutos para ficar pronto. Os idiomas marcados como Beta são novos e ainda estão sendo aprimorados. A rádio está em inglês, além de qualquer estação listada em Idiomas da rádio.</string>
+    <string name="language_interest_note">Os idiomas marcados como “Em breve” ainda não estão disponíveis. Registramos qual você escolhe, sem o seu nome, para decidir o que adicionar a seguir.</string>
     <string name="language_list_offline_note">Não foi possível acessar o servidor, então esta lista pode estar desatualizada.</string>
     <string name="selected">Selecionado</string>
 

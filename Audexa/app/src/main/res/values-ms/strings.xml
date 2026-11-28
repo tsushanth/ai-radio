@@ -184,6 +184,7 @@
     <string name="language_page_subtitle">Pilih bahasa untuk podcast anda. Bahasa baharu ditambah dari semasa ke semasa.</string>
     <string name="language_description">Pilih bahasa pilihan anda.</string>
     <string name="language_note">Episod pertama dalam bahasa baharu mengambil masa beberapa minit untuk disediakan. Bahasa yang bertanda Beta adalah baharu dan masih dipertingkatkan. Radio dalam bahasa Inggeris, serta mana-mana stesen yang disenaraikan di bawah Bahasa Radio.</string>
+    <string name="language_interest_note">Bahasa yang ditandakan “Akan datang” belum tersedia. Kami merekodkan bahasa yang kamu pilih, tanpa nama kamu, untuk menentukan apa yang perlu ditambah seterusnya.</string>
     <string name="language_list_offline_note">Tidak dapat menghubungi pelayan, jadi senarai ini mungkin sudah lapuk.</string>
     <string name="selected">Dipilih</string>
 

@@ -184,6 +184,7 @@
     <string name="language_page_subtitle">Podcast\'lerin için dili seç. Zamanla yeni diller eklenir.</string>
     <string name="language_description">Tercih ettiğiniz dili seçin.</string>
     <string name="language_note">Yeni bir dildeki ilk bölümün hazırlanması birkaç dakika sürer. Beta olarak işaretlenen diller yenidir ve hâlâ geliştirilmektedir. Radyo İngilizcedir; ayrıca Radyo Dilleri altında listelenen tüm istasyonlar da vardır.</string>
+    <string name="language_interest_note">“Yakında” ile işaretlenen diller henüz kullanılamıyor. Hangisini seçtiğini, adın olmadan kaydediyoruz; böylece sırada neyi ekleyeceğimize karar veriyoruz.</string>
     <string name="language_list_offline_note">Sunucuya ulaşılamıyor, bu yüzden bu liste güncel olmayabilir.</string>
     <string name="selected">Seçili</string>
 

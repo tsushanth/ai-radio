@@ -184,6 +184,7 @@
     <string name="language_page_subtitle">Pick the language for your podcasts. New languages are added over time.</string>
     <string name="language_description">Choose your preferred language.</string>
     <string name="language_note">The first episode in a new language takes a few minutes to prepare. Languages marked Beta are new and still being improved. Radio is in English, plus any station listed under Radio Languages.</string>
+    <string name="language_interest_note">Languages marked Coming soon are not available yet. We record which one you pick, without your name, to decide what to add next.</string>
     <string name="language_list_offline_note">Can\'t reach the server, so this list may be out of date.</string>
     <string name="selected">Selected</string>
 

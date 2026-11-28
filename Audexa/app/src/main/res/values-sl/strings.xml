@@ -161,6 +161,7 @@
     <string name="language_page_subtitle">Izberi jezik za svoje podkaste. Novi jeziki se dodajajo sproti.</string>
     <string name="language_description">Izberi želeni jezik.</string>
     <string name="language_note">Priprava prve epizode v novem jeziku traja nekaj minut. Jeziki z oznako Beta so novi in se še izboljšujejo. Radio je v angleščini ter v vseh jezikih postaj, navedenih pod Jeziki radia.</string>
+    <string name="language_interest_note">Jeziki z oznako »Kmalu« še niso na voljo. Beležimo, kateri izbereš, brez tvojega imena, da se odločimo, kaj dodati naslednje.</string>
     <string name="language_list_offline_note">Strežnika ni mogoče doseči, zato je ta seznam morda zastarel.</string>
     <string name="selected">Izbrano</string>
     <string name="app_language">Jezik aplikacije</string>

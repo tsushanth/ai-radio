@@ -144,6 +144,16 @@ fun LanguageSelectionPage(
             }
         }
 
+        if (pickerLanguages.any { !it.podcastAvailable }) {
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = stringResource(com.kreativekoala.audexa.R.string.language_interest_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+        }
+
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(

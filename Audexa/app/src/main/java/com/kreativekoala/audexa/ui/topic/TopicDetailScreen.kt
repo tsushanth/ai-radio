@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -346,6 +347,7 @@ private fun LanguageSelector(
     onLanguageSelected: (SupportedLanguage) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
+    val menuContext = androidx.compose.ui.platform.LocalContext.current
 
     Surface(
         onClick = { expanded = true },
@@ -376,10 +378,22 @@ private fun LanguageSelector(
             val remoteVersion by RemoteLanguages.version.collectAsState()
             remember(remoteVersion) { SupportedLanguage.pickerLanguages() }.forEach { language ->
                 DropdownMenuItem(
-                    // The language in the app language plus the Beta label; only languages that have podcasts are listed.
-                    text = { Text(if (language.isBeta) "${languageLabel(language)} \u00b7 ${stringResource(R.string.language_beta)}" else languageLabel(language)) },
+                    // The language in the app language plus its Beta / coming soon label. A coming soon row only records interest.
+                    text = {
+                        Text(
+                            when {
+                                !language.podcastAvailable -> "${languageLabel(language)} \u00b7 ${stringResource(R.string.language_coming_soon)}"
+                                language.isBeta -> "${languageLabel(language)} \u00b7 ${stringResource(R.string.language_beta)}"
+                                else -> languageLabel(language)
+                            },
+                            modifier = Modifier.alpha(if (language.podcastAvailable) 1f else 0.55f)
+                        )
+                    },
                     onClick = {
                         onLanguageSelected(language)
+                        if (!language.podcastAvailable) {
+                            android.widget.Toast.makeText(menuContext, R.string.language_coming_soon_toast, android.widget.Toast.LENGTH_SHORT).show()
+                        }
                         expanded = false
                     }
                 )

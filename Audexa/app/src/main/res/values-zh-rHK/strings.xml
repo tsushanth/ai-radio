@@ -184,6 +184,7 @@
     <string name="language_page_subtitle">選擇你的 Podcast 語言。我們會陸續加入更多語言。</string>
     <string name="language_description">選擇你喜歡的播客語言。</string>
     <string name="language_note">新語言的第一集需要數分鐘準備。標示 Beta 的語言是新推出的，仍在持續改善。電台提供英語，另外還有「電台語言」中列出的所有電台。</string>
+    <string name="language_interest_note">標示「即將推出」的語言暫時未能使用。我們會記錄你選擇了哪一種（不包括你的姓名），以決定下一步新增哪些語言。</string>
     <string name="language_list_offline_note">無法連接伺服器，因此此清單可能並非最新。</string>
     <string name="selected">已選擇</string>
 

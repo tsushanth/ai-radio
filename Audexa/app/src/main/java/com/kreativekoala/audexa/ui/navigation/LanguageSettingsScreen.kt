@@ -136,6 +136,15 @@ fun LanguageSettingsScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = SecondaryText.copy(alpha = 0.7f)
                 )
+                if (pickerLanguages.any { !it.podcastAvailable }) {
+                    // Says what a pick of a "coming soon" language does (the same disclosure the page always had).
+                    Text(
+                        text = stringResource(R.string.language_interest_note),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = SecondaryText.copy(alpha = 0.7f),
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
             }
         }
     }

@@ -161,6 +161,7 @@
     <string name="language_page_subtitle">Velg språket for podkastene dine. Nye språk legges til etter hvert.</string>
     <string name="language_description">Velg foretrukket språk.</string>
     <string name="language_note">Den første episoden på et nytt språk tar noen minutter å lage. Språk merket Beta er nye og blir fortsatt forbedret. Radioen er på engelsk, pluss alle stasjoner som er oppført under Radiospråk.</string>
+    <string name="language_interest_note">Språk merket «Kommer snart» er ikke tilgjengelige ennå. Vi registrerer hvilket du velger, uten navnet ditt, for å avgjøre hva vi legger til neste gang.</string>
     <string name="language_list_offline_note">Får ikke kontakt med serveren, så denne listen kan være utdatert.</string>
     <string name="selected">Valgt</string>
     <string name="app_language">Appspråk</string>

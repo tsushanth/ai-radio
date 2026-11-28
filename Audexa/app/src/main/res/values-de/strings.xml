@@ -184,6 +184,7 @@
     <string name="language_page_subtitle">Wähle die Sprache für deine Podcasts. Mit der Zeit kommen neue Sprachen dazu.</string>
     <string name="language_description">Wähle deine bevorzugte Sprache.</string>
     <string name="language_note">Die erste Folge in einer neuen Sprache braucht ein paar Minuten, bis sie fertig ist. Mit Beta markierte Sprachen sind neu und werden noch verbessert. Das Radio läuft auf Englisch, dazu kommen alle Sender, die unter Radio-Sprachen aufgeführt sind.</string>
+    <string name="language_interest_note">Sprachen mit der Kennzeichnung „Demnächst“ sind noch nicht verfügbar. Wir erfassen, welche du auswählst – ohne deinen Namen –, um zu entscheiden, was wir als Nächstes hinzufügen.</string>
     <string name="language_list_offline_note">Der Server ist nicht erreichbar, deshalb ist diese Liste eventuell nicht aktuell.</string>
     <string name="selected">Ausgewählt</string>
 

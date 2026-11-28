@@ -39,10 +39,11 @@ class RemoteLanguagesTest {
 
     @Test fun nothingRemoteIsOfferedUntilAListIsLoaded() {
         assertFalse(RemoteLanguages.isLoaded)
-        // Only languages that have podcasts are listed: the six built in. The "coming soon" rows are opt-in.
-        assertEquals(SupportedLanguage.PODCAST_LANGUAGES.toList(), SupportedLanguage.pickerLanguages())
-        val rows = SupportedLanguage.pickerLanguages(includeComingSoon = true)
-        assertEquals(SupportedLanguage.entries.filter { it !in SupportedLanguage.REMOTE_ONLY }, rows)
+        // The six built in come first, then the original "coming soon" rows (they record demand); no server language yet.
+        val rows = SupportedLanguage.pickerLanguages()
+        assertEquals(SupportedLanguage.PODCAST_LANGUAGES.toList(), rows.take(6))
+        assertEquals(SupportedLanguage.entries.filter { it !in SupportedLanguage.REMOTE_ONLY && !it.podcastAvailable }, rows.drop(6))
+        assertEquals(SupportedLanguage.PODCAST_LANGUAGES.toList(), SupportedLanguage.pickerLanguages(includeComingSoon = false))
         assertFalse(SupportedLanguage.CZECH.podcastAvailable)
         assertFalse(SupportedLanguage.JAPANESE.podcastAvailable) // unchanged from before this feature
         assertTrue(ContentLanguage.resolve("cs").substituted)
@@ -57,8 +58,12 @@ class RemoteLanguagesTest {
         val rows = SupportedLanguage.pickerLanguages()
         assertTrue(SupportedLanguage.CZECH in rows && SupportedLanguage.DUTCH in rows && SupportedLanguage.JAPANESE in rows)
         assertFalse(SupportedLanguage.POLISH in rows)
-        assertFalse("Korean has no podcasts: not listed", SupportedLanguage.KOREAN in rows)
-        assertTrue(rows.all { it.podcastAvailable })
+        // Rows with podcasts first, the coming soon ones (zh hi ko fil here) after them, still listed so a pick records demand.
+        val firstComingSoon = rows.indexOfFirst { !it.podcastAvailable }
+        assertTrue(rows.drop(firstComingSoon).none { it.podcastAvailable })
+        // ja is on in this list; hi is not
+        assertEquals(listOf(SupportedLanguage.CHINESE, SupportedLanguage.HINDI, SupportedLanguage.KOREAN, SupportedLanguage.TAGALOG), rows.drop(firstComingSoon))
+        assertTrue(SupportedLanguage.pickerLanguages(includeComingSoon = false).all { it.podcastAvailable })
         assertFalse(ContentLanguage.resolve("cs").substituted)
         assertEquals("nl", ContentLanguage.resolve("nl-NL").language.code)
         assertTrue(ContentLanguage.resolve("pl").substituted)

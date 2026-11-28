@@ -112,12 +112,14 @@ enum class SupportedLanguage(
         val SERVER_SWITCHABLE = REMOTE_ONLY + setOf(JAPANESE, HINDI, CHINESE)
 
         /**
-         * The rows of every language picker: only languages that have podcasts right now (the six built in plus the ones the server
-         * lists). With [includeComingSoon] the original eleven stay as greyed "coming soon" rows that record interest; the app no
-         * longer shows them by default, because a language without content should not be offered.
+         * The rows of every language picker: first the languages that have podcasts right now (the six built in plus the ones the server
+         * lists), then, with [includeComingSoon], the original eleven that have none, greyed "coming soon". Those rows exist to record
+         * demand: picking one never changes the language in use (see [LanguageInterest]).
          */
-        fun pickerLanguages(includeComingSoon: Boolean = false): List<SupportedLanguage> =
-            entries.filter { it.podcastAvailable || (includeComingSoon && it !in REMOTE_ONLY) }
+        fun pickerLanguages(includeComingSoon: Boolean = true): List<SupportedLanguage> {
+            val (available, rest) = entries.partition { it.podcastAvailable }
+            return available + if (includeComingSoon) rest.filter { it !in REMOTE_ONLY } else emptyList()
+        }
 
         /**
          * Old, regional or alternative codes that mean one of our codes: Tagalog "tl" -> "fil"; Norwegian Bokmal "nb" and Nynorsk "nn"

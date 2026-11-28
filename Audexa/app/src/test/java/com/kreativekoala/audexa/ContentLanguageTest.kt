@@ -65,7 +65,7 @@ class ContentLanguageTest {
     }
 
     @Test fun closeRelativesMapToTheLanguageTheirSpeakersRead() {
-        assertEquals("es", code("ca"))
+        assertEquals("es", code("ca")) // while the server has Catalan off
         assertEquals("es", code("gl"))
         assertEquals("de", code("lb"))
         assertEquals("de", code("gsw"))
@@ -100,11 +100,29 @@ class ContentLanguageTest {
     }
 
     @Test fun migrationRewritesAnUnsupportedSavedValueAndRemembersIt() {
-        val m = ContentLanguage.migrationFor("ja")!!
+        val m = ContentLanguage.migrationFor("ko")!!
         assertEquals("en", m.newCode)
-        assertEquals("ja", m.from)
+        assertEquals("ko", m.from)
         assertEquals("en", ContentLanguage.migrationFor("tl")!!.newCode)
-        assertEquals("es", ContentLanguage.migrationFor("ca")!!.newCode)
+        assertEquals("en", ContentLanguage.migrationFor("sw")!!.newCode)
+    }
+
+    @Test fun aLanguageTheServerCanSwitchOnIsNeverRewrittenWhileItIsOff() {
+        // The saved choice stays (a server hiccup or kill switch must not erase it); resolve() shows the fallback meanwhile.
+        for (c in listOf("ja", "hi", "zh", "ru", "ca", "vi", "ms", "hr", "no", "sk", "sl", "sr", "ar", "th")) {
+            assertNull("$c must keep the saved choice", ContentLanguage.migrationFor(c))
+            assertTrue("$c falls back while off", ContentLanguage.resolve(c).substituted)
+        }
+        assertEquals("es", code("ca")) // Catalan readers get Spanish while the server has Catalan off
+        assertEquals("en", code("hr"))
+    }
+
+    @Test fun norwegianPhonesReportNbOrNnAndGetTheServersNorwegian() {
+        assertEquals("no", ContentLanguage.normalize("nb"))
+        assertEquals("no", ContentLanguage.normalize("nb-NO"))
+        assertEquals("no", ContentLanguage.normalize("nn_NO"))
+        assertEquals(SupportedLanguage.NORWEGIAN, SupportedLanguage.fromCode("nb"))
+        assertEquals("id", ContentLanguage.normalize("in")) // Java's old Indonesian code
     }
 
     @Test fun migrationLeavesGoodAndMissingValuesAlone() {

@@ -181,9 +181,10 @@
     <string name="error_language_unavailable">Deze taal is nog niet beschikbaar.</string>
     <string name="error_daily_limit">De limiet voor afleveringen in een nieuwe taal is voor vandaag bereikt. Probeer het morgen opnieuw.</string>
     <string name="language_page_title">Kies je taal</string>
-    <string name="language_page_subtitle">Podcasts zijn er in zes talen. De radio is alleen in het Engels. Jouw keuze helpt ons bepalen wat we toevoegen.</string>
+    <string name="language_page_subtitle">Kies de taal voor je podcasts. Er komen na verloop van tijd nieuwe talen bij.</string>
     <string name="language_description">Kies je voorkeurstaal.</string>
-    <string name="language_note">Podcasts zijn beschikbaar in het Engels, Spaans, Frans, Duits, Portugees en Italiaans. De eerste aflevering in een nieuwe taal heeft een paar minuten nodig. De radio is alleen in het Engels. Voor andere talen noteren we welke je kiest, zonder je naam, om te bepalen wat we hierna toevoegen.</string>
+    <string name="language_note">De eerste aflevering in een nieuwe taal is pas na een paar minuten klaar. Talen met het label Beta zijn nieuw en worden nog verbeterd. De radio is in het Engels, plus alle zenders die bij Radiotalen staan.</string>
+    <string name="language_list_offline_note">De server is niet bereikbaar, dus deze lijst is mogelijk verouderd.</string>
     <string name="selected">Geselecteerd</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +215,10 @@
     <string name="radio_languages_note">Geselecteerde zenders verschijnen op je startscherm. Minstens één taal moet zijn ingeschakeld.</string>
     <string name="radio_home_tagline">AI-nieuws 24/7 · LIVE</string>
     <string name="radio_tagline">AI-nieuws en talk, 24/7</string>
+    <string name="radio_playlist_tagline">De afleveringen van vandaag, na elkaar</string>
+    <string name="radio_playlist_empty">Er zijn nu geen afleveringen klaar in deze taal. Kom later nog eens terug.</string>
+    <string name="radio_playlist_error">Deze zender kan niet worden geladen. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="radio_playlist_now_playing">Nu te horen</string>
     <string name="share_whats_playing">Deel wat er speelt</string>
     <string name="share_station">%1$s delen</string>
     <string name="radio_up_next">Hierna</string>

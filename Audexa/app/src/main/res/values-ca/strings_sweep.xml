@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Machine translation (2026-11-28). Needs native review before it is treated as final. -->
+    <string name="auth_err_gmail_not_granted">No s\'ha concedit l\'accés a Gmail. Torna a tocar Connecta i assegura\'t de permetre l\'accés a Gmail quan se\'t demani.</string>
+    <string name="auth_err_calendar_not_granted">No s\'ha concedit l\'accés al calendari. Torna a tocar Connecta i assegura\'t de permetre l\'accés al calendari quan se\'t demani.</string>
+    <string name="auth_err_more_permissions">calen permisos addicionals. Torna-ho a provar.</string>
+    <string name="auth_err_gmail_failed">No s\'ha pogut connectar Gmail. Torna-ho a provar.</string>
+    <string name="auth_err_calendar_failed">No s\'ha pogut connectar el calendari. Torna-ho a provar.</string>
+    <string name="auth_err_sign_in_failed">Ha fallat l\'inici de sessió</string>
+    <string name="auth_err_continue_failed">No s\'ha pogut continuar</string>
+    <string name="linked_gmail_connected">Gmail s\'ha connectat correctament! Ara el teu resum diari inclourà resums de correu.</string>
+    <string name="linked_gmail_link_failed">No s\'ha pogut vincular el compte de Gmail</string>
+    <string name="linked_gmail_link_error">Ha fallat la vinculació de Gmail: %1$d - %2$s</string>
+    <string name="linked_gmail_unlinked">S\'ha desvinculat el compte de Gmail</string>
+    <string name="linked_calendar_connected">El calendari s\'ha connectat correctament! Ara el teu resum diari inclourà els propers esdeveniments.</string>
+    <string name="linked_calendar_link_failed">No s\'ha pogut vincular el calendari</string>
+    <string name="linked_calendar_link_error">Ha fallat la vinculació del calendari: %1$d - %2$s</string>
+    <string name="linked_calendar_disconnected">Calendari desconnectat</string>
+    <string name="linked_calendar_disconnect_failed">No s\'ha pogut desconnectar el calendari: %1$s</string>
+    <string name="linked_unlink_failed">No s\'ha pogut desvincular el compte: %1$s</string>
+    <string name="onboarding_topics_load_failed">No s\'han pogut carregar els temes. Pots continuar i triar-los més tard.</string>
+    <string name="home_suggest_topic_failed">No s\'ha pogut suggerir el tema</string>
+    <string name="live_badge">● EN DIRECTE</string>
+    <string name="common_learn_more">Més informació</string>
+    <string name="common_not_now">Ara no</string>
+    <string name="radio_premium_title">Funció Premium</string>
+    <string name="radio_premium_body">Les peticions de temes estan disponibles per als subscriptors d\'Audexa Premium. Passa a Premium per enviar peticions i escoltar-les a la ràdio en directe.</string>
+    <string name="radio_segment_headlines">Titulars</string>
+    <string name="radio_segment_deep_dive">Anàlisi a fons</string>
+    <string name="radio_segment_request">Petició</string>
+    <string name="radio_share_with_topic">%1$s emet ara mateix en directe: %2$s. És una emissora de notícies i tertúlia generada amb IA. Sintonitza-la en directe: %3$s</string>
+    <string name="radio_share_no_topic">Estic escoltant %1$s, una emissora de notícies i tertúlia generada amb IA. Sintonitza-la en directe: %2$s</string>
+    <string name="voice_tab_pairs">Parelles</string>
+    <string name="voice_tab_individual">Individual</string>
+    <string name="voice_label">Veu</string>
+    <string name="voice_preview_description">Escolta una mostra: %1$s</string>
+    <string name="on_device_voice_title">Veu al dispositiu (beta)</string>
+    <string name="on_device_voice_description">Reprodueix anàlisis a fons i resums diaris al teu dispositiu. En el primer ús es descarrega un model de veu d\'uns 82 MB.</string>
+    <string name="on_device_voice_downloading">Descarregant el model de veu… %1$d/%2$d MB (%3$d%%)</string>
+    <string name="on_device_voice_waiting_wifi">Esperant una connexió Wi-Fi per descarregar el model de veu…</string>
+    <string name="on_device_voice_failed">Ha fallat la descàrrega: %1$s. Desactiva-ho i torna-ho a activar per tornar-ho a provar.</string>
+    <string name="voice_download_notification_title">Descarregant la veu al dispositiu</string>
+    <string name="voice_download_notification_text">%1$d / %2$d MB (%3$d%%)</string>
+    <string name="voice_download_channel_name">Descàrrega de la veu al dispositiu</string>
+    <string name="voice_download_channel_description">Progrés de la descàrrega de la veu al dispositiu.</string>
+    <string name="paywall_loading_plans">Carregant els plans...</string>
+    <string name="paywall_offer_code">Tens un codi d\'oferta?</string>
+    <string name="profile_default_user_name">Usuari</string>
+</resources>

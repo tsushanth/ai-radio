@@ -29,9 +29,14 @@ class LanguageSettingsViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(LanguageSettingsUiState())
     val uiState: StateFlow<LanguageSettingsUiState> = _uiState.asStateFlow()
 
+    /** True when the server's language list could not be loaded just now (offline, server error): the page says its list may be out of date. */
+    private val _listStale = MutableStateFlow(false)
+    val listStale: StateFlow<Boolean> = _listStale.asStateFlow()
+
     init {
         _uiState.value = _uiState.value.copy(appLanguage = appLanguageManager.selected())
-        viewModelScope.launch { remoteLanguages.refresh() } // the picker lists the languages the server has on right now
+        // The picker lists the languages the server has on right now; offline it keeps the built-in six plus the copy saved by the last load.
+        viewModelScope.launch { _listStale.value = !remoteLanguages.refresh() }
         viewModelScope.launch {
             preferencesManager.preferredLanguage.collect { langCode ->
                 _uiState.value = _uiState.value.copy(

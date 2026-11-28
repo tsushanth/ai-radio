@@ -16,6 +16,35 @@ class UiLanguageTest {
         }
     }
 
+    @Test fun theNewEuropeanLanguagesHaveTheirOwnFolders() {
+        for ((tag, folder) in mapOf("ca" to "values-ca", "hr" to "values-hr", "nb" to "values-nb", "sk" to "values-sk", "sl" to "values-sl", "sr-Latn" to "values-b+sr+Latn")) {
+            assertEquals(tag, UiLanguages.fromTag(tag)!!.tag)
+            assertEquals(folder, UiLanguages.fromTag(tag)!!.resFolder)
+        }
+        // Podcast codes: "no" is Norwegian Bokmal ("nb" in resources), "sr" is the Latin-script Serbian translation.
+        assertEquals("nb", UiLanguages.forContentLanguage("no")!!.tag)
+        assertEquals("nb", UiLanguages.forContentLanguage("nb")!!.tag)
+        assertEquals("sr-Latn", UiLanguages.forContentLanguage("sr")!!.tag)
+        assertEquals("ca", UiLanguages.forContentLanguage("ca")!!.tag)
+        assertEquals("vi", UiLanguages.forContentLanguage("vi")!!.tag)
+        assertEquals("ms", UiLanguages.forContentLanguage("ms")!!.tag)
+    }
+
+    @Test fun norwegianAndSerbianPhonesResolveTheWayAndroidDoes() {
+        assertEquals("nb", UiLanguages.forDeviceLanguage("nb-NO").tag)
+        assertEquals("nb", UiLanguages.forDeviceLanguage("no").tag) // old Norwegian code
+        assertEquals("sr-Latn", UiLanguages.forDeviceLanguage("sr-Latn-RS").tag)
+        // Only the Latin translation exists: a Cyrillic Serbian phone (the default for "sr") shows English, as Android does.
+        assertEquals("en", UiLanguages.forDeviceLanguage("sr").tag)
+        assertEquals("en", UiLanguages.forDeviceLanguage("sr-RS").tag)
+        assertEquals("en", UiLanguages.forDeviceLanguage("sr-Cyrl-RS").tag)
+        assertNull(UiLanguages.fromTag("sr"))
+        assertEquals("hr", UiLanguages.forDeviceLanguage("hr-HR").tag)
+        assertEquals("ca", UiLanguages.forDeviceLanguage("ca-ES").tag)
+        assertEquals("sk", UiLanguages.forDeviceLanguage("sk-SK").tag)
+        assertEquals("sl", UiLanguages.forDeviceLanguage("sl-SI").tag)
+    }
+
     @Test fun filipinoUsesFilAndTheOldTlTag() {
         assertEquals("fil", UiLanguages.fromTag("fil")!!.tag)
         assertEquals("fil", UiLanguages.fromTag("tl")!!.tag)
@@ -81,6 +110,6 @@ class UiLanguageTest {
     @Test fun everyTagIsUniqueAndEnglishIsFirst() {
         assertEquals(UiLanguages.ALL.size, UiLanguages.ALL.map { it.tag }.toSet().size)
         assertEquals("en", UiLanguages.ALL.first().tag)
-        assertEquals(29, UiLanguages.ALL.size)
+        assertEquals(35, UiLanguages.ALL.size)
     }
 }

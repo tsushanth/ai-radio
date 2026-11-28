@@ -181,9 +181,10 @@
     <string name="error_language_unavailable">Tento jazyk zatím není k dispozici.</string>
     <string name="error_daily_limit">Dnešní limit epizod v nových jazycích byl vyčerpán. Zkus to znovu zítra.</string>
     <string name="language_page_title">Vyber svůj jazyk</string>
-    <string name="language_page_subtitle">Podcasty jsou k dispozici v šesti jazycích. Rádio je jen v angličtině. Tvůj výběr nám pomáhá rozhodnout, co přidat.</string>
+    <string name="language_page_subtitle">Vyber si jazyk svých podcastů. Nové jazyky postupně přibývají.</string>
     <string name="language_description">Vyber preferovaný jazyk.</string>
-    <string name="language_note">Podcasty jsou k dispozici v angličtině, španělštině, francouzštině, němčině, portugalštině a italštině. Příprava první epizody v novém jazyce trvá několik minut. Rádio je jen v angličtině. U ostatních jazyků si zaznamenáváme, který jsi vybral, bez tvého jména, abychom se rozhodli, co přidat jako další.</string>
+    <string name="language_note">Příprava první epizody v novém jazyce trvá několik minut. Jazyky označené Beta jsou nové a stále se vylepšují. Rádio je v angličtině a také ve všech stanicích uvedených v části Jazyky rádia.</string>
+    <string name="language_list_offline_note">Nepodařilo se připojit k serveru, takže tento seznam nemusí být aktuální.</string>
     <string name="selected">Vybráno</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +215,10 @@
     <string name="radio_languages_note">Vybrané stanice se zobrazí na tvé domovské obrazovce. Musí být zapnutý alespoň jeden jazyk.</string>
     <string name="radio_home_tagline">Zprávy s AI 24/7 · ŽIVĚ</string>
     <string name="radio_tagline">Zprávy a rozhovory s AI 24/7</string>
+    <string name="radio_playlist_tagline">Dnešní epizody, jedna za druhou</string>
+    <string name="radio_playlist_empty">V tomto jazyce teď nejsou připravené žádné epizody. Zkus to prosím později.</string>
+    <string name="radio_playlist_error">Tuto stanici se nepodařilo načíst. Zkontroluj připojení a zkus to znovu.</string>
+    <string name="radio_playlist_now_playing">Právě hraje</string>
     <string name="share_whats_playing">Sdílet, co hraje</string>
     <string name="share_station">Sdílet %1$s</string>
     <string name="radio_up_next">Příště</string>

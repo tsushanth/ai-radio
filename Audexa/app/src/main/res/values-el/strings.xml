@@ -181,9 +181,10 @@
     <string name="error_language_unavailable">Αυτή η γλώσσα δεν είναι διαθέσιμη ακόμη.</string>
     <string name="error_daily_limit">Το σημερινό όριο για επεισόδια σε νέα γλώσσα έχει εξαντληθεί. Δοκίμασε ξανά αύριο.</string>
     <string name="language_page_title">Διάλεξε τη γλώσσα σου</string>
-    <string name="language_page_subtitle">Τα podcast διατίθενται σε έξι γλώσσες. Το ραδιόφωνο είναι μόνο στα αγγλικά. Η επιλογή σου μας βοηθά να αποφασίσουμε τι θα προσθέσουμε.</string>
+    <string name="language_page_subtitle">Διάλεξε τη γλώσσα για τα podcast σου. Νέες γλώσσες προστίθενται με τον καιρό.</string>
     <string name="language_description">Διάλεξε την προτιμώμενη γλώσσα σου.</string>
-    <string name="language_note">Τα podcast διατίθενται στα αγγλικά, ισπανικά, γαλλικά, γερμανικά, πορτογαλικά και ιταλικά. Το πρώτο επεισόδιο σε μια νέα γλώσσα χρειάζεται μερικά λεπτά για να ετοιμαστεί. Το ραδιόφωνο είναι μόνο στα αγγλικά. Για τις υπόλοιπες γλώσσες, καταγράφουμε ποια διαλέγεις, χωρίς το όνομά σου, για να αποφασίσουμε τι θα προσθέσουμε στη συνέχεια.</string>
+    <string name="language_note">Το πρώτο επεισόδιο σε μια νέα γλώσσα χρειάζεται μερικά λεπτά για να ετοιμαστεί. Οι γλώσσες που φέρουν την ένδειξη Beta είναι νέες και βελτιώνονται ακόμα. Το ραδιόφωνο είναι στα αγγλικά, καθώς και σε κάθε σταθμό που αναφέρεται στις Γλώσσες ραδιοφώνου.</string>
+    <string name="language_list_offline_note">Δεν γίνεται σύνδεση με τον διακομιστή, οπότε αυτή η λίστα ίσως δεν είναι ενημερωμένη.</string>
     <string name="selected">Επιλέχθηκε</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +215,10 @@
     <string name="radio_languages_note">Οι σταθμοί που επιλέγεις θα εμφανίζονται στην αρχική οθόνη σου. Πρέπει να είναι ενεργοποιημένη τουλάχιστον μία γλώσσα.</string>
     <string name="radio_home_tagline">Ειδήσεις AI 24/7 · ΖΩΝΤΑΝΑ</string>
     <string name="radio_tagline">Ειδήσεις και συζητήσεις AI 24/7</string>
+    <string name="radio_playlist_tagline">Τα σημερινά επεισόδια, ένα μετά το άλλο</string>
+    <string name="radio_playlist_empty">Δεν υπάρχουν έτοιμα επεισόδια σε αυτή τη γλώσσα αυτή τη στιγμή. Δοκίμασε ξανά αργότερα.</string>
+    <string name="radio_playlist_error">Δεν είναι δυνατή η φόρτωση αυτού του σταθμού. Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά.</string>
+    <string name="radio_playlist_now_playing">Παίζει τώρα</string>
     <string name="share_whats_playing">Μοιράσου ό,τι παίζει</string>
     <string name="share_station">Κοινοποίηση: %1$s</string>
     <string name="radio_up_next">Στη συνέχεια</string>

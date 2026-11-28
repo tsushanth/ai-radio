@@ -93,10 +93,7 @@ fun LanguageSelectionPage(
         ) {
             items(pickerLanguages) { language ->
                 val isSelected = language == selectedLanguage
-                // The second line is the language name in the phone's language ("Spanish" stays English on an English phone).
-                val shownName = if (java.util.Locale.getDefault().language == "en") language.displayName
-                    else com.kreativekoala.audexa.ui.onboarding.languageDisplayName(language.code)
-                        .replaceFirstChar { it.titlecase(java.util.Locale.getDefault()) }
+                val subtitle = com.kreativekoala.audexa.ui.components.languageSubtitle(language)
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -134,12 +131,13 @@ fun LanguageSelectionPage(
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isSelected) AccentOrange else MaterialTheme.colorScheme.onSurface
                             )
-                            Text(
-                                text = if (!language.podcastAvailable) "$shownName · ${stringResource(com.kreativekoala.audexa.R.string.language_coming_soon)}"
-                                else if (language.isBeta) "$shownName · ${stringResource(com.kreativekoala.audexa.R.string.language_beta)}" else shownName,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                            if (subtitle.isNotEmpty()) {
+                                Text(
+                                    text = subtitle,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                         }
                     }
                 }

@@ -16,10 +16,11 @@ data class UiLanguage(val tag: String, val resFolder: String, val nativeName: St
 }
 
 object UiLanguages {
-    /** Every interface language that ships a translation: English (default values/) plus 28 translated res folders. */
+    /** Every interface language that ships a translation: English (default values/) plus 34 translated res folders. */
     val ALL: List<UiLanguage> = listOf(
         UiLanguage("en", "values", "English"),
         UiLanguage("ar", "values-ar", "العربية"),
+        UiLanguage("ca", "values-ca", "Català"),
         UiLanguage("cs", "values-cs", "Čeština"),
         UiLanguage("de", "values-de", "Deutsch"),
         UiLanguage("el", "values-el", "Ελληνικά"),
@@ -28,17 +29,25 @@ object UiLanguages {
         UiLanguage("fi", "values-fi", "Suomi"),
         UiLanguage("fr", "values-fr", "Français"),
         UiLanguage("hi", "values-hi", "हिन्दी"),
+        UiLanguage("hr", "values-hr", "Hrvatski"),
         UiLanguage("hu", "values-hu", "Magyar"),
         UiLanguage("id", "values-in", "Bahasa Indonesia"),
         UiLanguage("it", "values-it", "Italiano"),
         UiLanguage("ja", "values-ja", "日本語"),
         UiLanguage("ko", "values-ko", "한국어"),
         UiLanguage("ms", "values-ms", "Bahasa Melayu"),
+        // Norwegian Bokmal. The podcast language is "no"; Android resources use "nb" (values-nb), see legacy().
+        UiLanguage("nb", "values-nb", "Norsk bokmål"),
         UiLanguage("nl", "values-nl", "Nederlands"),
         UiLanguage("pl", "values-pl", "Polski"),
         UiLanguage("pt-BR", "values-pt-rBR", "Português (Brasil)"),
         UiLanguage("ro", "values-ro", "Română"),
         UiLanguage("ru", "values-ru", "Русский"),
+        UiLanguage("sk", "values-sk", "Slovenčina"),
+        UiLanguage("sl", "values-sl", "Slovenščina"),
+        // Serbian is translated in the Latin script only (what the podcasts are written in): a phone set to Cyrillic Serbian ("sr")
+        // does not match this folder and shows English, so it is never reported as "followed" (see fromTag).
+        UiLanguage("sr-Latn", "values-b+sr+Latn", "Srpski (latinica)"),
         UiLanguage("sv", "values-sv", "Svenska"),
         UiLanguage("th", "values-th", "ไทย"),
         UiLanguage("tr", "values-tr", "Türkçe"),
@@ -75,13 +84,16 @@ object UiLanguages {
         ALL.firstOrNull { it.tag.equals(t, ignoreCase = true) }?.let { return it }
         chineseTag(t)?.let { zh -> return ALL.first { it.tag == zh } } // Script and region decide: Traditional is not Simplified
         val lang = legacy(t.substringBefore('-').lowercase())
+        // Serbian: only the Latin-script translation exists, so only a Latin tag ("sr-Latn-RS") reaches it. "sr", "sr-RS" and "sr-Cyrl" are Cyrillic.
+        if (lang == "sr" && t.split('-').none { it.equals("Latn", ignoreCase = true) }) return null
         return ALL.firstOrNull { it.language.equals(lang, ignoreCase = true) }
     }
 
-    /** Java and old Android report Indonesian as "in" and Filipino as "tl". */
+    /** Java and old Android report Indonesian as "in" and Filipino as "tl"; Norwegian is "no" in the podcast list and "nb" in resources. */
     private fun legacy(lang: String): String = when (lang) {
         "in" -> "id"
         "tl" -> "fil"
+        "no" -> "nb"
         else -> lang
     }
 

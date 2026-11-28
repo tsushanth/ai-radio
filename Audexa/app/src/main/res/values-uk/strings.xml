@@ -181,9 +181,10 @@
     <string name="error_language_unavailable">Ця мова поки недоступна.</string>
     <string name="error_daily_limit">Сьогоднішній ліміт епізодів новою мовою вичерпано. Спробуй завтра.</string>
     <string name="language_page_title">Обери мову</string>
-    <string name="language_page_subtitle">Подкасти доступні шістьма мовами. Радіо лише англійською. Твій вибір допомагає нам вирішити, що додати.</string>
+    <string name="language_page_subtitle">Обери мову для своїх подкастів. З часом додаватимуться нові мови.</string>
     <string name="language_description">Обери бажану мову.</string>
-    <string name="language_note">Подкасти доступні англійською, іспанською, французькою, німецькою, португальською та італійською мовами. Перший епізод новою мовою готується кілька хвилин. Радіо лише англійською. Для інших мов ми фіксуємо, яку з них ти вибрав, без твого імені, щоб вирішити, що додати далі.</string>
+    <string name="language_note">Перший випуск новою мовою готується кілька хвилин. Мови з позначкою Beta нові й ще вдосконалюються. Радіо англійською, а також усі станції, перелічені в розділі «Мови радіо».</string>
+    <string name="language_list_offline_note">Не вдається підключитися до сервера, тож цей список може бути застарілим.</string>
     <string name="selected">Вибрано</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +215,10 @@
     <string name="radio_languages_note">Вибрані станції з\'являться на твоєму головному екрані. Має бути ввімкнена принаймні одна мова.</string>
     <string name="radio_home_tagline">Новини 24/7 від ШІ · НАЖИВО</string>
     <string name="radio_tagline">Новини й розмови 24/7 від ШІ</string>
+    <string name="radio_playlist_tagline">Сьогоднішні випуски — один за одним</string>
+    <string name="radio_playlist_empty">Наразі немає готових випусків цією мовою. Зазирни пізніше.</string>
+    <string name="radio_playlist_error">Не вдалося завантажити станцію. Перевір підключення й спробуй ще раз.</string>
+    <string name="radio_playlist_now_playing">Зараз грає</string>
     <string name="share_whats_playing">Поділитися тим, що грає</string>
     <string name="share_station">Поділитися: %1$s</string>
     <string name="radio_up_next">Далі в ефірі</string>

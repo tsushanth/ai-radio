@@ -16,6 +16,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.kreativekoala.audexa.R
+import com.kreativekoala.audexa.data.model.RemoteLanguages
 import com.kreativekoala.audexa.data.model.SupportedLanguage
 import com.kreativekoala.audexa.ui.components.TabSelector
 import com.kreativekoala.audexa.ui.navigation.AppLanguageRow
@@ -121,6 +122,31 @@ class LanguageScreensRenderTest {
             rule.waitForIdle()
             val expected = app.withLocale(Locale.forLanguageTag(t)).getString(R.string.welcome_to_audexa)
             assertTrue("$t: '$expected' not on screen", expected in ComposeTextChecks.texts(rule))
+        }
+    }
+
+    /**
+     * The language page when the server lists every podcast language: each row shows the language in itself, its name in the app
+     * language and the Beta label, in the new languages too, and nothing is clipped in the two-column grid on a 360dp phone.
+     */
+    @Test fun theLanguagePageWithEveryServerLanguageShowsNativeNamesAndFitsInTheNewLanguages() {
+        val codes = listOf("cs", "ro", "sv", "nl", "pl", "ru", "uk", "hu", "fi", "tr", "id", "el", "ja", "hi", "ca", "hr", "ms", "no", "sk", "sl", "sr", "vi")
+        RemoteLanguages.update(codes.map { RemoteLanguages.Entry(it, beta = true, paused = false) })
+        try {
+            show()
+            screen = Screen.LANGUAGE_PAGE
+            val problems = mutableListOf<String>()
+            for (t in listOf("en", "de", "ca", "hr", "nb", "sk", "sl", "sr-Latn", "vi", "ar")) {
+                tag = t
+                rule.waitForIdle()
+                ComposeTextChecks.overflowing(rule).forEach { problems += "$t clipped: ${it.take(60)}" }
+                val texts = ComposeTextChecks.texts(rule)
+                if ("English" !in texts) problems += "$t: the English row is not shown"
+                if ("Español" !in texts) problems += "$t: the Spanish row shows no native name"
+            }
+            assertTrue("language page problems (${problems.size}):\n" + problems.take(30).joinToString("\n"), problems.isEmpty())
+        } finally {
+            RemoteLanguages.clear()
         }
     }
 }

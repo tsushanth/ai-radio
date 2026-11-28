@@ -13,7 +13,8 @@ object ContentLanguage {
 
     /**
      * Unsupported languages that have a clearly closer supported one (the speakers read it): Catalan, Galician and Asturian ->
-     * Spanish; Luxembourgish and Swiss German -> German; Occitan -> French. Everything else falls back to English.
+     * Spanish; Luxembourgish and Swiss German -> German; Occitan -> French. Everything else falls back to English. Catalan stays
+     * here: it has its own podcast language while the server lists it, and this is what its speakers get while it is off.
      */
     private val CLOSEST = mapOf(
         "ca" to SupportedLanguage.SPANISH,
@@ -53,6 +54,11 @@ object ContentLanguage {
     fun migrationFor(stored: String?): Migration? {
         if (stored == null) return null
         val r = resolve(stored)
-        return if (r.substituted) Migration(r.language.code, r.requested) else null
+        if (!r.substituted) return null
+        // A language the server switches on and off (Czech, Catalan, Japanese, ...) is not rewritten when it is off, whether for a day, a server
+        // hiccup (the list can arrive empty) or a kill switch: the saved choice stays, [resolve] shows the fallback meanwhile, and the
+        // language comes back by itself when the server lists it again. Only a language that can never be a podcast language is rewritten.
+        if (SupportedLanguage.SERVER_SWITCHABLE.any { it.code == r.requested }) return null
+        return Migration(r.language.code, r.requested)
     }
 }

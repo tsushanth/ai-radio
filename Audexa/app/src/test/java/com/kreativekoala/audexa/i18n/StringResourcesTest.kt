@@ -26,9 +26,9 @@ class StringResourcesTest {
     /** Script fallback for Traditional Chinese regions without their own folder (Macau): same text as values-zh-rTW, not an interface language. */
     private val scriptFallbackFolders = listOf("values-b+zh+Hant")
 
-    @Test fun thereAreTwentyEightTranslatedLocalesAndEveryOneIsAnInterfaceLanguage() {
+    @Test fun thereAreThirtyFourTranslatedLocalesAndEveryOneIsAnInterfaceLanguage() {
         assertEquals((UiLanguages.ALL.filter { it.resFolder != "values" }.map { it.resFolder } + scriptFallbackFolders).sorted(), locales)
-        assertEquals(28 + scriptFallbackFolders.size, locales.size)
+        assertEquals(34 + scriptFallbackFolders.size, locales.size)
     }
 
     @Test fun theTraditionalChineseScriptFallbackIsTheTaiwanText() {
@@ -99,6 +99,9 @@ class StringResourcesTest {
         "es" to setOf("one", "many", "other"), "fr" to setOf("one", "many", "other"),
         "it" to setOf("one", "many", "other"), "pt" to setOf("one", "many", "other"),
         "ar" to setOf("zero", "one", "two", "few", "many", "other"),
+        // The 2026-11-28 languages: CLDR integer categories (Slovak also has "many" for decimals only; Android lint asks for it).
+        "ca" to setOf("one", "many", "other"), "hr" to setOf("one", "few", "other"), "sr" to setOf("one", "few", "other"),
+        "sk" to setOf("one", "few", "many", "other"), "sl" to setOf("one", "two", "few", "other"), "nb" to setOf("one", "other"),
         "ja" to setOf("other"), "ko" to setOf("other"), "zh" to setOf("other"), "th" to setOf("other"),
         "vi" to setOf("other"), "in" to setOf("other"), "ms" to setOf("other")
     )
@@ -149,7 +152,8 @@ class StringResourcesTest {
         "app_name", "gmail", "outlook", "premium", "google_calendar",
         "sleep_timer_5_min", "sleep_timer_10_min", "sleep_timer_15_min", "sleep_timer_30_min", "min_format", "per_week",
         "radio_chat", "timer", "version", "nav_home", "pause", "ask_pause", "theme_system", "calendar", "start", "notifications",
-        "buffering", "language_beta", "profile", "nav_profile", "sleep_timer", "bookmark", "host_1", "host_2", "sponsored"
+        "buffering", "language_beta", "profile", "nav_profile", "sleep_timer", "bookmark", "host_1", "host_2", "sponsored",
+        "send" // Norwegian "Send" is the real word for the button
     )
 
     @Test fun translatedLocalesDoNotKeepEnglishText() {
@@ -223,6 +227,18 @@ class StringResourcesTest {
         assertNone("label too long", failures { l ->
             shortLabels.mapNotNull { (k, max) -> l.strings[k]?.takeIf { it.length > max }?.let { "$k has ${it.length} chars (max $max): $it" } }
         })
+    }
+
+    /**
+     * Korean particles depend on the last sound of the word before them, and the words inserted at runtime (station and language names,
+     * Latin or Hangul) are not known, so a placeholder like "을(를)" or "(으)로" reads as broken Korean. The wording must avoid them.
+     */
+    @Test fun koreanHasNoGuessedParticlesNextToInsertedValues() {
+        val hits = listOf("strings.xml", "strings_sweep.xml").flatMap { name ->
+            val text = File(StringResources.resDir, "values-ko/$name").readText()
+            Regex("[을를이가은는과와]\\([을를이가은는과와]\\)|\\(으\\)로|\\(이\\)").findAll(text).map { "$name: ${it.value}" }.toList()
+        }
+        assertTrue("guessed particles: $hits", hits.isEmpty())
     }
 
     @Test fun localesConfigListsExactlyTheShippedLocales() {

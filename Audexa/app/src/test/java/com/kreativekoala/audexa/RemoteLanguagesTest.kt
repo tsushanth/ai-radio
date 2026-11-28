@@ -1,20 +1,20 @@
 package com.kreativekoala.audexa
 
 import com.kreativekoala.audexa.data.model.ContentLanguage
+import com.kreativekoala.audexa.data.model.RadioStations
 import com.kreativekoala.audexa.data.model.RemoteLanguages
 import com.kreativekoala.audexa.data.model.SupportedLanguage
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
 class RemoteLanguagesTest {
-    @Before fun fresh() = RemoteLanguages.clear()
-    @After fun cleanUp() = RemoteLanguages.clear()
+    @Before fun fresh() { RemoteLanguages.clear(); RadioStations.clear() }
+    @After fun cleanUp() { RemoteLanguages.clear(); RadioStations.clear() }
 
     private val body = """{"success":true,"data":{"languages":[
         {"code":"cs","name":"Czech","nativeName":"Cestina","status":"beta","beta":true,"wave":1},
@@ -39,7 +39,9 @@ class RemoteLanguagesTest {
 
     @Test fun nothingRemoteIsOfferedUntilAListIsLoaded() {
         assertFalse(RemoteLanguages.isLoaded)
-        val rows = SupportedLanguage.pickerLanguages()
+        // Only languages that have podcasts are listed: the six built in. The "coming soon" rows are opt-in.
+        assertEquals(SupportedLanguage.PODCAST_LANGUAGES.toList(), SupportedLanguage.pickerLanguages())
+        val rows = SupportedLanguage.pickerLanguages(includeComingSoon = true)
         assertEquals(SupportedLanguage.entries.filter { it !in SupportedLanguage.REMOTE_ONLY }, rows)
         assertFalse(SupportedLanguage.CZECH.podcastAvailable)
         assertFalse(SupportedLanguage.JAPANESE.podcastAvailable) // unchanged from before this feature
@@ -53,8 +55,10 @@ class RemoteLanguagesTest {
         assertTrue(SupportedLanguage.JAPANESE.podcastAvailable) // an existing "coming soon" row switches on too
         assertFalse(SupportedLanguage.POLISH.podcastAvailable)
         val rows = SupportedLanguage.pickerLanguages()
-        assertTrue(SupportedLanguage.CZECH in rows && SupportedLanguage.DUTCH in rows)
+        assertTrue(SupportedLanguage.CZECH in rows && SupportedLanguage.DUTCH in rows && SupportedLanguage.JAPANESE in rows)
         assertFalse(SupportedLanguage.POLISH in rows)
+        assertFalse("Korean has no podcasts: not listed", SupportedLanguage.KOREAN in rows)
+        assertTrue(rows.all { it.podcastAvailable })
         assertFalse(ContentLanguage.resolve("cs").substituted)
         assertEquals("nl", ContentLanguage.resolve("nl-NL").language.code)
         assertTrue(ContentLanguage.resolve("pl").substituted)
@@ -72,19 +76,40 @@ class RemoteLanguagesTest {
         RemoteLanguages.clear()
         // App start before the network answers: without the copy the saved "cs" would be reset to English.
         assertEquals("en", ContentLanguage.resolve("cs").language.code)
-        assertNotNull(ContentLanguage.migrationFor("cs"))
+        assertNull(ContentLanguage.migrationFor("cs")) // and it is never rewritten, loaded or not
         RemoteLanguages.update(RemoteLanguages.decode(saved))
         assertEquals("cs", ContentLanguage.resolve("cs").language.code)
         assertNull(ContentLanguage.migrationFor("cs"))
         assertTrue(SupportedLanguage.CZECH.isBeta)
     }
 
-    @Test fun aLanguageTheServerSwitchesOffIsMigratedWithTheUsualNotice() {
+    @Test fun aLanguageTheServerSwitchesOffKeepsTheSavedChoiceAndComesBackWhenItIsOnAgain() {
         RemoteLanguages.update(RemoteLanguages.parse(body)!!)
+        // A server hiccup answers with an empty list: the saved "cs" must not be erased.
         RemoteLanguages.update(RemoteLanguages.parse("""{"success":true,"data":{"languages":[]}}""")!!)
-        val m = ContentLanguage.migrationFor("cs")!!
-        assertEquals("en", m.newCode)
-        assertEquals("cs", m.from)
+        assertNull(ContentLanguage.migrationFor("cs"))
+        assertEquals("en", ContentLanguage.resolve("cs").language.code) // English meanwhile
+        RemoteLanguages.update(RemoteLanguages.parse(body)!!)
+        assertEquals("cs", ContentLanguage.resolve("cs").language.code)
+    }
+
+    @Test fun theEightNewLanguagesAreRemoteOnlyAndAppearWhenTheServerListsThem() {
+        val newCodes = listOf("vi", "ms", "ca", "hr", "no", "sk", "sl", "sr")
+        for (c in newCodes) {
+            val l = SupportedLanguage.fromCode(c)
+            assertEquals(c, l.code)
+            assertTrue("$c is remote only", l in SupportedLanguage.REMOTE_ONLY)
+            assertFalse("$c hidden until listed", l in SupportedLanguage.pickerLanguages())
+            assertTrue(l.radioStationName.startsWith("Audexa Radio "))
+        }
+        val list = RemoteLanguages.parse("""{"success":true,"data":{"languages":[""" + newCodes.joinToString(",") { """{"code":"$it","status":"beta","beta":true}""" } + "]}}")!!
+        RemoteLanguages.update(list)
+        for (c in newCodes) {
+            val l = SupportedLanguage.fromCode(c)
+            assertTrue(c, l in SupportedLanguage.pickerLanguages() && l.isBeta && l.podcastAvailable)
+            assertEquals(c, ContentLanguage.resolve(c).language.code)
+        }
+        assertEquals("no", ContentLanguage.resolve("nb-NO").language.code) // a Norwegian phone
     }
 
     @Test fun versionChangesWithEveryUpdateSoScreensRefresh() {
@@ -100,7 +125,8 @@ class RemoteLanguagesTest {
         assertEquals(emptyList<RemoteLanguages.Entry>(), RemoteLanguages.decode(null))
     }
 
-    @Test fun everyRemoteLanguageHasAStationNameAndNoRadioStream() {
+    @Test fun everyRemoteLanguageHasAStationNameAndNoRadioUntilTheServerListsOne() {
+        RadioStations.clear()
         for (l in SupportedLanguage.REMOTE_ONLY) assertTrue(l.radioStationName.startsWith("Audexa Radio"))
         assertEquals(listOf(SupportedLanguage.ENGLISH), SupportedLanguage.radioAvailable)
     }

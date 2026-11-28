@@ -181,9 +181,10 @@
     <string name="error_language_unavailable">That language is not available yet.</string>
     <string name="error_daily_limit">Today\'s limit for new-language episodes has been reached. Try again tomorrow.</string>
     <string name="language_page_title">Choose Your Language</string>
-    <string name="language_page_subtitle">Podcasts come in six languages. Radio is English only. Your pick helps us decide what to add.</string>
+    <string name="language_page_subtitle">Pick the language for your podcasts. New languages are added over time.</string>
     <string name="language_description">Choose your preferred language.</string>
-    <string name="language_note">Podcasts are available in English, Spanish, French, German, Portuguese and Italian. The first episode in a new language takes a few minutes to prepare. Radio is English only. For other languages, we record which one you pick, without your name, to decide what to add next.</string>
+    <string name="language_note">The first episode in a new language takes a few minutes to prepare. Languages marked Beta are new and still being improved. Radio is in English, plus any station listed under Radio Languages.</string>
+    <string name="language_list_offline_note">Can\'t reach the server, so this list may be out of date.</string>
     <string name="selected">Selected</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +215,10 @@
     <string name="radio_languages_note">Selected stations will appear on your home screen. At least one language must be enabled.</string>
     <string name="radio_home_tagline">AI-powered 24/7 news \u00b7 LIVE</string>
     <string name="radio_tagline">AI-powered 24/7 news and talk</string>
+    <string name="radio_playlist_tagline">Today\'s episodes, one after another</string>
+    <string name="radio_playlist_empty">No episodes are ready in this language right now. Please check back later.</string>
+    <string name="radio_playlist_error">Can\'t load this station. Check your connection and try again.</string>
+    <string name="radio_playlist_now_playing">Now playing</string>
     <string name="share_whats_playing">Share what\'s playing</string>
     <string name="share_station">Share %1$s</string>
     <string name="radio_up_next">Up Next</string>

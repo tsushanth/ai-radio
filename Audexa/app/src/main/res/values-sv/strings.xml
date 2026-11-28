@@ -181,9 +181,10 @@
     <string name="error_language_unavailable">Det språket är inte tillgängligt ännu.</string>
     <string name="error_daily_limit">Dagens gräns för avsnitt på nya språk är nådd. Försök igen i morgon.</string>
     <string name="language_page_title">Välj språk</string>
-    <string name="language_page_subtitle">Poddar finns på sex språk. Radion är bara på engelska. Ditt val hjälper oss att bestämma vad vi ska lägga till.</string>
+    <string name="language_page_subtitle">Välj språk för dina podcasts. Nya språk läggs till med tiden.</string>
     <string name="language_description">Välj ditt föredragna språk.</string>
-    <string name="language_note">Poddar finns på engelska, spanska, franska, tyska, portugisiska och italienska. Det första avsnittet på ett nytt språk tar några minuter att förbereda. Radion är bara på engelska. För andra språk sparar vi vilket du väljer, utan ditt namn, för att avgöra vad vi ska lägga till härnäst.</string>
+    <string name="language_note">Det första avsnittet på ett nytt språk tar några minuter att förbereda. Språk markerade med Beta är nya och förbättras fortfarande. Radion är på engelska, plus alla stationer som listas under Radiospråk.</string>
+    <string name="language_list_offline_note">Det går inte att nå servern, så den här listan kan vara inaktuell.</string>
     <string name="selected">Valt</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +215,10 @@
     <string name="radio_languages_note">Valda kanaler visas på din startskärm. Minst ett språk måste vara aktiverat.</string>
     <string name="radio_home_tagline">AI-drivna nyheter dygnet runt · LIVE</string>
     <string name="radio_tagline">AI-drivna nyheter och samtal dygnet runt</string>
+    <string name="radio_playlist_tagline">Dagens avsnitt, ett efter ett</string>
+    <string name="radio_playlist_empty">Inga avsnitt är klara på det här språket just nu. Titta in igen senare.</string>
+    <string name="radio_playlist_error">Det går inte att ladda den här stationen. Kontrollera anslutningen och försök igen.</string>
+    <string name="radio_playlist_now_playing">Spelas nu</string>
     <string name="share_whats_playing">Dela det som spelas</string>
     <string name="share_station">Dela %1$s</string>
     <string name="radio_up_next">Nästa</string>

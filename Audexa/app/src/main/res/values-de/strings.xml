@@ -181,9 +181,10 @@
     <string name="error_language_unavailable">Diese Sprache ist noch nicht verfügbar.</string>
     <string name="error_daily_limit">Das heutige Limit für Episoden in neuen Sprachen ist erreicht. Versuche es morgen noch einmal.</string>
     <string name="language_page_title">Wähle deine Sprache</string>
-    <string name="language_page_subtitle">Podcasts gibt es in sechs Sprachen. Das Radio läuft nur auf Englisch. Deine Wahl hilft uns zu entscheiden, was wir als Nächstes hinzufügen.</string>
+    <string name="language_page_subtitle">Wähle die Sprache für deine Podcasts. Mit der Zeit kommen neue Sprachen dazu.</string>
     <string name="language_description">Wähle deine bevorzugte Sprache.</string>
-    <string name="language_note">Podcasts gibt es auf Englisch, Spanisch, Französisch, Deutsch, Portugiesisch und Italienisch. Die erste Episode in einer neuen Sprache braucht ein paar Minuten, bis sie fertig ist. Das Radio läuft nur auf Englisch. Bei anderen Sprachen halten wir fest, welche du wählst, ohne deinen Namen, um zu entscheiden, was wir als Nächstes hinzufügen.</string>
+    <string name="language_note">Die erste Folge in einer neuen Sprache braucht ein paar Minuten, bis sie fertig ist. Mit Beta markierte Sprachen sind neu und werden noch verbessert. Das Radio läuft auf Englisch, dazu kommen alle Sender, die unter Radio-Sprachen aufgeführt sind.</string>
+    <string name="language_list_offline_note">Der Server ist nicht erreichbar, deshalb ist diese Liste eventuell nicht aktuell.</string>
     <string name="selected">Ausgewählt</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +215,10 @@
     <string name="radio_languages_note">Ausgewählte Sender erscheinen auf deiner Startseite. Mindestens eine Sprache muss aktiviert sein.</string>
     <string name="radio_home_tagline">KI-gestützte Nachrichten rund um die Uhr · LIVE</string>
     <string name="radio_tagline">KI-gestützte Nachrichten und Talks rund um die Uhr</string>
+    <string name="radio_playlist_tagline">Die Folgen von heute, eine nach der anderen</string>
+    <string name="radio_playlist_empty">Aktuell sind in dieser Sprache keine Folgen verfügbar. Schau später noch einmal vorbei.</string>
+    <string name="radio_playlist_error">Dieser Sender kann nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.</string>
+    <string name="radio_playlist_now_playing">Läuft gerade</string>
     <string name="share_whats_playing">Teile, was gerade läuft</string>
     <string name="share_station">%1$s teilen</string>
     <string name="radio_up_next">Als Nächstes</string>

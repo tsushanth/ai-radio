@@ -181,9 +181,10 @@
     <string name="error_language_unavailable">Этот язык пока недоступен.</string>
     <string name="error_daily_limit">Сегодняшний лимит выпусков на новых языках исчерпан. Попробуйте завтра.</string>
     <string name="language_page_title">Выберите язык</string>
-    <string name="language_page_subtitle">Подкасты доступны на шести языках. Радио работает только на английском. Ваш выбор помогает нам решить, что добавить.</string>
+    <string name="language_page_subtitle">Выбери язык для своих подкастов. Со временем появятся новые языки.</string>
     <string name="language_description">Выберите предпочтительный язык.</string>
-    <string name="language_note">Подкасты доступны на английском, испанском, французском, немецком, португальском и итальянском языках. Первый выпуск на новом языке готовится несколько минут. Радио работает только на английском. Для других языков мы записываем, какой язык вы выбрали (без вашего имени), чтобы решить, что добавить дальше.</string>
+    <string name="language_note">Первый выпуск на новом языке готовится несколько минут. Языки с пометкой Beta новые и всё ещё дорабатываются. Радио работает на английском, а также доступны все станции из раздела «Языки радио».</string>
+    <string name="language_list_offline_note">Не удаётся подключиться к серверу, поэтому список может быть устаревшим.</string>
     <string name="selected">Выбрано</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +215,10 @@
     <string name="radio_languages_note">Выбранные станции появятся на главном экране. Должен быть включён хотя бы один язык.</string>
     <string name="radio_home_tagline">Новости на базе ИИ 24/7 · В ЭФИРЕ</string>
     <string name="radio_tagline">Новости и беседы на базе ИИ 24/7</string>
+    <string name="radio_playlist_tagline">Выпуски на сегодня — один за другим</string>
+    <string name="radio_playlist_empty">Сейчас нет готовых выпусков на этом языке. Загляни позже.</string>
+    <string name="radio_playlist_error">Не удалось загрузить станцию. Проверь подключение и попробуй снова.</string>
+    <string name="radio_playlist_now_playing">Сейчас играет</string>
     <string name="share_whats_playing">Поделиться текущим эфиром</string>
     <string name="share_station">Поделиться: %1$s</string>
     <string name="radio_up_next">Далее</string>

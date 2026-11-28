@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Machine translation (2026-11-28). Needs native review before it is treated as final. -->
+    <string name="auth_err_gmail_not_granted">Prístup ku Gmailu nebol udelený. Klepni znova na Pripojiť a po výzve nezabudni povoliť prístup ku Gmailu.</string>
+    <string name="auth_err_calendar_not_granted">Prístup ku kalendáru nebol udelený. Klepni znova na Pripojiť a po výzve nezabudni povoliť prístup ku kalendáru.</string>
+    <string name="auth_err_more_permissions">Sú potrebné ďalšie povolenia. Skús to znova.</string>
+    <string name="auth_err_gmail_failed">Gmail sa nepodarilo pripojiť. Skús to znova.</string>
+    <string name="auth_err_calendar_failed">Kalendár sa nepodarilo pripojiť. Skús to znova.</string>
+    <string name="auth_err_sign_in_failed">Prihlásenie zlyhalo</string>
+    <string name="auth_err_continue_failed">Pokračovanie zlyhalo</string>
+    <string name="linked_gmail_connected">Gmail bol úspešne pripojený! Tvoj denný prehľad bude odteraz obsahovať zhrnutia e-mailov.</string>
+    <string name="linked_gmail_link_failed">Gmail účet sa nepodarilo prepojiť</string>
+    <string name="linked_gmail_link_error">Prepojenie Gmailu zlyhalo: %1$d - %2$s</string>
+    <string name="linked_gmail_unlinked">Gmail účet bol odpojený</string>
+    <string name="linked_calendar_connected">Kalendár bol úspešne pripojený! Tvoj denný prehľad bude odteraz obsahovať nadchádzajúce udalosti.</string>
+    <string name="linked_calendar_link_failed">Kalendár sa nepodarilo prepojiť</string>
+    <string name="linked_calendar_link_error">Prepojenie kalendára zlyhalo: %1$d - %2$s</string>
+    <string name="linked_calendar_disconnected">Kalendár bol odpojený</string>
+    <string name="linked_calendar_disconnect_failed">Kalendár sa nepodarilo odpojiť: %1$s</string>
+    <string name="linked_unlink_failed">Účet sa nepodarilo odpojiť: %1$s</string>
+    <string name="onboarding_topics_load_failed">Témy sa nepodarilo načítať. Môžeš pokračovať a vybrať ich neskôr.</string>
+    <string name="home_suggest_topic_failed">Tému sa nepodarilo navrhnúť</string>
+    <string name="live_badge">● NAŽIVO</string>
+    <string name="common_learn_more">Zistiť viac</string>
+    <string name="common_not_now">Teraz nie</string>
+    <string name="radio_premium_title">Funkcia Premium</string>
+    <string name="radio_premium_body">Požiadavky na témy sú dostupné pre predplatiteľov Audexa Premium. Prejdi na vyššiu verziu, odosielaj požiadavky a počúvaj ich v živom rádiu.</string>
+    <string name="radio_segment_headlines">Titulky</string>
+    <string name="radio_segment_deep_dive">Hĺbkový pohľad</string>
+    <string name="radio_segment_request">Požiadavka</string>
+    <string name="radio_share_with_topic">%1$s práve vysiela s témou: %2$s. Je to spravodajská a diskusná stanica generovaná AI. Naladiť sa môžeš naživo: %3$s</string>
+    <string name="radio_share_no_topic">Počúvam %1$s, spravodajskú a diskusnú stanicu generovanú AI. Naladiť sa môžeš naživo: %2$s</string>
+    <string name="voice_tab_pairs">Dvojice</string>
+    <string name="voice_tab_individual">Jednotlivé</string>
+    <string name="voice_label">Hlas</string>
+    <string name="voice_preview_description">Ukážka: %1$s</string>
+    <string name="on_device_voice_title">Hlas v zariadení (beta)</string>
+    <string name="on_device_voice_description">Prehrávaj hĺbkové pohľady a denné prehľady priamo v zariadení. Pri prvom použití sa stiahne hlasový model s veľkosťou ~82 MB.</string>
+    <string name="on_device_voice_downloading">Sťahuje sa hlasový model… %1$d/%2$d MB (%3$d%%)</string>
+    <string name="on_device_voice_waiting_wifi">Čaká sa na Wi-Fi na stiahnutie hlasového modelu…</string>
+    <string name="on_device_voice_failed">Sťahovanie zlyhalo: %1$s. Vypni a znova zapni prepínač a skús to znova.</string>
+    <string name="voice_download_notification_title">Sťahuje sa hlas v zariadení</string>
+    <string name="voice_download_notification_text">%1$d / %2$d MB (%3$d%%)</string>
+    <string name="voice_download_channel_name">Sťahovanie hlasu v zariadení</string>
+    <string name="voice_download_channel_description">Priebeh sťahovania hlasu v zariadení.</string>
+    <string name="paywall_loading_plans">Načítavajú sa plány...</string>
+    <string name="paywall_offer_code">Máš promokód?</string>
+    <string name="profile_default_user_name">Používateľ</string>
+</resources>

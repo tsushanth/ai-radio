@@ -49,7 +49,7 @@ class LocaleResourcesTest {
 
     @Test fun theSevenNewLanguagesShowTranslatedMainLabels() {
         val english = ctx("en")
-        for (tag in listOf("cs", "el", "fi", "hu", "ro", "sv", "uk")) {
+        for (tag in listOf("cs", "el", "fi", "hu", "ro", "sv", "uk", "ca", "hr", "nb", "sk", "sl", "sr-Latn")) {
             val c = ctx(tag)
             for (id in listOf(R.string.tab_for_you, R.string.tab_discover, R.string.nav_profile, R.string.welcome_to_audexa,
                 R.string.get_started, R.string.continue_button, R.string.app_language, R.string.ui_lang_offer_title)) {
@@ -90,7 +90,14 @@ class LocaleResourcesTest {
             "sv" to mapOf(1 to "one", 2 to "other"),
             "el" to mapOf(1 to "one", 2 to "other"),
             "de" to mapOf(1 to "one", 2 to "other"),
-            "ar" to mapOf(0 to "zero", 1 to "one", 2 to "two", 3 to "few", 11 to "many", 100 to "other")
+            "ar" to mapOf(0 to "zero", 1 to "one", 2 to "two", 3 to "few", 11 to "many", 100 to "other"),
+            // 2026-11-28 languages, as ICU resolves them
+            "hr" to mapOf(1 to "one", 3 to "few", 5 to "other", 21 to "one", 12 to "other"),
+            "sr-Latn" to mapOf(1 to "one", 3 to "few", 5 to "other", 21 to "one", 12 to "other"),
+            "sk" to mapOf(1 to "one", 3 to "few", 5 to "other"),
+            "sl" to mapOf(1 to "one", 2 to "two", 3 to "few", 5 to "other", 101 to "one"),
+            "nb" to mapOf(1 to "one", 2 to "other"),
+            "ca" to mapOf(1 to "one", 2 to "other")
         )
         for ((tag, cases) in expected) {
             val folder = UiLanguages.fromTag(tag)!!.resFolder

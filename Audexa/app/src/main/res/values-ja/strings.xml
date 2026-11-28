@@ -181,9 +181,10 @@
     <string name="error_language_unavailable">この言語はまだ利用できません。</string>
     <string name="error_daily_limit">新しい言語のエピソードは、本日の上限に達しました。明日もう一度お試しください。</string>
     <string name="language_page_title">言語を選択</string>
-    <string name="language_page_subtitle">ポッドキャストは6つの言語で利用できます。ラジオは英語のみです。選んだ言語は、今後追加する言語の参考にします。</string>
+    <string name="language_page_subtitle">ポッドキャストの言語を選んでください。新しい言語は順次追加されます。</string>
     <string name="language_description">ポッドキャストエピソードの希望言語を選択してください。</string>
-    <string name="language_note">ポッドキャストは英語、スペイン語、フランス語、ドイツ語、ポルトガル語、イタリア語で利用できます。新しい言語の最初のエピソードは、準備に数分かかります。ラジオは英語のみです。その他の言語については、次に何を追加するか決めるため、お名前なしで選択された言語を記録します。</string>
+    <string name="language_note">新しい言語の最初のエピソードは、準備に数分かかります。Beta と表示されている言語は新しく、まだ改善中です。ラジオは英語で、「ラジオの言語」に表示されている放送局も利用できます。</string>
+    <string name="language_list_offline_note">サーバーに接続できないため、このリストは最新ではない可能性があります。</string>
     <string name="selected">選択済み</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +215,10 @@
     <string name="radio_languages_note">選択した放送局がホーム画面に表示されます。少なくとも1つの言語を有効にしておく必要があります。</string>
     <string name="radio_home_tagline">AIが届ける24時間ニュース · LIVE</string>
     <string name="radio_tagline">AIが届ける24時間ニュース＆トーク</string>
+    <string name="radio_playlist_tagline">今日のエピソードを続けて再生</string>
+    <string name="radio_playlist_empty">現在、この言語で再生できるエピソードはありません。後でもう一度確認してください。</string>
+    <string name="radio_playlist_error">このステーションを読み込めません。接続を確認して、もう一度お試しください。</string>
+    <string name="radio_playlist_now_playing">再生中</string>
     <string name="share_whats_playing">再生中の内容を共有</string>
     <string name="share_station">%1$sを共有</string>
     <string name="radio_up_next">次に再生</string>

@@ -31,9 +31,24 @@ enum class SupportedLanguage(
     RUSSIAN("ru", "Russian", "Русский", "🇷🇺"),
     SWEDISH("sv", "Swedish", "Svenska", "🇸🇪"),
     TURKISH("tr", "Turkish", "Türkçe", "🇹🇷"),
-    UKRAINIAN("uk", "Ukrainian", "Українська", "🇺🇦");
+    UKRAINIAN("uk", "Ukrainian", "Українська", "🇺🇦"),
 
-    /** Podcast episodes can be generated in this language: built in (Piper voices) or switched on by the server. Radio is English only. */
+    // Languages the server can also switch on that the app did not list before (2026-11-28). Same rule: hidden until the server lists them.
+    // Catalan and Arabic have no single-country flag, so they show a globe (the server sends the same: "flag": null).
+    VIETNAMESE("vi", "Vietnamese", "Tiếng Việt", "🇻🇳"),
+    MALAY("ms", "Malay", "Bahasa Melayu", "🇲🇾"),
+    CATALAN("ca", "Catalan", "Català", "🌐"),
+    CROATIAN("hr", "Croatian", "Hrvatski", "🇭🇷"),
+    /** Norwegian Bokmal: the server tag is "no"; the interface language for it is "nb" (see UiLanguages). */
+    NORWEGIAN("no", "Norwegian", "Norsk", "🇳🇴"),
+    SLOVAK("sk", "Slovak", "Slovenčina", "🇸🇰"),
+    SLOVENIAN("sl", "Slovenian", "Slovenščina", "🇸🇮"),
+    /** Serbian in the Latin script (what the server writes and speaks). */
+    SERBIAN("sr", "Serbian", "Srpski", "🇷🇸"),
+    ARABIC("ar", "Arabic", "العربية", "🌐"),
+    THAI("th", "Thai", "ไทย", "🇹🇭");
+
+    /** Podcast episodes can be generated in this language: built in (Piper voices) or switched on by the server. */
     val podcastAvailable: Boolean
         get() = this in PODCAST_LANGUAGES || RemoteLanguages.isEnabled(code)
 
@@ -43,6 +58,14 @@ enum class SupportedLanguage(
 
     val displayWithFlag: String
         get() = "$flagEmoji $displayName"
+
+    /** The server offers a radio station in this language right now (English always: it is the built-in live station). */
+    val hasRadioStation: Boolean
+        get() = this == ENGLISH || RadioStations.forCode(code) != null
+
+    /** The station the server offers for this language is a playlist of today's episodes (not a live mount). English is always live. */
+    val hasPlaylistStation: Boolean
+        get() = this != ENGLISH && RadioStations.forCode(code)?.kind == RadioStations.Kind.PLAYLIST
 
     /** Station name for Audexa Radio in this language */
     val radioStationName: String
@@ -61,40 +84,66 @@ enum class SupportedLanguage(
             else -> "Audexa Radio $nativeName"
         }
 
-    /** Stream URL for this language's radio station */
+    /**
+     * Stream URL for this language's LIVE radio station. English is always the built-in mount; another language uses the mount the
+     * server lists for it (kind "live"), and the old "stream-<code>" guess only when the server lists nothing.
+     */
     val radioStreamURL: String
         get() = when (this) {
             ENGLISH -> "https://radio.audexa.app/stream"
             // The server mount for Tagalog was always named stream-tl; only the app-side tag changed to fil.
             TAGALOG -> "https://radio.audexa.app/stream-tl"
-            else -> "https://radio.audexa.app/stream-$code"
+            else -> RadioStations.forCode(code)?.streamUrl ?: "https://radio.audexa.app/stream-$code"
         }
 
     companion object {
         val PODCAST_LANGUAGES = setOf(ENGLISH, SPANISH, FRENCH, GERMAN, PORTUGUESE, ITALIAN)
 
         /** Languages that exist only because the server can switch them on: hidden from every picker until [RemoteLanguages] lists them. */
-        val REMOTE_ONLY = setOf(CZECH, GREEK, FINNISH, HUNGARIAN, INDONESIAN, DUTCH, POLISH, ROMANIAN, RUSSIAN, SWEDISH, TURKISH, UKRAINIAN)
+        val REMOTE_ONLY = setOf(
+            CZECH, GREEK, FINNISH, HUNGARIAN, INDONESIAN, DUTCH, POLISH, ROMANIAN, RUSSIAN, SWEDISH, TURKISH, UKRAINIAN,
+            VIETNAMESE, MALAY, CATALAN, CROATIAN, NORWEGIAN, SLOVAK, SLOVENIAN, SERBIAN, ARABIC, THAI
+        )
 
-        /** The rows of every language picker: the original eleven (unavailable ones greyed "coming soon") plus the remote ones the server lists. */
-        fun pickerLanguages(): List<SupportedLanguage> = entries.filter { it !in REMOTE_ONLY || RemoteLanguages.isEnabled(it.code) }
+        /**
+         * Languages the server can switch on or off (its registry): the remote-only ones plus Japanese, Hindi and Chinese. A saved choice
+         * of one of these is never rewritten while the server has it off (see [ContentLanguage.migrationFor]).
+         */
+        val SERVER_SWITCHABLE = REMOTE_ONLY + setOf(JAPANESE, HINDI, CHINESE)
 
-        /** Old stored or linked codes that now have a different standard tag: Tagalog "tl" -> "fil". */
+        /**
+         * The rows of every language picker: only languages that have podcasts right now (the six built in plus the ones the server
+         * lists). With [includeComingSoon] the original eleven stay as greyed "coming soon" rows that record interest; the app no
+         * longer shows them by default, because a language without content should not be offered.
+         */
+        fun pickerLanguages(includeComingSoon: Boolean = false): List<SupportedLanguage> =
+            entries.filter { it.podcastAvailable || (includeComingSoon && it !in REMOTE_ONLY) }
+
+        /**
+         * Old, regional or alternative codes that mean one of our codes: Tagalog "tl" -> "fil"; Norwegian Bokmal "nb" and Nynorsk "nn"
+         * (what Norwegian phones report) -> "no", the server's tag; Java's old "in" -> "id".
+         */
         fun canonicalCode(code: String): String = LEGACY_CODES[code.lowercase()] ?: code
 
-        private val LEGACY_CODES = mapOf("tl" to "fil")
+        private val LEGACY_CODES = mapOf("tl" to "fil", "nb" to "no", "nn" to "no", "in" to "id")
 
         fun fromCode(code: String): SupportedLanguage {
             val c = canonicalCode(code)
             return entries.find { it.code == c } ?: ENGLISH
         }
 
+        /** The radio stations on the home screen before the user picks any: English always, plus the podcast language when the server has a station for it. */
+        fun defaultRadioCodes(preferredCode: String?): Set<String> {
+            val preferred = ContentLanguage.resolve(preferredCode).language
+            return if (preferred != ENGLISH && preferred.hasRadioStation) setOf("en", preferred.code) else setOf("en")
+        }
+
         /**
-         * Languages that have radio streams available. Only English is live; the
-         * non-English streams (/stream-<code>) were removed server-side because
-         * nobody listened, so offering them would just yield a dead player.
+         * Languages that have a radio station right now. English is always there (the built-in live mount); another language is
+         * there only while the server lists a station for it (GET /api/config/stations: a live mount or a playlist of today's
+         * episodes). Until the list has been loaded this is English only, exactly as before.
          */
         val radioAvailable: List<SupportedLanguage>
-            get() = listOf(ENGLISH)
+            get() = entries.filter { it.hasRadioStation }
     }
 }

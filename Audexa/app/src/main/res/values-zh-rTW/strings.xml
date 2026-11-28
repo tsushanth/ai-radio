@@ -181,9 +181,10 @@
     <string name="error_language_unavailable">該語言暫未開放。</string>
     <string name="error_daily_limit">今天新語言節目的生成次數已達上限。請明天再試。</string>
     <string name="language_page_title">選擇你的語言</string>
-    <string name="language_page_subtitle">播客提供六種語言。電臺僅提供英語。你的選擇將幫助我們決定接下來新增哪些語言。</string>
+    <string name="language_page_subtitle">選擇你的 Podcast 語言。我們會陸續新增更多語言。</string>
     <string name="language_description">選擇你喜歡的播客語言。</string>
-    <string name="language_note">播客提供英語、西班牙語、法語、德語、葡萄牙語和義大利語版本。新語言的首期節目需要幾分鐘準備。電臺僅提供英語。對於其他語言，我們會在不記錄你姓名的情況下記錄你選擇的語言，以決定接下來新增什麼。</string>
+    <string name="language_note">新語言的第一集需要幾分鐘準備。標示 Beta 的語言是新推出的，仍在持續改進。電臺預設為英文，另外還有「電臺語言」中列出的所有電臺。</string>
+    <string name="language_list_offline_note">無法連線到伺服器，因此這份清單可能不是最新的。</string>
     <string name="selected">已選擇</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +215,10 @@
     <string name="radio_languages_note">所選電臺將顯示在你的首頁。至少需要啟用一種語言。</string>
     <string name="radio_home_tagline">AI 驅動的 24/7 新聞 · 直播</string>
     <string name="radio_tagline">AI 驅動的 24/7 新聞與談話</string>
+    <string name="radio_playlist_tagline">今日節目，一集接一集</string>
+    <string name="radio_playlist_empty">目前沒有這個語言的節目可播放，請稍後再來看看。</string>
+    <string name="radio_playlist_error">無法載入這個電臺。請檢查網路連線後再試一次。</string>
+    <string name="radio_playlist_now_playing">播放中</string>
     <string name="share_whats_playing">分享正在播放的內容</string>
     <string name="share_station">分享%1$s</string>
     <string name="radio_up_next">接下來播放</string>

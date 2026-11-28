@@ -30,6 +30,7 @@ import com.kreativekoala.audexa.R
 import com.kreativekoala.audexa.data.model.AdSegment
 import com.kreativekoala.audexa.data.model.Topic
 import com.kreativekoala.audexa.data.model.RemoteLanguages
+import com.kreativekoala.audexa.ui.components.languageLabel
 import com.kreativekoala.audexa.data.model.SupportedLanguage
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
@@ -356,7 +357,7 @@ private fun LanguageSelector(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = selectedLanguage.displayWithFlag,
+                text = languageLabel(selectedLanguage),
                 style = MaterialTheme.typography.bodyMedium,
                 color = PrimaryText
             )
@@ -375,8 +376,8 @@ private fun LanguageSelector(
             val remoteVersion by RemoteLanguages.version.collectAsState()
             remember(remoteVersion) { SupportedLanguage.pickerLanguages() }.forEach { language ->
                 DropdownMenuItem(
-                    text = { Text(if (!language.podcastAvailable) "${language.displayWithFlag} · ${stringResource(R.string.language_coming_soon)}"
-                        else if (language.isBeta) "${language.displayWithFlag} · ${stringResource(R.string.language_beta)}" else language.displayWithFlag) },
+                    // The language in the app language plus the Beta label; only languages that have podcasts are listed.
+                    text = { Text(if (language.isBeta) "${languageLabel(language)} \u00b7 ${stringResource(R.string.language_beta)}" else languageLabel(language)) },
                     onClick = {
                         onLanguageSelected(language)
                         expanded = false

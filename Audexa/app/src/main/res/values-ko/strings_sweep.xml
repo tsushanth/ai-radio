@@ -28,7 +28,7 @@
     <string name="radio_segment_deep_dive">딥다이브</string>
     <string name="radio_segment_request">요청</string>
     <string name="radio_share_with_topic">%1$s에서 지금 %2$s 주제를 방송 중입니다. AI가 만드는 뉴스와 토크 방송입니다. 라이브로 들어보세요: %3$s</string>
-    <string name="radio_share_no_topic">%1$s을(를) 듣고 있어요. AI가 만드는 뉴스와 토크 방송입니다. 라이브로 들어보세요: %2$s</string>
+    <string name="radio_share_no_topic">지금 %1$s 방송을 듣고 있어요. AI가 만드는 뉴스와 토크 방송입니다. 라이브로 들어보세요: %2$s</string>
     <string name="voice_tab_pairs">조합</string>
     <string name="voice_tab_individual">개별</string>
     <string name="voice_label">음성</string>

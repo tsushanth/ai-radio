@@ -181,9 +181,10 @@
     <string name="error_language_unavailable">Bahasa itu belum tersedia.</string>
     <string name="error_daily_limit">Batas harian untuk episode bahasa baru sudah tercapai. Coba lagi besok.</string>
     <string name="language_page_title">Pilih Bahasa Anda</string>
-    <string name="language_page_subtitle">Podcast tersedia dalam enam bahasa. Radio hanya dalam bahasa Inggris. Pilihan Anda membantu kami menentukan apa yang akan ditambahkan.</string>
+    <string name="language_page_subtitle">Pilih bahasa untuk podcast-mu. Bahasa baru akan terus ditambahkan.</string>
     <string name="language_description">Pilih bahasa pilihan Anda.</string>
-    <string name="language_note">Podcast tersedia dalam bahasa Inggris, Spanyol, Prancis, Jerman, Portugis, dan Italia. Episode pertama dalam bahasa baru butuh beberapa menit untuk disiapkan. Radio hanya dalam bahasa Inggris. Untuk bahasa lain, kami mencatat pilihan Anda, tanpa nama Anda, untuk menentukan apa yang akan ditambahkan berikutnya.</string>
+    <string name="language_note">Episode pertama dalam bahasa baru butuh beberapa menit untuk disiapkan. Bahasa yang ditandai Beta masih baru dan terus disempurnakan. Radio tersedia dalam bahasa Inggris, ditambah stasiun apa pun yang tercantum di Bahasa Radio.</string>
+    <string name="language_list_offline_note">Tidak dapat terhubung ke server, jadi daftar ini mungkin sudah usang.</string>
     <string name="selected">Dipilih</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +215,10 @@
     <string name="radio_languages_note">Stasiun yang dipilih akan muncul di layar beranda Anda. Minimal satu bahasa harus diaktifkan.</string>
     <string name="radio_home_tagline">Berita 24/7 berbasis AI \u00b7 LIVE</string>
     <string name="radio_tagline">Berita dan obrolan 24/7 berbasis AI</string>
+    <string name="radio_playlist_tagline">Episode hari ini, satu demi satu</string>
+    <string name="radio_playlist_empty">Belum ada episode yang siap dalam bahasa ini. Coba lagi nanti ya.</string>
+    <string name="radio_playlist_error">Stasiun ini tidak dapat dimuat. Periksa koneksimu dan coba lagi.</string>
+    <string name="radio_playlist_now_playing">Sedang diputar</string>
     <string name="share_whats_playing">Bagikan yang sedang diputar</string>
     <string name="share_station">Bagikan %1$s</string>
     <string name="radio_up_next">Berikutnya</string>

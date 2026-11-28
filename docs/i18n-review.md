@@ -1,6 +1,6 @@
 # Interface translations: review status
 
-The Android app (Audexa/app) ships interface translations for 26 languages besides English, in `res/values-<locale>/strings.xml`.
+The Android app (Audexa/app) ships interface translations for 34 languages besides English (the last six, ca hr nb sk sl sr-Latn, were added 2026-11-28), in `res/values-<locale>/strings.xml`.
 Every one of them except where noted was machine translated and has NOT been reviewed by a native speaker. Nothing in the app says
 so; this file is the place to track review. Tests (`StringResourcesTest`, `LocaleResourcesTest`, `LanguageScreensRenderTest`) check
 structure (every key present, placeholders, plural categories, escaping, accents, layout), not wording.
@@ -18,6 +18,17 @@ structure (every key present, placeholders, plural categories, escaping, accents
 | Swedish | values-sv | New. "podd" vs "podcast", "Sovtimer". |
 | German, Spanish, French, Portuguese (BR), Italian | values-de/-es/-fr/-pt-rBR/-it | Accents were restored and about 100 strings per file were added; existing wording was also adjusted. |
 | The other 14 | ar fil hi in ja ko ms nl pl ru th tr vi zh-rCN | About 100 strings per file were added (the strings that used to fall back to English) and obvious errors fixed. |
+
+## Added 2026-11-28 (needs native review)
+
+Catalan (`values-ca`), Croatian (`values-hr`), Norwegian Bokmal (`values-nb`, the podcast language code is `no`), Slovak (`values-sk`),
+Slovenian (`values-sl`) and Serbian in the Latin script (`values-b+sr+Latn`, tag `sr-Latn`) were machine translated for the podcast languages the server
+already serves. They carry a "machine translation, needs native review" comment at the top of both files. Points for a reviewer:
+the plural forms of `briefing_notification_body_topics` (hr/sr: one, few, other; sk: one, few, many, other; sl: one, two, few, other;
+ca: one, many, other), `topics_selected` (written as "label: N" so no plural suffix is needed), language names inserted into sentences,
+and Serbian: only the Latin script exists, so a phone set to Cyrillic Serbian shows English (Android does not match `sr` to `sr-Latn`).
+Vietnamese and Malay already had interface translations. The strings `language_page_subtitle`, `language_note`, `language_list_offline_note`
+and `radio_playlist_*` were added or reworded in every locale at the same time (machine translated, same status).
 
 ## Register and terms per language (informal singular "you" unless noted)
 

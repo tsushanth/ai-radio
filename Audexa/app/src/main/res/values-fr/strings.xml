@@ -181,9 +181,10 @@
     <string name="error_language_unavailable">Cette langue n\'est pas encore disponible.</string>
     <string name="error_daily_limit">La limite d\'épisodes dans de nouvelles langues est atteinte pour aujourd\'hui. Réessayez demain.</string>
     <string name="language_page_title">Choisissez votre langue</string>
-    <string name="language_page_subtitle">Les podcasts sont disponibles en six langues. La radio est uniquement en anglais. Votre choix nous aide à décider quoi ajouter.</string>
+    <string name="language_page_subtitle">Choisis la langue de tes podcasts. De nouvelles langues sont ajoutées au fil du temps.</string>
     <string name="language_description">Choisissez votre langue préférée.</string>
-    <string name="language_note">Les podcasts sont disponibles en anglais, espagnol, français, allemand, portugais et italien. Le premier épisode dans une nouvelle langue prend quelques minutes à préparer. La radio est uniquement en anglais. Pour les autres langues, nous enregistrons celle que vous choisissez, sans votre nom, afin de décider ce qu\'il faut ajouter ensuite.</string>
+    <string name="language_note">Le premier épisode dans une nouvelle langue prend quelques minutes à préparer. Les langues marquées Beta sont nouvelles et encore en cours d\'amélioration. La radio est en anglais, ainsi que toute station listée dans Langues de la radio.</string>
+    <string name="language_list_offline_note">Impossible de joindre le serveur, cette liste est donc peut-être obsolète.</string>
     <string name="selected">Sélectionné</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +215,10 @@
     <string name="radio_languages_note">Les stations sélectionnées apparaîtront sur votre écran d\'accueil. Au moins une langue doit rester activée.</string>
     <string name="radio_home_tagline">Actualités 24h/24 par IA · EN DIRECT</string>
     <string name="radio_tagline">Actualités et discussions 24h/24 par IA</string>
+    <string name="radio_playlist_tagline">Les épisodes du jour, l\'un après l\'autre</string>
+    <string name="radio_playlist_empty">Aucun épisode n\'est prêt dans cette langue pour le moment. Reviens plus tard.</string>
+    <string name="radio_playlist_error">Impossible de charger cette station. Vérifie ta connexion et réessaie.</string>
+    <string name="radio_playlist_now_playing">Lecture en cours</string>
     <string name="share_whats_playing">Partager la lecture en cours</string>
     <string name="share_station">Partager %1$s</string>
     <string name="radio_up_next">À suivre</string>

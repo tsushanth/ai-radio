@@ -141,6 +141,14 @@ interface ApiService {
     @GET("config/languages")
     suspend fun getPodcastLanguages(): Response<ResponseBody>
 
+    // Radio stations the server offers (English live, other languages as playlists) and a playlist's episodes. Raw bodies: parsed by
+    // RadioStations.parse / StationPlaylist.parse, which drop anything unsafe or unknown.
+    @GET("config/stations")
+    suspend fun getStations(): Response<ResponseBody>
+
+    @GET("config/stations/{code}/playlist")
+    suspend fun getStationPlaylist(@Path("code") code: String): Response<ResponseBody>
+
     @POST("ask")
     suspend fun submitAsk(@Body request: AskSubmitRequest): Response<ResponseBody>
 

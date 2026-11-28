@@ -23,6 +23,7 @@ import com.kreativekoala.audexa.data.model.SupportedLanguage
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
+import com.kreativekoala.audexa.ui.components.languageSubtitle
 import com.kreativekoala.audexa.ui.theme.*
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -32,6 +33,7 @@ fun LanguageSettingsScreen(
     viewModel: LanguageSettingsViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val listStale by viewModel.listStale.collectAsState()
     val remoteVersion by RemoteLanguages.version.collectAsState()
     val pickerLanguages = remember(remoteVersion) { SupportedLanguage.pickerLanguages() }
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -101,8 +103,17 @@ fun LanguageSettingsScreen(
                     text = stringResource(R.string.language_description),
                     style = MaterialTheme.typography.bodyMedium,
                     color = SecondaryText,
-                    modifier = Modifier.padding(top = 4.dp, bottom = 16.dp)
+                    modifier = Modifier.padding(top = 4.dp, bottom = if (listStale) 8.dp else 16.dp)
                 )
+                if (listStale) {
+                    // The server's list could not be reached: the rows are the built-in languages plus the copy saved by the last load.
+                    Text(
+                        text = stringResource(R.string.language_list_offline_note),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = AccentOrange,
+                        modifier = Modifier.padding(bottom = 16.dp)
+                    )
+                }
             }
 
             items(pickerLanguages) { language ->
@@ -156,18 +167,21 @@ private fun LanguageRow(
             Spacer(modifier = Modifier.width(16.dp))
 
             Column(modifier = Modifier.weight(1f)) {
+                // The language in itself first (findable by someone who cannot read the current language), its name in the app language below.
                 Text(
-                    text = language.displayName,
+                    text = language.nativeName,
                     style = MaterialTheme.typography.bodyLarge,
                     color = if (isSelected) AccentOrange else PrimaryText,
                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                 )
-                Text(
-                    text = if (!language.podcastAvailable) "${language.nativeName} · ${stringResource(R.string.language_coming_soon)}"
-                        else if (language.isBeta) "${language.nativeName} · ${stringResource(R.string.language_beta)}" else language.nativeName,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = SecondaryText
-                )
+                val subtitle = languageSubtitle(language)
+                if (subtitle.isNotEmpty()) {
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = SecondaryText
+                    )
+                }
             }
 
             if (isSelected) {

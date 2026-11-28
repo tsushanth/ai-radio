@@ -3,6 +3,7 @@
  * API endpoints for on-demand research podcasts
  */
 
+import { recordOndemandFailure, classifyFailure, type OndemandStage } from '../lib/ondemandFailures';
 import { Router, Request, Response } from 'express';
 import { createClient } from '@supabase/supabase-js';
 import { deepDiveGenerator } from '../services/content/deepdive.generator';
@@ -38,6 +39,10 @@ let inFlightDeepDives = 0;
  *   - userId: string (required) - User ID
  */
 router.post('/generate', podcastLimiter, async (req: Request, res: Response) => {
+  const startedAt = Date.now();
+  const failLog = (stage: OndemandStage, causeCode: string, httpStatus?: number) => recordOndemandFailure({
+    kind: 'deep_dive', language: typeof req.body?.language === 'string' ? req.body.language : 'en', stage, causeCode, httpStatus, durationMs: Date.now() - startedAt,
+  });
   try {
     const { query, language, targetDurationMinutes, userId, format } = req.body;
     const outputFormat: 'audio' | 'script' = format === 'script' ? 'script' : 'audio';
@@ -100,6 +105,7 @@ router.post('/generate', podcastLimiter, async (req: Request, res: Response) => 
     } else if (inflightRows && inflightRows.length > 0) {
       const existing = inflightRows[0];
       console.log(`[DeepDive] Reject duplicate: user ${userRef(userId)} already has ${existing.id} in ${existing.status}`);
+      failLog('queue', 'already_running', 409);
       res.status(409).json({
         success: false,
         error: 'You already have a deep dive in progress. Please wait for it to finish.',
@@ -113,6 +119,7 @@ router.post('/generate', podcastLimiter, async (req: Request, res: Response) => 
     // When at cap, return 429 with Retry-After so the client can back off.
     if (inFlightDeepDives >= MAX_CONCURRENT_DEEPDIVES) {
       console.log(`[DeepDive] Reject: at concurrency cap (${inFlightDeepDives}/${MAX_CONCURRENT_DEEPDIVES})`);
+      failLog('queue', 'busy', 429);
       res.status(429)
         .set('Retry-After', '120')
         .json({
@@ -125,6 +132,7 @@ router.post('/generate', podcastLimiter, async (req: Request, res: Response) => 
 
     // Counted last, so a duplicate or busy answer uses nothing.
     if (!dailyAllowance.take('deepdive', clientKey(req, res.locals.authUser?.id)).allowed) {
+      failLog('cap', 'daily_allowance', 429);
       refuseOverLimit(res);
       return;
     }
@@ -150,6 +158,8 @@ router.post('/generate', podcastLimiter, async (req: Request, res: Response) => 
       })
       .catch(error => {
         console.error('[DeepDive] Background generation error:', error);
+        const c = classifyFailure(error);
+        failLog(c.stage, c.causeCode);
       })
       .finally(() => {
         inFlightDeepDives = Math.max(0, inFlightDeepDives - 1);

@@ -141,6 +141,30 @@ WHERE name IN ('share_tap', 'error_shown') AND day >= current_date - 30
 GROUP BY 1, 2
 ORDER BY n DESC;
 
+-- 7c. On-demand generation: every request ends in one outcome (Android builds with the outcome tracking) -----------------------------------------
+-- requested should equal succeeded + failed + abandoned (a few are lost when the app is removed or the opt-out switch is used).
+SELECT day,
+       count(*) FILTER (WHERE name = 'topic_generate_requested') AS requested,
+       count(*) FILTER (WHERE name = 'topic_generate_succeeded') AS succeeded,
+       count(*) FILTER (WHERE name = 'topic_generate_failed')    AS failed,
+       count(*) FILTER (WHERE name = 'topic_generate_abandoned') AS abandoned
+FROM public.analytics_events_real
+WHERE name LIKE 'topic_generate_%' AND day >= current_date - 30
+GROUP BY day ORDER BY day DESC;
+
+-- 7d. App view: why generation failed or was left, by cause, stage and language (installs, not just events)
+SELECT name, props->>'cause' AS cause, props->>'stage' AS stage, props->>'language' AS language,
+       count(*) AS n, count(DISTINCT install_id) AS installs, round(avg((props->>'elapsed_ms')::int) / 1000.0) AS avg_wait_s
+FROM public.analytics_events_real
+WHERE name IN ('topic_generate_failed', 'topic_generate_abandoned') AND day >= current_date - 30
+GROUP BY 1, 2, 3, 4 ORDER BY n DESC;
+
+-- 7e. Server view (table from migration 020): failures and refusals by cause by language, all on-demand kinds
+SELECT cause_code, language, stage, sum(failures) AS failures
+FROM public.ondemand_failures_daily
+WHERE day >= current_date - 14
+GROUP BY 1, 2, 3 ORDER BY failures DESC;
+
 -- 8. Health of the pipeline itself ----------------------------------------------------------------------------------------------
 -- Rows per day and distinct installs: a sudden drop to zero means the kill switch is off, the migration is missing or clients are blocked.
 SELECT received_at::date AS received_day, count(*) AS rows, count(DISTINCT install_id) AS installs, max(received_at) AS last_received

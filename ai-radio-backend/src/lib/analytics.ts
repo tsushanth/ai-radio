@@ -55,7 +55,9 @@ export function readAnalyticsConfig(e: NodeJS.ProcessEnv = process.env): Analyti
 export const PLATFORMS = ['android', 'web', 'ios'] as const;
 export const LISTEN_SOURCES = ['radio', 'topic', 'deepdive', 'brief'] as const;
 /** Which kind of audio a player error came from: the live radio stream, or an episode. */
-export const ERROR_SOURCES = ['stream', 'episode'] as const;
+export const ERROR_SOURCES = ['stream', 'episode', 'generate'] as const;
+/** Where an on-demand generation stopped (app view): the request, the server's queue, script, speech, upload, or the audio download. */
+export const GENERATE_STAGES = ['request', 'queue', 'generate', 'tts', 'upload', 'download', 'client'] as const;
 /** What the web home page's tap-to-play item plays. */
 export const HOME_ITEMS = ['radio'] as const;
 /** How a wait for first audio ended, and who asked for that audio (`fallback`: the app, because the stream was slow). */
@@ -90,6 +92,11 @@ const seconds = (v: unknown) =>
 export const START_MAX_MS = 600_000;
 const startMs = (v: unknown) => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= START_MAX_MS && v % 100 === 0;
 
+/** How long an on-demand generation ran before it failed or was left, in tenths of a second, at most 2 hours. */
+export const ELAPSED_MAX_MS = 7_200_000;
+const elapsedMs = (v: unknown) => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= ELAPSED_MAX_MS && v % 100 === 0;
+const httpStatus = (v: unknown) => typeof v === 'number' && Number.isInteger(v) && v >= 100 && v <= 599;
+
 /** Event name -> allowed props. A prop not listed here, or of the wrong type/shape, makes the event invalid. */
 export const EVENT_SCHEMAS: Record<string, Record<string, PropSpec>> = {
   app_open: { locale: req(str(LOCALE_RE)) },
@@ -102,8 +109,18 @@ export const EVENT_SCHEMAS: Record<string, Record<string, PropSpec>> = {
   },
   topic_open: { topic_id: req(str(TOPIC_ID_RE)) },
   topic_generate_requested: { topic_id: req(str(TOPIC_ID_RE)), language: req(str(LANG_RE)) },
-  topic_generate_succeeded: { topic_id: req(str(TOPIC_ID_RE)), language: req(str(LANG_RE)) },
-  topic_generate_failed: { topic_id: req(str(TOPIC_ID_RE)), language: req(str(LANG_RE)), code: opt(str(CODE_RE)) },
+  // elapsed_ms: time from tapping Generate to the episode being ready
+  topic_generate_succeeded: { topic_id: req(str(TOPIC_ID_RE)), language: req(str(LANG_RE)), elapsed_ms: opt(elapsedMs) },
+  // `code` is the old coarse code (generate_failed | daily_limit); `cause` is the stable reason (no_content, topic_not_offered, timeout, offline, ...).
+  topic_generate_failed: {
+    topic_id: req(str(TOPIC_ID_RE)), language: req(str(LANG_RE)), code: opt(str(CODE_RE)),
+    cause: opt(str(CODE_RE)), stage: opt(oneOf(GENERATE_STAGES)), http_status: opt(httpStatus), elapsed_ms: opt(elapsedMs),
+  },
+  // The person left (or the app was closed) while the episode was being made: requested = succeeded + failed + abandoned.
+  topic_generate_abandoned: {
+    topic_id: req(str(TOPIC_ID_RE)), language: req(str(LANG_RE)), stage: opt(oneOf(GENERATE_STAGES)), cause: opt(str(CODE_RE)), elapsed_ms: opt(elapsedMs),
+  },
+
   // Deliberately carries NO text: the suggestion itself is already stored (with its own caps) in topic_requests.
   topic_suggest_submitted: { language: req(str(LANG_RE)) },
   language_change: { language: req(str(LANG_RE)), from: opt(str(LANG_RE)) },
@@ -112,7 +129,10 @@ export const EVENT_SCHEMAS: Record<string, Record<string, PropSpec>> = {
   home_play_shown: { item: req(oneOf(HOME_ITEMS)) },
   home_play_tap: { item: req(oneOf(HOME_ITEMS)) },
   home_play_started: { item: req(oneOf(HOME_ITEMS)) },
-  error_shown: { code: req(str(CODE_RE)), source: opt(oneOf(ERROR_SOURCES)) },
+  // source=generate: code is the stable cause of a failed generation (same as topic_generate_failed.cause)
+  error_shown: {
+    code: req(str(CODE_RE)), source: opt(oneOf(ERROR_SOURCES)), stage: opt(oneOf(GENERATE_STAGES)), http_status: opt(httpStatus), elapsed_ms: opt(elapsedMs),
+  },
   first_audio: {
     source: req(oneOf(LISTEN_SOURCES)),
     language: req(str(LANG_RE)),

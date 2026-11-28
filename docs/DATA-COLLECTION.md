@@ -25,16 +25,21 @@ has a name, a small property object, and `ago_s` (how many seconds earlier it ha
 | `first_play_start` | The first time audio actually plays on this install | `source`, `language` |
 | `listen_progress` | Audio played for 30 seconds or more; reported when playback stops, and every 5 minutes during long listening | `source` (`radio`, `topic`, `deepdive`, `brief`), `language`, `seconds` (multiple of 30, 30 to 3600), `topic_id` (topics only, a catalogue slug such as `ai-ml`) |
 | `topic_open` | A topic page is opened | `topic_id` |
-| `topic_generate_requested`, `topic_generate_succeeded`, `topic_generate_failed` | The user generates an episode | `topic_id`, `language`; failed also has `code` (`generate_failed`, `generate_timeout`, `daily_limit`) |
+| `topic_generate_requested`, `topic_generate_succeeded`, `topic_generate_failed`, `topic_generate_abandoned` | The user generates an episode. Android ends every request with exactly one of succeeded, failed or abandoned (the screen was left, or the app process ended while waiting; reported at the next start) | `topic_id`, `language`; succeeded and abandoned also have `elapsed_ms` (tenths of a second, at most 7200000); failed also has `code` (`generate_failed`, `daily_limit`), `cause` (a stable reason such as `topic_not_offered`, `language_unavailable`, `daily_limit`, `no_content`, `tts_failed`, `upload_failed`, `timeout`, `offline`, `http_502`, `poll_timeout`), `stage` (`request`, `queue`, `generate`, `tts`, `upload`, `download`, `client`), `http_status` (100 to 599) and `elapsed_ms`; abandoned also has `stage` and `cause` (`left_screen`, `process_ended`). Codes only, never a message |
 | `topic_suggest_submitted` | A topic suggestion was sent | `language` only. The suggestion text is NOT in this event (it is stored separately in `topic_requests`, as before) |
 | `language_change` | The user changes language | `language`, `from` |
 | `home_play_shown`, `home_play_tap`, `home_play_started` | Web only, public home page: the tap-to-play item was shown (once per tab session), was tapped, and its audio started | `item` (`radio`) |
 | `share_tap` | The share button is tapped | `source`, optional `language` |
 | `first_audio` | Android only: audio was asked for, and it started, failed or was given up | `source`, `language`, `outcome` (`ok`, `error`, `abandoned`), `ms` (wait in tenths of a second, at most 600000), `origin` (`user`, or `fallback` for an episode the app started because the stream was slow), `topic_id` (topics only) |
 | `stream_fallback` | Android only: the live stream gave no sound for 8 seconds, or failed before any | `outcome` (`episode_started`, `none_ready`, `user_back` when the listener returned to the stream), `reason` (`slow`, `error`), `language`, `topic_id` |
-| `error_shown` | An error is shown to the user | `code`: a short constant such as a player error code name, never a message; player errors (Android) also carry `source`: `stream` (live radio) or `episode` (episode audio) |
+| `error_shown` | An error is shown to the user | `code`: a short constant such as a player error code name, never a message; player errors (Android) also carry `source`: `stream` (live radio) or `episode` (episode audio); a failed generation carries `source` `generate`, the stable cause as `code`, and `stage`, `http_status`, `elapsed_ms` as above |
 
 `deepdive` is on the server allowlist for the iOS-only Deep Dive feature; neither the Android nor the web client sends it today.
+
+**Server-side failure records.** When an on-demand request (topic episode, Ask the hosts, deep dive) is refused or fails, the server also
+writes one row to `ondemand_generation_failures` (migration 020): `kind`, `language`, `topic_id` (catalogue slug; empty for Ask and deep dives),
+`stage`, `cause_code`, `http_status`, `duration_ms`, `retry_count`, `created_at`. No install id, user id, IP address, request text or error
+message is stored, and rows are deleted after 180 days. The view `ondemand_failures_daily` gives failures by day, kind, language, stage and cause.
 
 The server stores `received_at`, `install_id`, `platform`, `app_version`, `name`, `props` and `day` (UTC day the event happened) in the
 table `analytics_events`, plus `is_test` (true when the request said `test_device: true`). Nothing else.

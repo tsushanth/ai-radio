@@ -8,6 +8,7 @@
  * Every route answers 404 { error: 'ask_disabled' } unless ASK_HOSTS_ENABLED is on.
  */
 import { Router, Request, Response } from 'express';
+import { recordOndemandFailure } from '../../lib/ondemandFailures';
 import rateLimit from 'express-rate-limit';
 import {
   AskConfig, AskDeps, AskState, AskStore, JobGate, MAX_REQUEST, MIN_REQUEST, checkAdmission, isStale, messageFor, runAskJob, toPublic, validateAskInput,
@@ -102,16 +103,19 @@ export function createAskRouter(d: AskRouterDeps): Router {
 
       if (rt.budgetCapped && (await rt.budgetCapped())) {
         // the persisted daily LLM budget (dollars / calls) is used up: same friendly answer as the daily request cap
+        recordOndemandFailure({ kind: 'ask', language: input.language, stage: 'cap', causeCode: 'llm_budget', httpStatus: 429 });
         res.status(429).json({ success: false, error: 'daily_limit', message: 'Ask the hosts has reached its limit for today. Please try again tomorrow.' });
         return;
       }
       const now = rt.deps.now();
       const admission = await checkAdmission(rt.store, d.config(), rt.state, installId, now);
       if (!admission.ok) {
+        recordOndemandFailure({ kind: 'ask', language: input.language, stage: admission.code === 'paused' ? 'gate' : 'cap', causeCode: admission.code, httpStatus: admission.status });
         res.status(admission.status).json({ success: false, error: admission.code, message: admission.message });
         return;
       }
       if (!rt.gate.reserve()) {
+        recordOndemandFailure({ kind: 'ask', language: input.language, stage: 'queue', causeCode: 'busy', httpStatus: 429 });
         res.status(429).set('Retry-After', '120').json({ success: false, error: 'busy', message: messageFor('studio_busy') });
         return;
       }

@@ -13,6 +13,7 @@
  *    `no_coverage` instead of an invented episode. Headlines are untrusted too (they are third-party text).
  *  - The script model may only use what the headlines say; numbers that are not in the headlines make the script fail a check.
  */
+import { recordOndemandFailure, type OndemandStage } from '../../lib/ondemandFailures';
 import Parser from 'rss-parser';
 import { z } from 'zod';
 import { extractJson } from '../../lib/tolerantJson';
@@ -500,6 +501,22 @@ function errMsg(e: unknown): string {
   return (e instanceof Error ? e.message : String(e)).replace(/\s+/g, ' ').slice(0, 160);
 }
 
+/** Stage of an Ask request that ended without an episode, from how it ended (the reason strings are fixed codes, never user text). */
+export function askFailureStage(status: AskStatus, reason: string | null | undefined): OndemandStage {
+  if (status === 'rejected') return 'request';
+  if (status === 'no_coverage') return 'sources';
+  if (reason === 'could_not_ground') return 'script';
+  if (reason === 'daily_limit') return 'cap';
+  if (reason === 'studio_busy') return 'queue';
+  return 'unknown';
+}
+
+/** One failure record (log line + table row) for an Ask request that was rejected, had no coverage, or failed. */
+function recordAskOutcome(status: AskStatus, reason: string | null | undefined, language: string | undefined, durationMs: number): void {
+  const code = (reason ?? status).toLowerCase().replace(/[^a-z0-9_]/g, '_').slice(0, 40) || status;
+  recordOndemandFailure({ kind: 'ask', language, stage: askFailureStage(status, reason), causeCode: status === 'rejected' ? `rejected_${code}`.slice(0, 40) : code, durationMs });
+}
+
 /**
  * Runs one request to a terminal state. Never throws. Every exit path writes a status; every model / speech call is counted into the
  * row (input / output tokens, seconds of speech) and logged as one telemetry line.
@@ -511,7 +528,9 @@ export async function runAskJob(deps: AskDeps, id: string): Promise<AskStatus> {
   let tokensOut = 0;
   let ttsSeconds = 0;
   const usage = () => ({ inputTokens: tokensIn, outputTokens: tokensOut, ttsSeconds: Math.round(ttsSeconds) });
+  let language: string | undefined;
   const finish = async (status: AskStatus, patch: AskPatch = {}): Promise<AskStatus> => {
+    if (status !== 'completed') recordAskOutcome(status, patch.reason, language, Date.now() - started);
     await store.update(id, { ...patch, status, ...usage() }).catch((e) => log(`[ask] ${id} could not save ${status}: ${errMsg(e)}`));
     log(`[ask] ${id} ${status}${patch.reason ? ` (${patch.reason})` : ''} usage in=${tokensIn} out=${tokensOut} audio_s=${ttsSeconds.toFixed(1)} wall_ms=${Date.now() - started}`);
     return status;
@@ -520,6 +539,7 @@ export async function runAskJob(deps: AskDeps, id: string): Promise<AskStatus> {
   try {
     const row = await store.get(id);
     if (!row || TERMINAL.includes(row.status)) return row?.status ?? 'failed';
+    language = row.language;
 
     // 1. review
     await store.update(id, { status: 'reviewing' });

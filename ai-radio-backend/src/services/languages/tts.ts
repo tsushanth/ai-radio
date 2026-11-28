@@ -78,6 +78,8 @@ export interface ReadAloudOptions {
 
 export interface SpeechRequest { text: string; voice: string; language: string; normalize?: 'numbers' }
 export interface SpeechResult { audio: Buffer; format: TtsFormat }
+/** What synthesizeScript needs from a speech engine: the ReadAloud client, or the Edge TTS client of the radio (services/radio/edge.ts). */
+export interface SpeechClient { readonly format: TtsFormat; synthesize(req: SpeechRequest): Promise<SpeechResult> }
 
 class Semaphore {
   private active = 0;
@@ -238,7 +240,7 @@ export function stripId3(mp3: Buffer): Buffer {
 const silenceWav = (ms: number) => pcmToWav(Buffer.alloc(Math.round((PIPER_SAMPLE_RATE * ms) / 1000) * 2), PIPER_SAMPLE_RATE);
 
 export interface ScriptSynthOptions {
-  client: ReadAloudClient;
+  client: SpeechClient;
   spec: LanguageSpec;
   flag: Pick<FlagRow, 'voice' | 'voiceHost2'>;
   /** Silence after each piece (PCM mode), ms. */
@@ -280,7 +282,9 @@ export async function synthesizeScript(script: PodcastScript, o: ScriptSynthOpti
       const { audio } = await client.synthesize({ text: job.text, voice: job.voice, language: spec.code, normalize: normalizeFor(spec, job.text) });
       results[i] = audio;
     } catch (e) {
-      if (isTtsUnavailable(e) || (e as { code?: string } | null)?.code === 'language_paused') { fatal ??= e as Error; return; }
+      const code = (e as { code?: string } | null)?.code;
+      // out of credits / no key / breaker tripped / the radio budget ceiling: stop buying speech for this episode
+      if (isTtsUnavailable(e) || code === 'language_paused' || code === 'radio_budget_tripped') { fatal ??= e as Error; return; }
       failed++;
       log(`[languages] ${spec.code}: speech piece ${i + 1}/${jobs.length} failed: ${e instanceof Error ? e.message : 'error'}`);
     }

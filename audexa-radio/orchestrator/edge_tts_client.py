@@ -54,12 +54,31 @@ EDGE_TTS_VOICES = {
         "male": ["it-IT-DiegoNeural"],
         "female": ["it-IT-ElsaNeural"],
     },
+    # Setups for the languages the radio had none for (2026-11-28 plan). They are NOT live radio languages: non-English radio is
+    # served as playlists of shared daily episodes by ai-radio-backend (docs/RADIO_NONENGLISH.md), so none of these is in
+    # main._ALL_LANGUAGES. The voice names below were checked against the public Edge voice list on 2026-11-28.
+    "ru": {"male": ["ru-RU-DmitryNeural"], "female": ["ru-RU-SvetlanaNeural"]},
+    "id": {"male": ["id-ID-ArdiNeural"], "female": ["id-ID-GadisNeural"]},
+    "tr": {"male": ["tr-TR-AhmetNeural"], "female": ["tr-TR-EmelNeural"]},
+    "ar": {"male": ["ar-SA-HamedNeural"], "female": ["ar-SA-ZariyahNeural"]},
+    "vi": {"male": ["vi-VN-NamMinhNeural"], "female": ["vi-VN-HoaiMyNeural"]},
+    "bn": {"male": ["bn-BD-PradeepNeural"], "female": ["bn-BD-NabanitaNeural"]},
+    "ur": {"male": ["ur-PK-AsadNeural"], "female": ["ur-PK-UzmaNeural"]},
+    "fil": {"male": ["fil-PH-AngeloNeural"], "female": ["fil-PH-BlessicaNeural"]},
+    "sw": {"male": ["sw-KE-RafikiNeural"], "female": ["sw-KE-ZuriNeural"]},
 }
 
 
 def get_edge_voices_for_language(lang: str) -> dict:
-    """Return the male/female voice lists for a given language code."""
-    return EDGE_TTS_VOICES.get(lang, EDGE_TTS_VOICES["es"])
+    """Return the male/female voice lists for a given language code.
+
+    An unknown code is an error. It used to fall back silently to the Spanish voices, which would have spoken a Russian or
+    Indonesian script with a Spanish voice.
+    """
+    try:
+        return EDGE_TTS_VOICES[lang]
+    except KeyError:
+        raise ValueError(f"no Edge TTS voices configured for language {lang!r}") from None
 
 
 class EdgeTTSClient:

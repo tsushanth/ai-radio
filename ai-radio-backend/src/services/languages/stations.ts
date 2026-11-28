@@ -4,13 +4,16 @@
  *   en                      kind 'live'      the existing Icecast English mount ({RADIO_STREAM_BASE_URL}/stream, status {base}/api/status)
  *   every enabled language  kind 'playlist'  the language's on-demand episodes played back to back (no Icecast mount, no encoder)
  *
- * Rules: a playlist station is listed only while the language is enabled AND at least one playable episode exists (completed, audio
- * present, generated today or yesterday UTC) any
- * error degrades to the English live station only. Nothing here generates anything.
+ * Rules: a podcast language's playlist station is listed only while the language is enabled AND at least one playable episode exists
+ * (completed, audio present, generated today or yesterday UTC). A non-English RADIO language (RADIO_NONEN_LANGS, services/radio) is listed
+ * with at least RADIO_NONEN_PLAYLIST_MIN playable episodes, whether or not its podcast flag is on. Any error degrades to the English
+ * live station only. Nothing here generates anything.
  */
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { getLanguageSpec, LAUNCH_TOPICS } from './registry';
 import { languageControls, type LanguageControls } from './controls';
+import { getRadioLanguage } from '../radio/languages';
+import { priorityOrder, radioEnabledLanguages, readRadioConfig } from '../radio/config';
 
 export interface Station {
   code: string;
@@ -44,6 +47,9 @@ export interface StationDeps {
   /** Playable episodes for one language, newest first, one per topic. */
   listPlayable?: (language: string) => Promise<PlaylistItem[]>;
   radioBase?: string;
+  /** Non-English radio languages (RADIO_NONEN_LANGS) and the minimum number of playable episodes their station needs. */
+  radioLanguages?: string[];
+  radioPlaylistMin?: number;
   now?: () => Date;
   log?: (m: string) => void;
 }
@@ -102,13 +108,25 @@ export async function buildStations(given: StationDeps = {}): Promise<Station[]>
   try {
     const controls = deps.controls ?? languageControls;
     const enabled = await controls.publicList();
-    if (enabled.length === 0) return [en];
-    const counts = await (deps.countPlayable ?? ((l: string[]) => defaultCount(l, deps.now?.())))(enabled.map((l) => l.code));
+    const radio = deps.radioLanguages ?? radioEnabledLanguages();
+    const min = Math.max(1, deps.radioPlaylistMin ?? readRadioConfig().playlistMin);
+    if (enabled.length === 0 && radio.length === 0) return [en];
+    const codes = [...new Set([...enabled.map((l) => l.code), ...radio])];
+    const counts = await (deps.countPlayable ?? ((l: string[]) => defaultCount(l, deps.now?.())))(codes);
     const stations: Station[] = [en];
-    for (const l of enabled) {
-      if ((counts[l.code] ?? 0) <= 0) continue; // never a station without audio
-      stations.push({ code: l.code, name: l.name, nativeName: l.nativeName, kind: 'playlist', playlistUrl: `/api/config/stations/${l.code}/playlist`, enabled: true, dir: l.dir });
+    const found: Station[] = [];
+    for (const code of codes) {
+      // a radio language needs a real playlist (the minimum); a podcast-only language needs one episode, as before
+      if ((counts[code] ?? 0) < (radio.includes(code) ? min : 1)) continue;
+      const pub = enabled.find((l) => l.code === code);
+      const rl = getRadioLanguage(code);
+      const name = pub?.name ?? rl?.spec.name; const nativeName = pub?.nativeName ?? rl?.spec.nativeName; const dir = pub?.dir ?? rl?.spec.dir;
+      if (!name || !nativeName || !dir) continue;
+      found.push({ code, name, nativeName, kind: 'playlist', playlistUrl: `/api/config/stations/${code}/playlist`, enabled: true, dir });
     }
+    // the approved evidence order first (es pt de fr ru ...), languages outside it after, in their previous order
+    const order = priorityOrder(found.map((s) => s.code));
+    stations.push(...order.map((c) => found.find((s) => s.code === c)!));
     return stations;
   } catch (e) {
     (deps.log ?? ((m: string) => console.warn(m)))(`[stations] degraded to English only: ${e instanceof Error ? e.message : 'error'}`);
@@ -119,9 +137,10 @@ export async function buildStations(given: StationDeps = {}): Promise<Station[]>
 /** The playlist of one language: null when the language is not an enabled, non-hidden station language. Throws when unreadable. */
 export async function buildPlaylist(code: string, given: StationDeps = {}): Promise<PlaylistItem[] | null> {
   const deps = { ...stationOverrides, ...given };
-  const spec = getLanguageSpec(code);
+  const spec = getLanguageSpec(code) ?? getRadioLanguage(code)?.spec;
   if (!spec) return null;
   const controls = deps.controls ?? languageControls;
-  if (!(await controls.isEnabled(spec.code))) return null;
+  const radio = (deps.radioLanguages ?? radioEnabledLanguages()).includes(spec.code);
+  if (!radio && !(await controls.isEnabled(spec.code))) return null;
   return (deps.listPlayable ?? ((l: string) => defaultList(l, deps.now?.())))(spec.code);
 }

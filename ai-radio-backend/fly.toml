@@ -12,6 +12,11 @@ primary_region = "iad"
   # 30 episodes a day and 120000 speech characters a day: 120000 x 30 x 4 USD per million = 14.4 USD, script model about 3 USD.
   LANG_GLOBAL_DAILY_CAP = "30"
   LANG_TTS_DAILY_CHARS = "120000"
+  # Non-English radio playlists (docs/RADIO_NONENGLISH.md). OFF until RADIO_NONEN_LANGS names a language. Own budget: independent of the two
+  # caps above, which keep governing the on-demand podcast languages. The ceiling can only be lowered here; code clamps it to 2.
+  RADIO_NONEN_LANGS = ""
+  RADIO_NONEN_DAILY_USD = "2"
+  RADIO_NONEN_LANG_USD = "0.5"
 
 [http_service]
   internal_port = 8080

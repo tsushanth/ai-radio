@@ -40,6 +40,15 @@ export const PUBLISHER_FEEDS: Record<string, PublisherFeed[]> = {
   sl: [{ name: 'RTV Slovenija', url: 'https://img.rtvslo.si/feeds/00.xml' }],
   sr: [{ name: 'BBC na srpskom', url: 'https://feeds.bbci.co.uk/serbian/lat/rss.xml' }],
   vi: [{ name: 'VnExpress', url: 'https://vnexpress.net/rss/tin-moi-nhat.rss' }, { name: 'BBC Vietnamese', url: 'https://feeds.bbci.co.uk/vietnamese/rss.xml' }],
+  // Radio languages that are not podcast-registry languages (services/radio): checked live 2026-11-28 by `radio-playlists.js feeds`.
+  es: [{ name: 'BBC Mundo', url: 'https://feeds.bbci.co.uk/mundo/rss.xml' }, { name: 'DW Español', url: 'https://rss.dw.com/rdf/rss-sp-all' }],
+  pt: [{ name: 'BBC Brasil', url: 'https://feeds.bbci.co.uk/portuguese/rss.xml' }, { name: 'DW Brasil', url: 'https://rss.dw.com/rdf/rss-br-all' }],
+  de: [{ name: 'Tagesschau', url: 'https://www.tagesschau.de/index~rss2.xml' }, { name: 'DW Deutsch', url: 'https://rss.dw.com/rdf/rss-de-all' }],
+  fr: [{ name: 'France 24', url: 'https://www.france24.com/fr/rss' }, { name: 'RFI', url: 'https://www.rfi.fr/fr/rss' }],
+  it: [{ name: 'ANSA', url: 'https://www.ansa.it/sito/ansait_rss.xml' }],
+  bn: [{ name: 'BBC Bangla', url: 'https://feeds.bbci.co.uk/bengali/rss.xml' }],
+  ur: [{ name: 'BBC Urdu', url: 'https://feeds.bbci.co.uk/urdu/rss.xml' }],
+  sw: [{ name: 'BBC Swahili', url: 'https://feeds.bbci.co.uk/swahili/rss.xml' }],
   uk: [{ name: 'Ukrainska Pravda', url: 'https://www.pravda.com.ua/rss/' }, { name: 'BBC Ukrainian', url: 'https://feeds.bbci.co.uk/ukrainian/rss.xml' }, { name: 'Ukrinform', url: 'https://www.ukrinform.ua/rss/block-lastnews' }],
 };
 

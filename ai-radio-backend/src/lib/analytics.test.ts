@@ -68,7 +68,7 @@ test('kill switch off: 202 disabled, nothing validated, nothing stored', async (
 test('every allowlisted event name is exactly the agreed list', () => {
   assert.deepEqual([...EVENT_NAMES].sort(), [
     'app_open', 'error_shown', 'first_play_start', 'language_change', 'listen_progress', 'share_tap', 'topic_generate_failed',
-    'topic_generate_requested', 'topic_generate_succeeded', 'topic_open', 'topic_suggest_submitted',
+    'topic_generate_abandoned', 'topic_generate_requested', 'topic_generate_succeeded', 'topic_open', 'topic_suggest_submitted',
     'home_play_shown', 'home_play_tap', 'home_play_started',
     'first_audio', 'stream_fallback',
   ].sort());
@@ -85,6 +85,10 @@ test('valid examples of each event pass', () => {
     { name: 'topic_generate_requested', props: { topic_id: 'ai-ml', language: 'es' } },
     { name: 'topic_generate_succeeded', props: { topic_id: 'ai-ml', language: 'es' } },
     { name: 'topic_generate_failed', props: { topic_id: 'ai-ml', language: 'es', code: 'HTTP_429' } },
+    { name: 'topic_generate_succeeded', props: { topic_id: 'ai-ml', language: 'es', elapsed_ms: 81000 } },
+    { name: 'topic_generate_failed', props: { topic_id: 'anime-manga', language: 'ja', code: 'generate_failed', cause: 'topic_not_offered', stage: 'request', http_status: 400, elapsed_ms: 400 } },
+    { name: 'topic_generate_abandoned', props: { topic_id: 'ai-ml', language: 'pt', stage: 'queue', cause: 'left_screen', elapsed_ms: 66000 } },
+    { name: 'error_shown', props: { code: 'timeout', source: 'generate', stage: 'queue', http_status: 504, elapsed_ms: 180000 } },
     { name: 'topic_suggest_submitted', props: { language: 'en' } },
     { name: 'language_change', props: { language: 'hi', from: 'en' } },
     { name: 'share_tap', props: { source: 'radio' } },
@@ -120,7 +124,12 @@ test('rejects unknown names, unknown props, wrong types and bad shapes', () => {
     { name: 'topic_suggest_submitted', props: { language: 'en', topic_name: 'free text' } }, // text never allowed
     { name: 'error_shown', props: { code: 'a message with spaces and detail' } },
     { name: 'error_shown', props: { code: 'x'.repeat(41) } },
-    { name: 'error_shown', props: { code: 'X', source: 'radio' } }, // only stream | episode
+    { name: 'error_shown', props: { code: 'X', source: 'radio' } }, // only stream | episode | generate
+    { name: 'topic_generate_failed', props: { topic_id: 'ai-ml', language: 'es', stage: 'a sentence' } },
+    { name: 'topic_generate_failed', props: { topic_id: 'ai-ml', language: 'es', http_status: 99 } },
+    { name: 'topic_generate_failed', props: { topic_id: 'ai-ml', language: 'es', elapsed_ms: 150 } }, // 100 ms steps
+    { name: 'topic_generate_failed', props: { topic_id: 'ai-ml', language: 'es', message: 'free text' } },
+    { name: 'topic_generate_abandoned', props: { language: 'es' } }, // topic_id required
     { name: 'error_shown', props: { code: 'X', source: 'a url https://example.com' } },
     { name: 'topic_open', props: { topic_id: 'ai-ml' }, ago_s: -1 },
     { name: 'topic_open', props: { topic_id: 'ai-ml' }, ago_s: 7 * 24 * 3600 + 1 },

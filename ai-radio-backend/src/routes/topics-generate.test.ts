@@ -197,3 +197,53 @@ test('non-English on-demand requests keep their existing language checks (400 fo
     assert.equal(((await res.json()) as any).error, 'language_unavailable');
   });
 });
+
+// ---- failure records: every refusal and failure leaves one stored row with a stage and a stable cause ----
+
+test('refused and failed requests each leave one record with stage, cause, status and no text', async () => {
+  const { setOndemandFailureSink } = await import('../lib/ondemandFailures');
+  const rows: any[] = [];
+  setOndemandFailureSink((r) => { rows.push(r); });
+  try {
+    const { LlmBudgetExceeded } = await import('../lib/llmBudget');
+    await withServer(async (post) => {
+      await post('nope', { language: 'en' });
+      await post(TOPIC.id, { language: 'xx' });
+      (guard as any).day = '';
+      process.env.GENERATE_CALLER_DAILY_LIMIT = '1';
+      await post(TOPIC.id, { language: 'en' }); // allowed
+      await post(TOPIC.id, { language: 'en' }); // over the per-caller allowance
+      delete process.env.GENERATE_CALLER_DAILY_LIMIT;
+      (guard as any).day = '';
+      gen.throws = new Error('Upload failed: Unexpected token < in JSON for https://secret.example/x?token=abc');
+      await post(TOPIC.id, { language: 'en' });
+      gen.throws = new LlmBudgetExceeded();
+      await post(TOPIC.id, { language: 'en' });
+    });
+    assert.deepEqual(rows.map((r) => [r.stage, r.cause_code, r.http_status]), [
+      ['request', 'topic_not_found', 404],
+      ['gate', 'language_unavailable', 400],
+      ['cap', 'caller_limit', 429],
+      ['upload', 'upload_failed', 500],
+      ['cap', 'llm_budget', 429],
+    ]);
+    for (const r of rows) {
+      assert.equal(r.kind, 'topic');
+      assert.deepEqual(Object.keys(r).sort(), ['cause_code', 'duration_ms', 'http_status', 'kind', 'language', 'retry_count', 'stage', 'topic_id']);
+      assert.doesNotMatch(JSON.stringify(r), /secret|token|https?:/);
+    }
+  } finally {
+    setOndemandFailureSink(null);
+  }
+});
+
+test('a failure inside the blocking run also tells the app the stage and cause (additive fields)', async () => {
+  gen.throws = new Error('Failed to synthesize any segments: all segments failed');
+  await withServer(async (post) => {
+    const res = await post(TOPIC.id, { language: 'en' });
+    assert.equal(res.status, 500);
+    const body = (await res.json()) as any;
+    assert.equal(body.stage, 'tts');
+    assert.equal(body.causeCode, 'tts_failed');
+  });
+});

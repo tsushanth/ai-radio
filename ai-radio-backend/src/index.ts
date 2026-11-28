@@ -16,6 +16,7 @@ import { topicSuggestScheduler } from './services/scheduler/topic-suggest.schedu
 import { startInvariantSweep } from './services/monitoring/invariant-sweep';
 import { startAnalyticsRetention } from './routes/events';
 import { trustedProxyHops } from './lib/proxy';
+import { installOndemandFailureSink } from './lib/ondemandFailureSink';
 
 // Import middleware
 import { errorHandler, notFoundHandler } from './middleware/errorHandler';
@@ -79,6 +80,9 @@ app.listen(PORT, HOST, () => {
   console.log(`🚀 AI Radio Backend running on ${HOST}:${PORT}`);
   console.log(`📡 Environment: ${env.NODE_ENV}`);
   console.log(`📋 API available at: http://${HOST}:${PORT}/api`);
+
+  // Failed or refused on-demand requests are stored (table ondemand_generation_failures) as well as logged
+  installOndemandFailureSink();
 
   // Dead-man checks run even when the in-process scheduler is disabled (that is exactly when they matter)
   startInvariantSweep();

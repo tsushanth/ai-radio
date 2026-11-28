@@ -20,6 +20,7 @@ import { llmBudget, isBudgetExceeded } from '../lib/llmBudget';
 import { optionalUser, ownerForNewRow } from '../lib/user-auth';
 import { containsContactDetails } from '../lib/contact-details';
 import { tokenVerifier } from '../lib/user-auth-runtime';
+import { recordOndemandFailure, classifyFailure, type OndemandStage } from '../lib/ondemandFailures';
 
 const router = Router();
 
@@ -514,6 +515,8 @@ router.get('/:topicId/episode', async (req: Request, res: Response) => {
         ads,
         ...notOffered,
         ...(episode.status === 'generating' ? generatingHint(language, 'generating') : {}),
+        // Additive: why a failed episode failed (stable codes; the app reports them, old apps ignore them)
+        ...(episode.status === 'failed' ? classifyFailure(new Error(episode.error ?? '')) : {}),
       },
     });
   } catch (error) {
@@ -584,9 +587,19 @@ export const generatingHint = (language: string, status: string | undefined) =>
 const DAILY_LIMIT_BODY = { success: false, error: 'daily_limit', message: 'Try again tomorrow.' };
 
 /** JSON for a refused request in one of the additional languages: error (code the app knows), status (unavailable | paused | daily_cap_reached), message. */
-const deniedBody = (d: Denied) => ({ success: false, error: d.error, status: d.status, ...(d.scope ? { scope: d.scope } : {}), message: d.message });
+const deniedBody = (d: Denied) => ({ success: false, error: d.error, status: d.status, ...(d.scope ? { scope: d.scope } : {}), ...(d.reason ? { reason: d.reason } : {}), message: d.message });
 
 router.post('/:topicId/generate', async (req: Request, res: Response) => {
+  const startedAt = Date.now();
+  const topicIdForLog = req.params.topicId;
+  const languageForLog = typeof req.body?.language === 'string' ? req.body.language : 'en';
+  let retryForLog = 0;
+  /** One stored + logged record per refused or failed request (see lib/ondemandFailures.ts): stage, stable cause, status, duration. */
+  const fail = (stage: OndemandStage, causeCode: string, httpStatus?: number) => recordOndemandFailure({
+    kind: 'topic', language: languageForLog, topicId: topicIdForLog, stage, causeCode, httpStatus, durationMs: Date.now() - startedAt, retryCount: retryForLog,
+  });
+  /** The same for a refusal from the language controls: the denial carries its own reason (language_off, topic_not_offered, language_cap, ...). */
+  const failDenied = (d: Denied, stage: OndemandStage) => fail(stage, d.reason && /^[a-z0-9_]{1,40}$/.test(d.reason) ? d.reason : d.status, d.http);
   try {
     const { topicId } = req.params;
     const userId = req.body.userId as string | undefined;
@@ -605,6 +618,7 @@ router.post('/:topicId/generate', async (req: Request, res: Response) => {
 
     // Unknown topic: 404 before anything is counted (junk ids must not eat the allowances).
     if (!(await topicPodcastGenerator.getTopic(topicId))) {
+      fail('request', 'topic_not_found', 404);
       return res.status(404).json({ success: false, error: 'Topic not found' });
     }
 
@@ -612,31 +626,43 @@ router.post('/:topicId/generate', async (req: Request, res: Response) => {
     const todayUtc = new Date().toISOString().split('T')[0];
     const haveToday = await topicPodcastGenerator.getExistingEpisode(topicId, todayUtc, language);
     const startsGeneration = forceRegenerate || !haveToday || haveToday.status === 'failed';
+    retryForLog = haveToday?.status === 'failed' ? 1 : 0;
 
     // Additional languages (flags in the database): an episode that already exists is served for free, even while generation is
     // paused; anything that would START a generation must be admitted first (language on, topic offered, no pause / breaker).
     let newLanguageBeta: boolean | undefined;
     if (isNewLanguage(language)) {
       const flag = await languageControls.enabledFlag(language);
+      if (!flag) fail('gate', 'language_off', 400);
       if (!flag) return res.status(400).json(deniedBody({ ok: false, http: 400, status: 'unavailable', error: 'language_unavailable', message: 'This language is not available yet.' }));
       newLanguageBeta = flag.beta;
       const serveExisting = !!haveToday && (haveToday.status === 'completed' || haveToday.status === 'generating') && !forceRegenerate;
       if (!serveExisting) {
         const adm = await languageControls.admitGeneration(language, topicId);
-        if (adm.ok !== true) return res.status((adm as Denied).http).json(deniedBody(adm as Denied));
+        if (adm.ok !== true) {
+          failDenied(adm as Denied, 'gate');
+          return res.status((adm as Denied).http).json(deniedBody(adm as Denied));
+        }
       }
     }
 
     if (startsGeneration) {
       // persisted daily LLM budget first (dollars / calls, shared by all machines), then the per-caller and global allowances
-      if (await llmBudget.isCapped()) return res.status(429).json(DAILY_LIMIT_BODY);
+      if (await llmBudget.isCapped()) {
+        fail('cap', 'llm_budget', 429);
+        return res.status(429).json(DAILY_LIMIT_BODY);
+      }
       if (!isAdmin) {
         let verified: string | undefined;
         if (req.headers.authorization) {
           const o = await optionalUser(() => tokenVerifier(), req.headers.authorization).catch(() => ({ kind: 'none' as const }));
           if (o.kind === 'ok') verified = o.user.id;
         }
-        if (!generateGuard.take(callerKey(req, verified)).allowed) return res.status(429).json(DAILY_LIMIT_BODY);
+        const allowance = generateGuard.take(callerKey(req, verified));
+        if (!allowance.allowed) {
+          fail('cap', (allowance as { reason: string }).reason, 429);
+          return res.status(429).json(DAILY_LIMIT_BODY);
+        }
       }
     }
 
@@ -647,6 +673,7 @@ router.post('/:topicId/generate', async (req: Request, res: Response) => {
     if (language !== 'en') {
       const piperLanguage = onDemandLanguages().includes(language);
       if (!/^[a-z]{2}$/.test(language) || (!piperLanguage && !isNewLanguage(language))) {
+        fail('gate', 'language_unavailable', 400);
         return res.status(400).json({ success: false, error: 'language_unavailable', message: 'This language is not available yet.' });
       }
       const today = new Date().toISOString().split('T')[0];
@@ -655,10 +682,16 @@ router.post('/:topicId/generate', async (req: Request, res: Response) => {
       const alreadyThere = !!(have && (have.status === 'completed' || have.status === 'generating'));
       if (!alreadyThere || forceRegenerate) {
         if (piperLanguage) {
-          if (!alreadyThere && !nonEnglishDailyCap.tryTake()) return res.status(429).json({ success: false, error: 'daily_limit', message: 'Try again tomorrow.' });
+          if (!alreadyThere && !nonEnglishDailyCap.tryTake()) {
+            fail('cap', 'piper_daily_cap', 429);
+            return res.status(429).json({ success: false, error: 'daily_limit', message: 'Try again tomorrow.' });
+          }
         } else if (!alreadyThere) {
           const slot = await languageControls.reserveEpisode(language);
-          if (slot.ok !== true) return res.status((slot as Denied).http).json(deniedBody(slot as Denied));
+          if (slot.ok !== true) {
+            failDenied(slot as Denied, 'cap');
+            return res.status((slot as Denied).http).json(deniedBody(slot as Denied));
+          }
         }
       }
     }
@@ -686,6 +719,9 @@ router.post('/:topicId/generate', async (req: Request, res: Response) => {
           .getOrGenerateEpisode(topicId, userId, forceRegenerate, language)
           .catch(err => {
             console.error(`Background generation failed for ${topicId}:`, err);
+            // The client only sees a 'generating' stub and then polls: this is the one place the real stage and cause are known.
+            const c = classifyFailure(err);
+            fail(c.stage, c.causeCode);
           })
           .finally(() => inFlight.delete(flightKey));
       }
@@ -734,11 +770,19 @@ router.post('/:topicId/generate', async (req: Request, res: Response) => {
       data: newLanguageBeta !== undefined ? { ...result, beta: newLanguageBeta } : result,
     });
   } catch (error) {
-    if (isBudgetExceeded(error)) return res.status(429).json(DAILY_LIMIT_BODY);
+    if (isBudgetExceeded(error)) {
+      fail('cap', 'llm_budget', 429);
+      return res.status(429).json(DAILY_LIMIT_BODY);
+    }
     console.error('Error generating episode:', error);
+    const c = classifyFailure(error);
+    fail(c.stage, c.causeCode, 500);
     res.status(500).json({
       success: false,
       error: error instanceof Error ? error.message : 'Failed to generate episode',
+      // Additive: stable stage and cause so the app can report why without parsing the message
+      stage: c.stage,
+      causeCode: c.causeCode,
     });
   }
 });

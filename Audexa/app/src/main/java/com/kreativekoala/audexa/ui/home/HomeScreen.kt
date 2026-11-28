@@ -174,6 +174,9 @@ fun HomeScreen(
             ) {
                 Spacer(modifier = Modifier.height(16.dp))
 
+                // A language the listener asked to hear about is now available
+                com.kreativekoala.audexa.ui.components.LanguageAvailableCard()
+
                 // Audexa Radio live banners (multilingual)
                 RadioStationBanners(
                     radioLanguages = radioLanguages,

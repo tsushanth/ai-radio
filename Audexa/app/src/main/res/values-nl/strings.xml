@@ -184,6 +184,12 @@
     <string name="language_page_subtitle">Kies de taal voor je podcasts. Er komen na verloop van tijd nieuwe talen bij.</string>
     <string name="language_description">Kies je voorkeurstaal.</string>
     <string name="language_note">De eerste aflevering in een nieuwe taal is pas na een paar minuten klaar. Talen met het label Beta zijn nieuw en worden nog verbeterd. De radio is in het Engels, plus alle zenders die bij Radiotalen staan.</string>
+    <string name="language_interest_notify_button">Laat me weten wanneer het er is</string>
+    <string name="language_interest_saved_push">Bedankt! We laten het je weten zodra het beschikbaar is.</string>
+    <string name="language_interest_saved_inapp">Bedankt! Zodra het beschikbaar is, laten we je een bericht in de app zien.</string>
+    <string name="language_interest_denied">Meldingen staan uit, dus we laten je de volgende keer een bericht in de app zien.</string>
+    <string name="language_now_available_title">Nu beschikbaar: %1$s</string>
+    <string name="language_now_available_switch">Wisselen</string>
     <string name="language_interest_note">Talen met het label “Binnenkort” zijn nog niet beschikbaar. We registreren welke je kiest, zonder je naam, om te bepalen wat we hierna toevoegen.</string>
     <string name="language_list_offline_note">De server is niet bereikbaar, dus deze lijst is mogelijk verouderd.</string>
     <string name="selected">Geselecteerd</string>

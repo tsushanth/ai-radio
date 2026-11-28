@@ -33,6 +33,8 @@ object AuthRoutes {
             "user" -> rel.size == 2 && method == "DELETE"
             // POST /topics/suggest: with a token the suggestion is filed under the account, so Delete Account can remove it
             "topics" -> rel.size == 2 && rel[1] == "suggest" && method == "POST"
+            // POST /language-interest: with a token the server files the interest under the account (no install id is sent then)
+            "language-interest" -> rel.size == 1 && method == "POST"
             else -> false
         }
     }

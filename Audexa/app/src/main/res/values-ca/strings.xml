@@ -161,6 +161,12 @@
     <string name="language_page_subtitle">Tria l\'idioma dels teus podcasts. Anirem afegint idiomes nous.</string>
     <string name="language_description">Tria el teu idioma preferit.</string>
     <string name="language_note">El primer episodi en un idioma nou triga uns minuts a preparar-se. Els idiomes marcats com a Beta són nous i encara s\'estan millorant. La ràdio és en anglès, a més de les emissores que apareixen a Idiomes de la ràdio.</string>
+    <string name="language_interest_notify_button">Avisa\'m quan estigui disponible</string>
+    <string name="language_interest_saved_push">Gràcies! T\'avisarem quan estigui disponible.</string>
+    <string name="language_interest_saved_inapp">Gràcies! Et mostrarem un missatge a l\'app quan estigui disponible.</string>
+    <string name="language_interest_denied">Les notificacions estan desactivades, així que et mostrarem un missatge a l\'app la propera vegada.</string>
+    <string name="language_now_available_title">Ja disponible: %1$s</string>
+    <string name="language_now_available_switch">Canvia</string>
     <string name="language_interest_note">Els idiomes marcats com a «Properament» encara no estan disponibles. Registrem quin tries, sense el teu nom, per decidir què afegir a continuació.</string>
     <string name="language_list_offline_note">No es pot accedir al servidor, així que aquesta llista pot estar desactualitzada.</string>
     <string name="selected">Seleccionat</string>

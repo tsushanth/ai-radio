@@ -184,6 +184,12 @@
     <string name="language_page_subtitle">Alege limba podcasturilor tale. Se adaugă limbi noi în timp.</string>
     <string name="language_description">Alege limba preferată.</string>
     <string name="language_note">Primul episod într-o limbă nouă durează câteva minute până este pregătit. Limbile marcate cu Beta sunt noi și încă în curs de îmbunătățire. Radioul este în engleză, plus orice stație listată la Limbile radioului.</string>
+    <string name="language_interest_notify_button">Anunță-mă când e disponibil</string>
+    <string name="language_interest_saved_push">Mulțumim! Te vom anunța când va fi disponibil.</string>
+    <string name="language_interest_saved_inapp">Mulțumim! Îți vom afișa un mesaj în aplicație când va fi disponibil.</string>
+    <string name="language_interest_denied">Notificările sunt dezactivate, așa că îți vom afișa un mesaj în aplicație data viitoare.</string>
+    <string name="language_now_available_title">Acum disponibil: %1$s</string>
+    <string name="language_now_available_switch">Schimbă</string>
     <string name="language_interest_note">Limbile marcate cu „În curând” nu sunt încă disponibile. Înregistrăm pe care o alegi, fără numele tău, pentru a decide ce adăugăm în continuare.</string>
     <string name="language_list_offline_note">Nu ne putem conecta la server, așa că lista ar putea fi depășită.</string>
     <string name="selected">Selectat</string>

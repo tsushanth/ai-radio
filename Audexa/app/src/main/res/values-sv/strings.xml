@@ -184,6 +184,12 @@
     <string name="language_page_subtitle">Välj språk för dina podcasts. Nya språk läggs till med tiden.</string>
     <string name="language_description">Välj ditt föredragna språk.</string>
     <string name="language_note">Det första avsnittet på ett nytt språk tar några minuter att förbereda. Språk markerade med Beta är nya och förbättras fortfarande. Radion är på engelska, plus alla stationer som listas under Radiospråk.</string>
+    <string name="language_interest_notify_button">Meddela mig när det finns</string>
+    <string name="language_interest_saved_push">Tack! Vi meddelar dig när det är tillgängligt.</string>
+    <string name="language_interest_saved_inapp">Tack! Vi visar ett meddelande i appen när det är tillgängligt.</string>
+    <string name="language_interest_denied">Aviseringar är avstängda, så vi visar ett meddelande i appen nästa gång.</string>
+    <string name="language_now_available_title">Nu tillgängligt: %1$s</string>
+    <string name="language_now_available_switch">Byt</string>
     <string name="language_interest_note">Språk märkta med ”Kommer snart” är inte tillgängliga ännu. Vi registrerar vilket du väljer, utan ditt namn, för att avgöra vad vi ska lägga till härnäst.</string>
     <string name="language_list_offline_note">Det går inte att nå servern, så den här listan kan vara inaktuell.</string>
     <string name="selected">Valt</string>

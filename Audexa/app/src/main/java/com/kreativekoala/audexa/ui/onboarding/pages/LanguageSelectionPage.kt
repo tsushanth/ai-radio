@@ -33,7 +33,8 @@ fun LanguageSelectionPage(
     onLanguageSelected: (SupportedLanguage) -> Unit,
     onContinue: () -> Unit
 ) {
-    val context = androidx.compose.ui.platform.LocalContext.current
+    var comingSoon by remember { mutableStateOf<SupportedLanguage?>(null) }
+    com.kreativekoala.audexa.ui.components.ComingSoonLanguageDialog(comingSoon, onDismiss = { comingSoon = null })
     val remoteVersion by RemoteLanguages.version.collectAsState()
     val pickerLanguages = remember(remoteVersion) { SupportedLanguage.pickerLanguages() }
     Column(
@@ -100,9 +101,7 @@ fun LanguageSelectionPage(
                         .clip(RoundedCornerShape(12.dp))
                         .clickable {
                             onLanguageSelected(language)
-                            if (!language.podcastAvailable) {
-                                android.widget.Toast.makeText(context, com.kreativekoala.audexa.R.string.language_coming_soon_toast, android.widget.Toast.LENGTH_SHORT).show()
-                            }
+                            if (!language.podcastAvailable) comingSoon = language
                         }
                         .alpha(if (language.podcastAvailable) 1f else 0.55f)
                         .then(

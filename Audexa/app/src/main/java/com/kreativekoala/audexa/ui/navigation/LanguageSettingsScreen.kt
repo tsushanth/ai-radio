@@ -23,6 +23,7 @@ import com.kreativekoala.audexa.data.model.SupportedLanguage
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
+import com.kreativekoala.audexa.ui.components.ComingSoonLanguageDialog
 import com.kreativekoala.audexa.ui.components.languageSubtitle
 import com.kreativekoala.audexa.ui.theme.*
 
@@ -38,6 +39,8 @@ fun LanguageSettingsScreen(
     val pickerLanguages = remember(remoteVersion) { SupportedLanguage.pickerLanguages() }
     val context = androidx.compose.ui.platform.LocalContext.current
     var showAppLanguageDialog by rememberSaveable { mutableStateOf(false) }
+    var comingSoon by remember { mutableStateOf<SupportedLanguage?>(null) }
+    ComingSoonLanguageDialog(comingSoon, onDismiss = { comingSoon = null })
 
     Scaffold(
         topBar = {
@@ -122,9 +125,7 @@ fun LanguageSettingsScreen(
                     isSelected = language == uiState.selectedLanguage,
                     onClick = {
                         viewModel.setLanguage(language)
-                        if (!language.podcastAvailable) {
-                            android.widget.Toast.makeText(context, R.string.language_coming_soon_toast, android.widget.Toast.LENGTH_SHORT).show()
-                        }
+                        if (!language.podcastAvailable) comingSoon = language // one line + "Tell me when it is available"
                     }
                 )
             }

@@ -184,6 +184,12 @@
     <string name="language_page_subtitle">Wybierz język swoich podcastów. Z czasem dodajemy kolejne języki.</string>
     <string name="language_description">Wybierz preferowany język.</string>
     <string name="language_note">Przygotowanie pierwszego odcinka w nowym języku zajmuje kilka minut. Języki oznaczone jako Beta są nowe i wciąż ulepszane. Radio jest po angielsku, a do tego dochodzą wszystkie stacje wymienione w sekcji Języki radia.</string>
+    <string name="language_interest_notify_button">Powiadom mnie o dostępności</string>
+    <string name="language_interest_saved_push">Dzięki! Powiadomimy Cię, gdy będzie dostępny.</string>
+    <string name="language_interest_saved_inapp">Dzięki! Gdy będzie dostępny, pokażemy Ci wiadomość w aplikacji.</string>
+    <string name="language_interest_denied">Powiadomienia są wyłączone, więc następnym razem pokażemy Ci wiadomość w aplikacji.</string>
+    <string name="language_now_available_title">Już dostępne: %1$s</string>
+    <string name="language_now_available_switch">Przełącz</string>
     <string name="language_interest_note">Języki oznaczone jako „Wkrótce” nie są jeszcze dostępne. Zapisujemy, który wybierasz, bez twojego imienia, żeby zdecydować, co dodać w następnej kolejności.</string>
     <string name="language_list_offline_note">Nie można połączyć się z serwerem, więc ta lista może być nieaktualna.</string>
     <string name="selected">Wybrano</string>

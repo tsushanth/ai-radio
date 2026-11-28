@@ -184,6 +184,12 @@
     <string name="language_page_subtitle">Valitse podcastiesi kieli. Uusia kieliä lisätään ajan myötä.</string>
     <string name="language_description">Valitse haluamasi kieli.</string>
     <string name="language_note">Ensimmäisen jakson valmistelu uudella kielellä kestää muutaman minuutin. Beta-merkityt kielet ovat uusia, ja niitä parannetaan edelleen. Radio on englanniksi, ja lisäksi mukana ovat kaikki Radion kielet -kohdassa luetellut asemat.</string>
+    <string name="language_interest_notify_button">Ilmoita, kun on saatavilla</string>
+    <string name="language_interest_saved_push">Kiitos! Ilmoitamme sinulle, kun se on saatavilla.</string>
+    <string name="language_interest_saved_inapp">Kiitos! Näytämme sinulle viestin sovelluksessa, kun se on saatavilla.</string>
+    <string name="language_interest_denied">Ilmoitukset ovat pois päältä, joten näytämme sinulle viestin sovelluksessa ensi kerralla.</string>
+    <string name="language_now_available_title">Nyt saatavilla: %1$s</string>
+    <string name="language_now_available_switch">Vaihda</string>
     <string name="language_interest_note">Kielet, joissa lukee ”Tulossa pian”, eivät ole vielä saatavilla. Tallennamme, minkä valitset, ilman nimeäsi, jotta voimme päättää, mitä lisäämme seuraavaksi.</string>
     <string name="language_list_offline_note">Palvelimeen ei saada yhteyttä, joten tämä luettelo voi olla vanhentunut.</string>
     <string name="selected">Valittu</string>

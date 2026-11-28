@@ -184,6 +184,12 @@
     <string name="language_page_subtitle">เลือกภาษาสำหรับพอดแคสต์ของคุณ ภาษาใหม่ ๆ จะเพิ่มเข้ามาเรื่อย ๆ</string>
     <string name="language_description">เลือกภาษาที่คุณต้องการ</string>
     <string name="language_note">ตอนแรกในภาษาใหม่ใช้เวลาเตรียมไม่กี่นาที ภาษาที่ติดป้าย Beta เป็นภาษาใหม่และกำลังปรับปรุงอยู่ วิทยุเป็นภาษาอังกฤษ และยังมีสถานีทั้งหมดที่อยู่ใน ภาษาของวิทยุ ด้วย</string>
+    <string name="language_interest_notify_button">แจ้งฉันเมื่อพร้อมใช้งาน</string>
+    <string name="language_interest_saved_push">ขอบคุณ! เราจะแจ้งให้คุณทราบเมื่อพร้อมใช้งาน</string>
+    <string name="language_interest_saved_inapp">ขอบคุณ! เราจะแสดงข้อความในแอปเมื่อพร้อมใช้งาน</string>
+    <string name="language_interest_denied">การแจ้งเตือนปิดอยู่ เราจึงจะแสดงข้อความในแอปให้คุณเห็นในครั้งหน้า</string>
+    <string name="language_now_available_title">พร้อมใช้งานแล้ว: %1$s</string>
+    <string name="language_now_available_switch">เปลี่ยน</string>
     <string name="language_interest_note">ภาษาที่ระบุว่า “เร็วๆ นี้” ยังใช้งานไม่ได้ เราจะบันทึกว่าคุณเลือกภาษาใด โดยไม่ระบุชื่อของคุณ เพื่อใช้ตัดสินใจว่าจะเพิ่มภาษาอะไรต่อไป</string>
     <string name="language_list_offline_note">เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ รายการนี้อาจไม่เป็นปัจจุบัน</string>
     <string name="selected">เลือกแล้ว</string>

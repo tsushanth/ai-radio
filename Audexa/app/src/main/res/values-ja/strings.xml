@@ -184,6 +184,12 @@
     <string name="language_page_subtitle">ポッドキャストの言語を選んでください。新しい言語は順次追加されます。</string>
     <string name="language_description">ポッドキャストエピソードの希望言語を選択してください。</string>
     <string name="language_note">新しい言語の最初のエピソードは、準備に数分かかります。Beta と表示されている言語は新しく、まだ改善中です。ラジオは英語で、「ラジオの言語」に表示されている放送局も利用できます。</string>
+    <string name="language_interest_notify_button">利用可能になったら知らせて</string>
+    <string name="language_interest_saved_push">ありがとうございます！利用可能になったらお知らせします。</string>
+    <string name="language_interest_saved_inapp">ありがとうございます！利用可能になったら、アプリ内メッセージでお知らせします。</string>
+    <string name="language_interest_denied">通知がオフになっているため、次回アプリ内にメッセージを表示します。</string>
+    <string name="language_now_available_title">利用可能になりました：%1$s</string>
+    <string name="language_now_available_switch">切り替え</string>
     <string name="language_interest_note">「近日対応」と表示されている言語はまだ利用できません。次に追加する言語を決める参考にするため、選ばれた言語を名前なしで記録します。</string>
     <string name="language_list_offline_note">サーバーに接続できないため、このリストは最新ではない可能性があります。</string>
     <string name="selected">選択済み</string>

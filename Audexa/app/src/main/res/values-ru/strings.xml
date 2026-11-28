@@ -184,6 +184,12 @@
     <string name="language_page_subtitle">Выбери язык для своих подкастов. Со временем появятся новые языки.</string>
     <string name="language_description">Выберите предпочтительный язык.</string>
     <string name="language_note">Первый выпуск на новом языке готовится несколько минут. Языки с пометкой Beta новые и всё ещё дорабатываются. Радио работает на английском, а также доступны все станции из раздела «Языки радио».</string>
+    <string name="language_interest_notify_button">Уведомить о доступности</string>
+    <string name="language_interest_saved_push">Спасибо! Мы сообщим, когда язык появится.</string>
+    <string name="language_interest_saved_inapp">Спасибо! Когда язык появится, мы покажем сообщение в приложении.</string>
+    <string name="language_interest_denied">Уведомления отключены, поэтому в следующий раз мы покажем сообщение в приложении.</string>
+    <string name="language_now_available_title">Уже доступно: %1$s</string>
+    <string name="language_now_available_switch">Переключить</string>
     <string name="language_interest_note">Языки с пометкой «Скоро» пока недоступны. Мы записываем, какой из них вы выберете, без вашего имени, чтобы решить, что добавить следующим.</string>
     <string name="language_list_offline_note">Не удаётся подключиться к серверу, поэтому список может быть устаревшим.</string>
     <string name="selected">Выбрано</string>

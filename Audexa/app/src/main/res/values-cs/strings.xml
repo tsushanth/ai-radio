@@ -184,6 +184,12 @@
     <string name="language_page_subtitle">Vyber si jazyk svých podcastů. Nové jazyky postupně přibývají.</string>
     <string name="language_description">Vyber preferovaný jazyk.</string>
     <string name="language_note">Příprava první epizody v novém jazyce trvá několik minut. Jazyky označené Beta jsou nové a stále se vylepšují. Rádio je v angličtině a také ve všech stanicích uvedených v části Jazyky rádia.</string>
+    <string name="language_interest_notify_button">Dej mi vědět, až bude dostupné</string>
+    <string name="language_interest_saved_push">Díky! Dáme ti vědět, až to bude dostupné.</string>
+    <string name="language_interest_saved_inapp">Díky! Až to bude dostupné, zobrazíme ti zprávu v aplikaci.</string>
+    <string name="language_interest_denied">Oznámení jsou vypnutá, takže ti příště zobrazíme zprávu v aplikaci.</string>
+    <string name="language_now_available_title">Nově dostupné: %1$s</string>
+    <string name="language_now_available_switch">Přepnout</string>
     <string name="language_interest_note">Jazyky označené „Již brzy“ zatím nejsou k dispozici. Zaznamenáváme, který z nich vybereš, bez tvého jména, abychom se mohli rozhodnout, co přidat jako další.</string>
     <string name="language_list_offline_note">Nepodařilo se připojit k serveru, takže tento seznam nemusí být aktuální.</string>
     <string name="selected">Vybráno</string>

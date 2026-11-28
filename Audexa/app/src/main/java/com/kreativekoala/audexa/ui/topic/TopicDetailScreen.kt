@@ -347,7 +347,8 @@ private fun LanguageSelector(
     onLanguageSelected: (SupportedLanguage) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
-    val menuContext = androidx.compose.ui.platform.LocalContext.current
+    var comingSoon by remember { mutableStateOf<SupportedLanguage?>(null) }
+    com.kreativekoala.audexa.ui.components.ComingSoonLanguageDialog(comingSoon, onDismiss = { comingSoon = null })
 
     Surface(
         onClick = { expanded = true },
@@ -391,9 +392,7 @@ private fun LanguageSelector(
                     },
                     onClick = {
                         onLanguageSelected(language)
-                        if (!language.podcastAvailable) {
-                            android.widget.Toast.makeText(menuContext, R.string.language_coming_soon_toast, android.widget.Toast.LENGTH_SHORT).show()
-                        }
+                        if (!language.podcastAvailable) comingSoon = language
                         expanded = false
                     }
                 )

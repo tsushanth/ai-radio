@@ -24,6 +24,7 @@ class AudexaApplication : Application() {
 
     @Inject lateinit var preferencesManager: PreferencesManager
     @Inject lateinit var remoteLanguages: com.kreativekoala.audexa.data.repository.RemoteLanguagesRepository
+    @Inject lateinit var languageInterest: com.kreativekoala.audexa.data.repository.LanguageInterestRepository
     @Inject lateinit var radioStations: com.kreativekoala.audexa.data.repository.RadioStationsRepository
 
     override fun onCreate() {
@@ -43,6 +44,8 @@ class AudexaApplication : Application() {
             runCatching { remoteLanguages.refresh() }
             // Which radio stations the server offers (English live; other languages as playlists when they have audio).
             runCatching { radioStations.refresh() }
+            // Language-interest requests that could not be sent earlier (offline)
+            runCatching { languageInterest.flushPending() }
         }
         ExperimentManager.init(this)
         PromoCodeManager.init(this)

@@ -161,6 +161,12 @@
     <string name="language_page_subtitle">Odaberi jezik za svoje podcaste. Novi jezici dodaju se s vremenom.</string>
     <string name="language_description">Odaberi željeni jezik.</string>
     <string name="language_note">Priprema prve epizode na novom jeziku traje nekoliko minuta. Jezici označeni oznakom Beta novi su i još se poboljšavaju. Radio je na engleskom, uz sve postaje navedene u odjeljku Jezici radija.</string>
+    <string name="language_interest_notify_button">Obavijesti me kad bude dostupno</string>
+    <string name="language_interest_saved_push">Hvala! Obavijestit ćemo te kad bude dostupno.</string>
+    <string name="language_interest_saved_inapp">Hvala! Prikazat ćemo ti poruku u aplikaciji kad bude dostupno.</string>
+    <string name="language_interest_denied">Obavijesti su isključene pa ćemo ti sljedeći put prikazati poruku u aplikaciji.</string>
+    <string name="language_now_available_title">Sada dostupno: %1$s</string>
+    <string name="language_now_available_switch">Promijeni</string>
     <string name="language_interest_note">Jezici označeni oznakom „Uskoro” još nisu dostupni. Bilježimo koji odabereš, bez tvog imena, kako bismo odlučili što dodati sljedeće.</string>
     <string name="language_list_offline_note">Poslužitelj nije dostupan, pa ovaj popis možda nije ažuran.</string>
     <string name="selected">Odabrano</string>

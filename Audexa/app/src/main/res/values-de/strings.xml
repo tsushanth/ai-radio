@@ -184,6 +184,12 @@
     <string name="language_page_subtitle">Wähle die Sprache für deine Podcasts. Mit der Zeit kommen neue Sprachen dazu.</string>
     <string name="language_description">Wähle deine bevorzugte Sprache.</string>
     <string name="language_note">Die erste Folge in einer neuen Sprache braucht ein paar Minuten, bis sie fertig ist. Mit Beta markierte Sprachen sind neu und werden noch verbessert. Das Radio läuft auf Englisch, dazu kommen alle Sender, die unter Radio-Sprachen aufgeführt sind.</string>
+    <string name="language_interest_notify_button">Sag mir Bescheid</string>
+    <string name="language_interest_saved_push">Danke! Wir benachrichtigen dich, sobald es verfügbar ist.</string>
+    <string name="language_interest_saved_inapp">Danke! Sobald es verfügbar ist, zeigen wir dir eine Nachricht in der App.</string>
+    <string name="language_interest_denied">Benachrichtigungen sind aus, deshalb zeigen wir dir beim nächsten Mal eine Nachricht in der App.</string>
+    <string name="language_now_available_title">Jetzt verfügbar: %1$s</string>
+    <string name="language_now_available_switch">Wechseln</string>
     <string name="language_interest_note">Sprachen mit der Kennzeichnung „Demnächst“ sind noch nicht verfügbar. Wir erfassen, welche du auswählst – ohne deinen Namen –, um zu entscheiden, was wir als Nächstes hinzufügen.</string>
     <string name="language_list_offline_note">Der Server ist nicht erreichbar, deshalb ist diese Liste eventuell nicht aktuell.</string>
     <string name="selected">Ausgewählt</string>

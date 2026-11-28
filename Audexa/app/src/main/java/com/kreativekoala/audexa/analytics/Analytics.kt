@@ -29,6 +29,7 @@ object Analytics {
 
     private val io = Executors.newSingleThreadScheduledExecutor { r -> Thread(r, "analytics").apply { isDaemon = true } }
     @Volatile private var engine: AnalyticsEngine? = null
+    @Volatile private var generateTracker: GenerateTracker? = null
 
     /** The user's app language, kept current by PreferencesManager; used when a player call site does not know the language. */
     @Volatile var preferredLanguage: String = "en"
@@ -37,18 +38,23 @@ object Analytics {
         if (engine != null) return
         val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val endpoint = "$apiBaseUrl/events"
+        val store = object : AnalyticsStore {
+            override fun get(key: String): String? = prefs.getString(key, null)
+            override fun put(key: String, value: String) { prefs.edit().putString(key, value).apply() }
+            override fun remove(key: String) { prefs.edit().remove(key).apply() }
+        }
         val e = AnalyticsEngine(
-            store = object : AnalyticsStore {
-                override fun get(key: String): String? = prefs.getString(key, null)
-                override fun put(key: String, value: String) { prefs.edit().putString(key, value).apply() }
-                override fun remove(key: String) { prefs.edit().remove(key).apply() }
-            },
+            store = store,
             transport = AnalyticsTransport { body -> post(endpoint, body) },
             now = { System.currentTimeMillis() },
             newId = { UUID.randomUUID().toString() },
             appVersion = appVersion.takeIf { Regex("^[0-9A-Za-z._-]{1,20}$").matches(it) } ?: "unknown"
         )
         engine = e
+        generateTracker = GenerateTracker(store, ::track, { android.os.SystemClock.elapsedRealtime() }, { System.currentTimeMillis() }).also {
+            // A generation that was still waiting when the last process ended is counted as abandoned, so requested = succeeded + failed + abandoned.
+            try { it.recoverOrphan() } catch (_: Throwable) {}
+        }
 
         var started = 0
         var backgroundedAt = 0L
@@ -97,13 +103,20 @@ object Analytics {
         }
     }
 
+    /** Tap on Generate: counts topic_generate_requested and returns the handle that reports how it ends (null if nothing is counted). */
+    fun beginGenerate(topicId: String, language: String): GenerateTracker.Run? =
+        try { generateTracker?.begin(topicId, language) } catch (_: Throwable) { null }
+
     fun listenStart(ctx: ListenContext) { try { engine?.listenStart(ctx) } catch (_: Throwable) {} }
     fun listenStop() { try { engine?.listenStop() } catch (_: Throwable) {} }
 
     fun isEnabled(): Boolean = try { engine?.isEnabled() ?: false } catch (_: Throwable) { false }
 
     /** The Profile switch. Off: stops collecting and deletes the install id, the queue and the first-play flag. */
-    fun setEnabled(on: Boolean) { try { engine?.setEnabled(on) } catch (_: Throwable) {} }
+    fun setEnabled(on: Boolean) {
+        try { engine?.setEnabled(on) } catch (_: Throwable) {}
+        if (!on) try { generateTracker?.clearPending() } catch (_: Throwable) {}
+    }
 
     // Plain HttpURLConnection on purpose: no auth header, no cookies, no interceptors, and a fixed neutral User-Agent
     // (the default one carries the device model and Android version).

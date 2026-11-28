@@ -15,7 +15,7 @@ import { reportUsage } from '../../lib/failureReporter';
 import { radioBudget, isBudgetTripped, type RadioBudget, type Outcome } from './budget';
 import { priorityOrder, readRadioConfig, type RadioConfig } from './config';
 import { getRadioLanguage } from './languages';
-import { buildRadioEpisode, estimateEpisodeMicro, isGateFailure, isSkip, type RadioParts, type RadioPipelineDeps } from './pipeline';
+import { buildRadioEpisode, estimateEpisodeMicro, isGateFailure, isSkip, type GateFailedError, type RadioParts, type RadioPipelineDeps } from './pipeline';
 import type { TopicDefinition, TopicEpisode } from '../../types/topics';
 import type { Reservation } from './budget';
 
@@ -26,7 +26,7 @@ export interface FillDeps {
   /** Existing episode of today, if any. Default: the generator's reader. */
   existing?: (topicId: string, date: string, lang: string) => Promise<Pick<TopicEpisode, 'status' | 'updatedAt'> | null>;
   /** Saves an episode through the generator. Default: topicPodcastGenerator.generateRadioEpisode. */
-  generate?: (topicId: string, lang: string, build: (topic: TopicDefinition, date: string) => Promise<RadioParts>) => Promise<TopicEpisode>;
+  generate?: (topicId: string, lang: string, build: (topic: TopicDefinition, date: string) => Promise<RadioParts>, date: string) => Promise<TopicEpisode>;
   getTopic?: (id: string) => Promise<TopicDefinition | undefined>;
   now?: () => Date;
   log?: (m: string) => void;
@@ -57,6 +57,7 @@ export async function fillRadioPlaylists(opts: { languages?: string[]; dryRun?: 
   const budget = deps.budget ?? radioBudget;
   const log = deps.log ?? ((m: string) => console.log(`[radio-fill] ${m}`));
   const now = deps.now ?? (() => new Date());
+  // The UTC day is pinned at the start: a run that crosses 00:00 UTC keeps reading, reserving, booking and saving on the day it began.
   const day = budget.today();
   const summary: FillSummary = { day, languages: [], dryRun: !!opts.dryRun };
 
@@ -66,12 +67,14 @@ export async function fillRadioPlaylists(opts: { languages?: string[]; dryRun?: 
     const paused = await budget.pausedReason();
     if (paused) { summary.stoppedBecause = paused; log(`not running: ${paused}`); return summary; }
     const langs = priorityOrder(cfg.langs).filter((l) => !opts.languages?.length || opts.languages.includes(l));
-    if (langs.length === 0) { summary.stoppedBecause = 'no_languages_enabled'; return summary; }
+    if (cfg.langs.length === 0) { summary.stoppedBecause = 'no_languages_enabled'; return summary; }
+    // a filter that matches no enabled language is an error, never "run everything"
+    if (langs.length === 0) { summary.stoppedBecause = 'no_matching_languages'; log(`none of ${opts.languages?.join(',')} is enabled in RADIO_NONEN_LANGS`); return summary; }
     // loaded only when a real run needs them: these modules validate the production environment when imported
     const gen = () => (require('../content/topic.generator') as typeof import('../content/topic.generator')).topicPodcastGenerator;
     const readExisting = deps.existing ?? ((t, d, l) => gen().getExistingEpisode(t, d, l));
     const getTopic = deps.getTopic ?? ((id: string) => (require('../supabase/topics.service') as typeof import('../supabase/topics.service')).topicsService.getTopicById(id));
-    const generate = deps.generate ?? ((t, l, b) => gen().generateRadioEpisode(t, l, b));
+    const generate = deps.generate ?? ((t, l, b, d) => gen().generateRadioEpisode(t, l, b, d));
 
     for (const lang of langs) {
       const rl = getRadioLanguage(lang)!;
@@ -86,7 +89,7 @@ export async function fillRadioPlaylists(opts: { languages?: string[]; dryRun?: 
         if (opts.dryRun) { ls.made++; continue; }
 
         const hold = estimateEpisodeMicro(cfg, rl.radio.tier, topic);
-        const r = await budget.reserveEpisode(lang, hold);
+        const r = await budget.reserveEpisode(lang, hold, day);
         if ('reason' in r) {
           if (r.reason === 'language_cap' || r.reason === 'episode_cap' || r.reason === 'language_tripped') { ls.stoppedBecause = r.reason; break; }
           summary.stoppedBecause = r.reason; log(`stopping the run: ${r.reason}`); return summary;
@@ -94,13 +97,18 @@ export async function fillRadioPlaylists(opts: { languages?: string[]; dryRun?: 
         const res: Reservation = r;
         let outcome: Outcome = 'failed';
         try {
-          await generate(topicId, lang, (t, date) => buildRadioEpisode(t, lang, date, res, { ...deps.pipeline, budget, config: cfg }));
+          await generate(topicId, lang, (t, date) => buildRadioEpisode(t, lang, date, res, { ...deps.pipeline, budget, config: cfg }), day);
           outcome = 'ok'; ls.made++;
         } catch (e) {
           if (isBudgetExceeded(e)) { await budget.settle(res, 'skipped'); summary.stoppedBecause = 'llm_daily_cap'; return summary; }
-          if (isTtsUnavailable(e)) { await budget.settle(res, 'skipped'); ls.stoppedBecause = 'tts_unavailable'; log(`${lang}: speech unavailable (${(e as Error).message}); language stopped`); break; }
+          if (isTtsUnavailable(e)) {
+            await budget.settle(res, 'skipped'); ls.stoppedBecause = 'tts_unavailable';
+            log(`${lang}: speech unavailable (${(e as Error).message}); language stopped`);
+            budget.reportLocal(lang, 'audexa_radio_nonen_tts_unavailable', `Non-English radio language ${lang} cannot be spoken: ${(e as { reason?: string }).reason ?? 'unavailable'}`, { reason: String((e as { reason?: string }).reason ?? 'unavailable') });
+            break;
+          }
           if (isSkip(e)) { outcome = 'skipped'; ls.skipped++; log(`${lang}/${topicId} skipped: ${(e as Error).message}`); }
-          else if (isGateFailure(e)) { outcome = 'gate_fail'; ls.gateFailed++; log(`${lang}/${topicId} rejected by the publish gates: ${(e as Error).message}`); }
+          else if (isGateFailure(e)) { outcome = (e as GateFailedError).contentOnly ? 'rejected' : 'gate_fail'; ls.gateFailed++; log(`${lang}/${topicId} rejected by the publish gates: ${(e as Error).message}`); }
           else { outcome = 'failed'; ls.failed++; log(`${lang}/${topicId} failed: ${e instanceof Error ? e.message.slice(0, 160) : 'error'}`); }
           if (isBudgetTripped(e)) {
             await budget.settle(res, outcome);

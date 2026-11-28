@@ -88,3 +88,9 @@ test('sensitive languages get the neutral-wording rule in the prompt', async () 
   await buildRadioEpisode(topic(), 'ru', '2026-11-29', res, deps as any);
   assert.match(system, /SENSITIVE SUBJECTS/); assert.match(system, /Русский/);
 });
+
+test('GateFailedError.contentOnly: true only when every failure is about the content', () => {
+  assert.equal(new GateFailedError('script', ['deny-listed words: 1 hit(s)']).contentOnly, true);
+  assert.equal(new GateFailedError('script', ['deny-listed words: 1 hit(s)', 'script too short (10 < 1200 spoken characters)']).contentOnly, false);
+  assert.equal(new GateFailedError('audio', ['a silence of 5.0 s']).contentOnly, false);
+});

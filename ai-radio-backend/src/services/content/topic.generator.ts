@@ -177,11 +177,13 @@ export class TopicPodcastGenerator {
   async generateRadioEpisode(
     topicId: string,
     language: string,
-    build: (topic: TopicDefinition, date: string) => Promise<{ stories: AggregatedStory[]; script: PodcastScript; audioSegments: Awaited<ReturnType<typeof openaiTTS.synthesizeScript>> }>
+    build: (topic: TopicDefinition, date: string) => Promise<{ stories: AggregatedStory[]; script: PodcastScript; audioSegments: Awaited<ReturnType<typeof openaiTTS.synthesizeScript>> }>,
+    /** The UTC day the caller started on (a run that crosses 00:00 UTC must not mix days). Default: today. */
+    date?: string
   ): Promise<TopicEpisode> {
     const topic = await topicsService.getTopicById(topicId);
     if (!topic) throw new Error(`Topic not found: ${topicId}`);
-    const today = this.getTodayDate();
+    const today = date ?? this.getTodayDate();
     const { name, description } = localizeTopic(topic, language);
     const episode: TopicEpisode = {
       id: `${topicId}-${today}-${language}`, topicId, date: today, status: 'generating',

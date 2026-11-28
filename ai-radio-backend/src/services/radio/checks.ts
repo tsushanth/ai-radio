@@ -64,7 +64,12 @@ export function checkSources(stories: readonly AggregatedStory[], rl: RadioLangu
 }
 
 const URL_OR_HANDLE = /(https?:\/\/|www\.|\b[\w-]+\.(com|org|net|io|co|app)\b|@\w{2,}|#\w{2,}|\b[\w.+-]+@[\w-]+\.\w{2,}\b)/iu;
-const ENGLISH_HOSTS = /\b(alex|jordan|audexa|ai radio)\b/iu;
+// Station boilerplate anywhere; the English host names only when they are ADDRESSED ("Alex, ..." at the start of a sentence or turn): a
+// bare "Jordan" is the country, the river or a person in a world-news script.
+const ENGLISH_HOSTS = /\b(audexa|ai radio)\b|(^|[.!?…。]\s*)(alex|jordan)\s*[,:]/imu;
+
+/** Failures about the CONTENT of a script (deny-list, host names) rather than the health of the language: the circuit breaker ignores them. */
+export const isContentFailure = (f: string): boolean => /^deny-listed words|^contains an English host/.test(f);
 
 // CJK sentence marks end a sentence even without a following space (Japanese text has none)
 const sentencesOf = (t: string): string[] => t.split(/(?<=[。！？])|(?<=[.!?…।؟۔])\s+|\n+/u).map((s) => s.trim()).filter((s) => s.length > 0);

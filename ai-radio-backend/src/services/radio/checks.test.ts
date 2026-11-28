@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkSources, checkScript, checkAudio, detectLanguage, pcmStats, AUDIO_LIMITS } from './checks.ts';
+import { checkSources, checkScript, checkAudio, detectLanguage, pcmStats, isContentFailure, AUDIO_LIMITS } from './checks.ts';
 import { getRadioLanguage, RADIO_EVIDENCE_ORDER } from './languages.ts';
 import { denylistHits } from './denylist.ts';
 import { PARAGRAPH, ENGLISH, makeScript } from './samples.fixture.ts';
@@ -45,6 +45,21 @@ test('script gate: English text, wrong writing system, digits, URLs, host names,
   assert.match(checkScript(withHost, es).failures.join(), /English host name/);
   assert.match(checkScript(makeScript('es', 2), es).failures.join(), /too short/);
   assert.match(checkScript(makeScript('es', 80), es, 4).failures.join(), /too long/);
+});
+
+test('host-name rule: a bare "Jordan" (the country) or "Alex" in a news script is fine; addressing a host by an English name or the station name is not', () => {
+  const es = rl('es');
+  const base = makeScript('es', 14);
+  const jordan = [...base]; jordan[2] = { ...jordan[2], text: `${jordan[2].text} Y en Jordan, el rey Jordan visitó a Alex Ferguson.` };
+  assert.ok(checkScript(jordan, es).ok, checkScript(jordan, es).failures.join());
+  const addressed = [...base]; addressed[2] = { ...addressed[2], text: `Alex, ${addressed[2].text}` };
+  assert.match(checkScript(addressed, es).failures.join(), /English host name/);
+  const addressed2 = [...base]; addressed2[5] = { ...addressed2[5], text: `${addressed2[5].text} Gracias. Jordan: vuelvo ya.` };
+  assert.match(checkScript(addressed2, es).failures.join(), /English host name/);
+});
+
+test('deny-list: ordinary words that are also slurs elsewhere are not listed (anjing = dog, zorra = fox, troia = a city)', () => {
+  assert.deepEqual(denylistHits('Anjing itu berlari', 'id'), []); assert.deepEqual(denylistHits('La zorra corre', 'es'), []); assert.deepEqual(denylistHits('Gli scavi di Troia', 'it'), []);
 });
 
 test('script gate: a looping script and repeated sentences are rejected', () => {
@@ -129,4 +144,9 @@ test('pcmStats measures level, silence and clipping of a WAV', () => {
   const st = pcmStats([pcmToWav(Buffer.concat([tone(2), Buffer.alloc(SR * 2 * 3)]), SR)]);
   assert.ok(Math.abs(st.levelDb - -20) < 1, String(st.levelDb)); assert.ok(Math.abs(st.longestSilenceS - 3) < 0.2); assert.ok(st.silenceShare > 0.55 && st.silenceShare < 0.65);
   assert.ok(AUDIO_LIMITS.maxSilenceRunS === 4);
+});
+
+test('content failures (deny-list, host name) are told apart from language-health failures', () => {
+  assert.ok(isContentFailure('deny-listed words: 1 hit(s)')); assert.ok(isContentFailure('contains an English host name or station boilerplate'));
+  assert.ok(!isContentFailure('only 40% of turns identified as Spanish')); assert.ok(!isContentFailure('a silence of 5.0 s'));
 });

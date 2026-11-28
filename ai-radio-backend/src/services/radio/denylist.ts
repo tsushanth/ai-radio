@@ -5,7 +5,8 @@
  * Why so short: scripts are paraphrased news written by a model, so profanity almost never appears; the list is a backstop against a
  * source headline or a model slip, not a moderation system. It is NOT exhaustive and it is not a substitute for the source allow-list
  * (public broadcasters and wire services, see services/languages/sources.ts) or the neutral-wording rule in the prompt. Extend it in
- * place when a miss is found; entries are written as the words appear in text.
+ * place when a miss is found; entries are written as the words appear in text. Words that are also ordinary words (Indonesian "anjing" =
+ * dog, Spanish "zorra" = fox, Italian "troia" = a city, Portuguese "porra") are deliberately NOT listed: a false positive rejects a good episode.
  */
 
 /**
@@ -15,13 +16,13 @@
 const normalizeKeep = (t: string): string => t.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]+/gu, ' ').replace(/\s+/g, ' ').trim();
 
 const RAW: Record<string, string[]> = {
-  es: ['puta', 'puto', 'mierda', 'joder', 'coño', 'cabrón', 'pendejo', 'gilipollas', 'hijo de puta', 'maricón', 'verga', 'culero', 'chingada', 'zorra'],
-  pt: ['puta', 'merda', 'caralho', 'foder', 'foda-se', 'buceta', 'viado', 'cuzão', 'filho da puta', 'arrombado', 'porra'],
+  es: ['puta', 'puto', 'mierda', 'joder', 'coño', 'cabrón', 'pendejo', 'gilipollas', 'hijo de puta', 'maricón', 'verga', 'culero', 'chingada',],
+  pt: ['puta', 'merda', 'caralho', 'foder', 'foda-se', 'buceta', 'viado', 'cuzão', 'filho da puta', 'arrombado'],
   de: ['scheiße', 'scheisse', 'arschloch', 'fotze', 'wichser', 'hurensohn', 'schlampe', 'ficken', 'neger', 'spast'],
   fr: ['merde', 'putain', 'connard', 'connasse', 'salope', 'enculé', 'pute', 'nique ta mère', 'pédé', 'nègre'],
-  it: ['cazzo', 'merda', 'stronzo', 'puttana', 'vaffanculo', 'minchia', 'troia', 'frocio', 'negro'],
+  it: ['cazzo', 'merda', 'stronzo', 'puttana', 'vaffanculo', 'minchia', 'frocio'],
   ru: ['хуй', 'пизда', 'блядь', 'сука', 'ебать', 'мудак', 'пидор', 'залупа', 'говно', 'нахуй'],
-  id: ['anjing', 'bangsat', 'kontol', 'memek', 'jancok', 'bajingan', 'goblok', 'ngentot', 'pantek'],
+  id: ['bangsat', 'kontol', 'memek', 'jancok', 'bajingan', 'goblok', 'ngentot', 'pantek'],
   tr: ['siktir', 'orospu', 'piç', 'amk', 'yarrak', 'ibne', 'kahpe', 'pezevenk', 'amına'],
   hi: ['चूतिया', 'मादरचोद', 'भोसड़ी', 'बहनचोद', 'रंडी', 'हरामी', 'गांडू', 'लौड़ा'],
   ja: ['死ね', 'きちがい', 'ちんこ', 'まんこ', 'くたばれ', 'クソ野郎'],

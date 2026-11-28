@@ -24,7 +24,7 @@ import { radioBudget, type RadioBudget, type Reservation } from './budget';
 import { readRadioConfig, toMicro, type RadioConfig } from './config';
 import { asLanguageSpec, requireRadioLanguage } from './languages';
 import { makeEngine, ttsMicroFor, type EngineDeps } from './engine';
-import { checkAudio, checkScript, checkSources } from './checks';
+import { checkAudio, checkScript, checkSources, isContentFailure } from './checks';
 
 export class RadioSkipError extends Error {
   readonly code = 'radio_skip';
@@ -32,7 +32,12 @@ export class RadioSkipError extends Error {
 }
 export class GateFailedError extends Error {
   readonly code = 'radio_gate_failed';
-  constructor(readonly gate: 'sources' | 'script' | 'audio', readonly failures: string[]) { super(`gate ${gate}: ${failures.join('; ')}`.slice(0, 300)); this.name = 'GateFailedError'; }
+  /** True when every failure is about the content (deny-list, host name): such an episode is 'rejected', not counted toward the breaker. */
+  readonly contentOnly: boolean;
+  constructor(readonly gate: 'sources' | 'script' | 'audio', readonly failures: string[]) {
+    super(`gate ${gate}: ${failures.join('; ')}`.slice(0, 300)); this.name = 'GateFailedError';
+    this.contentOnly = failures.length > 0 && failures.every(isContentFailure);
+  }
 }
 export const isSkip = (e: unknown): e is RadioSkipError => e instanceof RadioSkipError || (e as { code?: string } | null)?.code === 'radio_skip';
 export const isGateFailure = (e: unknown): e is GateFailedError => e instanceof GateFailedError || (e as { code?: string } | null)?.code === 'radio_gate_failed';
@@ -78,7 +83,7 @@ export async function buildRadioEpisode(topic: TopicDefinition, language: string
   // 1. engine and LLM budget before any model call
   const engine = makeEngine(rl, cfg, {
     onChars: async (n, _e, tier) => { await budget.spend(res, { ttsChars: n, ttsMicro: ttsMicroFor(cfg, tier, n) }); ttsChars += n; },
-    onOutOfCredits: async () => { await budget.operatorPause(true, 'readaloud_out_of_credits').catch(() => {}); },
+    onOutOfCredits: () => budget.pauseForOutOfCredits(),
   }, deps.engine);
   await (deps.assertLlm ?? assertLlmBudget)();
 

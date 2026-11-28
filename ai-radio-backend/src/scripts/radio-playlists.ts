@@ -32,7 +32,7 @@ export async function statusText(): Promise<string> {
     '',
   ];
   for (const [l, r] of Object.entries(s.languages)) {
-    lines.push(`${l.padEnd(4)} episodes ${r.episodes} (ok ${r.ok}, rejected by gates ${r.gateFail}, failed ${r.failed}, skipped ${r.skipped})  speech ${r.ttsChars} chars USD ${fmt(r.ttsUsd)}  script ${r.llmCalls} calls USD ${fmt(r.llmUsd)}  booked USD ${fmt(r.bookedUsd)}${r.tripped ? '  TRIPPED' : ''}`);
+    lines.push(`${l.padEnd(4)} episodes ${r.episodes} (ok ${r.ok}, rejected by gates ${r.gateFail}, content-rejected ${r.rejected}, failed ${r.failed}, skipped ${r.skipped})  speech ${r.ttsChars} chars USD ${fmt(r.ttsUsd)}  script ${r.llmCalls} calls USD ${fmt(r.llmUsd)}  booked USD ${fmt(r.bookedUsd)}${r.tripped ? '  TRIPPED' : ''}`);
   }
   return lines.join('\n');
 }
@@ -83,6 +83,7 @@ export async function runCommand(argv: string[]): Promise<string> {
     case 'status': return statusText();
     case 'run': {
       const s = await fillRadioPlaylists({ languages: langs, dryRun: rest.includes('--dry-run') });
+      if (s.stoppedBecause === 'no_matching_languages') throw new Error(`none of ${langs.join(', ')} is enabled in RADIO_NONEN_LANGS (nothing was run)`);
       return JSON.stringify(s, null, 2);
     }
     case 'pause': await radioBudget.operatorPause(true, rest.join(' ').trim() || 'operator pause'); return 'All non-English radio generation is paused. Stored episodes keep playing. Run "resume" to end it.';

@@ -79,9 +79,11 @@ async function queryPlayable(languages: string[], now: Date): Promise<Array<Reco
 }
 
 const defaultCount = async (languages: string[], now = new Date()): Promise<Record<string, number>> => {
-  const out: Record<string, number> = {};
-  for (const r of await queryPlayable(languages, now)) { const l = String(r.language); out[l] = (out[l] ?? 0) + 1; }
-  return out;
+  // DISTINCT topics per language: the playlist keeps one episode per topic (newest), so counting rows over today and yesterday would list a
+  // station whose playlist is half as long as the minimum.
+  const topics: Record<string, Set<string>> = {};
+  for (const r of await queryPlayable(languages, now)) { const l = String(r.language); (topics[l] ??= new Set()).add(String(r.topic_id)); }
+  return Object.fromEntries(Object.entries(topics).map(([l, t]) => [l, t.size]));
 };
 
 const defaultList = async (language: string, now = new Date()): Promise<PlaylistItem[]> => {

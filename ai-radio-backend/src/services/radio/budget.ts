@@ -20,14 +20,15 @@ import { createClient } from '@supabase/supabase-js';
 import { reportFailure } from '../../lib/failureReporter';
 import { fromMicro, langCapUsd, readRadioConfig, toMicro, type RadioConfig } from './config';
 
-export type Outcome = 'ok' | 'failed' | 'skipped' | 'gate_fail';
+/** rejected = the publish gate refused the CONTENT (deny-list, host name): nothing published, but it says nothing about the language's health, so the breaker ignores it. */
+export type Outcome = 'ok' | 'failed' | 'skipped' | 'gate_fail' | 'rejected';
 
 export interface DayRow {
-  episodes: number; ok: number; failed: number; skipped: number; gateFail: number;
+  episodes: number; ok: number; failed: number; skipped: number; gateFail: number; rejected: number;
   ttsChars: number; ttsMicro: number; llmCalls: number; llmMicro: number; reservedMicro: number;
   marks: string[];
 }
-export const emptyRow = (): DayRow => ({ episodes: 0, ok: 0, failed: 0, skipped: 0, gateFail: 0, ttsChars: 0, ttsMicro: 0, llmCalls: 0, llmMicro: 0, reservedMicro: 0, marks: [] });
+export const emptyRow = (): DayRow => ({ episodes: 0, ok: 0, failed: 0, skipped: 0, gateFail: 0, rejected: 0, ttsChars: 0, ttsMicro: 0, llmCalls: 0, llmMicro: 0, reservedMicro: 0, marks: [] });
 export const bookedMicro = (r: Pick<DayRow, 'ttsMicro' | 'llmMicro'>): number => r.ttsMicro + r.llmMicro;
 
 export type ReserveResult =
@@ -60,63 +61,66 @@ export class MemoryRadioStore implements RadioStore {
   days = new Map<string, Map<string, DayRow>>();
   control = { paused: false, reason: null as string | null };
   failing = false;
+  /** Names of methods that throw (reserve, spend, settle, getDay, mark, getControl, setControl): to test each fail-closed path on its own. */
+  failOn = new Set<string>();
   private row(day: string, lang: string): DayRow {
     let d = this.days.get(day); if (!d) this.days.set(day, (d = new Map()));
     let r = d.get(lang); if (!r) d.set(lang, (r = emptyRow()));
     return r;
   }
-  private check() { if (this.failing) throw new Error('store unavailable'); }
+  private check(method = '') { if (this.failing || (method && this.failOn.has(method))) throw new Error('store unavailable'); }
   private totals(day: string) {
     let booked = 0, held = 0;
     for (const [k, r] of this.days.get(day) ?? []) if (k !== ALL) { booked += bookedMicro(r); held += r.reservedMicro; }
     return { booked, held };
   }
   async reserve(day: string, lang: string, est: number, langCap: number, globalCap: number, episodeCap: number): Promise<ReserveResult> {
-    this.check();
+    this.check('reserve');
     const r = this.row(day, lang); const t = this.totals(day);
     const base = { langBooked: bookedMicro(r), globalBooked: t.booked };
     if (this.row(day, ALL).marks.includes('tripped')) return { ok: false, reason: 'global_tripped', ...base };
     if (r.marks.includes('tripped')) return { ok: false, reason: 'language_tripped', ...base };
-    if (r.episodes >= episodeCap) return { ok: false, reason: 'episode_cap', ...base };
+    // the cap counts SUCCESSES (a topic that gates out can be retried later the same day); attempts are bounded at twice the cap
+    if (r.ok >= episodeCap || r.episodes >= 2 * episodeCap) return { ok: false, reason: 'episode_cap', ...base };
     if (t.booked + t.held + est > globalCap) return { ok: false, reason: 'global_cap', ...base };
     if (bookedMicro(r) + r.reservedMicro + est > langCap) return { ok: false, reason: 'language_cap', ...base };
     r.episodes++; r.reservedMicro += est;
     return { ok: true, ...base };
   }
   async spend(day: string, lang: string, s: Spend) {
-    this.check();
+    this.check('spend');
     const r = this.row(day, lang);
     r.ttsChars += s.ttsChars ?? 0; r.ttsMicro += s.ttsMicro ?? 0; r.llmCalls += s.llmCalls ?? 0; r.llmMicro += s.llmMicro ?? 0;
     return { langBooked: bookedMicro(r), globalBooked: this.totals(day).booked };
   }
   async settle(day: string, lang: string, hold: number, outcome: Outcome) {
-    this.check();
+    this.check('settle');
     const r = this.row(day, lang);
     r.reservedMicro = Math.max(0, r.reservedMicro - hold);
-    if (outcome === 'ok') r.ok++; else if (outcome === 'failed') r.failed++; else if (outcome === 'skipped') { r.skipped++; r.episodes = Math.max(0, r.episodes - 1); } else r.gateFail++;
+    if (outcome === 'ok') r.ok++; else if (outcome === 'failed') r.failed++; else if (outcome === 'skipped') { r.skipped++; r.episodes = Math.max(0, r.episodes - 1); } else if (outcome === 'rejected') r.rejected++; else r.gateFail++;
     return { ...r, marks: [...r.marks] };
   }
   async getDay(day: string) {
-    this.check();
+    this.check('getDay');
     const out: Record<string, DayRow> = {};
     for (const [k, r] of this.days.get(day) ?? []) out[k] = { ...r, marks: [...r.marks] };
     return out;
   }
   async mark(day: string, lang: string, key: string) {
-    this.check();
+    this.check('mark');
     const r = this.row(day, lang);
     if (r.marks.includes(key)) return false;
     r.marks.push(key); return true;
   }
-  async getControl() { this.check(); return { ...this.control }; }
-  async setControl(paused: boolean, reason: string | null) { this.check(); this.control = { paused, reason: paused ? reason : null }; }
+  async getControl() { this.check('getControl'); return { ...this.control }; }
+  async setControl(paused: boolean, reason: string | null) { this.check('setControl'); this.control = { paused, reason: paused ? reason : null }; }
 }
 
 interface Rpc { rpc(fn: string, args: Record<string, unknown>): PromiseLike<{ data: unknown; error: { message: string } | null }> }
 type Row = Record<string, unknown>;
 const n = (v: unknown) => { const x = Number(v); return Number.isFinite(x) ? x : 0; };
 const rowFrom = (o: Row): DayRow => ({
-  episodes: n(o.episodes), ok: n(o.ok), failed: n(o.failed), skipped: n(o.skipped), gateFail: n(o.gate_fail),
+  episodes: n(o.episodes), ok: n(o.ok), failed: n(o.failed), skipped: n(o.skipped), gateFail: n(o.gate_fail), rejected: n(o.rejected),
   ttsChars: n(o.tts_chars), ttsMicro: n(o.tts_micro), llmCalls: n(o.llm_calls), llmMicro: n(o.llm_micro), reservedMicro: n(o.reserved_micro),
   marks: Array.isArray(o.marks) ? (o.marks as unknown[]).map(String) : [],
 });
@@ -199,19 +203,29 @@ export class RadioBudget {
     if (this.cfg.killSwitch) return 'kill_switch_env';
     if (this.cfg.dailyUsd <= 0) return 'budget_zero';
     try { const c = await this.store.getControl(); return c.paused ? `operator_pause${c.reason ? `: ${c.reason}` : ''}` : null; }
-    catch (e) { this.log(`control unreadable, generation stopped: ${e instanceof Error ? e.message : 'error'}`); return 'store_unavailable'; }
+    catch (e) {
+      this.log(`control unreadable, generation stopped: ${e instanceof Error ? e.message : 'error'}`);
+      this.alertLocal(this.today(), 'store', 'audexa_radio_nonen_store_unavailable', 'Non-English radio cannot read its control or budget store (is migration 020 applied?): nothing is generated');
+      return 'store_unavailable';
+    }
   }
 
-  async reserveEpisode(lang: string, estMicro: number): Promise<Reservation | Refusal> {
+  /** `day` pins the UTC day (a run that crosses 00:00 UTC keeps reading, reserving and booking on the day it started). */
+  async reserveEpisode(lang: string, estMicro: number, pinnedDay?: string): Promise<Reservation | Refusal> {
     const cfg = this.cfg;
     if (!cfg.langs.includes(lang)) return { ok: false, reason: 'disabled', langBooked: 0, globalBooked: 0 };
     const paused = await this.pausedReason();
     if (paused) return { ok: false, reason: paused === 'store_unavailable' ? 'store_unavailable' : 'paused', langBooked: 0, globalBooked: 0 };
-    const day = this.today();
+    const day = pinnedDay ?? this.today();
     let r: ReserveResult;
     try { r = await this.store.reserve(day, lang, estMicro, toMicro(langCapUsd(cfg, lang)), toMicro(cfg.dailyUsd), cfg.langEpisodes); }
-    catch (e) { this.log(`could not reserve, refusing: ${e instanceof Error ? e.message : 'error'}`); return { ok: false, reason: 'store_unavailable', langBooked: 0, globalBooked: 0 }; }
+    catch (e) {
+      this.log(`could not reserve, refusing: ${e instanceof Error ? e.message : 'error'}`);
+      this.alertLocal(day, 'store', 'audexa_radio_nonen_store_unavailable', 'Non-English radio cannot read or write its budget store (is migration 020 applied?): nothing is generated');
+      return { ok: false, reason: 'store_unavailable', langBooked: 0, globalBooked: 0 };
+    }
     if (r.ok === false) {
+      if (r.reason === 'language_cap') await this.alertOnce(day, lang, 'lang_cap', 'audexa_radio_nonen_language_cap_reached', `Non-English radio language ${lang} reached its own daily budget ceiling`, r.langBooked);
       if (r.reason === 'global_cap') await this.alertOnce(day, ALL, 'cap', 'audexa_radio_nonen_budget_cap_reached', 'Non-English radio reached its daily budget ceiling: generation stops until the next UTC day', r.globalBooked);
       return r;
     }
@@ -225,7 +239,11 @@ export class RadioBudget {
     if (this.localTrips.has(`${res.day}|${res.lang}`)) throw new BudgetTripped('language', `The ${res.lang} radio budget for today is used up.`);
     let t: { langBooked: number; globalBooked: number };
     try { t = await this.store.spend(res.day, res.lang, s); }
-    catch (e) { this.log(`could not book spend, stopping the episode: ${e instanceof Error ? e.message : 'error'}`); throw new BudgetTripped('global', 'The radio budget store is unavailable.'); }
+    catch (e) {
+      this.log(`could not book spend, stopping the episode: ${e instanceof Error ? e.message : 'error'}`);
+      this.alertLocal(res.day, 'store', 'audexa_radio_nonen_store_unavailable', 'Non-English radio cannot write its budget store: episodes in flight are stopped');
+      throw new BudgetTripped('global', 'The radio budget store is unavailable.');
+    }
     const globalCap = toMicro(cfg.dailyUsd);
     if (t.globalBooked >= globalCap * cfg.alertFraction) await this.alertOnce(res.day, ALL, 'warn', 'audexa_radio_nonen_budget_80pct', `Non-English radio spend reached ${Math.round(cfg.alertFraction * 100)}% of the daily ceiling`, t.globalBooked);
     if (t.globalBooked > globalCap) {
@@ -236,6 +254,7 @@ export class RadioBudget {
     }
     if (t.langBooked > toMicro(langCapUsd(cfg, res.lang))) {
       this.localTrips.add(`${res.day}|${res.lang}`);
+      await this.alertOnce(res.day, res.lang, 'lang_cap', 'audexa_radio_nonen_language_cap_reached', `Non-English radio language ${res.lang} reached its own daily budget ceiling`, t.langBooked);
       throw new BudgetTripped('language', `The ${res.lang} radio budget for today is used up.`);
     }
   }
@@ -244,7 +263,7 @@ export class RadioBudget {
   async settle(res: Reservation, outcome: Outcome): Promise<void> {
     try {
       const row = await this.store.settle(res.day, res.lang, res.holdMicro, outcome);
-      const fails = row.gateFail + row.failed; // a gate rejection and a technical failure both cost money and publish nothing
+      const fails = row.gateFail + row.failed; // content rejections (deny-list, host name) are counted separately and do not trip // a gate rejection and a technical failure both cost money and publish nothing
       const decisions = row.ok + fails;
       if (decisions >= BREAKER_MIN_DECISIONS && fails / decisions > BREAKER_FAIL_SHARE) {
         if (await this.store.mark(res.day, res.lang, 'tripped')) {
@@ -253,7 +272,10 @@ export class RadioBudget {
           this.report('audexa_radio_nonen_language_tripped', `Radio language ${res.lang} is stopped for today: more than ${BREAKER_FAIL_SHARE * 100}% of its episodes failed or were rejected by the publish gates`, ctx);
         }
       }
-    } catch (e) { this.log(`settle failed: ${e instanceof Error ? e.message : 'error'}`); }
+    } catch (e) {
+      this.log(`settle failed: ${e instanceof Error ? e.message : 'error'}`);
+      this.alertLocal(res.day, 'store', 'audexa_radio_nonen_store_unavailable', 'Non-English radio cannot write its budget store: a hold could not be released');
+    }
   }
 
   private async alertOnce(day: string, lang: string, key: string, flow: string, msg: string, bookedMicro: number): Promise<void> {
@@ -266,6 +288,28 @@ export class RadioBudget {
 
   async operatorPause(paused: boolean, reason: string | null): Promise<void> { await this.store.setControl(paused, reason); }
 
+  /**
+   * The speech account answered 402 (out of credits): stop all radio generation and say so. The pause is PERSISTENT (it survives into the
+   * next UTC day) until an operator funds the key and runs `radio-playlists.js resume`, so the alert is not optional.
+   */
+  async pauseForOutOfCredits(): Promise<void> {
+    try { await this.store.setControl(true, 'readaloud_out_of_credits'); } catch (e) { this.log(`could not record the pause: ${e instanceof Error ? e.message : 'error'}`); }
+    this.alertLocal(this.today(), '402', 'audexa_radio_nonen_tts_out_of_credits', 'The radio ReadAloud key is out of credits (HTTP 402): non-English radio is PAUSED until the key is funded and `radio-playlists.js resume` is run');
+  }
+
+  /** Reports a language-level condition (speech unavailable, no episodes today...) once per UTC day per process. */
+  reportLocal(lang: string, flow: string, msg: string, ctx: Record<string, string> = {}): void { this.alertLocal(this.today(), `${flow}|${lang}`, flow, msg, { language: lang, ...ctx }); }
+
+  private readonly localAlerts = new Set<string>();
+  /** In-process once-per-day alert, for conditions where the store itself may be unreadable. */
+  private alertLocal(day: string, key: string, flow: string, msg: string, ctx: Record<string, string> = {}): void {
+    const k = `${day}|${key}`;
+    if (this.localAlerts.has(k)) return;
+    this.localAlerts.add(k);
+    this.log(msg);
+    try { this.report(flow, msg, { day, ...ctx }); } catch { /* an alert must never stop the budget */ }
+  }
+
   /** Everything the status output and the telemetry digest need. */
   async status() {
     const cfg = this.cfg; const day = this.today();
@@ -273,10 +317,10 @@ export class RadioBudget {
     const control = await this.store.getControl().catch(() => ({ paused: false, reason: 'unreadable' as string | null }));
     let booked = 0, held = 0;
     for (const [k, r] of Object.entries(rows)) if (k !== ALL) { booked += bookedMicro(r); held += r.reservedMicro; }
-    const languages: Record<string, { episodes: number; ok: number; failed: number; skipped: number; gateFail: number; ttsChars: number; llmCalls: number; ttsUsd: number; llmUsd: number; bookedUsd: number; tripped: boolean }> = {};
+    const languages: Record<string, { episodes: number; ok: number; failed: number; skipped: number; gateFail: number; rejected: number; ttsChars: number; llmCalls: number; ttsUsd: number; llmUsd: number; bookedUsd: number; tripped: boolean }> = {};
     for (const [k, r] of Object.entries(rows)) {
       if (k === ALL) continue;
-      languages[k] = { episodes: r.episodes, ok: r.ok, failed: r.failed, skipped: r.skipped, gateFail: r.gateFail, ttsChars: r.ttsChars, llmCalls: r.llmCalls, ttsUsd: fromMicro(r.ttsMicro), llmUsd: fromMicro(r.llmMicro), bookedUsd: fromMicro(bookedMicro(r)), tripped: r.marks.includes('tripped') };
+      languages[k] = { episodes: r.episodes, ok: r.ok, failed: r.failed, skipped: r.skipped, gateFail: r.gateFail, rejected: r.rejected, ttsChars: r.ttsChars, llmCalls: r.llmCalls, ttsUsd: fromMicro(r.ttsMicro), llmUsd: fromMicro(r.llmMicro), bookedUsd: fromMicro(bookedMicro(r)), tripped: r.marks.includes('tripped') };
     }
     return {
       day, config: cfg, control, rows, languages,
@@ -287,11 +331,15 @@ export class RadioBudget {
   }
 }
 
-function defaultStore(): RadioStore {
-  if (process.env.NODE_ENV !== 'test' && process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY) {
-    return new SupabaseRadioStore(createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY) as unknown as Rpc);
-  }
-  return new MemoryRadioStore();
+/**
+ * Supabase when configured. An in-process store exists ONLY under the test runner: a production process without the database settings
+ * must refuse to generate (the getter throws and every caller fails closed), never count in memory (that would let each process and
+ * each restart spend a fresh ceiling).
+ */
+export function defaultStore(env: NodeJS.ProcessEnv = process.env): RadioStore {
+  if (env.NODE_ENV === 'test') return new MemoryRadioStore();
+  if (env.SUPABASE_URL && env.SUPABASE_SERVICE_KEY) return new SupabaseRadioStore(createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_KEY) as unknown as Rpc);
+  throw new Error('radio budget store is not configured (SUPABASE_URL and SUPABASE_SERVICE_KEY)');
 }
 
 export const radioBudget = new RadioBudget();

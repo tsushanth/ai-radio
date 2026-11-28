@@ -3,7 +3,7 @@
  * changing a cap or stopping all spend is a config change and a restart, never a code change. Defaults are OFF.
  *
  *   RADIO_NONEN_LANGS            ""            enabled radio languages, comma list, in fill (priority) order. Empty = nothing is generated.
- *   RADIO_NONEN                  (unset)       "off" = hard kill switch for all non-English radio generation
+ *   RADIO_NONEN                  (unset)       kill switch: unset/empty or on|1|true|yes = running; ANY other value (off, 0, false, a typo) stops generation
  *   RADIO_NONEN_DAILY_USD        2             booked-cost ceiling per UTC day for ALL non-English radio. Can only be LOWERED:
  *                                              values above HARD_CEILING_USD (2, the owner's approval of 2026-11-28) are clamped to it.
  *   RADIO_NONEN_LANG_USD         0.5           default per-language ceiling per UTC day
@@ -11,10 +11,10 @@
  *   RADIO_NONEN_LANG_EPISODES    12            episodes per language per UTC day (one per launch topic)
  *   RADIO_NONEN_TOPICS           (all 12)      comma list of launch topic ids to fill, in order
  *   RADIO_NONEN_PLAYLIST_MIN     8             a station is listed only with at least this many playable episodes (radio languages)
- *   RADIO_EDGE_TTS               (unset)       "on" allows Edge TTS (unofficial, free). OFF by default; pilots bn ur fil sw cannot speak without it
- *   RADIO_NONEN_TTS_USD_CPU      4             booked USD per million characters, ReadAloud live (CPU) tier
+ *   RADIO_EDGE_TTS               (unset)       on|1|true|yes allows Edge TTS (unofficial, free). OFF by default; pilots bn ur fil sw cannot speak without it
+ *   RADIO_NONEN_TTS_USD_CPU      4             booked USD per million characters, ReadAloud live (CPU) tier. Overrides can only RAISE it (floor = list price)
  *   RADIO_NONEN_TTS_USD_STUDIO   10            booked USD per million characters, ReadAloud studio tier
- *   RADIO_NONEN_EST_LLM_USD      0.01          worst-case script cost held back per episode before the real cost is known
+ *   RADIO_NONEN_EST_LLM_USD      0.01          worst-case script cost held back per episode (floor 0.01)
  *   RADIO_NONEN_VOICES           ""            JSON {"es":["aria","kai"]} voice overrides (host 1, host 2) for the ReadAloud API
  *   RADIO_READALOUD_API_KEY      (secret)      the DEDICATED ReadAloud API key of the radio. Not READALOUD_API_KEY (that is the podcast key):
  *                                              separate keys keep the vendor-side spend of the two apart. Missing = fail closed.
@@ -47,6 +47,13 @@ export interface RadioConfig {
   voices: Record<string, [string, string]>;
   alertFraction: number;
 }
+
+/** List prices the booking can never go below: an override only RAISES a price (a 0 would book a full episode at nothing and hold nothing). */
+export const LIST_PRICE = { ttsUsdPerMCharsCpu: 4, ttsUsdPerMCharsStudio: 10, estLlmUsd: 0.01 } as const;
+
+/** Values of an on/off switch that mean ON. */
+const ON = new Set(['on', '1', 'true', 'yes']);
+const isOn = (v: string | undefined): boolean => ON.has((v ?? '').trim().toLowerCase());
 
 const num = (v: string | undefined, dflt: number): number => {
   const n = Number((v ?? '').trim());
@@ -89,16 +96,21 @@ export function readRadioConfig(env: NodeJS.ProcessEnv = process.env): RadioConf
   return {
     langs,
     ignored,
-    killSwitch: (env.RADIO_NONEN ?? '').trim().toLowerCase() === 'off',
+    // Fail closed: any value other than empty / unset or an explicit ON value (off, 0, false, no, a typo...) stops generation.
+    killSwitch: (env.RADIO_NONEN ?? '').trim() !== '' && !isOn(env.RADIO_NONEN),
     dailyUsd: Math.min(HARD_CEILING_USD, num(env.RADIO_NONEN_DAILY_USD, HARD_CEILING_USD)),
     langUsd: parseCaps(env.RADIO_NONEN_LANG_CAPS_USD),
     defaultLangUsd: num(env.RADIO_NONEN_LANG_USD, 0.5),
     langEpisodes: Math.floor(num(env.RADIO_NONEN_LANG_EPISODES, 12)),
     topics: topics.length ? topics : launch,
     playlistMin: Math.floor(num(env.RADIO_NONEN_PLAYLIST_MIN, 8)),
-    edgeEnabled: (env.RADIO_EDGE_TTS ?? '').trim().toLowerCase() === 'on',
-    ttsUsdPerMChars: { cpu: num(env.RADIO_NONEN_TTS_USD_CPU, 4), studio: num(env.RADIO_NONEN_TTS_USD_STUDIO, 10), edge: 0 },
-    estLlmUsd: num(env.RADIO_NONEN_EST_LLM_USD, 0.01),
+    edgeEnabled: isOn(env.RADIO_EDGE_TTS),
+    ttsUsdPerMChars: {
+      cpu: Math.max(LIST_PRICE.ttsUsdPerMCharsCpu, num(env.RADIO_NONEN_TTS_USD_CPU, LIST_PRICE.ttsUsdPerMCharsCpu)),
+      studio: Math.max(LIST_PRICE.ttsUsdPerMCharsStudio, num(env.RADIO_NONEN_TTS_USD_STUDIO, LIST_PRICE.ttsUsdPerMCharsStudio)),
+      edge: 0,
+    },
+    estLlmUsd: Math.max(LIST_PRICE.estLlmUsd, num(env.RADIO_NONEN_EST_LLM_USD, LIST_PRICE.estLlmUsd)),
     voices: parseVoices(env.RADIO_NONEN_VOICES),
     alertFraction: Math.min(1, Math.max(0.1, num(env.RADIO_ALERT_FRACTION, 0.8))),
   };

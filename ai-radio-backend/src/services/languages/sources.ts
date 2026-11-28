@@ -71,10 +71,32 @@ export interface SourceDeps {
   now?: () => number;
 }
 
+/** A feed is a few hundred KB at most; anything past this is refused (a hostile or broken feed must not fill memory). */
+export const MAX_FEED_BYTES = 2 * 1024 * 1024;
+/** Longest headline put into a script prompt (characters): feed text is untrusted input. */
+export const MAX_TITLE_CHARS = 200;
+
+/** Reads a response body as text, failing as soon as it passes `maxBytes` (also when no Content-Length is sent). */
+export async function readCappedText(res: Pick<Response, 'body' | 'headers' | 'text'>, maxBytes = MAX_FEED_BYTES): Promise<string> {
+  const declared = Number(res.headers?.get?.('content-length'));
+  if (Number.isFinite(declared) && declared > maxBytes) throw new Error('feed too large');
+  if (!res.body) { const t = await res.text(); if (Buffer.byteLength(t) > maxBytes) throw new Error('feed too large'); return t; }
+  const reader = (res.body as ReadableStream<Uint8Array>).getReader();
+  const chunks: Uint8Array[] = []; let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) { await reader.cancel().catch(() => {}); throw new Error('feed too large'); }
+    chunks.push(value);
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
+
 const defaultFetchXml = async (url: string): Promise<string> => {
   const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; AudexaBot/1.0)', Accept: 'application/rss+xml, application/xml, text/xml' }, signal: AbortSignal.timeout(10_000), redirect: 'follow' });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.text();
+  return readCappedText(res);
 };
 
 const parser = new Parser();
@@ -94,13 +116,13 @@ async function readFeed(url: string, sourceName: string, google: boolean, deps: 
   const cutoff = (deps.now?.() ?? Date.now()) - MAX_AGE_HOURS * 3600_000;
   const out: AggregatedStory[] = [];
   for (const item of feed.items ?? []) {
-    const raw = (item.title ?? '').trim();
+    const raw = (item.title ?? '').trim().slice(0, 2 * MAX_TITLE_CHARS);
     if (!raw) continue;
     const publishedAt = item.isoDate ? new Date(item.isoDate) : undefined;
     if (publishedAt && !Number.isNaN(publishedAt.getTime()) && publishedAt.getTime() < cutoff) continue;
     const t = google ? splitGoogleTitle(raw) : { title: raw, source: undefined };
     const summary = google ? undefined : stripHtml(item.contentSnippet ?? item.content ?? '').slice(0, 300) || undefined;
-    out.push({ title: t.title, source: t.source ?? sourceName, sourceType: 'rss', summary, url: item.link, publishedAt: publishedAt && !Number.isNaN(publishedAt.getTime()) ? publishedAt : undefined });
+    out.push({ title: t.title.slice(0, MAX_TITLE_CHARS), source: (t.source ?? sourceName).slice(0, 80), sourceType: 'rss', summary, url: item.link, publishedAt: publishedAt && !Number.isNaN(publishedAt.getTime()) ? publishedAt : undefined });
     if (out.length >= PER_FEED) break;
   }
   return out;

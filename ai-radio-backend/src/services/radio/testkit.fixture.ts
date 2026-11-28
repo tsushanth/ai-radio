@@ -17,11 +17,12 @@ export const SR = 24000;
 /** PCM of `seconds` at -20 dBFS RMS */
 export const tone = (seconds: number) => { const b = Buffer.alloc(Math.round(SR * seconds) * 2); for (let i = 0; i < b.length / 2; i++) b.writeInt16LE(Math.round(4634 * Math.sin((2 * Math.PI * 220 * i) / SR)), i * 2); return b; };
 
-export function setup(o: { env?: Record<string, string>; stories?: any; stage?: 'native' | 'english'; script?: string; cps?: number; silent?: boolean; key?: string | undefined; ceiling?: string; llmCapped?: boolean } = {}) {
+export function setup(o: { env?: Record<string, string>; stories?: any; stage?: 'native' | 'english'; script?: string; cps?: number; silent?: boolean; key?: string | undefined; ceiling?: string; llmCapped?: boolean; now?: () => Date } = {}) {
   const env = { RADIO_NONEN_LANGS: 'es,pt,bn', RADIO_NONEN_DAILY_USD: o.ceiling ?? '2', ...o.env };
   const config = readRadioConfig(env);
   const store = new MemoryRadioStore();
-  const budget = new RadioBudget({ store, config: () => config, now: () => new Date('2026-11-29T10:00:00Z'), report: () => {}, log: () => {} });
+  const reports: Array<{ flow: string; ctx: Record<string, string> }> = [];
+  const budget = new RadioBudget({ store, config: () => config, now: o.now ?? (() => new Date('2026-11-29T10:00:00Z')), report: (flow, _e, ctx) => { reports.push({ flow, ctx: ctx ?? {} }); }, log: () => {} });
   const calls = { model: 0, stories: 0, speech: [] as string[] };
   const fetchImpl = (async (_u: string, init: RequestInit) => {
     const body = JSON.parse(String(init.body)); calls.speech.push(body.text);
@@ -35,6 +36,6 @@ export function setup(o: { env?: Record<string, string>; stories?: any; stage?: 
     engine: { env: ('key' in o ? (o.key ? { RADIO_READALOUD_API_KEY: o.key } : {}) : { RADIO_READALOUD_API_KEY: 'k' }), readaloud: (h: any) => new ReadAloudClient({ format: 'pcm', apiKey: () => ('key' in o ? o.key : 'k'), fetchImpl, sleep: async () => {}, maxConcurrent: 2, ...h }) },
   };
   const reserve = async (lang = 'es') => { const r = await budget.reserveEpisode(lang, estimateEpisodeMicro(config, 'cpu', topic())); assert.ok(!('reason' in r), JSON.stringify(r)); return r as any; };
-  return { deps, budget, store, calls, reserve };
+  return { deps, budget, store, calls, reserve, reports };
 }
 

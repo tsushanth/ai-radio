@@ -14,6 +14,7 @@ import { reportCrash, reportFailure } from './lib/failureReporter';
 import { reportServerErrors } from './lib/monitoring';
 import { topicSuggestScheduler } from './services/scheduler/topic-suggest.scheduler';
 import { startInvariantSweep } from './services/monitoring/invariant-sweep';
+import { startRadioDeadman } from './services/radio/deadman';
 import { startAnalyticsRetention } from './routes/events';
 import { trustedProxyHops } from './lib/proxy';
 
@@ -82,6 +83,8 @@ app.listen(PORT, HOST, () => {
 
   // Dead-man checks run even when the in-process scheduler is disabled (that is exactly when they matter)
   startInvariantSweep();
+  // Non-English radio: alerts when an enabled language has no playlist today (does nothing unless RADIO_NONEN_LANGS is set)
+  startRadioDeadman();
 
   // Deletes analytics rows older than 180 days, daily (does nothing unless ANALYTICS_ENABLED is on)
   startAnalyticsRetention();

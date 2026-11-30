@@ -20,6 +20,9 @@ import type {
   UserPreferencesDbRecord,
 } from '../../types/interactions';
 
+/** A stored script segment can be a whole paragraph; at most this much of it goes into one expansion prompt. */
+const MAX_EXPANSION_INPUT_CHARS = 4000;
+
 export class InteractionsService {
   private supabase: SupabaseClient | null = null;
   private anthropic: Anthropic;
@@ -292,7 +295,7 @@ export class InteractionsService {
   ): Promise<TellMeMoreExpansion> {
     const prompt = `The user is listening to a podcast and wants to learn more about this topic.
 
-Original content: "${originalContent}"
+Original content: "${originalContent.substring(0, MAX_EXPANSION_INPUT_CHARS)}"
 
 Generate an expanded explanation that:
 1. Provides more depth and context

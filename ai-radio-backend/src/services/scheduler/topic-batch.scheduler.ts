@@ -11,7 +11,7 @@ import { isGeneratableTopic, languagesForTopic } from './batch-languages';
 import { topicPodcastGenerator } from '../content/topic.generator';
 import type { TopicDefinition } from '../../types/topics';
 import { reportFailure } from '../../lib/failureReporter';
-import { llmBudget, isBudgetExceeded } from '../../lib/llmBudget';
+import { llmBudget, isBudgetRefusal } from '../../lib/llmBudget';
 import { summarizeBatch, runStatusFor, reportBatchHealth } from './batch-health';
 import { reapStuckRows } from './stuck-reaper';
 
@@ -65,7 +65,7 @@ export class TopicBatchScheduler {
 
     // Daily LLM budget already used up: the batch skips (recorded as a completed run with every topic skipped; as elsewhere, skipped topics count as successful, so the "batch did not run"
     // invariant stays quiet; the cap itself has already sent its own alert). Nothing is generated until the next UTC day.
-    if (await llmBudget.isCapped()) {
+    if (await llmBudget.refusal('topic_script')) {
       console.warn(`[BatchScheduler] Batch ${batchId} skipped: the daily LLM budget is used up`);
       const completedAt = new Date();
       await this.saveBatchRun({
@@ -89,7 +89,7 @@ export class TopicBatchScheduler {
 
     // Process topics in batches of CONCURRENCY
     for (let i = 0; i < topics.length; i += this.CONCURRENCY) {
-      if (await llmBudget.isCapped()) {
+      if (await llmBudget.refusal('topic_script')) {
         // the cap was reached during this run: leave the rest for tomorrow instead of failing and retrying each one
         for (const t of topics.slice(i)) results.push({ topicId: t.id, topicName: t.name, success: true, isNew: false, skipped: true });
         console.warn(`[BatchScheduler] Daily LLM budget reached: ${topics.length - i} topics skipped`);
@@ -216,7 +216,7 @@ export class TopicBatchScheduler {
         durationSeconds: result.episode.durationSeconds,
       };
     } catch (error) {
-      if (isBudgetExceeded(error)) {
+      if (isBudgetRefusal(error)) {
         return { topicId: topic.id, topicName: topic.name, success: true, isNew: false, skipped: true };
       }
       console.error(`[BatchScheduler] Failed ${topic.name}:`, error);

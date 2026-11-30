@@ -8,7 +8,8 @@ import { interactionsService } from '../services/content/interactions.service';
 import type { RecordInteractionRequest, TellMeMoreRequest } from '../types/interactions';
 import { requireSelfForAddress } from '../lib/user-auth';
 import { tokenVerifier } from '../lib/user-auth-runtime';
-import { clientKey, dailyAllowance, refuseOverLimit } from '../lib/dailyAllowance';
+import { refuseOverLimit } from '../lib/dailyAllowance';
+import { admitRequest, refuseAdmission } from '../lib/allowanceGate';
 
 const router = express.Router();
 
@@ -60,7 +61,13 @@ router.post('/tell-me-more', async (req, res) => {
       });
     }
 
-    if (!dailyAllowance.take('tell_me_more', clientKey(req, res.locals.authUser?.id)).allowed) return refuseOverLimit(res);
+    if (typeof request.context_type !== 'string' || typeof request.context_id !== 'string' || request.context_type.length > 64 || request.context_id.length > 128
+        || (request.segment_type !== undefined && (typeof request.segment_type !== 'string' || request.segment_type.length > 64))) {
+      return res.status(400).json({ success: false, error: 'Invalid context_type, context_id or segment_type' });
+    }
+
+    const admitted = await admitRequest('tell_me_more', req, res.locals.authUser?.id);
+    if (!admitted.allowed) return refuseAdmission(res, admitted, refuseOverLimit);
 
     const result = await interactionsService.generateExpansion(userId, request);
     res.json(result);

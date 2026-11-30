@@ -8,8 +8,10 @@ import { qaGenerator } from '../services/content/qa.generator';
 import { userRef } from '../lib/log-privacy';
 import { requireSelfForAddress } from '../lib/user-auth';
 import { tokenVerifier } from '../lib/user-auth-runtime';
-import { clientKey, dailyAllowance, refuseOverLimit } from '../lib/dailyAllowance';
+import { refuseOverLimit } from '../lib/dailyAllowance';
+import { admitRequest, refuseAdmission } from '../lib/allowanceGate';
 
+const MAX_QUESTION_CHARS = 500; // the same limit the generator applies after the fact
 const router = Router();
 
 // A user id that is an email address needs that account's session.
@@ -45,7 +47,13 @@ router.post('/ask', async (req: Request, res: Response) => {
       });
     }
 
-    if (!dailyAllowance.take('qa', clientKey(req, res.locals.authUser?.id)).allowed) return refuseOverLimit(res);
+    // Sizes are checked before the allowance is taken and before anything is sent to a model: a long or non-text question costs the person nothing.
+    if (typeof question !== 'string' || question.length > MAX_QUESTION_CHARS || typeof contextId !== 'string' || contextId.length > 128) {
+      return res.status(400).json({ success: false, error: `Question must be text of ${MAX_QUESTION_CHARS} characters or less` });
+    }
+
+    const admitted = await admitRequest('qa', req, res.locals.authUser?.id);
+    if (!admitted.allowed) return refuseAdmission(res, admitted, refuseOverLimit);
 
     console.log(`[Q&A] Processing question from user ${userRef(userId)}`);
 

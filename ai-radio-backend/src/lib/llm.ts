@@ -27,7 +27,7 @@ export function instrumentAnthropic<T>(client: T): T {
   if (messages && typeof messages.create === 'function' && !messages[REPORTING]) {
     const inner = messages.create as (...a: unknown[]) => Promise<unknown>;
     messages.create = async (...args: unknown[]) => {
-      await assertLlmBudget(); // daily cap: refuse before spending (throws LlmBudgetExceeded; not a provider failure, so not reported as one)
+      await assertLlmBudget(labelled.getStore()); // daily cap: refuse before spending (throws LlmBudgetExceeded; not a provider failure, so not reported as one)
       try { return await inner.apply(messages, args); } catch (err) { reportLlmError(err); throw err; }
     };
     messages[REPORTING] = true;

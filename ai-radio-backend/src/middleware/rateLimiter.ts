@@ -6,6 +6,7 @@
 import rateLimit from 'express-rate-limit';
 import { env } from '../config/environment';
 import { isAskStatusPoll } from '../services/ask/askPollPath';
+import { rateLimitKey, clientIp } from '../lib/clientIp';
 
 /**
  * General API Rate Limiter
@@ -22,6 +23,7 @@ export const apiLimiter = rateLimit({
   },
   standardHeaders: true,
   legacyHeaders: false,
+  keyGenerator: rateLimitKey,
   // Skip rate limiting for health checks and authenticated internal workers
   // (audexa-radio orchestrator polls /api/topics + /api/topics/:id/episode
   // every 2 min across 10 languages to inject podcast MP3s — hits the
@@ -55,7 +57,7 @@ export const podcastLimiter = rateLimit({
   legacyHeaders: false,
   // Use user ID from auth if available, otherwise IP
   keyGenerator: (req) => {
-    return (req as any).user?.id || req.ip || 'unknown';
+    return (req as any).user?.id || clientIp(req);
   },
 });
 
@@ -74,4 +76,5 @@ export const authLimiter = rateLimit({
   },
   standardHeaders: true,
   legacyHeaders: false,
+  keyGenerator: rateLimitKey,
 });

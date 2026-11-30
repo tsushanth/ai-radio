@@ -163,7 +163,7 @@ export function getAskRuntime(): AskRuntime {
     config, state, store, deps,
     gate: new JobGate(config.maxConcurrent, config.maxQueue),
     languages: () => ['en', ...onDemandLanguages()],
-    budgetCapped: () => llmBudget.isCapped(),
+    budgetCapped: async () => (await llmBudget.refusal('ask_script', { onDemand: true })) !== null,
   };
   return runtime;
 }

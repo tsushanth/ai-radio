@@ -9,6 +9,7 @@
  */
 import { Router, Request, Response } from 'express';
 import rateLimit from 'express-rate-limit';
+import { rateLimitKey } from '../../lib/clientIp';
 import {
   AskConfig, AskDeps, AskState, AskStore, JobGate, MAX_REQUEST, MIN_REQUEST, checkAdmission, isStale, messageFor, runAskJob, toPublic, validateAskInput,
 } from './ask';
@@ -49,6 +50,7 @@ export function createAskRouter(d: AskRouterDeps): Router {
     limit: () => d.config().ipDailyLimit,
     standardHeaders: true,
     legacyHeaders: false,
+    keyGenerator: rateLimitKey,
     handler: (_req, res) => {
       res.status(429).json({ success: false, error: 'ip_limit', message: 'You have asked enough for today. Please try again tomorrow.' });
     },
@@ -60,6 +62,7 @@ export function createAskRouter(d: AskRouterDeps): Router {
     limit: POST_VOLUME_PER_HOUR,
     standardHeaders: true,
     legacyHeaders: false,
+    keyGenerator: rateLimitKey,
     handler: (_req, res) => {
       res.status(429).json({ success: false, error: 'too_many_requests', message: 'Too many requests. Please wait a while and try again.' });
     },
@@ -72,6 +75,7 @@ export function createAskRouter(d: AskRouterDeps): Router {
     limit: POLL_PER_15_MIN,
     standardHeaders: true,
     legacyHeaders: false,
+    keyGenerator: rateLimitKey,
     handler: (_req, res) => {
       res.status(429).json({ success: false, error: 'rate_limited', message: 'Too many status checks. Please wait a moment.' });
     },

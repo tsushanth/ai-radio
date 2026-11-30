@@ -7,6 +7,7 @@ import rateLimit from 'express-rate-limit';
 import { createClient } from '@supabase/supabase-js';
 import { env } from '../config/environment';
 import { analyticsEnabled, createEventsHandler, type AnalyticsRow } from '../lib/analytics';
+import { rateLimitKey } from '../lib/clientIp';
 
 const router = Router();
 
@@ -21,6 +22,7 @@ const ipLimiter = rateLimit({
   },
   standardHeaders: true,
   legacyHeaders: false,
+  keyGenerator: rateLimitKey,
   handler: (_req, res) => {
     res.status(429).json({ success: false, error: 'rate limited' });
   },

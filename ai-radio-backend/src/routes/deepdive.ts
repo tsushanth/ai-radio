@@ -12,7 +12,8 @@ import { userRef } from '../lib/log-privacy';
 import { randomUUID } from 'node:crypto';
 import { requireSelfForAddress } from '../lib/user-auth';
 import { tokenVerifier } from '../lib/user-auth-runtime';
-import { clientKey, dailyAllowance, refuseOverLimit } from '../lib/dailyAllowance';
+import { refuseOverLimit } from '../lib/dailyAllowance';
+import { admitRequest, refuseAdmission } from '../lib/allowanceGate';
 
 const router = Router();
 
@@ -124,8 +125,9 @@ router.post('/generate', podcastLimiter, async (req: Request, res: Response) => 
     }
 
     // Counted last, so a duplicate or busy answer uses nothing.
-    if (!dailyAllowance.take('deepdive', clientKey(req, res.locals.authUser?.id)).allowed) {
-      refuseOverLimit(res);
+    const admitted = await admitRequest('deepdive', req, res.locals.authUser?.id);
+    if (!admitted.allowed) {
+      refuseAdmission(res, admitted, refuseOverLimit);
       return;
     }
 

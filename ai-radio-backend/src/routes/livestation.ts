@@ -5,11 +5,13 @@
 
 import { Router, Request, Response } from 'express';
 import { liveStationGenerator } from '../services/content/livestation.generator';
-import { AllowanceReached, clientKey, dailyAllowance, refuseOverLimit } from '../lib/dailyAllowance';
+import { AllowanceReached, refuseOverLimit } from '../lib/dailyAllowance';
+import { admitRequest } from '../lib/allowanceGate';
 
 const router = Router();
 
-const mayGenerate = (req: Request) => () => dailyAllowance.take('station', clientKey(req)).allowed;
+// Over the allowance, or when the durable store cannot be asked (enforce mode), the latest episode is served instead of a new one.
+const mayGenerate = (req: Request) => async () => (await admitRequest('station', req)).allowed;
 
 /**
  * GET /api/livestation

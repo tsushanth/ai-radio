@@ -16,10 +16,12 @@ import { briefingService } from '../services/notifications/briefing.service';
 import { env } from '../config/environment';
 import { requireOperatorSecret, secretMatches, bearerToken } from '../lib/shared-secret';
 import { GenerateGuard, callerKey } from '../lib/generateGuard';
-import { llmBudget, isBudgetExceeded } from '../lib/llmBudget';
+import { addressOf, allowanceGate } from '../lib/allowanceGate';
+import { llmBudget, isBudgetRefusal } from '../lib/llmBudget';
 import { optionalUser, ownerForNewRow } from '../lib/user-auth';
 import { containsContactDetails } from '../lib/contact-details';
 import { tokenVerifier } from '../lib/user-auth-runtime';
+import { rateLimitKey } from '../lib/clientIp';
 
 const router = Router();
 
@@ -52,6 +54,7 @@ const suggestIpLimiter = rateLimit({
   limit: () => intFromEnv(process.env.TOPIC_SUGGEST_IP_DAILY_LIMIT, 5),
   standardHeaders: true,
   legacyHeaders: false,
+  keyGenerator: rateLimitKey,
   handler: (_req, res) => {
     res.status(429).json({ success: false, error: 'You have sent enough suggestions today. Please try again tomorrow.' });
   },
@@ -583,6 +586,12 @@ export const generatingHint = (language: string, status: string | undefined) =>
 
 const DAILY_LIMIT_BODY = { success: false, error: 'daily_limit', message: 'Try again tomorrow.' };
 
+/** The model budget said no: 429 'try again tomorrow' for a spent day, 503 for a paused feature or an unusable budget store. */
+const refusedBody = (res: Response, why: { status: number; message: string }) =>
+  why.status === 503
+    ? res.status(503).set('Retry-After', '60').json({ success: false, error: 'unavailable', message: why.message })
+    : res.status(429).json(DAILY_LIMIT_BODY);
+
 /** JSON for a refused request in one of the additional languages: error (code the app knows), status (unavailable | paused | daily_cap_reached), message. */
 const deniedBody = (d: Denied) => ({ success: false, error: d.error, status: d.status, ...(d.scope ? { scope: d.scope } : {}), message: d.message });
 
@@ -629,14 +638,20 @@ router.post('/:topicId/generate', async (req: Request, res: Response) => {
 
     if (startsGeneration) {
       // persisted daily LLM budget first (dollars / calls, shared by all machines), then the per-caller and global allowances
-      if (await llmBudget.isCapped()) return res.status(429).json(DAILY_LIMIT_BODY);
+      const budget = await llmBudget.refusal('generate', { onDemand: true });
+      if (budget) return refusedBody(res, budget);
       if (!isAdmin) {
         let verified: string | undefined;
         if (req.headers.authorization) {
           const o = await optionalUser(() => tokenVerifier(), req.headers.authorization).catch(() => ({ kind: 'none' as const }));
           if (o.kind === 'ok') verified = o.user.id;
         }
-        if (!generateGuard.take(callerKey(req, verified)).allowed) return res.status(429).json(DAILY_LIMIT_BODY);
+        const key = callerKey(req, verified);
+        const admitted = await allowanceGate.admit('generate', key, key.startsWith('ip:') ? null : addressOf(req), () => generateGuard.take(key));
+        if (!admitted.allowed) {
+          if (admitted.status === 503) return res.status(503).set('Retry-After', '60').json({ success: false, error: 'unavailable', message: 'Please try again shortly.' });
+          return res.status(429).json(DAILY_LIMIT_BODY);
+        }
       }
     }
 
@@ -734,7 +749,7 @@ router.post('/:topicId/generate', async (req: Request, res: Response) => {
       data: newLanguageBeta !== undefined ? { ...result, beta: newLanguageBeta } : result,
     });
   } catch (error) {
-    if (isBudgetExceeded(error)) return res.status(429).json(DAILY_LIMIT_BODY);
+    if (isBudgetRefusal(error)) return refusedBody(res, error);
     console.error('Error generating episode:', error);
     res.status(500).json({
       success: false,

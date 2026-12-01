@@ -7,9 +7,12 @@
  *   Caller = a verified user token if one is sent, else the install id in the body if it is well formed, else the client IP
  *   (the shipped Android app sends neither a token nor an install id on this route, so it is keyed by IP).
  *   Serving an episode that already exists never counts.
- * In memory per machine and reset on restart: the persisted dollars/calls ceiling in llmBudget.ts is the real backstop.
+ * This class counts in memory (per machine, reset on restart). The durable all-machines count, including a per-address count that an
+ * install id sent in the body cannot get around, is allowanceStore.ts through allowanceGate.ts (ALLOWANCE_STORE_MODE). The persisted
+ * dollars/calls ceiling in llmBudget.ts is the backstop.
  */
 import type { Request } from 'express';
+import { clientIp } from './clientIp';
 
 const INSTALL_RE = /^[A-Za-z0-9_-]{8,64}$/;
 
@@ -27,7 +30,7 @@ export function callerKey(req: Pick<Request, 'body' | 'ip'>, verifiedUserId?: st
   const body = (req.body ?? {}) as Record<string, unknown>;
   const install = [body.installId, body.install_id].find((v) => typeof v === 'string' && INSTALL_RE.test(v));
   if (typeof install === 'string') return `i:${install}`;
-  return `ip:${req.ip ?? 'unknown'}`;
+  return `ip:${clientIp(req as never)}`;
 }
 
 export type GuardDecision = { allowed: true } | { allowed: false; reason: 'caller_limit' | 'global_limit' };

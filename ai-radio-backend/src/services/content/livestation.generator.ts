@@ -246,10 +246,12 @@ export class LiveStationGenerator {
    * Joins the generation already running for this station, or starts one if `allow` agrees (asked only when a new one would
    * start). Null when it does not.
    */
-  generateWithin(station: LiveStation, allow: () => boolean): Promise<LiveStationEpisode | null> {
+  async generateWithin(station: LiveStation, allow: () => boolean | Promise<boolean>): Promise<LiveStationEpisode | null> {
     const running = this.pending.get(station.id);
     if (running) return running;
-    if (!allow()) return Promise.resolve(null);
+    if (!(await allow())) return null;
+    const joined = this.pending.get(station.id); // another request started one while the allowance was being asked
+    if (joined) return joined;
     const run = this.generateEpisode(station).finally(() => this.pending.delete(station.id));
     this.pending.set(station.id, run);
     return run;
@@ -258,7 +260,7 @@ export class LiveStationGenerator {
   /**
    * Tune into a live station - returns current content or generates new
    */
-  async tuneIn(stationId: string, allow: () => boolean): Promise<LiveStationTuneInResponse> {
+  async tuneIn(stationId: string, allow: () => boolean | Promise<boolean>): Promise<LiveStationTuneInResponse> {
     // Get station
     const detail = await this.getStationDetail(stationId);
     if (!detail) {

@@ -190,7 +190,7 @@ async function viaAnthropic(req: TextRequest, deps: LlmTextDeps, env: NodeJS.Pro
 /** Throws LlmBudgetExceeded when the daily budget is used up (before any spend). */
 export async function generateText(req: TextRequest, deps: LlmTextDeps = {}): Promise<TextResult> {
   const env = deps.env ?? process.env;
-  await assertLlmBudget();
+  await assertLlmBudget(req.feature);
   const provider = req.provider ?? readProvider(env);
   return withFeature(req.feature, () => (provider === 'anthropic' ? viaAnthropic(req, deps, env) : viaOpenRouter(req, deps, env)));
 }

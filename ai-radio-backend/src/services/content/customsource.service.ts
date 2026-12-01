@@ -9,6 +9,7 @@ import { instrumentAnthropic, withFeature } from '../../lib/llm';
 import { env } from '../../config/environment';
 import { publicFetch } from '../../lib/publicFetch';
 import { dailyAllowance } from '../../lib/dailyAllowance';
+import { allowanceGate } from '../../lib/allowanceGate';
 import type {
   CustomSource,
   CustomSourceItem,
@@ -578,7 +579,7 @@ export class CustomSourceService {
   private async summarizeContent(content: string): Promise<string> {
     if (!content || content.length < 100) return content;
     // Over the daily allowance the item keeps the start of its own text.
-    if (!dailyAllowance.take('source_summary', 'all').allowed) return content.substring(0, 200);
+    if (!(await allowanceGate.admit('source_summary', 'all', null, () => dailyAllowance.take('source_summary', 'all'))).allowed) return content.substring(0, 200);
 
     try {
       const response = await withFeature('custom_source', () => this.anthropic.messages.create({

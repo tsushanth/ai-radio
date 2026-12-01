@@ -3,6 +3,18 @@
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
 
+## 2026-12-01 (UTC) backend v63: durable daily allowances, per-kind model budget, kill switch (#126), migration 020
+
+- Release: Fly v63, image `registry.fly.io/ai-radio-backend:deployment-01M8QVS78KCV9K3ADA0PSNWHHD` (digest `sha256:1ba0fc96b5b854a0fedeb44f308a9f965fbd505fd60992c6028b1dcc03415c1f`), `flyctl deploy --remote-only` from `ai-radio-backend/` of a clean detached checkout at `origin/main` `e127e51`; the `ai-radio-backend` tree `b47a4243c6c3875adce0a383528f9dd8b7f10fe3` equals `origin/main`.
+- Database first: migration `020_durable_allowances_and_budget_kinds` applied to AIRadio by the owner in the SQL editor on 2026-12-01 (tables `allowance_day`, `allowance_client`, functions `allowance_take`, `llm_budget_add_kinds`, column `llm_budget_daily.kinds`, `llm_budget_get` now also returns `kinds`). Read back: RLS on, no grants to anon, authenticated or PUBLIC.
+- Modes: no flag set, so `ALLOWANCE_STORE_MODE` and `LLM_BUDGET_MODE` stay `report` and `LLM_KILL_SWITCH` is unset. Nothing refuses a request yet; the allowance is booked and logged.
+- Changes users can see even in report mode: question text over 500 characters, or a `contextId` over 128, now answers 400; tell-me-more fields must be bounded strings (400 otherwise); per-address limits key on `Fly-Client-IP` (IPv6 per /64) instead of the second-from-last `X-Forwarded-For` entry.
+- Before: no ask, deep dive, topic episode, topic request or generation job in progress; scheduled generation log empty for the last day.
+- Verified: PR head `86d0608` merged as `e127e51`; 609 tests on the merged tree; live `/health`, `/api/topics?lang=en` and `/api/config` answer 200; clean boot in the Fly log; in production, inside a block that rolls back, `allowance_take` booked one unit then refused the next with `client_limit`, and `llm_budget_add_kinds` and `llm_budget_get` returned the `qa` split (tables empty afterwards).
+- NOT verified: a real user request through the new allowance path (no traffic since the deploy); the generate route end to end.
+- Rollback, from `ai-radio-backend/`: code `flyctl deploy -a ai-radio-backend --image registry.fly.io/ai-radio-backend:deployment-01M8DFW3K63Q55YWVA7NVPT9V6` (v62). Database only if needed: `supabase/rollbacks/020_durable_allowances_and_budget_kinds_down.sql`, after both modes are report.
+
+
 ## 2026-11-27 (UTC) backend v62 and v61: request limits counted per client address (#115, #116)
 
 - Release: Fly v62, image `registry.fly.io/ai-radio-backend:deployment-01M8DFW3K63Q55YWVA7NVPT9V6`, `flyctl deploy --remote-only` from `ai-radio-backend/` of a clean detached worktree at `origin/main` `0cf7fcf`; tree `090113d62126e8e798bb5f35ce4527cc20db5b4c` equals `origin/main`. v61 (`deployment-01M8DFQM50DQPWM5SZZVW6BNJY`, `0b533c6`) had the first of the two changes.

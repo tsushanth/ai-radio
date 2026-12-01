@@ -3,6 +3,17 @@
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
 
+## 2026-12-01 Android 12.13.3 (55) on Google Play production raised from 20% to 100%
+
+- Owner decision on 1 December: "Audexa 12.13.3 sits at 20% while 12.13.1 serves about 80%: go 100". Raised with the Play edit API (production track set to status `completed`, no `userFraction`).
+- Play production track before (read 1 December): 12.13.3 (55) inProgress at userFraction 0.2, 12.13.1 (53) completed. After, read back in a fresh edit: 12.13.3 (55) completed, and it is the only release on the track (Play allows one completed release, so 12.13.1 (53) no longer appears). Release note unchanged. Beta, alpha and internal were already on 55.
+- Same build as the 20% entry below: `main` `9ccb4d0`, tag `play/12.13.3-55` (its `Audexa/app/build.gradle.kts` reads versionCode 55, versionName 12.13.3). Nothing was uploaded or rebuilt.
+- Evidence read before raising: about four days at 20% (since 27 November). Play Reporting API: `crashRateMetricSet` and `anrRateMetricSet` daily queries by versionCode return no rows, `errorCountMetricSet` (hourly, 28 November to 1 December 09:00 UTC) returns no rows and `errorIssues` is empty, so no crash or ANR report exists for any version; at our volume that also means the rates cannot be judged. `flyctl logs -a ai-radio-backend` (the log buffer only, about 100 lines, 05:18 to 15:54 UTC) shows no error, warning or 5xx; the logs do not carry the app version, so nothing can be tied to 55. Backend v63 (above) was deployed the night before and is what both 53 and 55 talk to.
+- Release engine on the Mac mini (`release-approvals`, hourly): Audexa is marked manual and is not on its allowlist, so it never writes to this app, and with no `inProgress` release there is nothing left for it to promote.
+- NOT verified: crash and ANR rates for 55 (no data), a client-version breakdown of backend errors, the app as Play delivers it, a 53 to 55 update of a Play install.
+- Rollback: Play cannot lower the fraction of a completed release. To stop the build, upload a new higher versionCode with the older code, or halt future rollouts; users on 55 keep it until they update.
+- Commits on `main` after tag `play/12.13.3-55` that are not in production: #120 (this file, 20% record), #126 (backend durable allowances, deployed as backend v63) and #127 (this file, v63 record). None touches `Audexa/`, so the released Android code equals `main`.
+
 ## 2026-12-01 (UTC) backend v63: durable daily allowances, per-kind model budget, kill switch (#126), migration 020
 
 - Release: Fly v63, image `registry.fly.io/ai-radio-backend:deployment-01M8QVS78KCV9K3ADA0PSNWHHD` (digest `sha256:1ba0fc96b5b854a0fedeb44f308a9f965fbd505fd60992c6028b1dcc03415c1f`), `flyctl deploy --remote-only` from `ai-radio-backend/` of a clean detached checkout at `origin/main` `e127e51`; the `ai-radio-backend` tree `b47a4243c6c3875adce0a383528f9dd8b7f10fe3` equals `origin/main`.

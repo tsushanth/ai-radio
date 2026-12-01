@@ -164,6 +164,8 @@ def _language_name(code: str) -> str:
         "en": "English", "de": "German", "fr": "French", "es": "Spanish",
         "pt": "Portuguese", "ja": "Japanese", "ko": "Korean", "hi": "Hindi",
         "ar": "Arabic", "zh": "Mandarin Chinese",
+        "it": "Italian", "ru": "Russian", "id": "Indonesian", "tr": "Turkish",
+        "vi": "Vietnamese", "bn": "Bengali", "ur": "Urdu", "fil": "Filipino", "sw": "Swahili",
     }
     return names.get(code, code)
 

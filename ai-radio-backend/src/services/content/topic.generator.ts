@@ -169,6 +169,43 @@ export class TopicPodcastGenerator {
   }
 
   /**
+   * Non-English radio playlists (services/radio): builds today's episode of a topic in a language with the CALLER's pipeline (sources,
+   * script, publish gates, speech), then saves it exactly like any other episode (same id, path, table), so the playlist and the
+   * on-demand path share it. The caller has already checked that no completed episode exists and holds the budget reservation.
+   * A build that throws leaves the row 'failed' (never playable) and rethrows.
+   */
+  async generateRadioEpisode(
+    topicId: string,
+    language: string,
+    build: (topic: TopicDefinition, date: string) => Promise<{ stories: AggregatedStory[]; script: PodcastScript; audioSegments: Awaited<ReturnType<typeof openaiTTS.synthesizeScript>> }>,
+    /** The UTC day the caller started on (a run that crosses 00:00 UTC must not mix days). Default: today. */
+    date?: string
+  ): Promise<TopicEpisode> {
+    const topic = await topicsService.getTopicById(topicId);
+    if (!topic) throw new Error(`Topic not found: ${topicId}`);
+    const today = date ?? this.getTodayDate();
+    const { name, description } = localizeTopic(topic, language);
+    const episode: TopicEpisode = {
+      id: `${topicId}-${today}-${language}`, topicId, date: today, status: 'generating',
+      title: `${name} - ${this.displayDate(today, language)}`, description, stories: [],
+      createdAt: new Date(), updatedAt: new Date(), playCount: 0, generatedBy: 'radio', language,
+    };
+    await this.saveEpisode(episode);
+    try {
+      const parts = await build(topic, today);
+      episode.stories = stripExcerpts(parts.stories);
+      episode.script = JSON.stringify(parts.script);
+      return await this.finishEpisode(topic, episode, language, parts.script, parts.audioSegments);
+    } catch (error) {
+      episode.status = 'failed';
+      episode.error = error instanceof Error ? error.message.slice(0, 300) : 'Unknown error';
+      episode.updatedAt = new Date();
+      await this.saveEpisode(episode);
+      throw error;
+    }
+  }
+
+  /**
    * Generate episode content and audio
    */
   private async generateEpisode(
@@ -229,6 +266,19 @@ export class TopicPodcastGenerator {
       audioSegments = await openaiTTS.synthesizeScript(script, voiceConfig);
     }
 
+    return this.finishEpisode(topic, episode, language, script, audioSegments);
+  }
+
+  /**
+   * Steps shared by every path once script and speech exist: concatenate, time, upload, save as completed.
+   */
+  private async finishEpisode(
+    topic: TopicDefinition,
+    episode: TopicEpisode,
+    language: string,
+    script: PodcastScript,
+    audioSegments: Awaited<ReturnType<typeof openaiTTS.synthesizeScript>>
+  ): Promise<TopicEpisode> {
     // Concatenate audio
     const audioBuffer = concatenateBuffers(audioSegments.map(s => s.buffer));
     const totalDuration = openaiTTS.calculateTotalDuration(audioSegments);

@@ -4,6 +4,9 @@ Languages: cs ro sv nl pl ru uk hu (wave 1), fi tr id el ja hi (wave 2) and ar c
 until a database flag is switched on. Danish (da) is not offered: the speech API has no Danish voice and Google News has no Danish edition. The
 five existing on-demand languages (de es fr it pt) and English are not touched by any of this and keep their own path.
 
+Non-English RADIO (playlists of shared daily episodes, a hard USD 2 a day budget, publish gates, es pt de fr first) is a separate path: see
+`docs/RADIO_NONENGLISH.md`. It does not use the flags, caps or character breaker below.
+
 ## Demand-driven, data-driven (wave 3 onward)
 
 Principle: code adds a capability once, data switches it on and off. A language is generated ONLY when a listener asks for it

@@ -90,6 +90,16 @@ LANGUAGE_NAMES = {
     "ko": "Korean",
     "zh": "Chinese",
     "it": "Italian",
+    # Names only (no live stream, not in _ALL_LANGUAGES): non-English radio is a set of playlists made by ai-radio-backend.
+    "ru": "Russian",
+    "id": "Indonesian",
+    "tr": "Turkish",
+    "ar": "Arabic",
+    "vi": "Vietnamese",
+    "bn": "Bengali",
+    "ur": "Urdu",
+    "fil": "Filipino",
+    "sw": "Swahili",
 }
 
 

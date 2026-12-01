@@ -10,8 +10,10 @@ WORKDIR /app
 COPY package*.json ./
 COPY tsconfig.json ./
 
-# Install ALL dependencies (including dev dependencies for TypeScript compilation)
-RUN npm ci
+# Install ALL dependencies (including dev dependencies for TypeScript compilation).
+# --ignore-scripts: no dependency runs code at install time (msedge-tts has a preinstall that runs `npx only-allow pnpm`, which downloads an
+# unpinned package during the build). Nothing the build or the app needs is produced by an install script.
+RUN npm ci --ignore-scripts
 
 # Copy source code
 COPY src ./src
@@ -35,7 +37,7 @@ COPY package*.json ./
 RUN apk add --no-cache ffmpeg
 
 # Install production dependencies only
-RUN npm ci --only=production
+RUN npm ci --only=production --ignore-scripts
 
 # Copy built application from builder
 COPY --from=builder /app/dist ./dist

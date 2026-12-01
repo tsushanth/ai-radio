@@ -11,13 +11,20 @@
  *
  * Environment: READALOUD_API_KEY (the backend's key), a script model key (OPENROUTER_API_KEY or ANTHROPIC_API_KEY), and for the
  * transcript DEEPGRAM_API_KEY (default) or GATE_STT_API_KEY (an OpenAI-compatible /v1/audio/transcriptions key); see transcribe().
+ * A RADIO language that is not a podcast-registry language (es pt de fr it bn ur fil sw), or any language with --radio, goes through the
+ * radio pipeline instead (docs/RADIO_NONENGLISH.md): radio sources, the radio's own key (RADIO_READALOUD_API_KEY), its publish gates
+ * (a gate failure is a FAIL with the reasons), the radio voices (RADIO_NONEN_VOICES) and, for Edge-only pilots, RADIO_EDGE_TTS=on.
  * Exit code 0 = pass, 2 = fail, 1 = could not run.
  * Cost: one script call, one episode of speech (about 3000 to 5000 characters), one transcription.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { requireLanguageSpec } from '../services/languages/registry';
+import { getLanguageSpec, requireLanguageSpec } from '../services/languages/registry';
+import { getRadioLanguage } from '../services/radio/languages';
+import { RadioBudget, MemoryRadioStore } from '../services/radio/budget';
+import { readRadioConfig } from '../services/radio/config';
+import { buildRadioEpisode, estimateEpisodeMicro, isGateFailure, GateFailedError } from '../services/radio/pipeline';
 import { LanguageControls } from '../services/languages/controls';
 import { MemoryControlStore } from '../services/languages/controls.store';
 import { buildNewLanguageEpisode } from '../services/languages/pipeline';
@@ -65,23 +72,37 @@ export interface GateRun { language: string; topic: string; voices: [string, str
 
 export async function runGate(argv: string[]): Promise<GateRun> {
   const lang = (argv[0] ?? '').toLowerCase();
-  const spec = requireLanguageSpec(lang);
+  const radioMode = argv.includes('--radio') || (!getLanguageSpec(lang) && !!getRadioLanguage(lang));
+  if (!radioMode) requireLanguageSpec(lang);
   const topicId = arg(argv, '--topic') ?? 'world-update';
   const [v1d, v2d] = defaultVoices(lang);
   const voices: [string, string] = [arg(argv, '--voice') ?? v1d, arg(argv, '--voice2') ?? v2d];
   const out = arg(argv, '--out') ?? fs.mkdtempSync(path.join(os.tmpdir(), `gate-${lang}-`));
   fs.mkdirSync(out, { recursive: true });
 
-  const store = new MemoryControlStore([lang]);
-  const controls = new LanguageControls({ store, env: { LANG_TTS_DAILY_CHARS: '40000', LANG_GLOBAL_DAILY_CAP: '5' }, log: (m) => console.warn(m) });
-  await controls.setFlag(lang, { enabled: true, beta: true, dailyCap: 5, voice: voices[0], voiceHost2: voices[1] }, 'gate');
-
   const topic = await topicsService.getTopicById(topicId);
   if (!topic) throw new Error(`unknown topic ${topicId}`);
   const date = new Date().toISOString().slice(0, 10);
   const files: string[] = [];
-  console.log(`[gate] ${lang}: building a real ${topicId} episode (voices ${voices.join('/')}) ...`);
-  const parts = await buildNewLanguageEpisode(topic, lang, date, { controls });
+  let parts: { script: { segments: Array<{ text: string; speaker: string; type: string }> }; audioSegments: Array<{ buffer: Buffer; duration_seconds: number; speaker: string }>; ttsChars: number };
+  if (radioMode) {
+    // the radio pipeline with an in-memory budget (0.50 USD), the production configuration otherwise
+    const cfg = readRadioConfig({ ...process.env, RADIO_NONEN_LANGS: lang, RADIO_NONEN_DAILY_USD: '0.5', RADIO_NONEN_LANG_USD: '0.5', RADIO_NONEN_LANG_EPISODES: '5' });
+    const budget = new RadioBudget({ store: new MemoryRadioStore(), config: () => cfg, log: (m) => console.warn(m), report: () => {} });
+    const res = await budget.reserveEpisode(lang, estimateEpisodeMicro(cfg, getRadioLanguage(lang)!.radio.tier, topic));
+    if ('reason' in res) throw new Error(`radio budget refused: ${res.reason}`);
+    console.log(`[gate] ${lang}: building a real ${topicId} episode through the RADIO pipeline (radio key, radio gates) ...`);
+    try { parts = await buildRadioEpisode(topic, lang, date, res, { budget, config: cfg }) as unknown as typeof parts; } catch (e) {
+      if (isGateFailure(e)) { const g = e as GateFailedError; console.log(JSON.stringify({ language: lang, topic: topicId, verdict: 'FAIL', failures: [`publish gate (${g.gate}): ${g.failures.join('; ')}`] }, null, 2)); process.exit(2); }
+      throw e;
+    }
+  } else {
+    const store = new MemoryControlStore([lang]);
+    const controls = new LanguageControls({ store, env: { LANG_TTS_DAILY_CHARS: '40000', LANG_GLOBAL_DAILY_CAP: '5' }, log: (m) => console.warn(m) });
+    await controls.setFlag(lang, { enabled: true, beta: true, dailyCap: 5, voice: voices[0], voiceHost2: voices[1] }, 'gate');
+    console.log(`[gate] ${lang}: building a real ${topicId} episode (voices ${voices.join('/')}) ...`);
+    parts = await buildNewLanguageEpisode(topic, lang, date, { controls });
+  }
   const scriptText = parts.script.segments.map((s) => s.text).join('\n');
   fs.writeFileSync(path.join(out, `${lang}.script.json`), JSON.stringify(parts.script, null, 2)); files.push(`${lang}.script.json`);
 

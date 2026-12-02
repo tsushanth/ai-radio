@@ -213,6 +213,7 @@
     <string name="radio_languages">Jazyky rádia</string>
     <string name="radio_languages_note">Vybrané stanice se zobrazí na tvé domovské obrazovce. Musí být zapnutý alespoň jeden jazyk.</string>
     <string name="radio_home_tagline">Zprávy s AI 24/7 · ŽIVĚ</string>
+    <string name="radio_playlist_tagline">Dnešní zprávy s AI, jedna za druhou</string>
     <string name="radio_tagline">Zprávy a rozhovory s AI 24/7</string>
     <string name="share_whats_playing">Sdílet, co hraje</string>
     <string name="share_station">Sdílet %1$s</string>

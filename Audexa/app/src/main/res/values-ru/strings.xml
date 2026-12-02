@@ -213,6 +213,7 @@
     <string name="radio_languages">Языки радио</string>
     <string name="radio_languages_note">Выбранные станции появятся на главном экране. Должен быть включён хотя бы один язык.</string>
     <string name="radio_home_tagline">Новости на базе ИИ 24/7 · В ЭФИРЕ</string>
+    <string name="radio_playlist_tagline">Новости дня с ИИ, один за другим</string>
     <string name="radio_tagline">Новости и беседы на базе ИИ 24/7</string>
     <string name="share_whats_playing">Поделиться текущим эфиром</string>
     <string name="share_station">Поделиться: %1$s</string>

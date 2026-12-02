@@ -213,6 +213,7 @@
     <string name="radio_languages">Ngôn ngữ Radio</string>
     <string name="radio_languages_note">Các đài đã chọn sẽ hiển thị trên màn hình chính của bạn. Phải bật ít nhất một ngôn ngữ.</string>
     <string name="radio_home_tagline">Tin tức 24/7 do AI tạo · TRỰC TIẾP</string>
+    <string name="radio_playlist_tagline">Tin tức hôm nay với AI, nghe liên tục</string>
     <string name="radio_tagline">Tin tức và trò chuyện 24/7 do AI tạo</string>
     <string name="share_whats_playing">Chia sẻ nội dung đang phát</string>
     <string name="share_station">Chia sẻ %1$s</string>

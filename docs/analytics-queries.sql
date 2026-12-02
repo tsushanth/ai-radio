@@ -219,3 +219,37 @@ FROM public.analytics_events
 WHERE platform = 'server' AND name = 'srv_lang_fallback' AND day >= current_date - 30
 GROUP BY 1, 2, 3, 4
 ORDER BY day DESC, served_n DESC;
+
+-- 13. Daily check: listening per language (episodes played and unique listeners per day) --------------------------------------------
+-- Point a daily check at this. Source: the app's own events in analytics_events_real (test devices left out), so it is Android and web
+-- listeners, not server rows. unique_listeners = installs with at least 30 s of listening that day in that language (any source);
+-- episodes_played_30s_plus = listen_progress rows of source 'topic' (one per stop, plus one per 5 minutes of a long listen, so a
+-- 2-3 minute episode is one row); episodes_started = first_audio ok (counts a start even if the listener left in under 30 s).
+-- Station playlist plays (Android 12.14.0 and later) are source 'topic' with the station's language, so they are inside these numbers.
+-- Baseline before the stations: 44 installs chose a non-English language in 28 days; 42 of those who changed language did not return (11b).
+SELECT day,
+       coalesce(props->>'language', 'en') AS language,
+       count(DISTINCT install_id) FILTER (WHERE name = 'listen_progress')                                       AS unique_listeners,
+       count(*) FILTER (WHERE name = 'listen_progress' AND props->>'source' = 'topic')                          AS episodes_played_30s_plus,
+       count(*) FILTER (WHERE name = 'first_audio' AND props->>'outcome' = 'ok' AND props->>'source' = 'topic') AS episodes_started,
+       round(coalesce(sum((props->>'seconds')::int) FILTER (WHERE name = 'listen_progress'), 0) / 60.0, 1)      AS listener_minutes
+FROM public.analytics_events_real
+WHERE name IN ('listen_progress', 'first_audio') AND day >= current_date - 28
+GROUP BY day, language
+ORDER BY day DESC, unique_listeners DESC, language;
+
+-- 13b. Same, for the three station languages only, yesterday (UTC): one row each, zero when nobody listened (what a daily alert reads)
+SELECT l.language,
+       count(DISTINCT e.install_id) FILTER (WHERE e.name = 'listen_progress')                                   AS unique_listeners,
+       count(*) FILTER (WHERE e.name = 'listen_progress' AND e.props->>'source' = 'topic')                      AS episodes_played_30s_plus
+FROM (VALUES ('es'), ('pt'), ('de')) AS l(language)
+LEFT JOIN public.analytics_events_real e
+       ON e.day = (now() AT TIME ZONE 'utc')::date - 1 AND e.name IN ('listen_progress', 'first_audio') AND e.props->>'language' = l.language
+GROUP BY l.language
+ORDER BY l.language;
+
+-- 13c. Is the measurement itself alive? Server rows per day (needs migration 021; first rows appear after the next 05:00 UTC batch)
+SELECT day, count(*) AS server_rows, count(DISTINCT name) AS event_names
+FROM public.analytics_events
+WHERE platform = 'server' AND day >= current_date - 7
+GROUP BY day ORDER BY day DESC;

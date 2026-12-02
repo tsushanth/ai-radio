@@ -213,6 +213,7 @@
     <string name="radio_languages">Bahasa Radio</string>
     <string name="radio_languages_note">Stasiun yang dipilih akan muncul di layar beranda Anda. Minimal satu bahasa harus diaktifkan.</string>
     <string name="radio_home_tagline">Berita 24/7 berbasis AI \u00b7 LIVE</string>
+    <string name="radio_playlist_tagline">Berita hari ini dengan AI, berurutan</string>
     <string name="radio_tagline">Berita dan obrolan 24/7 berbasis AI</string>
     <string name="share_whats_playing">Bagikan yang sedang diputar</string>
     <string name="share_station">Bagikan %1$s</string>

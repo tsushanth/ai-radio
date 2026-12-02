@@ -213,6 +213,7 @@
     <string name="radio_languages">لغات الراديو</string>
     <string name="radio_languages_note">ستظهر المحطات المحددة على شاشتك الرئيسية. يجب تفعيل لغة واحدة على الأقل.</string>
     <string name="radio_home_tagline">أخبار مدعومة بالذكاء الاصطناعي على مدار الساعة · مباشر</string>
+    <string name="radio_playlist_tagline">أخبار اليوم بالذكاء الاصطناعي، حلقة تلو الأخرى</string>
     <string name="radio_tagline">أخبار وحوارات مدعومة بالذكاء الاصطناعي على مدار الساعة</string>
     <string name="share_whats_playing">شارك ما يُشغَّل الآن</string>
     <string name="share_station">مشاركة %1$s</string>

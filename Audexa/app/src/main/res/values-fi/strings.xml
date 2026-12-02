@@ -213,6 +213,7 @@
     <string name="radio_languages">Radion kielet</string>
     <string name="radio_languages_note">Valitut asemat näkyvät kotinäkymässäsi. Vähintään yksi kieli on oltava käytössä.</string>
     <string name="radio_home_tagline">Tekoälyuutiset 24/7 · LIVE</string>
+    <string name="radio_playlist_tagline">Päivän uutiset tekoälyllä, peräkkäin</string>
     <string name="radio_tagline">Tekoälyuutiset ja puhe 24/7</string>
     <string name="share_whats_playing">Jaa, mitä soi</string>
     <string name="share_station">Jaa %1$s</string>

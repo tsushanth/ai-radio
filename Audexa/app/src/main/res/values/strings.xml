@@ -213,6 +213,7 @@
     <string name="radio_languages">Radio Languages</string>
     <string name="radio_languages_note">Selected stations will appear on your home screen. At least one language must be enabled.</string>
     <string name="radio_home_tagline">AI-powered 24/7 news \u00b7 LIVE</string>
+    <string name="radio_playlist_tagline">Today\'s AI news, back to back</string>
     <string name="radio_tagline">AI-powered 24/7 news and talk</string>
     <string name="share_whats_playing">Share what\'s playing</string>
     <string name="share_station">Share %1$s</string>

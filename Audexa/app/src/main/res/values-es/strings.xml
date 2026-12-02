@@ -213,6 +213,7 @@
     <string name="radio_languages">Idiomas de la radio</string>
     <string name="radio_languages_note">Las emisoras seleccionadas aparecerán en tu pantalla de inicio. Debe haber al menos un idioma activado.</string>
     <string name="radio_home_tagline">Noticias 24/7 con IA · EN VIVO</string>
+    <string name="radio_playlist_tagline">Las noticias de hoy con IA, una tras otra</string>
     <string name="radio_tagline">Noticias y charla 24/7 con IA</string>
     <string name="share_whats_playing">Compartir lo que suena</string>
     <string name="share_station">Compartir %1$s</string>

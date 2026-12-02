@@ -213,6 +213,7 @@
     <string name="radio_languages">Radyo Dilleri</string>
     <string name="radio_languages_note">Seçilen istasyonlar ana ekranınızda görünür. En az bir dil etkin olmalıdır.</string>
     <string name="radio_home_tagline">Yapay zeka destekli 7/24 haber · CANLI</string>
+    <string name="radio_playlist_tagline">Bugünün haberleri yapay zekayla, arka arkaya</string>
     <string name="radio_tagline">Yapay zeka destekli 7/24 haber ve sohbet</string>
     <string name="share_whats_playing">Çalanı paylaş</string>
     <string name="share_station">%1$s istasyonunu paylaş</string>

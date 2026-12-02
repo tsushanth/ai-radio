@@ -213,6 +213,7 @@
     <string name="radio_languages">रेडियो भाषाएं</string>
     <string name="radio_languages_note">चुने हुए स्टेशन आपकी होम स्क्रीन पर दिखेंगे। कम से कम एक भाषा चालू रहनी चाहिए।</string>
     <string name="radio_home_tagline">AI-संचालित 24/7 समाचार · LIVE</string>
+    <string name="radio_playlist_tagline">आज की खबरें एआई के साथ, एक के बाद एक</string>
     <string name="radio_tagline">AI-संचालित 24/7 समाचार और बातचीत</string>
     <string name="share_whats_playing">जो चल रहा है उसे शेयर करें</string>
     <string name="share_station">%1$s शेयर करें</string>

@@ -90,11 +90,11 @@ enum class SupportedLanguage(
         }
 
         /**
-         * Languages that have radio streams available. Only English is live; the
-         * non-English streams (/stream-<code>) were removed server-side because
-         * nobody listened, so offering them would just yield a dead player.
+         * Languages that have a radio station: English (the live stream, always) plus every language the server lists as a playlist
+         * station in `GET /api/config/stations` (see [RemoteStations]). The old per-language Icecast mounts (/stream-<code>) were removed
+         * server-side because nobody listened, so a language is offered only when the server lists it.
          */
         val radioAvailable: List<SupportedLanguage>
-            get() = listOf(ENGLISH)
+            get() = listOf(ENGLISH) + entries.filter { it != ENGLISH && RemoteStations.hasPlaylist(it.code) }
     }
 }

@@ -213,6 +213,7 @@
     <string name="radio_languages">Radio-Sprachen</string>
     <string name="radio_languages_note">Ausgewählte Sender erscheinen auf deiner Startseite. Mindestens eine Sprache muss aktiviert sein.</string>
     <string name="radio_home_tagline">KI-gestützte Nachrichten rund um die Uhr · LIVE</string>
+    <string name="radio_playlist_tagline">Die KI-Nachrichten von heute, eine nach der anderen</string>
     <string name="radio_tagline">KI-gestützte Nachrichten und Talks rund um die Uhr</string>
     <string name="share_whats_playing">Teile, was gerade läuft</string>
     <string name="share_station">%1$s teilen</string>

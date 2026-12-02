@@ -35,12 +35,26 @@ export function buildServerEventRow(name: ServerEventName, props: Props, now: Da
   return { install_id: SERVER_INSTALL_ID, platform: 'server', app_version: 'backend', name, props: clean, day: now.toISOString().slice(0, 10), is_test: true };
 }
 
+/** supabase-js does not throw on a rejected insert, it returns { error }: turn that into a throw so it is noticed (migration 021 once was missing). */
+async function insertRow(r: Record<string, unknown>): Promise<void> {
+  const { error } = await client()!.from('analytics_events').insert(r);
+  if (error) throw new Error(`insert refused: ${String((error as { code?: string }).code ?? 'unknown')}`);
+}
+
+let lastWarnAt = 0;
+function warnFailure(name: string, e: unknown): void {
+  const now = Date.now();
+  if (now - lastWarnAt < 10 * 60_000) return; // at most one line per 10 minutes, never one per event
+  lastWarnAt = now;
+  console.warn(`[ServerEvents] ${name} not stored: ${e instanceof Error ? e.message : 'unknown'}`);
+}
+
 export function emitServerEvent(name: ServerEventName, props: Props): void {
   try {
     if (!analyticsEnabled() && !serverEventSink.override) return;
     const row = buildServerEventRow(name, props);
-    const sink: EventSink | null = serverEventSink.override ?? (client() ? async (r) => client()!.from('analytics_events').insert(r) : null);
+    const sink: EventSink | null = serverEventSink.override ?? (client() ? insertRow : null);
     if (!sink) return;
-    void sink(row).catch(() => undefined);
+    void sink(row).catch((e) => warnFailure(name, e));
   } catch { /* an event never breaks the work it describes */ }
 }

@@ -3,6 +3,11 @@
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
 
+## 2026-12-02 Android 12.14.0 (56): raised from 20% to 100% on Google Play production
+- Raised on the owner's go on 2026-12-02 ("just test on my phone and go 100 on all"; the 48 h floors waived by the owner). Play read back after the commit: production 12.14.0 (56) completed, 12.13.3 (55) replaced. Same AAB and tag `play/12.14.0-56` as the entry below.
+- Basis: the Pixel 9 Pro (internal tester) took 12.14.0 (56) through the Play Store Update button (installer Google Play); cold start, home, the Audexa Radio screen, play for 8 s then pause, background and foreground: 0 FATAL or ANR. No Play error cluster on the new versionCode (release-approvals evidence, 2026-12-02); Play crash and ANR rates are withheld at our volume, so no rate comparison was possible.
+
+
 ## 2026-12-02 Android 12.14.0 (56): es/pt/de radio stations; backend v65 and migration 021 (#131)
 
 - **Android on Google Play (read back from Play after the commit, about 09:55 PT):** production 12.14.0 (56) `inProgress` at userFraction 0.2, 12.13.3 (55) `completed`; beta, alpha and internal 12.14.0 (56) `completed`. Before: all four tracks held only 55 `completed`, so there was no in-progress release and nothing had to be queued. Uploaded with the Play edit API (one edit: bundle, four tracks, validate, commit), not raised above 20%. Audexa stays manual in the release-approval engine (not on its allowlist), so the next step is the owner's.

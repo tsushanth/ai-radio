@@ -11,7 +11,7 @@ import { parseTopicScript, ScriptParseError, type ParsedSegment } from '../conte
 import { SOURCE_HANDLING_RULES, formatStoryLine } from '../content/source-guardrails';
 import type { AggregatedStory, TopicDefinition } from '../../types/topics';
 import type { ScriptSegment } from '../../types/database';
-import type { LanguageSpec } from './registry';
+import type { LanguageSpecBase as LanguageSpec } from './registry';
 
 export class ScriptRuleError extends Error {
   readonly code = 'script_rule';
@@ -45,12 +45,13 @@ function nameRule(spec: LanguageSpec): string {
 
 export function buildSystemPrompt(topic: TopicDefinition, spec: LanguageSpec, sourceLanguage: 'native' | 'english', displayName: string): string {
   const [h1, h2] = spec.hosts;
+  const [g1, g2] = spec.hostGenders ?? ['woman', 'man'];
   const sources = sourceLanguage === 'native'
     ? `SOURCES: the stories below are current headlines in ${spec.name} with the outlet in brackets. Say only what the headlines and short summaries support. Paraphrase in your own words, name the outlet on air for a story ("according to ..."), quote at most a short phrase with attribution, do not invent facts, numbers or quotes, do not read out URLs.`
     : `SOURCES: the stories below are in English. Retell them in natural ${spec.name}, in your own words, as if reporting for ${spec.name}-speaking listeners. Do not read English titles aloud. Name the outlet when one is given, do not invent facts, numbers or quotes, do not read out URLs.`;
   return `You are a professional podcast script writer. Create a short daily briefing about ${displayName} for listeners who speak ${spec.name}.
 
-HOSTS: host1 is ${h1} (a woman), upbeat and conversational, who drives the discussion. host2 is ${h2} (a man), thoughtful, who adds context. They may address each other by first name.
+HOSTS: host1 is ${h1} (a ${g1}), upbeat and conversational, who drives the discussion. host2 is ${h2} (a ${g2}), thoughtful, who adds context. They may address each other by first name.
 
 LANGUAGE: write ALL dialogue in ${spec.name} (${spec.nativeName}) as native speakers talk on a radio show: natural spoken register, short sentences, no word-for-word translation from English, no English filler words. SENTENCES: one idea per sentence, each sentence at most ${spec.sentenceCap} characters.
 ${numberRule(spec)}

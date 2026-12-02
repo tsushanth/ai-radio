@@ -181,9 +181,17 @@
     <string name="error_language_unavailable">Ez a nyelv még nem érhető el.</string>
     <string name="error_daily_limit">Elérted a mai korlátot az új nyelvű epizódokra. Próbáld újra holnap.</string>
     <string name="language_page_title">Válaszd ki a nyelvet</string>
-    <string name="language_page_subtitle">A podcastok hat nyelven érhetők el. A rádió csak angolul szól. A választásod segít eldönteni, mit adjunk hozzá.</string>
+    <string name="language_page_subtitle">Válaszd ki a podcastjaid nyelvét. Idővel új nyelvek is bekerülnek.</string>
     <string name="language_description">Válaszd ki a kívánt nyelvet.</string>
-    <string name="language_note">A podcastok angol, spanyol, francia, német, portugál és olasz nyelven érhetők el. Egy új nyelven az első epizód elkészítése néhány percet vesz igénybe. A rádió csak angolul szól. Más nyelvek esetén rögzítjük, melyiket választod (a neved nélkül), hogy eldönthessük, mit adjunk hozzá legközelebb.</string>
+    <string name="language_note">Az első epizód elkészítése egy új nyelven néhány percet vesz igénybe. A Beta jelölésű nyelvek újak, és még fejlesztés alatt állnak. A rádió angol nyelvű, emellett minden olyan adó elérhető, amely a Rádió nyelvei alatt szerepel.</string>
+    <string name="language_interest_notify_button">Értesíts, ha elérhető</string>
+    <string name="language_interest_saved_push">Köszi! Értesítünk, amint elérhető lesz.</string>
+    <string name="language_interest_saved_inapp">Köszi! Amint elérhető lesz, üzenetet mutatunk az appban.</string>
+    <string name="language_interest_denied">Az értesítések ki vannak kapcsolva, ezért legközelebb üzenetet mutatunk az appban.</string>
+    <string name="language_now_available_title">Mostantól elérhető: %1$s</string>
+    <string name="language_now_available_switch">Váltás</string>
+    <string name="language_interest_note">A „Hamarosan” jelzésű nyelvek még nem érhetők el. Rögzítjük, hogy melyiket választod, a neved nélkül, hogy eldönthessük, mi kerüljön be legközelebb.</string>
+    <string name="language_list_offline_note">Nem érhető el a szerver, ezért ez a lista lehet, hogy elavult.</string>
     <string name="selected">Kiválasztva</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +222,10 @@
     <string name="radio_languages_note">A kiválasztott adók megjelennek a kezdőképernyődön. Legalább egy nyelvet engedélyezni kell.</string>
     <string name="radio_home_tagline">AI-alapú hírek éjjel-nappal · ÉLŐ</string>
     <string name="radio_tagline">AI-alapú hírek és beszélgetések éjjel-nappal</string>
+    <string name="radio_playlist_tagline">A mai epizódok, egymás után</string>
+    <string name="radio_playlist_empty">Jelenleg nincs kész epizód ezen a nyelven. Nézz vissza később.</string>
+    <string name="radio_playlist_error">Nem sikerült betölteni ezt az adót. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+    <string name="radio_playlist_now_playing">Most szól</string>
     <string name="share_whats_playing">Oszd meg, mi szól éppen</string>
     <string name="share_station">%1$s megosztása</string>
     <string name="radio_up_next">Következik</string>

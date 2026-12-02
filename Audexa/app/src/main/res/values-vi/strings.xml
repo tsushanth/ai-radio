@@ -181,9 +181,17 @@
     <string name="error_language_unavailable">Ngôn ngữ này chưa khả dụng.</string>
     <string name="error_daily_limit">Hôm nay đã đạt giới hạn tập ở ngôn ngữ mới. Hãy thử lại vào ngày mai.</string>
     <string name="language_page_title">Chọn ngôn ngữ của bạn</string>
-    <string name="language_page_subtitle">Podcast có sáu ngôn ngữ. Radio chỉ có tiếng Anh. Lựa chọn của bạn giúp chúng tôi quyết định nên bổ sung gì tiếp theo.</string>
+    <string name="language_page_subtitle">Chọn ngôn ngữ cho podcast của bạn. Các ngôn ngữ mới sẽ được bổ sung dần.</string>
     <string name="language_description">Chọn ngôn ngữ bạn muốn dùng.</string>
-    <string name="language_note">Podcast có sẵn bằng tiếng Anh, tiếng Tây Ban Nha, tiếng Pháp, tiếng Đức, tiếng Bồ Đào Nha và tiếng Ý. Tập đầu tiên bằng ngôn ngữ mới cần vài phút để chuẩn bị. Radio chỉ có tiếng Anh. Với các ngôn ngữ khác, chúng tôi ghi lại ngôn ngữ bạn chọn, không kèm tên của bạn, để quyết định bổ sung gì tiếp theo.</string>
+    <string name="language_note">Tập đầu tiên bằng ngôn ngữ mới cần vài phút để chuẩn bị. Các ngôn ngữ có nhãn Beta là mới và vẫn đang được cải thiện. Radio phát bằng tiếng Anh, cùng với mọi đài được liệt kê trong Ngôn ngữ Radio.</string>
+    <string name="language_interest_notify_button">Báo mình khi có sẵn</string>
+    <string name="language_interest_saved_push">Cảm ơn bạn! Chúng tôi sẽ báo cho bạn khi có sẵn.</string>
+    <string name="language_interest_saved_inapp">Cảm ơn bạn! Chúng tôi sẽ hiển thị thông báo trong ứng dụng khi có sẵn.</string>
+    <string name="language_interest_denied">Thông báo đang tắt, nên lần tới chúng tôi sẽ hiển thị tin nhắn trong ứng dụng.</string>
+    <string name="language_now_available_title">Đã có sẵn: %1$s</string>
+    <string name="language_now_available_switch">Chuyển</string>
+    <string name="language_interest_note">Các ngôn ngữ có nhãn “Sắp ra mắt” hiện chưa khả dụng. Chúng mình ghi lại ngôn ngữ bạn chọn, không kèm tên của bạn, để quyết định sẽ thêm gì tiếp theo.</string>
+    <string name="language_list_offline_note">Không thể kết nối máy chủ, nên danh sách này có thể đã cũ.</string>
     <string name="selected">Đã chọn</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +222,10 @@
     <string name="radio_languages_note">Các đài đã chọn sẽ hiển thị trên màn hình chính của bạn. Phải bật ít nhất một ngôn ngữ.</string>
     <string name="radio_home_tagline">Tin tức 24/7 do AI tạo · TRỰC TIẾP</string>
     <string name="radio_tagline">Tin tức và trò chuyện 24/7 do AI tạo</string>
+    <string name="radio_playlist_tagline">Các tập hôm nay, nối tiếp nhau</string>
+    <string name="radio_playlist_empty">Hiện chưa có tập nào sẵn sàng bằng ngôn ngữ này. Hãy quay lại sau nhé.</string>
+    <string name="radio_playlist_error">Không tải được đài này. Hãy kiểm tra kết nối và thử lại.</string>
+    <string name="radio_playlist_now_playing">Đang phát</string>
     <string name="share_whats_playing">Chia sẻ nội dung đang phát</string>
     <string name="share_station">Chia sẻ %1$s</string>
     <string name="radio_up_next">Tiếp theo</string>

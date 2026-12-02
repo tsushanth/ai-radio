@@ -181,9 +181,17 @@
     <string name="error_language_unavailable">該語言暫未開放。</string>
     <string name="error_daily_limit">今天新語言節目的生成次數已達上限。請明天再試。</string>
     <string name="language_page_title">選擇你的語言</string>
-    <string name="language_page_subtitle">播客提供六種語言。電台僅提供英語。你的選擇將幫助我們決定接下來添加哪些語言。</string>
+    <string name="language_page_subtitle">選擇你的 Podcast 語言。我們會陸續加入更多語言。</string>
     <string name="language_description">選擇你喜歡的播客語言。</string>
-    <string name="language_note">播客提供英語、西班牙語、法語、德語、葡萄牙語和意大利語版本。新語言的首期節目需要幾分鐘準備。電台僅提供英語。對於其他語言，我們會在不記錄你姓名的情況下記錄你選擇的語言，以決定接下來添加什麼。</string>
+    <string name="language_note">新語言的第一集需要數分鐘準備。標示 Beta 的語言是新推出的，仍在持續改善。電台提供英語，另外還有「電台語言」中列出的所有電台。</string>
+    <string name="language_interest_notify_button">推出時通知我</string>
+    <string name="language_interest_saved_push">多謝！推出時我們會通知你。</string>
+    <string name="language_interest_saved_inapp">多謝！推出時，我們會在應用程式內顯示訊息通知你。</string>
+    <string name="language_interest_denied">通知已關閉，所以下次我們會在應用程式內顯示訊息給你。</string>
+    <string name="language_now_available_title">現已支援：%1$s</string>
+    <string name="language_now_available_switch">切換</string>
+    <string name="language_interest_note">標示「即將推出」的語言暫時未能使用。我們會記錄你選擇了哪一種（不包括你的姓名），以決定下一步新增哪些語言。</string>
+    <string name="language_list_offline_note">無法連接伺服器，因此此清單可能並非最新。</string>
     <string name="selected">已選擇</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +222,10 @@
     <string name="radio_languages_note">所選電台將顯示在你的首頁。至少需要啟用一種語言。</string>
     <string name="radio_home_tagline">AI 驅動的 24/7 新聞 · 直播</string>
     <string name="radio_tagline">AI 驅動的 24/7 新聞與談話</string>
+    <string name="radio_playlist_tagline">今日節目，一集接一集</string>
+    <string name="radio_playlist_empty">此語言暫時沒有可播放的節目，請稍後再回來看看。</string>
+    <string name="radio_playlist_error">無法載入此電台。請檢查網絡連線後再試一次。</string>
+    <string name="radio_playlist_now_playing">正在播放</string>
     <string name="share_whats_playing">分享正在播放的內容</string>
     <string name="share_station">分享%1$s</string>
     <string name="radio_up_next">接下來播放</string>

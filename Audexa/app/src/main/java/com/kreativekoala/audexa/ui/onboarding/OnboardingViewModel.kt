@@ -145,7 +145,10 @@ class OnboardingViewModel @Inject constructor(
             val offer = appLanguageManager.offerFor(language.code, systemLocaleTag())
             if (offer != null) _uiState.value = _uiState.value.copy(uiLanguageOffer = offer)
         }
-        if (!language.podcastAvailable) return // coming soon: the pick is recorded, the selection stays
+        if (!language.podcastAvailable) {
+            com.kreativekoala.audexa.data.model.LanguageInterest.track(language, _uiState.value.selectedLanguage.code)
+            return // coming soon: the pick is recorded, the selection stays
+        }
         _uiState.value = _uiState.value.copy(selectedLanguage = language, unsupportedDeviceLanguage = null)
         loadTopics() // Reload with new language
     }

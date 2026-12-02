@@ -33,7 +33,8 @@ fun LanguageSelectionPage(
     onLanguageSelected: (SupportedLanguage) -> Unit,
     onContinue: () -> Unit
 ) {
-    val context = androidx.compose.ui.platform.LocalContext.current
+    var comingSoon by remember { mutableStateOf<SupportedLanguage?>(null) }
+    com.kreativekoala.audexa.ui.components.ComingSoonLanguageDialog(comingSoon, onDismiss = { comingSoon = null })
     val remoteVersion by RemoteLanguages.version.collectAsState()
     val pickerLanguages = remember(remoteVersion) { SupportedLanguage.pickerLanguages() }
     Column(
@@ -93,19 +94,14 @@ fun LanguageSelectionPage(
         ) {
             items(pickerLanguages) { language ->
                 val isSelected = language == selectedLanguage
-                // The second line is the language name in the phone's language ("Spanish" stays English on an English phone).
-                val shownName = if (java.util.Locale.getDefault().language == "en") language.displayName
-                    else com.kreativekoala.audexa.ui.onboarding.languageDisplayName(language.code)
-                        .replaceFirstChar { it.titlecase(java.util.Locale.getDefault()) }
+                val subtitle = com.kreativekoala.audexa.ui.components.languageSubtitle(language)
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(12.dp))
                         .clickable {
                             onLanguageSelected(language)
-                            if (!language.podcastAvailable) {
-                                android.widget.Toast.makeText(context, com.kreativekoala.audexa.R.string.language_coming_soon_toast, android.widget.Toast.LENGTH_SHORT).show()
-                            }
+                            if (!language.podcastAvailable) comingSoon = language
                         }
                         .alpha(if (language.podcastAvailable) 1f else 0.55f)
                         .then(
@@ -134,16 +130,27 @@ fun LanguageSelectionPage(
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isSelected) AccentOrange else MaterialTheme.colorScheme.onSurface
                             )
-                            Text(
-                                text = if (!language.podcastAvailable) "$shownName · ${stringResource(com.kreativekoala.audexa.R.string.language_coming_soon)}"
-                                else if (language.isBeta) "$shownName · ${stringResource(com.kreativekoala.audexa.R.string.language_beta)}" else shownName,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                            if (subtitle.isNotEmpty()) {
+                                Text(
+                                    text = subtitle,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                         }
                     }
                 }
             }
+        }
+
+        if (pickerLanguages.any { !it.podcastAvailable }) {
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = stringResource(com.kreativekoala.audexa.R.string.language_interest_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
         }
 
         Spacer(modifier = Modifier.height(16.dp))

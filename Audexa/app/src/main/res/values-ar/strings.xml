@@ -181,9 +181,17 @@
     <string name="error_language_unavailable">هذه اللغة غير متاحة بعد.</string>
     <string name="error_daily_limit">تم بلوغ حد اليوم لحلقات اللغات الجديدة. حاول مجدداً غداً.</string>
     <string name="language_page_title">اختر لغتك</string>
-    <string name="language_page_subtitle">تتوفر البودكاست بست لغات. الراديو بالإنجليزية فقط. اختيارك يساعدنا في تحديد ما نضيفه.</string>
+    <string name="language_page_subtitle">اختر لغة بودكاستاتك. تُضاف لغات جديدة مع الوقت.</string>
     <string name="language_description">اختر لغتك المفضلة.</string>
-    <string name="language_note">تتوفر البودكاست بالإنجليزية والإسبانية والفرنسية والألمانية والبرتغالية والإيطالية. تستغرق الحلقة الأولى بلغة جديدة بضع دقائق للتحضير. الراديو بالإنجليزية فقط. بالنسبة للغات الأخرى، نسجّل اللغة التي تختارها، دون اسمك، لنقرر ما نضيفه لاحقاً.</string>
+    <string name="language_note">يستغرق تجهيز الحلقة الأولى بلغة جديدة بضع دقائق. اللغات المميزة بـ Beta جديدة وما زالت قيد التحسين. الراديو متاح بالإنجليزية، بالإضافة إلى أي محطة مدرجة ضمن لغات الراديو.</string>
+    <string name="language_interest_notify_button">أخبرني عند توفرها</string>
+    <string name="language_interest_saved_push">شكرًا! سنُعلمك عندما تتوفر.</string>
+    <string name="language_interest_saved_inapp">شكرًا! سنعرض لك رسالة في التطبيق عندما تتوفر.</string>
+    <string name="language_interest_denied">الإشعارات متوقفة، لذا سنعرض لك رسالة في التطبيق في المرة القادمة.</string>
+    <string name="language_now_available_title">متاحة الآن: %1$s</string>
+    <string name="language_now_available_switch">تبديل</string>
+    <string name="language_interest_note">اللغات المميزة بعلامة «قريباً» غير متاحة بعد. نسجّل اللغة التي تختارها، دون اسمك، لنقرر ما سنضيفه لاحقاً.</string>
+    <string name="language_list_offline_note">تعذّر الوصول إلى الخادم، لذا قد تكون هذه القائمة قديمة.</string>
     <string name="selected">محدد</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +222,10 @@
     <string name="radio_languages_note">ستظهر المحطات المحددة على شاشتك الرئيسية. يجب تفعيل لغة واحدة على الأقل.</string>
     <string name="radio_home_tagline">أخبار مدعومة بالذكاء الاصطناعي على مدار الساعة · مباشر</string>
     <string name="radio_tagline">أخبار وحوارات مدعومة بالذكاء الاصطناعي على مدار الساعة</string>
+    <string name="radio_playlist_tagline">حلقات اليوم، واحدة تلو الأخرى</string>
+    <string name="radio_playlist_empty">لا توجد حلقات جاهزة بهذه اللغة حاليًا. يُرجى المراجعة لاحقًا.</string>
+    <string name="radio_playlist_error">تعذّر تحميل هذه المحطة. تحقق من اتصالك وحاول مجددًا.</string>
+    <string name="radio_playlist_now_playing">قيد التشغيل</string>
     <string name="share_whats_playing">شارك ما يُشغَّل الآن</string>
     <string name="share_station">مشاركة %1$s</string>
     <string name="radio_up_next">التالي</string>

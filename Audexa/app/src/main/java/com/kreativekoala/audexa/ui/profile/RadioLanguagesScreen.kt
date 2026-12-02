@@ -27,6 +27,9 @@ fun RadioLanguagesScreen(
     viewModel: RadioLanguagesViewModel = hiltViewModel()
 ) {
     val enabledLanguages by viewModel.enabledLanguages.collectAsState(initial = emptySet())
+    // The stations the server offers right now (English always; others while the server lists them): re-read when the list changes.
+    val stationsVersion by com.kreativekoala.audexa.data.model.RadioStations.version.collectAsState()
+    val stations = remember(stationsVersion) { SupportedLanguage.radioAvailable }
 
     Scaffold(
         topBar = {
@@ -67,7 +70,7 @@ fun RadioLanguagesScreen(
                     color = MaterialTheme.colorScheme.surface
                 ) {
                     Column {
-                        SupportedLanguage.radioAvailable.forEachIndexed { index, language ->
+                        stations.forEachIndexed { index, language ->
                             val isEnabled = enabledLanguages.contains(language.code)
                             val isLastEnabled = isEnabled && enabledLanguages.size == 1
 
@@ -101,7 +104,7 @@ fun RadioLanguagesScreen(
                                             fontWeight = FontWeight.Medium
                                         )
                                         Text(
-                                            text = language.nativeName,
+                                            text = if (language.isBeta) "${language.nativeName} \u00b7 ${androidx.compose.ui.res.stringResource(com.kreativekoala.audexa.R.string.language_beta)}" else language.nativeName,
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -116,7 +119,7 @@ fun RadioLanguagesScreen(
                                 }
                             }
 
-                            if (index < SupportedLanguage.radioAvailable.size - 1) {
+                            if (index < stations.size - 1) {
                                 HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
                             }
                         }

@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import com.kreativekoala.audexa.data.model.ContentLanguage
+import com.kreativekoala.audexa.data.model.RadioStations
 import com.kreativekoala.audexa.data.model.RemoteLanguages
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
@@ -38,6 +39,12 @@ class PreferencesManager @Inject constructor(
         val PREFERRED_LANGUAGE = stringPreferencesKey("preferred_language")
         // Last list of server-enabled podcast languages ("cs:b,nl:b"), so a saved language survives app start before the network answers.
         val REMOTE_LANGUAGES = stringPreferencesKey("remote_podcast_languages")
+        // "ko:1,zh:0": language-interest requests not sent yet (LanguageInterestRules.encode); who asks is worked out when they are sent
+        val LANGUAGE_INTEREST_PENDING = stringPreferencesKey("language_interest_pending")
+        // Languages the listener asked to hear about ("Tell me when it is available"), until the "now available" card was answered
+        val LANGUAGE_INTEREST_OPTIN = stringPreferencesKey("language_interest_optin")
+        // Radio stations the server offered at the last successful load (RadioStations.encode)
+        val RADIO_STATIONS = stringPreferencesKey("remote_radio_stations")
         // Interface languages the user declined in the onboarding offer "Show the app in <language> too?" (tags, comma separated).
         val UI_LANGUAGE_OFFER_DECLINED = stringPreferencesKey("ui_language_offer_declined")
         // Set once when an unsupported saved content language was replaced at launch; read and cleared by takeLanguageFallbackNotice().
@@ -148,6 +155,41 @@ class PreferencesManager @Inject constructor(
         dataStore.edit { it[Keys.REMOTE_LANGUAGES] = RemoteLanguages.encode(list) }
     }
 
+    suspend fun languageInterestPending(): String? = dataStore.data.first()[Keys.LANGUAGE_INTEREST_PENDING]
+
+    suspend fun setLanguageInterestPending(value: String) {
+        dataStore.edit { it[Keys.LANGUAGE_INTEREST_PENDING] = value }
+    }
+
+    val languageInterestOptIn: Flow<Set<String>> = dataStore.data.map {
+        it[Keys.LANGUAGE_INTEREST_OPTIN].orEmpty().split(',').filter { c -> c.isNotBlank() }.toSet()
+    }
+
+    suspend fun addLanguageInterestOptIn(code: String) {
+        dataStore.edit { prefs ->
+            val now = prefs[Keys.LANGUAGE_INTEREST_OPTIN].orEmpty().split(',').filter { it.isNotBlank() }.toSet() + code
+            prefs[Keys.LANGUAGE_INTEREST_OPTIN] = now.sorted().joinToString(",")
+        }
+    }
+
+    suspend fun removeLanguageInterestOptIn(code: String) {
+        dataStore.edit { prefs ->
+            val now = prefs[Keys.LANGUAGE_INTEREST_OPTIN].orEmpty().split(',').filter { it.isNotBlank() }.toSet() - code
+            prefs[Keys.LANGUAGE_INTEREST_OPTIN] = now.sorted().joinToString(",")
+        }
+    }
+
+    /** Puts the saved station list into [RadioStations] unless a fresher one is already there (works offline). */
+    suspend fun loadRadioStationsCache() {
+        if (RadioStations.isLoaded) return
+        val saved = dataStore.data.first()[Keys.RADIO_STATIONS] ?: return
+        if (!RadioStations.isLoaded) RadioStations.update(RadioStations.decode(saved))
+    }
+
+    suspend fun saveRadioStationsCache(list: Collection<RadioStations.Station>) {
+        dataStore.edit { it[Keys.RADIO_STATIONS] = RadioStations.encode(list) }
+    }
+
     // Interface language offer (onboarding): tags the user said no to, so the same offer is not shown again.
     val uiLanguageOfferDeclined: Flow<Set<String>> = dataStore.data.map {
         it[Keys.UI_LANGUAGE_OFFER_DECLINED].orEmpty().split(',').filter { t -> t.isNotBlank() }.toSet()
@@ -244,16 +286,15 @@ class PreferencesManager @Inject constructor(
         return newCount
     }
 
-    // Radio languages (defaults to user's preferred language if radio-available, else English)
-    val radioLanguages: Flow<Set<String>> = dataStore.data.map { prefs ->
+    // Radio languages. Default: English always, plus the user's podcast language when the server offers a radio station in it.
+    // English-only users (and everyone before the server lists a second station) therefore see exactly what they saw before.
+    // Re-evaluated when the server's station list changes (RadioStations.version).
+    val radioLanguages: Flow<Set<String>> = combine(dataStore.data, RadioStations.version) { prefs, _ ->
         val stored = prefs[Keys.RADIO_LANGUAGES]
         if (stored != null) {
             stored.split(",").filter { it.isNotBlank() }.toSet()
         } else {
-            // Default: user's preferred language if it's radio-available, else English
-            val preferred = prefs[Keys.PREFERRED_LANGUAGE] ?: "en"
-            val radioAvailableCodes = com.kreativekoala.audexa.data.model.SupportedLanguage.radioAvailable.map { it.code }.toSet()
-            if (preferred in radioAvailableCodes) setOf(preferred) else setOf("en")
+            com.kreativekoala.audexa.data.model.SupportedLanguage.defaultRadioCodes(prefs[Keys.PREFERRED_LANGUAGE])
         }
     }
 

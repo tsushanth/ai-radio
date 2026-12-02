@@ -181,9 +181,17 @@
     <string name="error_language_unavailable">Bahasa itu belum tersedia.</string>
     <string name="error_daily_limit">Had harian untuk episod bahasa baharu telah dicapai. Cuba lagi esok.</string>
     <string name="language_page_title">Pilih Bahasa Anda</string>
-    <string name="language_page_subtitle">Podcast tersedia dalam enam bahasa. Radio hanya dalam bahasa Inggeris. Pilihan anda membantu kami menentukan apa yang akan ditambah.</string>
+    <string name="language_page_subtitle">Pilih bahasa untuk podcast anda. Bahasa baharu ditambah dari semasa ke semasa.</string>
     <string name="language_description">Pilih bahasa pilihan anda.</string>
-    <string name="language_note">Podcast tersedia dalam bahasa Inggeris, Sepanyol, Perancis, Jerman, Portugis dan Itali. Episod pertama dalam bahasa baharu mengambil masa beberapa minit untuk disediakan. Radio hanya dalam bahasa Inggeris. Bagi bahasa lain, kami merekodkan bahasa yang anda pilih, tanpa nama anda, untuk menentukan apa yang akan ditambah seterusnya.</string>
+    <string name="language_note">Episod pertama dalam bahasa baharu mengambil masa beberapa minit untuk disediakan. Bahasa yang bertanda Beta adalah baharu dan masih dipertingkatkan. Radio dalam bahasa Inggeris, serta mana-mana stesen yang disenaraikan di bawah Bahasa Radio.</string>
+    <string name="language_interest_notify_button">Maklumkan saya apabila tersedia</string>
+    <string name="language_interest_saved_push">Terima kasih! Kami akan memaklumkan anda apabila ia tersedia.</string>
+    <string name="language_interest_saved_inapp">Terima kasih! Kami akan memaparkan mesej dalam apl apabila ia tersedia.</string>
+    <string name="language_interest_denied">Pemberitahuan dimatikan, jadi kami akan memaparkan mesej dalam apl pada lain kali.</string>
+    <string name="language_now_available_title">Kini tersedia: %1$s</string>
+    <string name="language_now_available_switch">Tukar</string>
+    <string name="language_interest_note">Bahasa yang ditandakan “Akan datang” belum tersedia. Kami merekodkan bahasa yang kamu pilih, tanpa nama kamu, untuk menentukan apa yang perlu ditambah seterusnya.</string>
+    <string name="language_list_offline_note">Tidak dapat menghubungi pelayan, jadi senarai ini mungkin sudah lapuk.</string>
     <string name="selected">Dipilih</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +222,10 @@
     <string name="radio_languages_note">Stesen yang dipilih akan muncul pada skrin utama anda. Sekurang-kurangnya satu bahasa mesti didayakan.</string>
     <string name="radio_home_tagline">Berita 24/7 dikuasakan AI \u00b7 LANGSUNG</string>
     <string name="radio_tagline">Berita dan bual bicara 24/7 dikuasakan AI</string>
+    <string name="radio_playlist_tagline">Episod hari ini, satu demi satu</string>
+    <string name="radio_playlist_empty">Tiada episod yang sedia dalam bahasa ini buat masa ini. Sila semak semula nanti.</string>
+    <string name="radio_playlist_error">Stesen ini tidak dapat dimuatkan. Semak sambungan anda dan cuba lagi.</string>
+    <string name="radio_playlist_now_playing">Sedang dimainkan</string>
     <string name="share_whats_playing">Kongsi yang sedang dimainkan</string>
     <string name="share_station">Kongsi %1$s</string>
     <string name="radio_up_next">Seterusnya</string>

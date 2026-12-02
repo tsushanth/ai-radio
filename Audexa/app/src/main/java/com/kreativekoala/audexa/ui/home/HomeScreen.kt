@@ -49,6 +49,7 @@ fun HomeScreen(
     onNavigateToLinkedAccounts: () -> Unit,
     onTopicClick: (Topic) -> Unit,
     onNavigateToLiveRadio: (streamUrl: String, stationName: String) -> Unit = { _, _ -> },
+    onNavigateToStationPlaylist: (code: String, stationName: String) -> Unit = { _, _ -> },
     onNavigateToAsk: () -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel(),
     askEntryViewModel: AskEntryViewModel = hiltViewModel()
@@ -173,11 +174,16 @@ fun HomeScreen(
             ) {
                 Spacer(modifier = Modifier.height(16.dp))
 
+                // A language the listener asked to hear about is now available
+                com.kreativekoala.audexa.ui.components.LanguageAvailableCard()
+
                 // Audexa Radio live banners (multilingual)
                 RadioStationBanners(
                     radioLanguages = radioLanguages,
-                    onStationClick = { streamUrl, stationName ->
-                        onNavigateToLiveRadio(streamUrl, stationName)
+                    onStationClick = { lang ->
+                        // A playlist station (today's episodes in that language) opens its own screen; a live mount opens the live radio.
+                        if (lang.hasPlaylistStation) onNavigateToStationPlaylist(lang.code, lang.radioStationName)
+                        else onNavigateToLiveRadio(lang.radioStreamURL, lang.radioStationName)
                     }
                 )
 
@@ -753,9 +759,11 @@ private fun getGreeting(): String {
 @Composable
 private fun RadioStationBanners(
     radioLanguages: Set<String>,
-    onStationClick: (streamUrl: String, stationName: String) -> Unit
+    onStationClick: (SupportedLanguage) -> Unit
 ) {
-    val stations = remember(radioLanguages) {
+    // The server's station list can change after the saved selection was read: re-evaluate when it does.
+    val stationsVersion by com.kreativekoala.audexa.data.model.RadioStations.version.collectAsState()
+    val stations = remember(radioLanguages, stationsVersion) {
         val availableCodes = SupportedLanguage.radioAvailable.map { it.code }.toSet()
         radioLanguages
             .filter { it in availableCodes }
@@ -771,7 +779,7 @@ private fun RadioStationBanners(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = Spacing.screenPadding.dp),
-            onClick = { onStationClick(lang.radioStreamURL, lang.radioStationName) }
+            onClick = { onStationClick(lang) }
         )
     } else {
         // Multiple stations — horizontal scroll
@@ -783,7 +791,7 @@ private fun RadioStationBanners(
                 RadioBannerItem(
                     language = lang,
                     modifier = Modifier.width(260.dp),
-                    onClick = { onStationClick(lang.radioStreamURL, lang.radioStationName) }
+                    onClick = { onStationClick(lang) }
                 )
             }
         }
@@ -816,22 +824,27 @@ private fun RadioBannerItem(
                     maxLines = 1
                 )
                 Text(
-                    text = androidx.compose.ui.res.stringResource(com.kreativekoala.audexa.R.string.radio_home_tagline),
+                    text = androidx.compose.ui.res.stringResource(
+                        if (language.hasPlaylistStation) com.kreativekoala.audexa.R.string.radio_playlist_tagline
+                        else com.kreativekoala.audexa.R.string.radio_home_tagline
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = Color(0xFFEF4444)
                 )
             }
-            Surface(
-                shape = RoundedCornerShape(4.dp),
-                color = Color(0xFFEF4444)
-            ) {
-                Text(
-                    text = stringResource(R.string.live_badge),
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                    color = Color.White,
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold
-                )
+            if (!language.hasPlaylistStation) {
+                Surface(
+                    shape = RoundedCornerShape(4.dp),
+                    color = Color(0xFFEF4444)
+                ) {
+                    Text(
+                        text = stringResource(R.string.live_badge),
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                        color = Color.White,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
         }
     }

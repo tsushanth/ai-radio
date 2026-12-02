@@ -181,9 +181,17 @@
     <string name="error_language_unavailable">यह भाषा अभी उपलब्ध नहीं है।</string>
     <string name="error_daily_limit">नई भाषा के एपिसोड की आज की सीमा पूरी हो गई है। कल फिर कोशिश करें।</string>
     <string name="language_page_title">अपनी भाषा चुनें</string>
-    <string name="language_page_subtitle">पॉडकास्ट छह भाषाओं में उपलब्ध हैं। रेडियो केवल अंग्रेज़ी में है। आपकी पसंद से हमें तय करने में मदद मिलती है कि आगे क्या जोड़ें।</string>
+    <string name="language_page_subtitle">अपने पॉडकास्ट के लिए भाषा चुनें। समय के साथ नई भाषाएं जोड़ी जाती हैं।</string>
     <string name="language_description">पॉडकास्ट एपिसोड के लिए अपनी पसंदीदा भाषा चुनें।</string>
-    <string name="language_note">पॉडकास्ट अंग्रेज़ी, स्पेनिश, फ़्रेंच, जर्मन, पुर्तगाली और इतालवी में उपलब्ध हैं। नई भाषा का पहला एपिसोड तैयार होने में कुछ मिनट लगते हैं। रेडियो केवल अंग्रेज़ी में है। अन्य भाषाओं के लिए हम आपका नाम लिए बिना दर्ज करते हैं कि आपने कौन-सी भाषा चुनी, ताकि तय कर सकें कि आगे क्या जोड़ना है।</string>
+    <string name="language_note">नई भाषा में पहला एपिसोड तैयार होने में कुछ मिनट लगते हैं। Beta वाली भाषाएं नई हैं और उन्हें अभी बेहतर बनाया जा रहा है। रेडियो अंग्रेज़ी में है, और रेडियो भाषाएं में सूचीबद्ध सभी स्टेशन भी उपलब्ध हैं।</string>
+    <string name="language_interest_notify_button">उपलब्ध होने पर बताएं</string>
+    <string name="language_interest_saved_push">धन्यवाद! उपलब्ध होते ही हम आपको सूचित करेंगे।</string>
+    <string name="language_interest_saved_inapp">धन्यवाद! उपलब्ध होने पर हम आपको ऐप में एक संदेश दिखाएंगे।</string>
+    <string name="language_interest_denied">सूचनाएं बंद हैं, इसलिए अगली बार हम आपको ऐप में एक संदेश दिखाएंगे।</string>
+    <string name="language_now_available_title">अब उपलब्ध: %1$s</string>
+    <string name="language_now_available_switch">बदलें</string>
+    <string name="language_interest_note">“जल्द आ रहा है” वाली भाषाएँ अभी उपलब्ध नहीं हैं। हम यह दर्ज करते हैं कि आप कौन-सी भाषा चुनते हैं, आपके नाम के बिना, ताकि तय कर सकें कि आगे क्या जोड़ना है।</string>
+    <string name="language_list_offline_note">सर्वर से कनेक्ट नहीं हो पा रहा, इसलिए हो सकता है यह सूची पुरानी हो।</string>
     <string name="selected">चयनित</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +222,10 @@
     <string name="radio_languages_note">चुने हुए स्टेशन आपकी होम स्क्रीन पर दिखेंगे। कम से कम एक भाषा चालू रहनी चाहिए।</string>
     <string name="radio_home_tagline">AI-संचालित 24/7 समाचार · LIVE</string>
     <string name="radio_tagline">AI-संचालित 24/7 समाचार और बातचीत</string>
+    <string name="radio_playlist_tagline">आज के एपिसोड, एक के बाद एक</string>
+    <string name="radio_playlist_empty">इस भाषा में अभी कोई एपिसोड तैयार नहीं है। कृपया बाद में दोबारा देखें।</string>
+    <string name="radio_playlist_error">यह स्टेशन लोड नहीं हो पा रहा। अपना कनेक्शन जांचें और दोबारा कोशिश करें।</string>
+    <string name="radio_playlist_now_playing">अभी चल रहा है</string>
     <string name="share_whats_playing">जो चल रहा है उसे शेयर करें</string>
     <string name="share_station">%1$s शेयर करें</string>
     <string name="radio_up_next">इसके बाद</string>

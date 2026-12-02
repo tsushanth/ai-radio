@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Machine translation (2026-11-28). Needs native review before it is treated as final. -->
+    <string name="auth_err_gmail_not_granted">Tilgang til Gmail ble ikke gitt. Trykk på Koble til igjen, og sørg for å tillate Gmail-tilgang når du blir spurt.</string>
+    <string name="auth_err_calendar_not_granted">Tilgang til kalenderen ble ikke gitt. Trykk på Koble til igjen, og sørg for å tillate kalendertilgang når du blir spurt.</string>
+    <string name="auth_err_more_permissions">Flere tillatelser kreves. Prøv igjen.</string>
+    <string name="auth_err_gmail_failed">Kunne ikke koble til Gmail. Prøv igjen.</string>
+    <string name="auth_err_calendar_failed">Kunne ikke koble til kalenderen. Prøv igjen.</string>
+    <string name="auth_err_sign_in_failed">Innloggingen mislyktes</string>
+    <string name="auth_err_continue_failed">Kunne ikke fortsette</string>
+    <string name="linked_gmail_connected">Gmail er koblet til! Den daglige briefingen din vil nå inneholde e-postoppsummeringer.</string>
+    <string name="linked_gmail_link_failed">Kunne ikke koble til Gmail-kontoen</string>
+    <string name="linked_gmail_link_error">Tilkobling til Gmail mislyktes: %1$d - %2$s</string>
+    <string name="linked_gmail_unlinked">Gmail-kontoen er koblet fra</string>
+    <string name="linked_calendar_connected">Kalenderen er koblet til! Den daglige briefingen din vil nå inneholde kommende hendelser.</string>
+    <string name="linked_calendar_link_failed">Kunne ikke koble til kalenderen</string>
+    <string name="linked_calendar_link_error">Tilkobling til kalenderen mislyktes: %1$d - %2$s</string>
+    <string name="linked_calendar_disconnected">Kalenderen er koblet fra</string>
+    <string name="linked_calendar_disconnect_failed">Kunne ikke koble fra kalenderen: %1$s</string>
+    <string name="linked_unlink_failed">Kunne ikke koble fra kontoen: %1$s</string>
+    <string name="onboarding_topics_load_failed">Kunne ikke laste emner. Du kan fortsette og velge dem senere.</string>
+    <string name="home_suggest_topic_failed">Kunne ikke foreslå emnet</string>
+    <string name="live_badge">● DIREKTE</string>
+    <string name="common_learn_more">Les mer</string>
+    <string name="common_not_now">Ikke nå</string>
+    <string name="radio_premium_title">Premium-funksjon</string>
+    <string name="radio_premium_body">Emneønsker er tilgjengelige for Audexa Premium-abonnenter. Oppgrader for å sende inn ønsker og høre dem på direkteradioen.</string>
+    <string name="radio_segment_headlines">Overskrifter</string>
+    <string name="radio_segment_deep_dive">Dypdykk</string>
+    <string name="radio_segment_request">Ønske</string>
+    <string name="radio_share_with_topic">%1$s sender direkte akkurat nå om: %2$s. Det er en AI-generert nyhets- og pratestasjon. Hør direkte: %3$s</string>
+    <string name="radio_share_no_topic">Jeg hører på %1$s, en AI-generert nyhets- og pratestasjon. Hør direkte: %2$s</string>
+    <string name="voice_tab_pairs">Par</string>
+    <string name="voice_tab_individual">Enkeltvis</string>
+    <string name="voice_label">Stemme</string>
+    <string name="voice_preview_description">Forhåndsvis %1$s</string>
+    <string name="on_device_voice_title">Stemme på enheten (beta)</string>
+    <string name="on_device_voice_description">Spill av dypdykk og daglige briefinger på enheten din. Laster ned en stemmemodell på ca. 82 MB første gang.</string>
+    <string name="on_device_voice_downloading">Laster ned stemmemodell… %1$d/%2$d MB (%3$d %%)</string>
+    <string name="on_device_voice_waiting_wifi">Venter på Wi-Fi for å laste ned stemmemodellen…</string>
+    <string name="on_device_voice_failed">Nedlastingen mislyktes: %1$s. Slå av og på igjen for å prøve på nytt.</string>
+    <string name="voice_download_notification_title">Laster ned stemme på enheten</string>
+    <string name="voice_download_notification_text">%1$d / %2$d MB (%3$d %%)</string>
+    <string name="voice_download_channel_name">Nedlasting av stemme på enheten</string>
+    <string name="voice_download_channel_description">Fremdrift for nedlasting av stemme på enheten.</string>
+    <string name="paywall_loading_plans">Laster abonnementer...</string>
+    <string name="paywall_offer_code">Har du en tilbudskode?</string>
+    <string name="profile_default_user_name">Bruker</string>
+</resources>

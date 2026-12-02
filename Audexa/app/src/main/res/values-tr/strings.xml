@@ -181,9 +181,17 @@
     <string name="error_language_unavailable">Bu dil henüz kullanılamıyor.</string>
     <string name="error_daily_limit">Yeni dildeki bölümler için bugünkü sınıra ulaşıldı. Yarın tekrar deneyin.</string>
     <string name="language_page_title">Dilinizi Seçin</string>
-    <string name="language_page_subtitle">Podcast\'ler altı dilde sunuluyor. Radyo yalnızca İngilizce. Seçiminiz, neyi ekleyeceğimize karar vermemize yardımcı olur.</string>
+    <string name="language_page_subtitle">Podcast\'lerin için dili seç. Zamanla yeni diller eklenir.</string>
     <string name="language_description">Tercih ettiğiniz dili seçin.</string>
-    <string name="language_note">Podcast\'ler İngilizce, İspanyolca, Fransızca, Almanca, Portekizce ve İtalyanca dillerinde sunuluyor. Yeni bir dildeki ilk bölümün hazırlanması birkaç dakika sürer. Radyo yalnızca İngilizce. Diğer diller için, sonraki adımda neyi ekleyeceğimize karar vermek amacıyla adınız olmadan hangisini seçtiğinizi kaydediyoruz.</string>
+    <string name="language_note">Yeni bir dildeki ilk bölümün hazırlanması birkaç dakika sürer. Beta olarak işaretlenen diller yenidir ve hâlâ geliştirilmektedir. Radyo İngilizcedir; ayrıca Radyo Dilleri altında listelenen tüm istasyonlar da vardır.</string>
+    <string name="language_interest_notify_button">Hazır olunca haber ver</string>
+    <string name="language_interest_saved_push">Teşekkürler! Hazır olduğunda sana haber vereceğiz.</string>
+    <string name="language_interest_saved_inapp">Teşekkürler! Hazır olduğunda uygulamada sana bir mesaj göstereceğiz.</string>
+    <string name="language_interest_denied">Bildirimler kapalı, bu yüzden bir dahaki sefere uygulamada sana bir mesaj göstereceğiz.</string>
+    <string name="language_now_available_title">Artık kullanılabilir: %1$s</string>
+    <string name="language_now_available_switch">Değiştir</string>
+    <string name="language_interest_note">“Yakında” ile işaretlenen diller henüz kullanılamıyor. Hangisini seçtiğini, adın olmadan kaydediyoruz; böylece sırada neyi ekleyeceğimize karar veriyoruz.</string>
+    <string name="language_list_offline_note">Sunucuya ulaşılamıyor, bu yüzden bu liste güncel olmayabilir.</string>
     <string name="selected">Seçili</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +222,10 @@
     <string name="radio_languages_note">Seçilen istasyonlar ana ekranınızda görünür. En az bir dil etkin olmalıdır.</string>
     <string name="radio_home_tagline">Yapay zeka destekli 7/24 haber · CANLI</string>
     <string name="radio_tagline">Yapay zeka destekli 7/24 haber ve sohbet</string>
+    <string name="radio_playlist_tagline">Bugünün bölümleri, peş peşe</string>
+    <string name="radio_playlist_empty">Şu anda bu dilde hazır bölüm yok. Lütfen daha sonra tekrar kontrol et.</string>
+    <string name="radio_playlist_error">Bu istasyon yüklenemiyor. Bağlantını kontrol edip tekrar dene.</string>
+    <string name="radio_playlist_now_playing">Şimdi çalıyor</string>
     <string name="share_whats_playing">Çalanı paylaş</string>
     <string name="share_station">%1$s istasyonunu paylaş</string>
     <string name="radio_up_next">Sırada</string>

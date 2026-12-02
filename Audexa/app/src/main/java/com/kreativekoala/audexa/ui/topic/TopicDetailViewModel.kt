@@ -646,7 +646,10 @@ class TopicDetailViewModel @Inject constructor(
 
     fun setLanguage(language: SupportedLanguage) {
         if (!language.podcastAvailable) {
-            viewModelScope.launch { briefingManager.logEvent(BriefingManager.EVENT_LANGUAGE_PICKED, lang = language.code) }
+            viewModelScope.launch {
+                briefingManager.logEvent(BriefingManager.EVENT_LANGUAGE_PICKED, lang = language.code)
+                com.kreativekoala.audexa.data.model.LanguageInterest.track(language, _uiState.value.selectedLanguage.code)
+            }
             return // coming soon: the pick is recorded, the selection stays
         }
         stopAdPlayback()

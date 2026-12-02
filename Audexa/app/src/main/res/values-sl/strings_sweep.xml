@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Machine translation (2026-11-28). Needs native review before it is treated as final. -->
+    <string name="auth_err_gmail_not_granted">Dostop do Gmaila ni bil odobren. Tapni Poveži znova in ob pozivu obvezno dovoli dostop do Gmaila.</string>
+    <string name="auth_err_calendar_not_granted">Dostop do koledarja ni bil odobren. Tapni Poveži znova in ob pozivu obvezno dovoli dostop do koledarja.</string>
+    <string name="auth_err_more_permissions">Potrebna so dodatna dovoljenja. Poskusi znova.</string>
+    <string name="auth_err_gmail_failed">Povezava z Gmailom ni uspela. Poskusi znova.</string>
+    <string name="auth_err_calendar_failed">Povezava s koledarjem ni uspela. Poskusi znova.</string>
+    <string name="auth_err_sign_in_failed">Prijava ni uspela</string>
+    <string name="auth_err_continue_failed">Nadaljevanje ni uspelo</string>
+    <string name="linked_gmail_connected">Gmail je uspešno povezan! Tvoj dnevni povzetek bo zdaj vključeval povzetke e-pošte.</string>
+    <string name="linked_gmail_link_failed">Povezava računa Gmail ni uspela</string>
+    <string name="linked_gmail_link_error">Povezovanje Gmaila ni uspelo: %1$d - %2$s</string>
+    <string name="linked_gmail_unlinked">Povezava z računom Gmail je odstranjena</string>
+    <string name="linked_calendar_connected">Koledar je uspešno povezan! Tvoj dnevni povzetek bo zdaj vključeval prihajajoče dogodke.</string>
+    <string name="linked_calendar_link_failed">Povezava koledarja ni uspela</string>
+    <string name="linked_calendar_link_error">Povezovanje koledarja ni uspelo: %1$d - %2$s</string>
+    <string name="linked_calendar_disconnected">Koledar je odklopljen</string>
+    <string name="linked_calendar_disconnect_failed">Odklop koledarja ni uspel: %1$s</string>
+    <string name="linked_unlink_failed">Odstranitev povezave računa ni uspela: %1$s</string>
+    <string name="onboarding_topics_load_failed">Tem ni bilo mogoče naložiti. Lahko nadaljuješ in jih izbereš pozneje.</string>
+    <string name="home_suggest_topic_failed">Predlaganje teme ni uspelo</string>
+    <string name="live_badge">● V ŽIVO</string>
+    <string name="common_learn_more">Več o tem</string>
+    <string name="common_not_now">Ne zdaj</string>
+    <string name="radio_premium_title">Funkcija Premium</string>
+    <string name="radio_premium_body">Zahteve za teme so na voljo naročnikom Audexa Premium. Nadgradi, da lahko pošiljaš zahteve in jih slišiš na radiu v živo.</string>
+    <string name="radio_segment_headlines">Naslovi</string>
+    <string name="radio_segment_deep_dive">Poglobljeno</string>
+    <string name="radio_segment_request">Zahteva</string>
+    <string name="radio_share_with_topic">%1$s je zdaj v živo. Tema: %2$s. To je radijska postaja z novicami in pogovori, ki jo ustvarja umetna inteligenca. Poslušaj v živo: %3$s</string>
+    <string name="radio_share_no_topic">Poslušam %1$s, radijsko postajo z novicami in pogovori, ki jo ustvarja umetna inteligenca. Poslušaj v živo: %2$s</string>
+    <string name="voice_tab_pairs">Pari</string>
+    <string name="voice_tab_individual">Posamično</string>
+    <string name="voice_label">Glas</string>
+    <string name="voice_preview_description">Predogled glasu: %1$s</string>
+    <string name="on_device_voice_title">Glas v napravi (beta)</string>
+    <string name="on_device_voice_description">Predvajaj poglobljene analize in dnevne povzetke v napravi. Ob prvi uporabi se prenese glasovni model velikosti ~82 MB.</string>
+    <string name="on_device_voice_downloading">Prenos glasovnega modela… %1$d/%2$d MB (%3$d%%)</string>
+    <string name="on_device_voice_waiting_wifi">Čakanje na Wi-Fi za prenos glasovnega modela…</string>
+    <string name="on_device_voice_failed">Prenos ni uspel: %1$s. Izklopi in znova vklopi za ponoven poskus.</string>
+    <string name="voice_download_notification_title">Prenos glasu v napravi</string>
+    <string name="voice_download_notification_text">%1$d / %2$d MB (%3$d%%)</string>
+    <string name="voice_download_channel_name">Prenos glasu v napravi</string>
+    <string name="voice_download_channel_description">Napredek prenosa glasu v napravi.</string>
+    <string name="paywall_loading_plans">Nalaganje paketov...</string>
+    <string name="paywall_offer_code">Imaš kodo ponudbe?</string>
+    <string name="profile_default_user_name">Uporabnik</string>
+</resources>

@@ -16,6 +16,7 @@ import com.kreativekoala.audexa.ui.home.HomeScreen
 import com.kreativekoala.audexa.ui.home.HomeViewModel
 import com.kreativekoala.audexa.billing.BillingManager
 import com.kreativekoala.audexa.ui.radio.LiveRadioScreen
+import com.kreativekoala.audexa.ui.radio.StationPlaylistScreen
 import com.kreativekoala.audexa.ui.profile.ProfileScreen
 import com.kreativekoala.audexa.ui.profile.RadioLanguagesScreen
 import com.kreativekoala.audexa.ui.profile.ThemeSettingsScreen
@@ -51,6 +52,10 @@ sealed class Screen(val route: String) {
             val encodedName = android.net.Uri.encode(stationName)
             return "live_radio/$encodedUrl/$encodedName"
         }
+    }
+    /** A radio station that is a playlist of today's episodes in one language (code = podcast language code). */
+    data object StationPlaylist : Screen("station_playlist/{code}/{stationName}") {
+        fun createRoute(code: String, stationName: String): String = "station_playlist/${android.net.Uri.encode(code)}/${android.net.Uri.encode(stationName)}"
     }
 }
 
@@ -110,6 +115,9 @@ fun AudexaNavGraph(
                 onNavigateToLiveRadio = { streamUrl, stationName ->
                     navController.navigate(Screen.LiveRadio.createRoute(streamUrl, stationName))
                 },
+                onNavigateToStationPlaylist = { code, stationName ->
+                    navController.navigate(Screen.StationPlaylist.createRoute(code, stationName))
+                },
                 onNavigateToAsk = {
                     navController.navigate(Screen.Ask.route)
                 },
@@ -129,6 +137,16 @@ fun AudexaNavGraph(
                     navController.popBackStack()
                 }
             )
+        }
+
+        composable(
+            route = Screen.StationPlaylist.route,
+            arguments = listOf(
+                navArgument("code") { type = NavType.StringType },
+                navArgument("stationName") { type = NavType.StringType }
+            )
+        ) {
+            StationPlaylistScreen(onDismiss = { navController.popBackStack() })
         }
 
         composable(Screen.Ask.route) {

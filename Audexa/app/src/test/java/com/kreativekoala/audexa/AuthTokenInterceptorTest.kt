@@ -166,4 +166,14 @@ class AuthTokenInterceptorTest {
         // a path that only looks like the base
         assertFalse(AuthRoutes.wantsToken(base, Request.Builder().url("https://api.example.com/other/podcast/episodes/u").build()))
     }
+
+    @Test fun languageInterestCarriesTheTokenOnPostOnly() {
+        fun wants(method: String, path: String): Boolean {
+            val b = if (method == "POST") "{}".toRequestBody("application/json".toMediaType()) else null
+            return AuthRoutes.wantsToken(base, Request.Builder().url("https://api.example.com/api/$path").method(method, b).build())
+        }
+        assertTrue(wants("POST", "language-interest"))
+        assertFalse(wants("GET", "language-interest"))
+        assertFalse(wants("POST", "language-interest/x"))
+    }
 }

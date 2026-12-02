@@ -23,6 +23,8 @@ import com.kreativekoala.audexa.data.model.SupportedLanguage
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
+import com.kreativekoala.audexa.ui.components.ComingSoonLanguageDialog
+import com.kreativekoala.audexa.ui.components.languageSubtitle
 import com.kreativekoala.audexa.ui.theme.*
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -32,10 +34,13 @@ fun LanguageSettingsScreen(
     viewModel: LanguageSettingsViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val listStale by viewModel.listStale.collectAsState()
     val remoteVersion by RemoteLanguages.version.collectAsState()
     val pickerLanguages = remember(remoteVersion) { SupportedLanguage.pickerLanguages() }
     val context = androidx.compose.ui.platform.LocalContext.current
     var showAppLanguageDialog by rememberSaveable { mutableStateOf(false) }
+    var comingSoon by remember { mutableStateOf<SupportedLanguage?>(null) }
+    ComingSoonLanguageDialog(comingSoon, onDismiss = { comingSoon = null })
 
     Scaffold(
         topBar = {
@@ -101,8 +106,17 @@ fun LanguageSettingsScreen(
                     text = stringResource(R.string.language_description),
                     style = MaterialTheme.typography.bodyMedium,
                     color = SecondaryText,
-                    modifier = Modifier.padding(top = 4.dp, bottom = 16.dp)
+                    modifier = Modifier.padding(top = 4.dp, bottom = if (listStale) 8.dp else 16.dp)
                 )
+                if (listStale) {
+                    // The server's list could not be reached: the rows are the built-in languages plus the copy saved by the last load.
+                    Text(
+                        text = stringResource(R.string.language_list_offline_note),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = AccentOrange,
+                        modifier = Modifier.padding(bottom = 16.dp)
+                    )
+                }
             }
 
             items(pickerLanguages) { language ->
@@ -111,9 +125,7 @@ fun LanguageSettingsScreen(
                     isSelected = language == uiState.selectedLanguage,
                     onClick = {
                         viewModel.setLanguage(language)
-                        if (!language.podcastAvailable) {
-                            android.widget.Toast.makeText(context, R.string.language_coming_soon_toast, android.widget.Toast.LENGTH_SHORT).show()
-                        }
+                        if (!language.podcastAvailable) comingSoon = language // one line + "Tell me when it is available"
                     }
                 )
             }
@@ -125,6 +137,15 @@ fun LanguageSettingsScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = SecondaryText.copy(alpha = 0.7f)
                 )
+                if (pickerLanguages.any { !it.podcastAvailable }) {
+                    // Says what a pick of a "coming soon" language does (the same disclosure the page always had).
+                    Text(
+                        text = stringResource(R.string.language_interest_note),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = SecondaryText.copy(alpha = 0.7f),
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
             }
         }
     }
@@ -156,18 +177,21 @@ private fun LanguageRow(
             Spacer(modifier = Modifier.width(16.dp))
 
             Column(modifier = Modifier.weight(1f)) {
+                // The language in itself first (findable by someone who cannot read the current language), its name in the app language below.
                 Text(
-                    text = language.displayName,
+                    text = language.nativeName,
                     style = MaterialTheme.typography.bodyLarge,
                     color = if (isSelected) AccentOrange else PrimaryText,
                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                 )
-                Text(
-                    text = if (!language.podcastAvailable) "${language.nativeName} · ${stringResource(R.string.language_coming_soon)}"
-                        else if (language.isBeta) "${language.nativeName} · ${stringResource(R.string.language_beta)}" else language.nativeName,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = SecondaryText
-                )
+                val subtitle = languageSubtitle(language)
+                if (subtitle.isNotEmpty()) {
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = SecondaryText
+                    )
+                }
             }
 
             if (isSelected) {

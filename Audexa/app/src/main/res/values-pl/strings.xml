@@ -181,9 +181,17 @@
     <string name="error_language_unavailable">Ten język nie jest jeszcze dostępny.</string>
     <string name="error_daily_limit">Dzisiejszy limit odcinków w nowych językach został wyczerpany. Spróbuj jutro.</string>
     <string name="language_page_title">Wybierz język</string>
-    <string name="language_page_subtitle">Podcasty są dostępne w sześciu językach. Radio jest tylko po angielsku. Twój wybór pomaga nam zdecydować, co dodać.</string>
+    <string name="language_page_subtitle">Wybierz język swoich podcastów. Z czasem dodajemy kolejne języki.</string>
     <string name="language_description">Wybierz preferowany język.</string>
-    <string name="language_note">Podcasty są dostępne po angielsku, hiszpańsku, francusku, niemiecku, portugalsku i włosku. Przygotowanie pierwszego odcinka w nowym języku trwa kilka minut. Radio jest tylko po angielsku. W przypadku innych języków zapisujemy, który wybierasz (bez Twojego imienia), aby zdecydować, co dodać w następnej kolejności.</string>
+    <string name="language_note">Przygotowanie pierwszego odcinka w nowym języku zajmuje kilka minut. Języki oznaczone jako Beta są nowe i wciąż ulepszane. Radio jest po angielsku, a do tego dochodzą wszystkie stacje wymienione w sekcji Języki radia.</string>
+    <string name="language_interest_notify_button">Powiadom mnie o dostępności</string>
+    <string name="language_interest_saved_push">Dzięki! Powiadomimy Cię, gdy będzie dostępny.</string>
+    <string name="language_interest_saved_inapp">Dzięki! Gdy będzie dostępny, pokażemy Ci wiadomość w aplikacji.</string>
+    <string name="language_interest_denied">Powiadomienia są wyłączone, więc następnym razem pokażemy Ci wiadomość w aplikacji.</string>
+    <string name="language_now_available_title">Już dostępne: %1$s</string>
+    <string name="language_now_available_switch">Przełącz</string>
+    <string name="language_interest_note">Języki oznaczone jako „Wkrótce” nie są jeszcze dostępne. Zapisujemy, który wybierasz, bez twojego imienia, żeby zdecydować, co dodać w następnej kolejności.</string>
+    <string name="language_list_offline_note">Nie można połączyć się z serwerem, więc ta lista może być nieaktualna.</string>
     <string name="selected">Wybrano</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +222,10 @@
     <string name="radio_languages_note">Wybrane stacje pojawią się na ekranie głównym. Co najmniej jeden język musi być włączony.</string>
     <string name="radio_home_tagline">Wiadomości AI 24/7 · NA ŻYWO</string>
     <string name="radio_tagline">Wiadomości i rozmowy AI 24/7</string>
+    <string name="radio_playlist_tagline">Dzisiejsze odcinki, jeden po drugim</string>
+    <string name="radio_playlist_empty">W tym języku nie ma teraz gotowych odcinków. Sprawdź ponownie później.</string>
+    <string name="radio_playlist_error">Nie można załadować tej stacji. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="radio_playlist_now_playing">Teraz gra</string>
     <string name="share_whats_playing">Udostępnij, co leci</string>
     <string name="share_station">Udostępnij: %1$s</string>
     <string name="radio_up_next">Następne</string>

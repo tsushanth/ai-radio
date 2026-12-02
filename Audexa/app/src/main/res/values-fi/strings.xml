@@ -181,9 +181,17 @@
     <string name="error_language_unavailable">Tämä kieli ei ole vielä saatavilla.</string>
     <string name="error_daily_limit">Uusien kielten jaksojen päiväraja on täyttynyt. Yritä huomenna uudelleen.</string>
     <string name="language_page_title">Valitse kielesi</string>
-    <string name="language_page_subtitle">Podcasteja on kuudella kielellä. Radio on vain englanniksi. Valintasi auttaa meitä päättämään, mitä lisätään.</string>
+    <string name="language_page_subtitle">Valitse podcastiesi kieli. Uusia kieliä lisätään ajan myötä.</string>
     <string name="language_description">Valitse haluamasi kieli.</string>
-    <string name="language_note">Podcasteja on saatavilla englanniksi, espanjaksi, ranskaksi, saksaksi, portugaliksi ja italiaksi. Ensimmäisen jakson valmistelu uudella kielellä kestää muutaman minuutin. Radio on vain englanniksi. Muiden kielten osalta tallennamme, minkä kielen valitset, ilman nimeäsi, jotta voimme päättää, mitä lisätään seuraavaksi.</string>
+    <string name="language_note">Ensimmäisen jakson valmistelu uudella kielellä kestää muutaman minuutin. Beta-merkityt kielet ovat uusia, ja niitä parannetaan edelleen. Radio on englanniksi, ja lisäksi mukana ovat kaikki Radion kielet -kohdassa luetellut asemat.</string>
+    <string name="language_interest_notify_button">Ilmoita, kun on saatavilla</string>
+    <string name="language_interest_saved_push">Kiitos! Ilmoitamme sinulle, kun se on saatavilla.</string>
+    <string name="language_interest_saved_inapp">Kiitos! Näytämme sinulle viestin sovelluksessa, kun se on saatavilla.</string>
+    <string name="language_interest_denied">Ilmoitukset ovat pois päältä, joten näytämme sinulle viestin sovelluksessa ensi kerralla.</string>
+    <string name="language_now_available_title">Nyt saatavilla: %1$s</string>
+    <string name="language_now_available_switch">Vaihda</string>
+    <string name="language_interest_note">Kielet, joissa lukee ”Tulossa pian”, eivät ole vielä saatavilla. Tallennamme, minkä valitset, ilman nimeäsi, jotta voimme päättää, mitä lisäämme seuraavaksi.</string>
+    <string name="language_list_offline_note">Palvelimeen ei saada yhteyttä, joten tämä luettelo voi olla vanhentunut.</string>
     <string name="selected">Valittu</string>
 
     <!-- App language (the language of menus and buttons; separate from the podcast language) -->
@@ -214,6 +222,10 @@
     <string name="radio_languages_note">Valitut asemat näkyvät kotinäkymässäsi. Vähintään yksi kieli on oltava käytössä.</string>
     <string name="radio_home_tagline">Tekoälyuutiset 24/7 · LIVE</string>
     <string name="radio_tagline">Tekoälyuutiset ja puhe 24/7</string>
+    <string name="radio_playlist_tagline">Päivän jaksot yksi toisensa jälkeen</string>
+    <string name="radio_playlist_empty">Tällä kielellä ei ole juuri nyt valmiita jaksoja. Tarkista myöhemmin uudelleen.</string>
+    <string name="radio_playlist_error">Asemaa ei voi ladata. Tarkista yhteytesi ja yritä uudelleen.</string>
+    <string name="radio_playlist_now_playing">Nyt soi</string>
     <string name="share_whats_playing">Jaa, mitä soi</string>
     <string name="share_station">Jaa %1$s</string>
     <string name="radio_up_next">Seuraavaksi</string>

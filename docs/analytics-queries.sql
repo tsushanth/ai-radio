@@ -154,3 +154,68 @@ ORDER BY 1 DESC;
 
 -- 10. Erase one install (only possible if you are given the install id; the id is never linked to an account, so there is no lookup by person) ---------
 -- DELETE FROM public.analytics_events WHERE install_id = '00000000-0000-0000-0000-000000000000';
+
+-- 11. Non-English listening (es, pt, de and the rest): first plays, listener-minutes, installs ---------------------------------
+-- first_play_start carries the language only when the app sends it (new clients); listen_progress always does.
+SELECT day, props->>'language' AS language,
+       count(DISTINCT install_id) FILTER (WHERE name = 'first_play_start') AS first_play_installs,
+       count(DISTINCT install_id) FILTER (WHERE name = 'listen_progress')  AS listening_installs,
+       round(sum((props->>'seconds')::int) FILTER (WHERE name = 'listen_progress') / 60.0, 1) AS listener_minutes
+FROM public.analytics_events_real
+WHERE name IN ('first_play_start', 'listen_progress') AND coalesce(props->>'language', 'en') <> 'en' AND day >= current_date - 30
+GROUP BY day, language
+ORDER BY day DESC, listener_minutes DESC NULLS LAST;
+
+-- 11b. Return of language-changers: installs that switched TO a non-English language, and whether they listened or opened the app again later
+WITH changed AS (
+  SELECT install_id, props->>'language' AS to_language, min(day) AS change_day
+  FROM public.analytics_events_real
+  WHERE name = 'language_change' AND coalesce(props->>'language', 'en') <> 'en' AND day >= current_date - 60
+  GROUP BY install_id, props->>'language'
+)
+SELECT c.to_language,
+       count(*)                                                                                    AS changers,
+       count(*) FILTER (WHERE EXISTS (SELECT 1 FROM public.analytics_events_real e WHERE e.install_id = c.install_id
+                                      AND e.name = 'listen_progress' AND e.props->>'language' = c.to_language AND e.day >= c.change_day)) AS listened_in_language,
+       count(*) FILTER (WHERE EXISTS (SELECT 1 FROM public.analytics_events_real e WHERE e.install_id = c.install_id
+                                      AND e.name = 'app_open' AND e.day > c.change_day))           AS opened_again_after,
+       count(*) FILTER (WHERE EXISTS (SELECT 1 FROM public.analytics_events_real e WHERE e.install_id = c.install_id
+                                      AND e.name = 'app_open' AND e.day >= c.change_day + 7))      AS opened_7_days_later
+FROM changed c
+GROUP BY c.to_language
+ORDER BY changers DESC;
+
+-- 12. Server-side extra-language events (platform 'server', is_test = true, so they are NOT in analytics_events_real) --------------
+-- srv_lang_episode: one row per episode made or failed (props: language, topic_id, source batch|tap, outcome ok|failed, code, ms).
+-- Per language, per day: made, failed, failure codes and the median time to make one.
+SELECT day, props->>'language' AS language, props->>'source' AS source,
+       count(*) FILTER (WHERE props->>'outcome' = 'ok')     AS made,
+       count(*) FILTER (WHERE props->>'outcome' = 'failed') AS failed,
+       round(100.0 * count(*) FILTER (WHERE props->>'outcome' = 'failed') / nullif(count(*), 0), 1) AS pct_failed,
+       percentile_cont(0.5) WITHIN GROUP (ORDER BY (props->>'ms')::int) / 1000.0 AS median_seconds
+FROM public.analytics_events
+WHERE platform = 'server' AND name = 'srv_lang_episode' AND day >= current_date - 30
+GROUP BY day, language, source
+ORDER BY day DESC, language, source;
+
+-- 12b. Why they fail (codes such as piper_busy, timeout, no_content), per language
+SELECT props->>'language' AS language, coalesce(props->>'code', 'unknown') AS code, count(*) AS n, max(day) AS last_seen
+FROM public.analytics_events
+WHERE platform = 'server' AND name = 'srv_lang_episode' AND props->>'outcome' = 'failed' AND day >= current_date - 30
+GROUP BY 1, 2
+ORDER BY n DESC;
+
+-- 12c. Daily spend line of the batch (props: spent_usd, cap_usd, episodes, failures, planned, made, failed, stopped) --------------
+SELECT day, (props->>'spent_usd')::numeric AS spent_usd, (props->>'cap_usd')::numeric AS cap_usd,
+       props->>'episodes' AS episodes, props->>'made' AS made, props->>'failed' AS failed, props->>'stopped' AS stopped_early
+FROM public.analytics_events
+WHERE platform = 'server' AND name = 'srv_lang_spend' AND day >= current_date - 30
+ORDER BY day DESC, received_at DESC;
+
+-- 12d. Language-change fallbacks served (what a listener got when today's episode in their language did not exist yet)
+SELECT day, props->>'requested' AS requested, props->>'served' AS served, props->>'reason' AS reason,
+       count(*) AS served_n, count(*) FILTER (WHERE (props->>'queued')::boolean) AS queued_n
+FROM public.analytics_events
+WHERE platform = 'server' AND name = 'srv_lang_fallback' AND day >= current_date - 30
+GROUP BY 1, 2, 3, 4
+ORDER BY day DESC, served_n DESC;

@@ -11,6 +11,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { getLanguageSpec, LAUNCH_TOPICS } from './registry';
 import { languageControls, type LanguageControls } from './controls';
+import { NATIVE_PIPER_SPECS, readExtraBatchConfig } from './native-piper';
 
 export interface Station {
   code: string;
@@ -43,6 +44,8 @@ export interface StationDeps {
   countPlayable?: (languages: string[]) => Promise<Record<string, number>>;
   /** Playable episodes for one language, newest first, one per topic. */
   listPlayable?: (language: string) => Promise<PlaylistItem[]>;
+  /** Languages the daily extra batch makes (es, pt, de on Piper); default: BATCH_EXTRA_LANGUAGES. They are stations without a database flag. */
+  extraLanguages?: string[];
   radioBase?: string;
   now?: () => Date;
   log?: (m: string) => void;
@@ -95,13 +98,23 @@ export function englishStation(radioBase: string): Station {
   return { code: 'en', name: 'English', nativeName: 'English', kind: 'live', streamUrl: `${base}/stream`, statusUrl: `${base}/api/status`, enabled: true, dir: 'ltr' };
 }
 
+/** The native Piper languages the daily batch is configured to make (kill switch off): they are playlist stations too. */
+function extraSpecs(deps: StationDeps) {
+  const cfg = readExtraBatchConfig();
+  const codes = deps.extraLanguages ?? cfg.languages;
+  return codes.map((c) => NATIVE_PIPER_SPECS[c]).filter((s): s is NonNullable<typeof s> => !!s);
+}
+
 export async function buildStations(given: StationDeps = {}): Promise<Station[]> {
   const deps = { ...stationOverrides, ...given };
   const radioBase = deps.radioBase ?? process.env.RADIO_STREAM_BASE_URL ?? 'https://radio.audexa.app';
   const en = englishStation(radioBase);
   try {
     const controls = deps.controls ?? languageControls;
-    const enabled = await controls.publicList();
+    const enabled: Array<{ code: string; name: string; nativeName: string; dir: 'ltr' | 'rtl' }> = [];
+    // the database flags only matter for the registry languages: an unreadable flag store must not hide the es/pt/de playlists
+    try { enabled.push(...(await controls.publicList())); } catch (e) { if (extraSpecs(deps).length === 0) throw e; }
+    for (const spec of extraSpecs(deps)) if (!enabled.some((l) => l.code === spec.code)) enabled.push({ code: spec.code, name: spec.name, nativeName: spec.nativeName, dir: spec.dir });
     if (enabled.length === 0) return [en];
     const counts = await (deps.countPlayable ?? ((l: string[]) => defaultCount(l, deps.now?.())))(enabled.map((l) => l.code));
     const stations: Station[] = [en];
@@ -119,9 +132,12 @@ export async function buildStations(given: StationDeps = {}): Promise<Station[]>
 /** The playlist of one language: null when the language is not an enabled, non-hidden station language. Throws when unreadable. */
 export async function buildPlaylist(code: string, given: StationDeps = {}): Promise<PlaylistItem[] | null> {
   const deps = { ...stationOverrides, ...given };
+  const list = deps.listPlayable ?? ((l: string) => defaultList(l, deps.now?.()));
+  const native = extraSpecs(deps).find((s) => s.code === code);
+  if (native) return list(native.code);
   const spec = getLanguageSpec(code);
   if (!spec) return null;
   const controls = deps.controls ?? languageControls;
   if (!(await controls.isEnabled(spec.code))) return null;
-  return (deps.listPlayable ?? ((l: string) => defaultList(l, deps.now?.())))(spec.code);
+  return list(spec.code);
 }

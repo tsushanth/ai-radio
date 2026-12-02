@@ -213,6 +213,7 @@
     <string name="radio_languages">Mga Wika ng Radio</string>
     <string name="radio_languages_note">Lalabas sa home screen mo ang mga napiling station. Kailangang naka-enable ang kahit isang wika.</string>
     <string name="radio_home_tagline">AI-powered na balita 24/7 \u00b7 LIVE</string>
+    <string name="radio_playlist_tagline">Balita ngayong araw gamit ang AI, magkakasunod</string>
     <string name="radio_tagline">AI-powered na balita at talakayan 24/7</string>
     <string name="share_whats_playing">I-share ang pinapatugtog</string>
     <string name="share_station">I-share ang %1$s</string>

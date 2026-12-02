@@ -213,6 +213,7 @@
     <string name="radio_languages">ラジオの言語</string>
     <string name="radio_languages_note">選択した放送局がホーム画面に表示されます。少なくとも1つの言語を有効にしておく必要があります。</string>
     <string name="radio_home_tagline">AIが届ける24時間ニュース · LIVE</string>
+    <string name="radio_playlist_tagline">今日のニュースをAIで、続けて再生</string>
     <string name="radio_tagline">AIが届ける24時間ニュース＆トーク</string>
     <string name="share_whats_playing">再生中の内容を共有</string>
     <string name="share_station">%1$sを共有</string>

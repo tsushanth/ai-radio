@@ -213,6 +213,7 @@
     <string name="radio_languages">Мови радіо</string>
     <string name="radio_languages_note">Вибрані станції з\'являться на твоєму головному екрані. Має бути ввімкнена принаймні одна мова.</string>
     <string name="radio_home_tagline">Новини 24/7 від ШІ · НАЖИВО</string>
+    <string name="radio_playlist_tagline">Новини дня зі ШІ, одна за одною</string>
     <string name="radio_tagline">Новини й розмови 24/7 від ШІ</string>
     <string name="share_whats_playing">Поділитися тим, що грає</string>
     <string name="share_station">Поділитися: %1$s</string>

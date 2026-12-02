@@ -17,6 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.kreativekoala.audexa.data.model.RemoteStations
 import com.kreativekoala.audexa.data.model.SupportedLanguage
 import com.kreativekoala.audexa.ui.theme.AccentOrange
 
@@ -27,6 +28,9 @@ fun RadioLanguagesScreen(
     viewModel: RadioLanguagesViewModel = hiltViewModel()
 ) {
     val enabledLanguages by viewModel.enabledLanguages.collectAsState(initial = emptySet())
+    // The server's station list can arrive after this screen opens: re-read the languages that have a station.
+    val stationsVersion by RemoteStations.version.collectAsState()
+    val stationLanguages = remember(stationsVersion) { SupportedLanguage.radioAvailable }
 
     Scaffold(
         topBar = {
@@ -67,7 +71,7 @@ fun RadioLanguagesScreen(
                     color = MaterialTheme.colorScheme.surface
                 ) {
                     Column {
-                        SupportedLanguage.radioAvailable.forEachIndexed { index, language ->
+                        stationLanguages.forEachIndexed { index, language ->
                             val isEnabled = enabledLanguages.contains(language.code)
                             val isLastEnabled = isEnabled && enabledLanguages.size == 1
 
@@ -116,7 +120,7 @@ fun RadioLanguagesScreen(
                                 }
                             }
 
-                            if (index < SupportedLanguage.radioAvailable.size - 1) {
+                            if (index < stationLanguages.size - 1) {
                                 HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
                             }
                         }

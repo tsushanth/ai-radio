@@ -213,6 +213,7 @@
     <string name="radio_languages">ภาษาของวิทยุ</string>
     <string name="radio_languages_note">สถานีที่เลือกจะแสดงบนหน้าแรกของคุณ ต้องเปิดใช้งานอย่างน้อยหนึ่งภาษา</string>
     <string name="radio_home_tagline">ข่าว 24/7 ด้วย AI · สด</string>
+    <string name="radio_playlist_tagline">ข่าววันนี้ด้วย AI ฟังต่อเนื่อง</string>
     <string name="radio_tagline">ข่าวและรายการสนทนา 24/7 ด้วย AI</string>
     <string name="share_whats_playing">แชร์สิ่งที่กำลังเล่น</string>
     <string name="share_station">แชร์ %1$s</string>

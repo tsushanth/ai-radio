@@ -14,6 +14,7 @@ import com.kreativekoala.audexa.data.repository.AsyncGenerationResult
 import com.kreativekoala.audexa.data.repository.PodcastRepository
 import com.kreativekoala.audexa.data.repository.TopicRepository
 import com.kreativekoala.audexa.service.AudioManager
+import com.kreativekoala.audexa.service.QueueItem
 import com.kreativekoala.audexa.tts.ReadAloudManager
 import com.kreativekoala.audexa.tts.TtsSegment
 import com.kreativekoala.audexa.tts.TtsState
@@ -37,7 +38,8 @@ class HomeViewModel @Inject constructor(
     private val preferencesManager: PreferencesManager,
     private val audioManager: AudioManager,
     private val radioReminderManager: com.kreativekoala.audexa.service.RadioReminderManager,
-    private val authRepository: com.kreativekoala.audexa.data.repository.AuthRepository
+    private val authRepository: com.kreativekoala.audexa.data.repository.AuthRepository,
+    private val remoteStations: com.kreativekoala.audexa.data.repository.RemoteStationsRepository
 ) : ViewModel() {
 
     companion object {
@@ -83,6 +85,30 @@ class HomeViewModel @Inject constructor(
     val radioLanguages = preferencesManager.radioLanguages
     /** Exposed so HomeScreen can decide whether to show a "Trending in <locale>" row. */
     val preferredLanguage = preferencesManager.preferredLanguage
+
+    /**
+     * Plays a language's playlist station: today's episodes of that language back to back, through the normal player (the queue
+     * advances by itself). [onUnavailable] runs when the station has nothing playable (offline, or the day's episodes are gone).
+     */
+    fun playStation(code: String, onUnavailable: () -> Unit) {
+        viewModelScope.launch {
+            val items = remoteStations.playlist(code)
+            val first = items.firstOrNull()
+            if (first == null) {
+                // The station list may be stale (a day old); refresh it so the banner goes away if the station is really gone.
+                remoteStations.refresh()
+                onUnavailable()
+                return@launch
+            }
+            audioManager.play(
+                id = first.episodeId, title = first.title, description = "", audioUrl = first.audioUrl,
+                source = "topic", topicId = first.topicId.ifEmpty { null }, language = code
+            )
+            audioManager.setQueue(items.drop(1).map {
+                QueueItem(it.episodeId, it.title, it.audioUrl, it.topicId, it.durationSeconds)
+            })
+        }
+    }
 
     // Visible topics (filter out hidden)
     val visibleTopics: Flow<List<Topic>> = combine(

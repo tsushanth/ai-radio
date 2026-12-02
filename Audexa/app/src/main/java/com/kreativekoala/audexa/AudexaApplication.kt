@@ -24,6 +24,7 @@ class AudexaApplication : Application() {
 
     @Inject lateinit var preferencesManager: PreferencesManager
     @Inject lateinit var remoteLanguages: com.kreativekoala.audexa.data.repository.RemoteLanguagesRepository
+    @Inject lateinit var remoteStations: com.kreativekoala.audexa.data.repository.RemoteStationsRepository
 
     override fun onCreate() {
         super.onCreate()
@@ -40,6 +41,8 @@ class AudexaApplication : Application() {
             runCatching { Analytics.preferredLanguage = preferencesManager.preferredLanguage.first() }
             // Which podcast languages the server has switched on (cs nl pl ...): the pickers read this list.
             runCatching { remoteLanguages.refresh() }
+            // Which languages have a radio station (playlist stations for es, pt, de ...): Home and the radio language list read this.
+            runCatching { remoteStations.refresh() }
         }
         ExperimentManager.init(this)
         PromoCodeManager.init(this)

@@ -245,15 +245,15 @@ class PreferencesManager @Inject constructor(
     }
 
     // Radio languages (defaults to user's preferred language if radio-available, else English)
-    val radioLanguages: Flow<Set<String>> = dataStore.data.map { prefs ->
+    // Re-evaluated when the server's station list changes (RemoteStations.version), so a station that appears after launch shows up.
+    val radioLanguages: Flow<Set<String>> = dataStore.data.combine(com.kreativekoala.audexa.data.model.RemoteStations.version) { prefs, _ ->
         val stored = prefs[Keys.RADIO_LANGUAGES]
         if (stored != null) {
             stored.split(",").filter { it.isNotBlank() }.toSet()
         } else {
-            // Default: user's preferred language if it's radio-available, else English
-            val preferred = prefs[Keys.PREFERRED_LANGUAGE] ?: "en"
+            // Default: the user's own language first when it has a station, then English (the live radio stays on the list)
             val radioAvailableCodes = com.kreativekoala.audexa.data.model.SupportedLanguage.radioAvailable.map { it.code }.toSet()
-            if (preferred in radioAvailableCodes) setOf(preferred) else setOf("en")
+            com.kreativekoala.audexa.data.model.RemoteStations.defaultRadioLanguages(prefs[Keys.PREFERRED_LANGUAGE], radioAvailableCodes)
         }
     }
 

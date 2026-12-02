@@ -213,6 +213,7 @@
     <string name="radio_languages">Γλώσσες ραδιοφώνου</string>
     <string name="radio_languages_note">Οι σταθμοί που επιλέγεις θα εμφανίζονται στην αρχική οθόνη σου. Πρέπει να είναι ενεργοποιημένη τουλάχιστον μία γλώσσα.</string>
     <string name="radio_home_tagline">Ειδήσεις AI 24/7 · ΖΩΝΤΑΝΑ</string>
+    <string name="radio_playlist_tagline">Τα σημερινά νέα με AI, το ένα μετά το άλλο</string>
     <string name="radio_tagline">Ειδήσεις και συζητήσεις AI 24/7</string>
     <string name="share_whats_playing">Μοιράσου ό,τι παίζει</string>
     <string name="share_station">Κοινοποίηση: %1$s</string>

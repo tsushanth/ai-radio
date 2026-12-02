@@ -213,6 +213,7 @@
     <string name="radio_languages">Lingue della radio</string>
     <string name="radio_languages_note">Le stazioni selezionate appariranno nella tua schermata Home. Deve essere attiva almeno una lingua.</string>
     <string name="radio_home_tagline">Notizie con IA 24 ore su 24 · LIVE</string>
+    <string name="radio_playlist_tagline">Le notizie di oggi con l\'IA, una dopo l\'altra</string>
     <string name="radio_tagline">Notizie e talk con IA 24 ore su 24</string>
     <string name="share_whats_playing">Condividi ciò che stai ascoltando</string>
     <string name="share_station">Condividi %1$s</string>

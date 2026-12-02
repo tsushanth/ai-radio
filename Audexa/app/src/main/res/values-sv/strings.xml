@@ -213,6 +213,7 @@
     <string name="radio_languages">Radiospråk</string>
     <string name="radio_languages_note">Valda kanaler visas på din startskärm. Minst ett språk måste vara aktiverat.</string>
     <string name="radio_home_tagline">AI-drivna nyheter dygnet runt · LIVE</string>
+    <string name="radio_playlist_tagline">Dagens nyheter med AI, i följd</string>
     <string name="radio_tagline">AI-drivna nyheter och samtal dygnet runt</string>
     <string name="share_whats_playing">Dela det som spelas</string>
     <string name="share_station">Dela %1$s</string>

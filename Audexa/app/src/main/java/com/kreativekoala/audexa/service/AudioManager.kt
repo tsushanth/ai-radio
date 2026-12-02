@@ -248,6 +248,8 @@ class AudioManager @Inject constructor(
     ) {
         // Save position of previous episode before switching
         saveCurrentPosition()
+        // A queued or station episode names its topic here; without this the "Playing" tile of the previous topic stayed lit.
+        if (!topicId.isNullOrEmpty()) _currentShowId.value = topicId
 
         clearPlaybackError()
         Analytics.listenStop()

@@ -213,6 +213,7 @@
     <string name="radio_languages">Radiotalen</string>
     <string name="radio_languages_note">Geselecteerde zenders verschijnen op je startscherm. Minstens één taal moet zijn ingeschakeld.</string>
     <string name="radio_home_tagline">AI-nieuws 24/7 · LIVE</string>
+    <string name="radio_playlist_tagline">Het nieuws van vandaag met AI, achter elkaar</string>
     <string name="radio_tagline">AI-nieuws en talk, 24/7</string>
     <string name="share_whats_playing">Deel wat er speelt</string>
     <string name="share_station">%1$s delen</string>

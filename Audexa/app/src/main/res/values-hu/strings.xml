@@ -213,6 +213,7 @@
     <string name="radio_languages">Rádió nyelvei</string>
     <string name="radio_languages_note">A kiválasztott adók megjelennek a kezdőképernyődön. Legalább egy nyelvet engedélyezni kell.</string>
     <string name="radio_home_tagline">AI-alapú hírek éjjel-nappal · ÉLŐ</string>
+    <string name="radio_playlist_tagline">A mai hírek MI-vel, egymás után</string>
     <string name="radio_tagline">AI-alapú hírek és beszélgetések éjjel-nappal</string>
     <string name="share_whats_playing">Oszd meg, mi szól éppen</string>
     <string name="share_station">%1$s megosztása</string>

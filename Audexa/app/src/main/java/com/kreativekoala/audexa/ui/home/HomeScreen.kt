@@ -36,6 +36,7 @@ import androidx.core.view.WindowCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.kreativekoala.audexa.R
 import com.kreativekoala.audexa.data.model.DiscoverCategory
+import com.kreativekoala.audexa.data.model.RemoteStations
 import com.kreativekoala.audexa.data.model.SupportedLanguage
 import com.kreativekoala.audexa.data.model.Topic
 import com.kreativekoala.audexa.ui.ask.AskEntryViewModel
@@ -178,6 +179,11 @@ fun HomeScreen(
                     radioLanguages = radioLanguages,
                     onStationClick = { streamUrl, stationName ->
                         onNavigateToLiveRadio(streamUrl, stationName)
+                    },
+                    onPlaylistStationClick = { language ->
+                        viewModel.playStation(language.code) {
+                            Toast.makeText(context, context.getString(R.string.playback_error_episode), Toast.LENGTH_LONG).show()
+                        }
                     }
                 )
 
@@ -753,9 +759,12 @@ private fun getGreeting(): String {
 @Composable
 private fun RadioStationBanners(
     radioLanguages: Set<String>,
-    onStationClick: (streamUrl: String, stationName: String) -> Unit
+    onStationClick: (streamUrl: String, stationName: String) -> Unit,
+    onPlaylistStationClick: (SupportedLanguage) -> Unit
 ) {
-    val stations = remember(radioLanguages) {
+    // The station list arrives from the server after launch: recompute when it changes.
+    val stationsVersion by RemoteStations.version.collectAsState()
+    val stations = remember(radioLanguages, stationsVersion) {
         val availableCodes = SupportedLanguage.radioAvailable.map { it.code }.toSet()
         radioLanguages
             .filter { it in availableCodes }
@@ -771,7 +780,7 @@ private fun RadioStationBanners(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = Spacing.screenPadding.dp),
-            onClick = { onStationClick(lang.radioStreamURL, lang.radioStationName) }
+            onClick = { if (lang == SupportedLanguage.ENGLISH) onStationClick(lang.radioStreamURL, lang.radioStationName) else onPlaylistStationClick(lang) }
         )
     } else {
         // Multiple stations — horizontal scroll
@@ -783,7 +792,7 @@ private fun RadioStationBanners(
                 RadioBannerItem(
                     language = lang,
                     modifier = Modifier.width(260.dp),
-                    onClick = { onStationClick(lang.radioStreamURL, lang.radioStationName) }
+                    onClick = { if (lang == SupportedLanguage.ENGLISH) onStationClick(lang.radioStreamURL, lang.radioStationName) else onPlaylistStationClick(lang) }
                 )
             }
         }
@@ -815,13 +824,17 @@ private fun RadioBannerItem(
                     fontWeight = FontWeight.Bold,
                     maxLines = 1
                 )
+                // English is the live stream; every other language is a playlist of today's episodes (no LIVE badge).
+                val isLive = language == SupportedLanguage.ENGLISH
                 Text(
-                    text = androidx.compose.ui.res.stringResource(com.kreativekoala.audexa.R.string.radio_home_tagline),
+                    text = androidx.compose.ui.res.stringResource(
+                        if (isLive) com.kreativekoala.audexa.R.string.radio_home_tagline else com.kreativekoala.audexa.R.string.radio_playlist_tagline
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = Color(0xFFEF4444)
                 )
             }
-            Surface(
+            if (language == SupportedLanguage.ENGLISH) Surface(
                 shape = RoundedCornerShape(4.dp),
                 color = Color(0xFFEF4444)
             ) {

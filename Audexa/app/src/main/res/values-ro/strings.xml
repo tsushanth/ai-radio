@@ -213,6 +213,7 @@
     <string name="radio_languages">Limbile radioului</string>
     <string name="radio_languages_note">Stațiile selectate vor apărea pe ecranul tău principal. Cel puțin o limbă trebuie să fie activată.</string>
     <string name="radio_home_tagline">Știri 24/7 cu AI · LIVE</string>
+    <string name="radio_playlist_tagline">Știrile de azi cu AI, una după alta</string>
     <string name="radio_tagline">Știri și discuții 24/7 cu AI</string>
     <string name="share_whats_playing">Distribuie ce se aude acum</string>
     <string name="share_station">Distribuie %1$s</string>

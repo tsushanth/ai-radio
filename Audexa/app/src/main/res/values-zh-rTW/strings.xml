@@ -213,6 +213,7 @@
     <string name="radio_languages">電臺語言</string>
     <string name="radio_languages_note">所選電臺將顯示在你的首頁。至少需要啟用一種語言。</string>
     <string name="radio_home_tagline">AI 驅動的 24/7 新聞 · 直播</string>
+    <string name="radio_playlist_tagline">今日 AI 新聞，連續播放</string>
     <string name="radio_tagline">AI 驅動的 24/7 新聞與談話</string>
     <string name="share_whats_playing">分享正在播放的內容</string>
     <string name="share_station">分享%1$s</string>

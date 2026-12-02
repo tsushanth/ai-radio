@@ -18,6 +18,14 @@ import { isNewLanguage, isLaunchTopic } from '../languages/registry';
 import { languageControls } from '../languages/controls';
 import { buildNewLanguageEpisode, speakExistingScript } from '../languages/pipeline';
 import { contentLanguage, formatEpisodeDate, localizeTopic } from '../languages/localized';
+import { nativePiperSpec, readExtraBatchConfig } from '../languages/native-piper';
+import { fetchLanguageStories } from '../languages/sources';
+import { generateNewLanguageScript } from '../languages/script';
+import { launchTopic } from '../languages/registry';
+import { langSpend } from '../../lib/langSpend';
+import { emitServerEvent } from '../../lib/serverEvents';
+import { classifyReason } from '../scheduler/batch-health';
+import { PiperBusyError } from '../tts/piper.client';
 import type {
   TopicDefinition,
   TopicEpisode,
@@ -148,9 +156,14 @@ export class TopicPodcastGenerator {
     // Save generating status
     await this.saveEpisode(episode);
 
+    const startedMs = Date.now();
+    const source = userId === 'batch-scheduler' ? 'batch' : 'tap';
     try {
       // Generate the episode
       const generatedEpisode = await this.generateEpisode(topic, episode, language);
+      if (language !== 'en') {
+        emitServerEvent('srv_lang_episode', { language, topic_id: topicId, source, outcome: 'ok', ms: Date.now() - startedMs });
+      }
 
       return {
         episode: generatedEpisode,
@@ -163,6 +176,12 @@ export class TopicPodcastGenerator {
       episode.error = error instanceof Error ? error.message : 'Unknown error';
       episode.updatedAt = new Date();
       await this.saveEpisode(episode);
+      if (language !== 'en') {
+        const code = error instanceof PiperBusyError ? 'piper_busy' : classifyReason(episode.error);
+        if (nativePiperSpec(language)) langSpend.recordFailure(language);
+        emitServerEvent('srv_lang_episode', { language, topic_id: topicId, source, outcome: 'failed', code, ms: Date.now() - startedMs });
+        console.warn(`[LangEpisode] failed language=${language} topic=${topicId} source=${source} code=${code}`);
+      }
 
       throw error;
     }
@@ -187,6 +206,15 @@ export class TopicPodcastGenerator {
       audioSegments = parts.audioSegments;
       episode.script = JSON.stringify(script);
     } else {
+      const nativeSpec = nativePiperSpec(language);
+      if (nativeSpec) {
+        // es / pt / de: local-language sources and a script written as a native host (languages/native-piper.ts), spoken by Piper below.
+        console.log(`  [1-2/4] Building native ${language} script (sources, script)...`);
+        const built = await this.buildNativePiperScript(topic, nativeSpec, episode.date, language);
+        episode.stories = stripExcerpts(built.stories);
+        script = built.script;
+        episode.script = JSON.stringify(script);
+      } else {
       // Step 1: Aggregate content
       console.log(`  [1/4] Fetching content...`);
       const content = await contentAggregator.aggregateTopicContent(topic);
@@ -207,6 +235,7 @@ export class TopicPodcastGenerator {
       script = await this.generateScript(topic, content, language);
 
       episode.script = JSON.stringify(script);
+      }
 
       // Step 3: Generate audio
       console.log(`  [3/4] Generating audio...`);
@@ -265,10 +294,51 @@ export class TopicPodcastGenerator {
     episode.language = language;
 
     await this.saveEpisode(episode);
+    if (language !== 'en' && nativePiperSpec(language)) langSpend.recordEpisode(language, readExtraBatchConfig());
 
     console.log(`✅ Episode generated: ${episode.title} (${totalDuration}s, lang: ${language})`);
 
     return episode;
+  }
+
+  /**
+   * Native script for es / pt / de: stories in the listener's language where the topic has a local feed, otherwise the topic's own
+   * sources retold, and the prompt of the additional languages (native host names, spoken register, no word-for-word translation).
+   * Every model call's dollars go to the extra-language ledger.
+   */
+  private async buildNativePiperScript(
+    topic: TopicDefinition,
+    spec: NonNullable<ReturnType<typeof nativePiperSpec>>,
+    date: string,
+    language: string,
+  ): Promise<{ stories: AggregatedStory[]; script: PodcastScript }> {
+    let stories: AggregatedStory[];
+    let sourceLanguage: 'native' | 'english';
+    if (launchTopic(topic.id)) {
+      const r = await fetchLanguageStories(topic, spec);
+      stories = r.stories;
+      sourceLanguage = r.sourceLanguage;
+    } else {
+      const c = await contentAggregator.aggregateTopicContent(topic);
+      stories = c.stories;
+      sourceLanguage = topic.languages?.includes(language) ? 'native' : 'english';
+    }
+    if (stories.length === 0) throw new Error('No content found for this topic. Please try again later.');
+    const out = await generateNewLanguageScript(
+      { topic, spec, stories, sourceLanguage, date, displayName: localizeTopic(topic, language).name },
+      {
+        generate: async (req) => {
+          const res = await generateText(req);
+          langSpend.recordLlm(language, res.costUsd);
+          return res;
+        },
+      },
+    );
+    const segments = out.segments.map((seg) => ({ ...seg, text: this.sanitizeForLanguage(seg.text, language) }));
+    return {
+      stories,
+      script: { segments, total_segments: segments.length, estimated_duration_seconds: this.estimateDuration(segments), generated_at: new Date().toISOString() },
+    };
   }
 
   /**
@@ -717,6 +787,27 @@ Create an engaging ${topic.targetDurationMinutes}-minute podcast covering the mo
     if (error || !data) return [];
 
     return data.map(d => this.mapDbToEpisode(d));
+  }
+
+  /**
+   * The newest playable completed episode of a topic in a language that is at most `maxAgeDays` old (UTC dates). Null when none or on error.
+   * Used to serve "the nearest available" when a listener's language has nothing for today yet.
+   */
+  async getNearestPlayableEpisode(topicId: string, language: string, maxAgeDays: number): Promise<TopicEpisode | null> {
+    if (!this.supabase) return null;
+    const since = new Date(Date.now() - maxAgeDays * 86_400_000).toISOString().slice(0, 10);
+    const { data, error } = await this.supabase
+      .from(this.TABLE)
+      .select('*')
+      .eq('topic_id', topicId)
+      .eq('status', 'completed')
+      .eq('language', language)
+      .not('audio_url', 'is', null)
+      .gte('date', since)
+      .order('date', { ascending: false })
+      .limit(1);
+    if (error || !data || data.length === 0) return null;
+    return this.mapDbToEpisode(data[0]);
   }
 
   /**

@@ -12,6 +12,13 @@ primary_region = "iad"
   # 30 episodes a day and 120000 speech characters a day: 120000 x 30 x 4 USD per million = 14.4 USD, script model about 3 USD.
   LANG_GLOBAL_DAILY_CAP = "30"
   LANG_TTS_DAILY_CHARS = "120000"
+  # Default multi-language generation (docs/LANGUAGES.md): the daily batch also makes es, pt and de on Piper after the English run.
+  # About 110-115 episodes a day, about 0.35 USD a day (estimate). Hard stops: BATCH_EXTRA_DAILY_CAP_USD (dollars, counts taps too),
+  # BATCH_EXTRA_MAX_EPISODES, BATCH_EXTRA_MAX_FAILURES per run. Switch off: `flyctl secrets set BATCH_EXTRA_KILL=on -a ai-radio-backend`.
+  BATCH_EXTRA_LANGUAGES = "es,pt,de"
+  BATCH_EXTRA_DAILY_CAP_USD = "15"
+  BATCH_EXTRA_MAX_EPISODES = "150"
+  BATCH_EXTRA_MAX_FAILURES = "8"
 
 [http_service]
   internal_port = 8080

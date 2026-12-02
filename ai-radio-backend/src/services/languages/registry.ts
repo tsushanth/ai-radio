@@ -13,8 +13,11 @@ export type NewLanguage =
   | 'cs' | 'ro' | 'sv' | 'nl' | 'pl' | 'ru' | 'uk' | 'hu' | 'fi' | 'tr' | 'id' | 'el' | 'ja' | 'hi'
   | 'ar' | 'ca' | 'hr' | 'ms' | 'no' | 'sk' | 'sl' | 'sr' | 'th' | 'vi' | 'zh';
 
-export interface LanguageSpec {
-  code: NewLanguage;
+/** Everything the source and script code needs to know about a language; the code is any language the pipeline can write (see native-piper.ts). */
+export type HostGender = 'woman' | 'man';
+
+export interface LanguageSpecBase {
+  code: string;
   /** English name, used inside the script prompt. */
   name: string;
   /** Name in the language itself, shown in the picker. */
@@ -43,6 +46,8 @@ export interface LanguageSpec {
   sentenceCap: number;
   /** Female host (host1) and male host (host2) first names, in the language's own script. */
   hosts: [string, string];
+  /** Gender of each host as the prompt states it (default woman, man). Set when the voices available for the language are not one of each. */
+  hostGenders?: [HostGender, HostGender];
   /** max_tokens for the script: scripts in non-Latin or highly inflected languages need more tokens than English. */
   maxTokens: number;
   /** Use the larger fallback model first (smaller training share). */
@@ -53,6 +58,11 @@ export interface LanguageSpec {
   dir: 'ltr' | 'rtl';
   /** Tag of the app's matching interface language, when the app has one (Android UiLanguage tags). Public API field `uiTag`. */
   uiTag?: string;
+}
+
+/** An additional language (ReadAloud voices, database flags): the base fields with a code from the registry. */
+export interface LanguageSpec extends LanguageSpecBase {
+  code: NewLanguage;
 }
 
 const SPECS: LanguageSpec[] = [

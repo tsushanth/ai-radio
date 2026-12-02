@@ -174,6 +174,19 @@ Or SQL: `UPDATE language_flags SET enabled = true WHERE language = 'cs';` (visib
 Turning a language on: wave 1 first, one language at a time, after a quality check of real episodes (listen to three, run a full-episode
 speech-to-text round trip), then watch `status` for the day's characters, cap hits and failures.
 
+## Default multi-language generation: es, pt, de (daily batch, no flags)
+
+Spanish, Portuguese and German are made every day by the batch itself, in a second phase that starts only after the English run is saved (it cannot delay or fail it). They are not in the 25-language registry or behind database flags: speech is the shared Piper app, scripts are written as a native radio host from local-language sources (`services/languages/native-piper.ts`, feeds in `sources.ts`). Portuguese uses two male hosts because both Piper pt voices are male.
+
+- Plan: every topic tagged `all` in each language, plus locale topics in the languages they list (about 31 x 3 + about 12, so about 105 episodes a day; about 0.003 USD each, estimate not measured). Top topics first, so a cap cuts the least important ones.
+- Environment (fly.toml): `BATCH_EXTRA_LANGUAGES=es,pt,de` (unset or `off` = none), `BATCH_EXTRA_KILL` (any value but 0/false/off/no stops it), `BATCH_EXTRA_DAILY_CAP_USD=15`, `BATCH_EXTRA_MAX_EPISODES=150`, `BATCH_EXTRA_MAX_FAILURES=8` (per run), `BATCH_EXTRA_INFRA_USD_PER_EPISODE=0.004`, `NATIVE_SCRIPTS=off` (back to the earlier prompt), `LANG_FALLBACK=off` (no language-change fallback), `LANG_QUEUE_DAILY_LIMIT=60`.
+- Hard stops are checked before every group of three episodes: kill switch, daily dollar cap and episode cap (taps count, and the ledger is floored from today's stored episodes so a restart cannot reset it), the shared LLM budget, and N failures. A failed episode is retried once after 10 s (60 s for `piper_busy`).
+- Spend line: one `[LangSpend] ... spent ... cap ...` log line per run, an alert at 80% of the cap or on an early stop, and a `srv_lang_spend` event.
+- Language change: `GET /api/topics/:id/episode?lang=xx` with nothing for today serves the newest same-language episode of the last two days, else the English one, and queues today's under the same stops. The response adds `fallback` and `queued`.
+- Stations: es/pt/de are `playlist` stations in `GET /api/config/stations` while they have a playable episode from today or yesterday (launch topics). No shipped client reads them yet; no Icecast stream is involved.
+- Events (platform `server`, `is_test`): `srv_lang_episode`, `srv_lang_fallback`, `srv_lang_spend`. Queries 11 and 12 in `docs/analytics-queries.sql`.
+- Switch off: `flyctl secrets set BATCH_EXTRA_KILL=on -a ai-radio-backend` (restarts the app), or unset `BATCH_EXTRA_LANGUAGES`.
+
 ## Rollback
 
 - One language misbehaves: `disable <lang>` (it vanishes from the list; stored episodes are no longer listed).

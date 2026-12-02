@@ -12,7 +12,7 @@
 import Parser from 'rss-parser';
 import { contentAggregator, MIN_STORIES } from '../content/aggregator.service';
 import type { AggregatedStory, TopicContent, TopicDefinition } from '../../types/topics';
-import { launchTopic, type LanguageSpec } from './registry';
+import { launchTopic, type LanguageSpecBase as LanguageSpec } from './registry';
 
 export interface PublisherFeed { name: string; url: string }
 
@@ -40,6 +40,10 @@ export const PUBLISHER_FEEDS: Record<string, PublisherFeed[]> = {
   sl: [{ name: 'RTV Slovenija', url: 'https://img.rtvslo.si/feeds/00.xml' }],
   sr: [{ name: 'BBC na srpskom', url: 'https://feeds.bbci.co.uk/serbian/lat/rss.xml' }],
   vi: [{ name: 'VnExpress', url: 'https://vnexpress.net/rss/tin-moi-nhat.rss' }, { name: 'BBC Vietnamese', url: 'https://feeds.bbci.co.uk/vietnamese/rss.xml' }],
+  // es, pt, de (Piper languages, native-piper.ts): checked live 2026-12-01 (up and fresh). Public broadcasters and BBC services.
+  es: [{ name: 'BBC Mundo', url: 'https://feeds.bbci.co.uk/mundo/rss.xml' }],
+  pt: [{ name: 'BBC Brasil', url: 'https://feeds.bbci.co.uk/portuguese/rss.xml' }],
+  de: [{ name: 'Tagesschau', url: 'https://www.tagesschau.de/index~rss2.xml' }, { name: 'Deutsche Welle', url: 'https://rss.dw.com/rdf/rss-de-all' }],
   uk: [{ name: 'Ukrainska Pravda', url: 'https://www.pravda.com.ua/rss/' }, { name: 'BBC Ukrainian', url: 'https://feeds.bbci.co.uk/ukrainian/rss.xml' }, { name: 'Ukrinform', url: 'https://www.ukrinform.ua/rss/block-lastnews' }],
 };
 

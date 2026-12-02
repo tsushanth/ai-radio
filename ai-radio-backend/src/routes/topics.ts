@@ -4,6 +4,9 @@
  */
 
 import { onDemandLanguages, DailyCap } from '../services/tts/piper-languages';
+import { extraLanguagesForTopic, readExtraBatchConfig } from '../services/languages/native-piper';
+import { langSpend } from '../lib/langSpend';
+import { emitServerEvent } from '../lib/serverEvents';
 import { isNewLanguage, isLaunchTopic } from '../services/languages/registry';
 import { localizeTopic } from '../services/languages/localized';
 import { languageControls, type Denied } from '../services/languages/controls';
@@ -468,6 +471,23 @@ router.get('/:topicId/episode', async (req: Request, res: Response) => {
     const episode = await topicPodcastGenerator.getExistingEpisode(topicId, today, language);
 
     if (!episode) {
+      // A language the daily batch makes (es, pt, de by default) with nothing for today: serve the nearest episode and queue today's.
+      const near = await serveNearest(topic, topicId, language);
+      if (near) {
+        res.json({
+          success: true,
+          data: {
+            episode: near.episode,
+            isNew: false,
+            message: near.fallback.kind === 'previous_day' ? 'Today\'s episode is being prepared: here is the latest one.' : 'Not available in your language yet: here is the English episode while it is prepared.',
+            ads: [],
+            fallback: near.fallback,
+            queued: near.queued,
+            ...notOffered,
+          },
+        });
+        return;
+      }
       // No episode generated yet for today
       res.json({
         success: true,
@@ -572,6 +592,55 @@ router.post('/:topicId/regenerate-audio', async (req: Request, res: Response) =>
 
 const inFlight = new Set<string>();
 const nonEnglishDailyCap = new DailyCap(Number(process.env.ON_DEMAND_DAILY_LIMIT) || 30);
+/** Generations queued by a listener opening a topic in a batch language with nothing for today (per machine, per UTC day). */
+const queueDailyCap = new DailyCap(Number(process.env.LANG_QUEUE_DAILY_LIMIT) || 60);
+
+/** How old a same-language episode may be when it is served in place of today's: the app's own rule (two days). */
+export const NEAREST_MAX_AGE_DAYS = 2;
+
+export interface NearestResult {
+  episode: unknown;
+  fallback: { kind: 'previous_day' | 'english'; requestedLanguage: string; servedLanguage: string; date: string };
+  queued: boolean;
+}
+
+/**
+ * Language-change flow. A listener opens a topic in a language the daily batch makes (BATCH_EXTRA_LANGUAGES) and today's episode is not
+ * there yet. Instead of an empty screen: (1) the newest episode of that topic in that language from the last two days, else (2) the
+ * English episode of the topic from today or yesterday; and today's episode in the requested language is queued (same hard stops as the
+ * batch: kill switch, dollar cap, episode cap, LLM budget, a per-day queue cap, one run per episode). Returns null when nothing applies
+ * (old behaviour: "coming soon"). Off with LANG_FALLBACK=off. Never throws.
+ */
+export async function serveNearest(topic: { languages?: string[] } | undefined, topicId: string, language: string): Promise<NearestResult | null> {
+  try {
+    if ((process.env.LANG_FALLBACK ?? '').trim().toLowerCase() === 'off') return null;
+    const cfg = readExtraBatchConfig();
+    if (language === 'en' || !cfg.languages.includes(language)) return null;
+    if (extraLanguagesForTopic(topic?.languages, [language]).length === 0) return null;
+
+    let queued = false;
+    const today = new Date().toISOString().split('T')[0];
+    const flightKey = `${topicId}-${today}-${language}`;
+    const g = langSpend.canStart(cfg);
+    if (g.ok && !inFlight.has(flightKey) && !(await llmBudget.refusal('generate', { onDemand: true })) && queueDailyCap.tryTake()) {
+      queued = true;
+      inFlight.add(flightKey);
+      void topicPodcastGenerator.getOrGenerateEpisode(topicId, 'language-queue', false, language)
+        .catch(err => console.error(`Queued generation failed for ${topicId} (${language}):`, err instanceof Error ? err.message : err))
+        .finally(() => inFlight.delete(flightKey));
+    }
+
+    const same = await topicPodcastGenerator.getNearestPlayableEpisode(topicId, language, NEAREST_MAX_AGE_DAYS);
+    const near = same ?? (await topicPodcastGenerator.getNearestPlayableEpisode(topicId, 'en', 1));
+    if (!near) return null;
+    const kind = same ? 'previous_day' : 'english';
+    const fallback = { kind, requestedLanguage: language, servedLanguage: same ? language : 'en', date: String((near as { date?: unknown }).date ?? '') } as NearestResult['fallback'];
+    emitServerEvent('srv_lang_fallback', { requested: language, served: fallback.servedLanguage, topic_id: topicId, reason: kind, queued });
+    return { episode: near, fallback, queued };
+  } catch {
+    return null;
+  }
+}
 export const generateGuard = new GenerateGuard();
 
 /**

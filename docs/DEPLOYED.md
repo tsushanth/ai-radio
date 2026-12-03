@@ -3,6 +3,13 @@
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
 
+## 2026-12-03 Android 12.14.1 (58): staged to 20% on Google Play production
+- Same AAB and tag `play/12.14.1-58` as the internal entry below (`Audexa/` tree of `a268630` equals `origin/main`). AAB sha256 `e9ef2cfe8699cf45164438d91f5d860b3727800abc2f0df9c4dc623383493697`. Staged through the Play edit API after reading that production held only 56 completed; read back: 58 inProgress 0.2, 56 completed.
+- Basis: the Pixel 9 Pro (internal tester) took 58 through the Play Store Update button (installer Google Play): cold start, home, Audexa Radio, playing then paused, background and foreground, 0 crash or ANR; RatingKit initialised. `:app:testDebugUnitTest` 222 tests, 0 failures.
+- Not verified: the Play review card, a finished episode or 10 minutes of radio leading to an ask, a real `rating_prompt` row, the public privacy policy wording against that event.
+- Audexa is on the release-approvals allowlist, so the normal ladder (50%, then 100%) applies. Rollback: halt the rollout; 56 stays completed.
+
+
 ## 2026-12-03 Android 12.14.1 (58): on the INTERNAL track (replaces 57)
 - Same as 57 plus #136: a paused topic or station list no longer holds back the review ask. Built with `:app:bundleRelease` from the tree merged as `a268630` (`Audexa/` identical), tag `play/12.14.1-58`, AAB sha256 `e9ef2cfe8699cf45164438d91f5d860b3727800abc2f0df9c4dc623383493697`, upload-key signature, R8 off, no `READ_MEDIA_*`. `:app:testDebugUnitTest` 222 tests, 0 failures. Backend unchanged since v66 (`ai-radio-backend` tree equals the deployed `1792825`). Read back from Play: internal 58 completed; production, beta, alpha 56.
 - Not verified yet: the app on a device.

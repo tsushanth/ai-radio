@@ -12,7 +12,7 @@ import kotlinx.coroutines.delay
 const val RATING_ASK_DELAY_MS = 1_500L
 
 /**
- * While [idle] (a content screen, nothing playing, buffering, queued or covering it) waits about 1.5 s and then asks for
+ * While [idle] (a content screen, nothing playing, buffering or starting, nothing covering it) waits about 1.5 s and then asks for
  * a Play review if a finished listen is waiting and the policy agrees. Does nothing otherwise, so it is never a launch
  * prompt and never interrupts audio.
  */

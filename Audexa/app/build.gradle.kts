@@ -35,7 +35,7 @@ android {
         applicationId = "com.kreativekoala.audexa"
         minSdk = 26
         targetSdk = 36
-        versionCode = 57
+        versionCode = 58
         versionName = "12.14.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

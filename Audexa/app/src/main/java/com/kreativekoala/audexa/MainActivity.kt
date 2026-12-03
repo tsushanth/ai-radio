@@ -346,9 +346,9 @@ fun AudexaApp(
     // Topic detail sheet state
     var selectedTopic by remember { mutableStateOf<Topic?>(null) }
 
-    // The review ask: home or a topic, nothing playing or about to, nothing covering the screen.
+    // The review ask: home or a topic, nothing playing or about to, nothing covering the screen. A paused list still
+    // has a queue, so the queue is not a reason to wait: the 1.5 s delay outlasts the gap before the next item starts.
     val ratingRoute = navController.currentBackStackEntryAsState().value?.destination?.route
-    val queued by audioManager.queue.collectAsState()
     val startAttempt by audioManager.startAttempt.collectAsState()
 
     // Splash screen state - show for at least 1.8 seconds like iOS
@@ -381,7 +381,7 @@ fun AudexaApp(
     com.kreativekoala.audexa.ui.AskForRatingWhenIdle(
         idle = !showSplash && !shouldShowPaywall &&
             (ratingRoute == Screen.Home.route || ratingRoute == Screen.TopicDetail.route) &&
-            !audioState && !isBuffering && queued.isEmpty() && playbackError == null &&
+            !audioState && !isBuffering && playbackError == null &&
             startAttempt.status != com.kreativekoala.audexa.service.StartStatus.WAITING
     )
 

@@ -70,7 +70,7 @@ test('every allowlisted event name is exactly the agreed list', () => {
     'app_open', 'error_shown', 'first_play_start', 'language_change', 'listen_progress', 'share_tap', 'topic_generate_failed',
     'topic_generate_requested', 'topic_generate_succeeded', 'topic_open', 'topic_suggest_submitted',
     'home_play_shown', 'home_play_tap', 'home_play_started',
-    'first_audio', 'stream_fallback',
+    'first_audio', 'stream_fallback', 'rating_prompt',
   ].sort());
 });
 
@@ -133,6 +133,25 @@ test('rejects unknown names, unknown props, wrong types and bad shapes', () => {
 test('props values of prototype names cannot bypass the schema', () => {
   assert.equal(validateEvent({ name: 'topic_open', props: { topic_id: 'ai-ml', constructor: 'x' } }).ok, false);
   assert.equal(validateEvent({ name: 'topic_open', props: JSON.parse('{"topic_id":"ai-ml","__proto__":{"x":1}}') }).ok, false);
+});
+
+test('rating_prompt: only fixed steps and codes', () => {
+  const ok: unknown[] = [
+    { name: 'rating_prompt', props: { step: 'moment' } },
+    { name: 'rating_prompt', props: { step: 'blocked', reason: 'too_early' } },
+    { name: 'rating_prompt', props: { step: 'ask', attempt: 1 } },
+    { name: 'rating_prompt', props: { step: 'flow', likely_shown: 'true' } },
+  ];
+  for (const e of ok) assert.equal(validateEvent(e).ok, true, JSON.stringify(e));
+  const bad: unknown[] = [
+    { name: 'rating_prompt' },
+    { name: 'rating_prompt', props: { step: 'rated' } },
+    { name: 'rating_prompt', props: { step: 'blocked', reason: 'free text here' } },
+    { name: 'rating_prompt', props: { step: 'ask', attempt: '1' } },
+    { name: 'rating_prompt', props: { step: 'flow', likely_shown: true } },
+    { name: 'rating_prompt', props: { step: 'flow', stars: 5 } },
+  ];
+  for (const e of bad) assert.equal(validateEvent(e).ok, false, JSON.stringify(e));
 });
 
 test('first_audio and stream_fallback: what the Android app sends passes, anything else does not', () => {

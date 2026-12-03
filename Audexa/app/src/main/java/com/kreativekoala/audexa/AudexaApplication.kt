@@ -11,6 +11,7 @@ import com.revenuecat.purchases.PurchasesConfiguration
 import com.kreativekoala.paywallkit.manager.ExperimentManager
 import com.kreativekoala.paywallkit.manager.PromoCodeManager
 import com.kreativekoala.audexa.analytics.Analytics
+import com.kreativekoala.audexa.analytics.ratingPromptProps
 import com.kreativekoala.audexa.data.local.PreferencesManager
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
@@ -50,6 +51,10 @@ class AudexaApplication : Application() {
         createNotificationChannels()
         // Ratings: asked rarely, only after a finished episode or 10 minutes of radio, never at launch (see RatingKit v2).
         com.kreativekoala.ratingkit.RatingKit.init(this, appId = "audexa")
+        // Whether the review ask is ever reached: fixed step and reason codes only (see docs/DATA-COLLECTION.md).
+        com.kreativekoala.ratingkit.RatingKit.setEventListener {
+            Analytics.track("rating_prompt", ratingPromptProps(it.analyticsName, it.analyticsParams))
+        }
     }
 
     private fun configureRevenueCat() {

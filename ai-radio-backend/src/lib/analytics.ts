@@ -64,6 +64,8 @@ export const START_ORIGINS = ['user', 'fallback'] as const;
 /** A slow stream: an episode was started, none was ready, or the listener went back to the stream. */
 export const FALLBACK_OUTCOMES = ['episode_started', 'none_ready', 'user_back'] as const;
 export const FALLBACK_REASONS = ['slow', 'error'] as const;
+/** How far the Play review ask got (Android). */
+export const RATING_STEPS = ['moment', 'eligible', 'blocked', 'ask', 'request_failed', 'flow'] as const;
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const VERSION_RE = /^[0-9A-Za-z._-]{1,20}$/;
@@ -89,6 +91,8 @@ const seconds = (v: unknown) =>
 /** Time to first audio in milliseconds, in tenths of a second, at most 10 minutes. */
 export const START_MAX_MS = 600_000;
 const startMs = (v: unknown) => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= START_MAX_MS && v % 100 === 0;
+
+const attemptNo = (v: unknown) => typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 10;
 
 /** Event name -> allowed props. A prop not listed here, or of the wrong type/shape, makes the event invalid. */
 export const EVENT_SCHEMAS: Record<string, Record<string, PropSpec>> = {
@@ -126,6 +130,12 @@ export const EVENT_SCHEMAS: Record<string, Record<string, PropSpec>> = {
     language: req(str(LANG_RE)),
     reason: opt(oneOf(FALLBACK_REASONS)),
     topic_id: opt(str(TOPIC_ID_RE)),
+  },
+  rating_prompt: {
+    step: req(oneOf(RATING_STEPS)),
+    reason: opt(str(CODE_RE)),
+    attempt: opt(attemptNo),
+    likely_shown: opt(oneOf(['true', 'false'])),
   },
 };
 

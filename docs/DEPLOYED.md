@@ -3,6 +3,14 @@
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
 
+## 2026-12-03 Android 12.14.1 (57): on the INTERNAL track only; backend v66 deployed (#134)
+- **Android:** built with `:app:bundleRelease` from `main` `1792825` (`Audexa/` tree equals `origin/main`), tag `play/12.14.1-57`. AAB sha256 `2ee3425c3eb29167265dab4416dbdc8e04d7c6d31fa5eeab4081bfefbc5e807d`, upload-key signature, R8 off, no `READ_MEDIA_*`. Read back from Play: internal 57 completed; production, beta and alpha stay on 56.
+- What changed: a finished episode or 10 minutes of radio is recorded in `AudioManager` (also with the screen off); the Play review ask happens about 1.5 s after Home or a topic is on screen with nothing playing. Thresholds unchanged. New first-party event `rating_prompt`. Needs RatingKit-Android `c7509a0`.
+- **Backend:** Fly v66, image `registry.fly.io/ai-radio-backend:deployment-01M8YG9T1VYCQAVN5HWTWQA3VN`, `flyctl deploy --remote-only` from `ai-radio-backend/` of a clean worktree at `origin/main` `1792825`; tree `02258cbf13adc424ccf72ace5588398a614da739` equals `origin/main`. Only the `rating_prompt` allowlist entry changed since v65. `/health` 200; a deliberately invalid `rating_prompt` step was refused by name of the property (nothing stored). Rollback: `flyctl deploy -a ai-radio-backend --image registry.fly.io/ai-radio-backend:deployment-01M8VXXC1ZSF0BT4XPKQFWPPQX`.
+- Checks: `:app:testDebugUnitTest` 222 tests, 0 failures; backend 651 tests, 0 failures, `tsc` clean.
+- Not verified: the app on an emulator or phone; a real `rating_prompt` row; the public privacy policy wording against the new event.
+
+
 ## 2026-12-02 Android 12.14.0 (56): raised from 20% to 100% on Google Play production
 - Raised on the owner's go on 2026-12-02 ("just test on my phone and go 100 on all"; the 48 h floors waived by the owner). Play read back after the commit: production 12.14.0 (56) completed, 12.13.3 (55) replaced. Same AAB and tag `play/12.14.0-56` as the entry below.
 - Basis: the Pixel 9 Pro (internal tester) took 12.14.0 (56) through the Play Store Update button (installer Google Play); cold start, home, the Audexa Radio screen, play for 8 s then pause, background and foreground: 0 FATAL or ANR. No Play error cluster on the new versionCode (release-approvals evidence, 2026-12-02); Play crash and ANR rates are withheld at our volume, so no rate comparison was possible.

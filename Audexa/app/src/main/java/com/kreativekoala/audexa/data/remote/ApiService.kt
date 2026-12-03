@@ -280,7 +280,10 @@ data class TopicEpisodeData(
     val message: String? = null,
     val ads: List<AdSegment>? = null,
     /** False when the server does not make this topic in the requested language. Absent means it does. */
-    val topicOffered: Boolean? = null
+    val topicOffered: Boolean? = null,
+    /** Set by the server on a failed episode: where it stopped and a stable reason (see data/repository/GenerateFailure.kt). */
+    val stage: String? = null,
+    val causeCode: String? = null
 )
 
 @Serializable

@@ -3,6 +3,11 @@
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
 
+## 2026-12-03 Android 12.14.1 (58): on the INTERNAL track (replaces 57)
+- Same as 57 plus #136: a paused topic or station list no longer holds back the review ask. Built with `:app:bundleRelease` from the tree merged as `a268630` (`Audexa/` identical), tag `play/12.14.1-58`, AAB sha256 `e9ef2cfe8699cf45164438d91f5d860b3727800abc2f0df9c4dc623383493697`, upload-key signature, R8 off, no `READ_MEDIA_*`. `:app:testDebugUnitTest` 222 tests, 0 failures. Backend unchanged since v66 (`ai-radio-backend` tree equals the deployed `1792825`). Read back from Play: internal 58 completed; production, beta, alpha 56.
+- Not verified yet: the app on a device.
+
+
 ## 2026-12-03 Android 12.14.1 (57): on the INTERNAL track only; backend v66 deployed (#134)
 - **Android:** built with `:app:bundleRelease` from `main` `1792825` (`Audexa/` tree equals `origin/main`), tag `play/12.14.1-57`. AAB sha256 `2ee3425c3eb29167265dab4416dbdc8e04d7c6d31fa5eeab4081bfefbc5e807d`, upload-key signature, R8 off, no `READ_MEDIA_*`. Read back from Play: internal 57 completed; production, beta and alpha stay on 56.
 - What changed: a finished episode or 10 minutes of radio is recorded in `AudioManager` (also with the screen off); the Play review ask happens about 1.5 s after Home or a topic is on screen with nothing playing. Thresholds unchanged. New first-party event `rating_prompt`. Needs RatingKit-Android `c7509a0`.

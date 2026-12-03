@@ -48,8 +48,6 @@ import com.kreativekoala.paywallkit.models.PaywallTheme
 import com.kreativekoala.paywallkit.view.PaywallView
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
-import androidx.lifecycle.repeatOnLifecycle
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -131,10 +129,9 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // Ratings: record the first launch (never asks here). Moments that may lead to a review request:
-        // a finished episode, and 10 minutes of live radio while the app is on screen.
+        // Ratings: record the first launch (never asks here). Listens are recorded by AudioManager (ListeningMoments);
+        // the ask happens in AudexaApp when the app is idle on a content screen.
         com.kreativekoala.ratingkit.RatingKit.trackAppOpen(this)
-        observeRatingMoments()
 
         // Extract promo code from deep link intent
         PromoCodeManager.handleIntent(intent)
@@ -206,29 +203,6 @@ class MainActivity : AppCompatActivity() {
     override fun onDestroy() {
         super.onDestroy()
         audioManager.release()
-    }
-
-    private fun observeRatingMoments() {
-        lifecycleScope.launch {
-            repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
-                launch {
-                    audioManager.episodeCompleted.collect {
-                        com.kreativekoala.ratingkit.RatingKit.trackAction(this@MainActivity)
-                    }
-                }
-                launch {
-                    kotlinx.coroutines.flow.combine(audioManager.isPlaying, audioManager.currentEpisodeId) { playing, id ->
-                        playing && id?.startsWith("audexa-radio-") == true
-                    }.collectLatest { onRadio ->
-                        if (onRadio) {
-                            // Cancelled if playback stops, the stream changes, or the app leaves the screen.
-                            delay(10 * 60 * 1000L)
-                            com.kreativekoala.ratingkit.RatingKit.trackAction(this@MainActivity)
-                        }
-                    }
-                }
-            }
-        }
     }
 
     private fun restoreNotificationsIfPermitted() {
@@ -372,6 +346,11 @@ fun AudexaApp(
     // Topic detail sheet state
     var selectedTopic by remember { mutableStateOf<Topic?>(null) }
 
+    // The review ask: home or a topic, nothing playing or about to, nothing covering the screen.
+    val ratingRoute = navController.currentBackStackEntryAsState().value?.destination?.route
+    val queued by audioManager.queue.collectAsState()
+    val startAttempt by audioManager.startAttempt.collectAsState()
+
     // Splash screen state - show for at least 1.8 seconds like iOS
     var showSplash by remember { mutableStateOf(true) }
 
@@ -398,6 +377,13 @@ fun AudexaApp(
         delay(600)
         showSplash = false
     }
+
+    com.kreativekoala.audexa.ui.AskForRatingWhenIdle(
+        idle = !showSplash && !shouldShowPaywall &&
+            (ratingRoute == Screen.Home.route || ratingRoute == Screen.TopicDetail.route) &&
+            !audioState && !isBuffering && queued.isEmpty() && playbackError == null &&
+            startAttempt.status != com.kreativekoala.audexa.service.StartStatus.WAITING
+    )
 
     // Show splash screen overlay during loading or minimum splash time
     Box(modifier = Modifier.fillMaxSize()) {

@@ -21,10 +21,7 @@ import com.kreativekoala.audexa.analytics.ListenContext
 import com.kreativekoala.audexa.data.model.Episode
 import com.kreativekoala.audexa.data.model.TopicEpisode
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import javax.inject.Inject
@@ -46,9 +43,12 @@ class AudioManager @Inject constructor(
     private var pendingPlay: (() -> Unit)? = null
 
     // Playback state
-    // Emits when a podcast episode plays to its end (not live radio): one of the app's rating "moments".
-    private val _episodeCompleted = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-    val episodeCompleted: SharedFlow<Unit> = _episodeCompleted.asSharedFlow()
+    // Rating "moments" are recorded here, where playback happens: audio usually ends with the screen off.
+    private val listeningMoments = ListeningMoments(
+        record = { com.kreativekoala.ratingkit.RatingKit.recordSuccess(context) },
+        schedule = { task, millis -> handler.postDelayed(task, millis) },
+        cancel = { task -> handler.removeCallbacks(task) },
+    )
 
     private val _isPlaying = MutableStateFlow(false)
     val isPlaying: StateFlow<Boolean> = _isPlaying.asStateFlow()
@@ -162,6 +162,7 @@ class AudioManager @Inject constructor(
                 settleStart(setOf(StartStatus.WAITING, StartStatus.FAILED), StartStatus.PLAYING)
             }
             if (isPlaying) listenContext?.let { Analytics.listenStart(it) } else Analytics.listenStop()
+            listeningMoments.onPlayingChanged(isPlaying, _currentEpisodeId.value)
         }
 
         override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
@@ -182,7 +183,7 @@ class AudioManager @Inject constructor(
                     }
                 }
                 Player.STATE_ENDED -> {
-                    if (_currentEpisodeId.value?.startsWith("audexa-radio-") != true) _episodeCompleted.tryEmit(Unit)
+                    listeningMoments.onEnded(_currentEpisodeId.value)
                     _isPlaying.value = false
                     _currentPosition.value = 0
                     // Auto-play next from queue
@@ -468,6 +469,7 @@ class AudioManager @Inject constructor(
     }
 
     fun release() {
+        listeningMoments.stop()
         cancelSleepTimer()
         cancelAutoRetry()
         mediaController?.removeListener(playerListener)

@@ -688,26 +688,6 @@ export class PodcastGeneratorService {
   }
 
   /**
-   * Regenerate failed episode
-   */
-  async regenerateEpisode(episodeId: string): Promise<PodcastGenerationResult> {
-    // TODO: Fetch episode from database
-    // const { data: episode } = await supabase
-    //   .from('podcast_episodes')
-    //   .select('*')
-    //   .eq('id', episodeId)
-    //   .single();
-
-    // TODO: Mark as regenerating
-    // await supabase
-    //   .from('podcast_episodes')
-    //   .update({ status: 'generating' })
-    //   .eq('id', episodeId);
-
-    throw new Error('Regeneration not implemented yet');
-  }
-
-  /**
    * Get generation statistics for monitoring
    */
   async getGenerationStats(

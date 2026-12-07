@@ -280,9 +280,7 @@ COMMENT ON COLUMN oauth_tokens.refresh_token IS 'TODO: Encrypt using pgcrypto or
 -- TODO: SECURITY ENHANCEMENTS
 -- ================================================
 -- TODO: Implement token encryption using pgcrypto
--- TODO: Add rate limiting at database level
 -- TODO: Add audit logging for sensitive operations
 -- TODO: Implement token rotation mechanism
--- TODO: Add webhook signature verification table
 -- TODO: Create indexes for performance optimization after initial data collection
 -- TODO: Set up automated cleanup jobs for old episodes (>90 days)

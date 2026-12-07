@@ -84,27 +84,10 @@ router.post('/:userId', authUserParam('linked-accounts.create'), requireAccountP
     const userId = req.params.userId;
     const validated = createLinkedAccountSchema.parse(req.body);
 
-    // TODO: Store in database (encrypted)
-    // const { data: account, error } = await supabase
-    //   .from('oauth_tokens')
-    //   .insert({
-    //     user_id: userId,
-    //     provider: validated.provider,
-    //     email: validated.email,
-    //     access_token: encrypt(validated.access_token),
-    //     refresh_token: validated.refresh_token ? encrypt(validated.refresh_token) : null,
-    //     token_expires_at: validated.token_expires_at || null,
-    //     email_enabled: validated.email_enabled,
-    //     calendar_enabled: validated.calendar_enabled,
-    //     created_at: new Date().toISOString(),
-    //     updated_at: new Date().toISOString(),
-    //   })
-    //   .select('id, provider, email, created_at, email_enabled, calendar_enabled')
-    //   .single();
-
     const accountId = `acc_${Date.now()}`;
 
-    // Store token in memory and database for immediate use
+    // Store token in memory and in the Supabase linked_accounts table (token.manager.ts). Tokens are not encrypted at
+    // rest there; that belongs in token.manager.ts, not this route.
     await tokenManager.storeTokenFromLinkedAccount(
       userId,
       validated.provider,

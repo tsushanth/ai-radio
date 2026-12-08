@@ -522,6 +522,7 @@ private fun MainContent(
             // Mini player shown when audio is available
             val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
             val onLiveRadio = currentRoute?.startsWith("live_radio") == true
+            val currentEpisodeId by audioManager.currentEpisodeId.collectAsState()
             if (currentEpisodeTitle != null && !onLiveRadio) {
                 val progress = if (duration > 0) currentPosition.toFloat() / duration.toFloat() else 0f
                 MiniPlayer(
@@ -532,8 +533,10 @@ private fun MainContent(
                     onPlayPause = {
                         if (audioState) audioManager.pause() else audioManager.resume()
                     },
-                    onSkipForward = { audioManager.skipForward(15) },
-                    onSkipBack = { audioManager.skipBackward(15) },
+                    // 10 s to match the Replay10 / Forward10 icons.
+                    onSkipForward = { audioManager.skipForward(10) },
+                    onSkipBack = { audioManager.skipBackward(10) },
+                    isLive = com.kreativekoala.audexa.service.ListeningMoments.isRadio(currentEpisodeId),
                     onClick = {
                         // Could navigate to full player or show topic detail
                     },

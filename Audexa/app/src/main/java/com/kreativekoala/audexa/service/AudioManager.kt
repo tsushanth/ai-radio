@@ -18,18 +18,25 @@ import com.kreativekoala.audexa.analytics.Analytics
 import com.kreativekoala.audexa.analytics.AnalyticsEngine
 import com.kreativekoala.audexa.analytics.FirstAudioTimer
 import com.kreativekoala.audexa.analytics.ListenContext
+import com.kreativekoala.audexa.data.local.PreferencesManager
 import com.kreativekoala.audexa.data.model.Episode
 import com.kreativekoala.audexa.data.model.TopicEpisode
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
 class AudioManager @Inject constructor(
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    private val preferencesManager: PreferencesManager
 ) {
     companion object {
         private const val TAG = "AudioManager"
@@ -197,6 +204,12 @@ class AudioManager @Inject constructor(
     }
 
     fun initialize() {
+        // Load the saved speed once, so episodes started from Home use it without opening topic detail first.
+        CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate).launch {
+            val saved = runCatching { preferencesManager.playbackSpeed.first() }.getOrNull()
+            if (saved != null && saved != 1.0f && _playbackSpeed.value == 1.0f) setPlaybackSpeed(saved)
+        }
+
         val sessionToken = SessionToken(
             context,
             ComponentName(context, AudioPlaybackService::class.java)
@@ -286,7 +299,7 @@ class AudioManager @Inject constructor(
                 mediaController?.apply {
                     setMediaItem(mediaItem)
                     prepare()
-                    playbackParameters = PlaybackParameters(_playbackSpeed.value)
+                    playbackParameters = PlaybackParameters(PlaybackPolicy.effectiveSpeed(id, _playbackSpeed.value))
                     play()
                     Log.d(TAG, "MediaController: executing queued play for $title")
                 }
@@ -297,7 +310,7 @@ class AudioManager @Inject constructor(
         mediaController?.apply {
             setMediaItem(mediaItem)
             prepare()
-            playbackParameters = PlaybackParameters(_playbackSpeed.value)
+            playbackParameters = PlaybackParameters(PlaybackPolicy.effectiveSpeed(id, _playbackSpeed.value))
             play()
             Log.d(TAG, "MediaController: setMediaItem, prepare, play called")
         }
@@ -367,7 +380,8 @@ class AudioManager @Inject constructor(
 
     fun setPlaybackSpeed(speed: Float) {
         _playbackSpeed.value = speed
-        mediaController?.playbackParameters = PlaybackParameters(speed)
+        // The live radio stays at 1x; the chosen speed is kept for the next episode.
+        mediaController?.playbackParameters = PlaybackParameters(PlaybackPolicy.effectiveSpeed(_currentEpisodeId.value, speed))
         Log.d(TAG, "Playback speed set to ${speed}x")
     }
 

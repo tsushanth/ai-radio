@@ -388,4 +388,6 @@
     <string name="kokoro_err_download">Download non riuscito</string>
     <string name="radio_slow_playing_episode">La diretta è lenta, quindi abbiamo avviato un episodio già pronto: %1$s</string>
     <string name="radio_back_to_live">Torna alla radio in diretta</string>
+    <string name="update_ready">Aggiornamento pronto</string>
+    <string name="update_restart">Riavvia</string>
 </resources>

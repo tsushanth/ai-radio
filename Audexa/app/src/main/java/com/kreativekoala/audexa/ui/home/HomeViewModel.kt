@@ -167,6 +167,10 @@ class HomeViewModel @Inject constructor(
     private var categoryNames: Map<String, String> = topicRepository.getCachedCategoryNames()
 
     init {
+        // The in-app update prompt waits while the daily brief is being made.
+        viewModelScope.launch {
+            _dailyBriefState.collect { com.kreativekoala.audexa.update.UpdateGuard.set(com.kreativekoala.audexa.update.UpdateGuard.BRIEF, it is DailyBriefState.Generating) }
+        }
         // Load cached topics immediately for instant UI display
         loadCachedTopics()
         loadUserInfo()
@@ -805,6 +809,11 @@ class HomeViewModel @Inject constructor(
             ?: englishVoices.firstOrNull { it.id != female }?.id
             ?: female
         return female to male
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        com.kreativekoala.audexa.update.UpdateGuard.set(com.kreativekoala.audexa.update.UpdateGuard.BRIEF, false)
     }
 }
 

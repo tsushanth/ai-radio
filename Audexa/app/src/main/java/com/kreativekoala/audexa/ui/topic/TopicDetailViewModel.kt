@@ -92,6 +92,13 @@ class TopicDetailViewModel @Inject constructor(
     }
 
     init {
+        // The in-app update prompt waits while an episode is being generated.
+        viewModelScope.launch {
+            _uiState.map { it.isGenerating }.distinctUntilChanged().collect {
+                com.kreativekoala.audexa.update.UpdateGuard.set(com.kreativekoala.audexa.update.UpdateGuard.EPISODE, it)
+            }
+        }
+
         // Playback errors for this screen's episode
         viewModelScope.launch {
             audioManager.playbackError.collect { err ->
@@ -858,6 +865,7 @@ class TopicDetailViewModel @Inject constructor(
 
     override fun onCleared() {
         super.onCleared()
+        com.kreativekoala.audexa.update.UpdateGuard.set(com.kreativekoala.audexa.update.UpdateGuard.EPISODE, false)
         adPlayer?.removeListener(adPlayerListener)
         adPlayer?.release()
         adPlayer = null

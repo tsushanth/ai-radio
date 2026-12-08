@@ -386,4 +386,6 @@
     <string name="kokoro_err_download">Tải xuống thất bại</string>
     <string name="radio_slow_playing_episode">Luồng trực tiếp đang chậm nên chúng tôi đã phát một tập có sẵn: %1$s</string>
     <string name="radio_back_to_live">Quay lại đài trực tiếp</string>
+    <string name="update_ready">Bản cập nhật đã sẵn sàng</string>
+    <string name="update_restart">Khởi động lại</string>
 </resources>

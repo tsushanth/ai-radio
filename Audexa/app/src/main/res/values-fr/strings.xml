@@ -388,4 +388,6 @@
     <string name="kokoro_err_download">Échec du téléchargement</string>
     <string name="radio_slow_playing_episode">Le direct est lent, nous avons donc lancé un épisode déjà prêt : %1$s</string>
     <string name="radio_back_to_live">Revenir à la radio en direct</string>
+    <string name="update_ready">Mise à jour prête</string>
+    <string name="update_restart">Redémarrer</string>
 </resources>

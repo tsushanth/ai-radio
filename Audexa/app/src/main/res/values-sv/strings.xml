@@ -387,4 +387,6 @@
     <string name="kokoro_err_download">Nedladdningen misslyckades</string>
     <string name="radio_slow_playing_episode">Livesändningen är långsam, så vi startade ett avsnitt som är klart: %1$s</string>
     <string name="radio_back_to_live">Tillbaka till liveradion</string>
+    <string name="update_ready">Uppdateringen är klar</string>
+    <string name="update_restart">Starta om</string>
 </resources>

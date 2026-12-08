@@ -71,12 +71,17 @@ test('every allowlisted event name is exactly the agreed list', () => {
     'topic_generate_requested', 'topic_generate_succeeded', 'topic_open', 'topic_suggest_submitted',
     'home_play_shown', 'home_play_tap', 'home_play_started',
     'first_audio', 'stream_fallback', 'rating_prompt',
+    'update_prompt_shown', 'update_accepted', 'update_downloaded', 'update_completed',
   ].sort());
 });
 
 test('valid examples of each event pass', () => {
   const ok: unknown[] = [
     { name: 'app_open', props: { locale: 'en-US' } },
+    { name: 'update_prompt_shown' },
+    { name: 'update_accepted', props: {} },
+    { name: 'update_downloaded' },
+    { name: 'update_completed' },
     { name: 'first_play_start', props: { source: 'radio', language: 'fr' } },
     { name: 'first_play_start' },
     listen(),
@@ -102,6 +107,7 @@ test('rejects unknown names, unknown props, wrong types and bad shapes', () => {
     { name: '__proto__' },
     { name: 'constructor' },
     { name: 'app_open' }, // locale required
+    { name: 'update_prompt_shown', props: { version: 59 } }, // no props allowed
     { name: 'app_open', props: { locale: 'en', email: 'a@b.co' } }, // extra prop
     { name: 'app_open', props: { locale: 'not a locale!' } },
     { name: 'app_open', props: { locale: 5 } },

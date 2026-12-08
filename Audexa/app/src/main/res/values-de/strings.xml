@@ -387,4 +387,6 @@
     <string name="kokoro_err_download">Download fehlgeschlagen</string>
     <string name="radio_slow_playing_episode">Der Livestream ist langsam, daher haben wir eine fertige Folge gestartet: %1$s</string>
     <string name="radio_back_to_live">Zurück zum Live-Radio</string>
+    <string name="update_ready">Update bereit</string>
+    <string name="update_restart">Neustart</string>
 </resources>

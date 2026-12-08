@@ -32,7 +32,8 @@ fun MiniPlayer(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     errorMessage: String? = null,
-    onRetry: () -> Unit = {}
+    onRetry: () -> Unit = {},
+    isLive: Boolean = false
 ) {
     AnimatedVisibility(
         visible = title != null,
@@ -49,15 +50,17 @@ fun MiniPlayer(
             shadowElevation = 8.dp
         ) {
             Column {
-                // Progress bar
-                LinearProgressIndicator(
-                    progress = { progress },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(2.dp),
-                    color = AccentOrange,
-                    trackColor = MaterialTheme.colorScheme.surfaceVariant
-                )
+                // Progress bar (a live stream has no position to show)
+                if (!isLive) {
+                    LinearProgressIndicator(
+                        progress = { progress },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(2.dp),
+                        color = AccentOrange,
+                        trackColor = MaterialTheme.colorScheme.surfaceVariant
+                    )
+                }
 
                 Row(
                     modifier = Modifier
@@ -108,6 +111,14 @@ fun MiniPlayer(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
+                        } else if (isLive) {
+                            Text(
+                                text = stringResource(R.string.radio_tagline),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                     }
 
@@ -117,17 +128,19 @@ fun MiniPlayer(
                         }
                     }
 
-                    // Skip Back
-                    IconButton(
-                        onClick = onSkipBack,
-                        modifier = Modifier.size(36.dp)
-                    ) {
-                        Icon(
-                            Icons.Default.Replay10,
-                            contentDescription = stringResource(R.string.skip_back_mini),
-                            tint = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.size(22.dp)
-                        )
+                    // Skip Back (not for a live stream)
+                    if (!isLive) {
+                        IconButton(
+                            onClick = onSkipBack,
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            Icon(
+                                Icons.Default.Replay10,
+                                contentDescription = stringResource(R.string.skip_back_mini),
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
                     }
 
                     // Play/Pause button
@@ -151,17 +164,19 @@ fun MiniPlayer(
                         }
                     }
 
-                    // Skip Forward
-                    IconButton(
-                        onClick = onSkipForward,
-                        modifier = Modifier.size(36.dp)
-                    ) {
-                        Icon(
-                            Icons.Default.Forward10,
-                            contentDescription = stringResource(R.string.skip_forward_mini),
-                            tint = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.size(22.dp)
-                        )
+                    // Skip Forward (not for a live stream)
+                    if (!isLive) {
+                        IconButton(
+                            onClick = onSkipForward,
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            Icon(
+                                Icons.Default.Forward10,
+                                contentDescription = stringResource(R.string.skip_forward_mini),
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
                     }
                 }
             }

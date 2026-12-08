@@ -54,6 +54,10 @@ object PlaybackPolicy {
     /** Analytics `source` of a playback error: the live radio is a stream, everything else is an episode. */
     fun errorSource(listenSource: String?): String =
         if (listenSource == "radio") SOURCE_STREAM else SOURCE_EPISODE
+
+    /** Speed the player should run at: the live radio always plays in real time (faster drains its buffer); episodes use [chosen]. */
+    fun effectiveSpeed(mediaId: String?, chosen: Float): Float =
+        if (ListeningMoments.isRadio(mediaId)) 1.0f else chosen
 }
 
 /** What to do after a player error. */

@@ -57,6 +57,17 @@ class PlaybackPolicyTest {
         assertEquals("episode", PlaybackPolicy.errorSource(null))
     }
 
+    @Test fun liveRadioAlwaysPlaysInRealTime() {
+        assertEquals(1.0f, PlaybackPolicy.effectiveSpeed("audexa-radio-en", 1.5f), 0f)
+        assertEquals(1.0f, PlaybackPolicy.effectiveSpeed("audexa-radio-es", 0.75f), 0f)
+    }
+
+    @Test fun episodesUseTheChosenSpeed() {
+        assertEquals(1.5f, PlaybackPolicy.effectiveSpeed("episode-123", 1.5f), 0f)
+        assertEquals(2.0f, PlaybackPolicy.effectiveSpeed("brief-2026-12-07", 2.0f), 0f)
+        assertEquals(1.25f, PlaybackPolicy.effectiveSpeed(null, 1.25f), 0f)
+    }
+
     @Test fun trackerRetriesATimeoutOnceThenShowsTheError() {
         val t = PlaybackRetryTracker()
         val timeout = PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT

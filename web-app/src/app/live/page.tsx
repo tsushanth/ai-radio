@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { RADIO_STATUS_URL } from '@/lib/radio';
 import { SITE, liveMeta, parseLang, readUtm, topicFromStatus } from '@/lib/share';
 import { LivePlayer } from './LivePlayer';
+import { GaugemintTag } from '@/components/analytics/GaugemintTag';
 
 // Landing page for shared "what's playing" links: https://audexa.app/live?lang=en&utm_source=...
 // Plays the live stream in the browser and offers the Android app. Public: no sign-in.
@@ -38,5 +39,10 @@ export default async function LivePage({ searchParams }: { searchParams: SearchP
   const lang = parseLang(params.lang);
   const utm = readUtm(params);
   const topic = await currentTopic(lang);
-  return <LivePlayer lang={lang} utm={utm} initialTopic={topic} />;
+  return (
+    <>
+      <GaugemintTag />
+      <LivePlayer lang={lang} utm={utm} initialTopic={topic} />
+    </>
+  );
 }

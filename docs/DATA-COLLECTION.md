@@ -12,7 +12,7 @@ which topic and language, topic opened, episode generated, topic suggested, lang
 are sent, in batches, to our own backend and stored in our own Supabase database. The only identifier is a random id generated on
 the device or in the browser. It is not linked to an account, email address, name, advertising id or device identifier, and the IP
 address is not stored. Users can switch it off (Android: Profile; web: Settings; the web app also respects Do Not Track and Global
-Privacy Control), which deletes the id. Rows are deleted after 180 days. No third-party analytics SDK or vendor is involved.
+Privacy Control), which deletes the id. Rows are deleted after 180 days. No third-party analytics SDK or vendor is involved in this pipeline (see "Web: PostHog on signed-in pages" below for the one separate, switch-gated addition).
 
 ## Exactly what is collected
 
@@ -151,3 +151,15 @@ Web build variables (optional): `NEXT_PUBLIC_API_URL` (already used), `NEXT_PUBL
 Known limits: a retried batch whose first attempt actually reached the database can be stored twice (no idempotency key), which
 inflates listening time slightly; a reinstall, cleared browser data or an opt-out creates a new id; the limits are per machine, so
 with several machines the effective global ceiling is the sum.
+
+## Web: PostHog on signed-in pages (only when NEXT_PUBLIC_POSTHOG_KEY is set at build time)
+
+Separate from everything above and off in every build that has no key. The signed-in pages of the web app (`/episodes`, `/topics`, `/settings`)
+load PostHog (posthog-js 1.434.2) for return-visit analysis, browser exceptions and failure reasons. It never loads on the public pages
+(`/`, `/about`, `/auth`, `/live`, which are counted by Gaugemint), on shared Ask links, on `/admin`, or in the Android and iOS apps. No identify call
+(the web app has no internal user id), so it sees a random id in localStorage and creates no person profile; no autocapture, no recording, no cookie.
+Events: a manual `$pageview` per route, exceptions, `audexa_topic_generate_failed` (reason `generate_failed` or `generate_timeout`) and
+`audexa_playback_failed` (reason `playback_error`). Every event carries `app=audexa`, `surface=app` and `internal`. Addresses are scrubbed in
+`before_send` (`/ask/<id>`, sign-in tokens). It follows the same switches as the first-party events: Do Not Track, Global Privacy Control and the
+Settings switch. The privacy wording is in `web-app/src/lib/posthogPrivacy.ts` and renders in Settings only when the key is set; the same text
+belongs on kreativekoala.llc/privacy.

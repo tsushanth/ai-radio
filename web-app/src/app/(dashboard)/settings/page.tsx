@@ -14,6 +14,7 @@ import { HiddenTopics } from '@/components/settings/HiddenTopics';
 import { useVoices } from '@/hooks/useVoices';
 import { voiceLabel } from '@/lib/voices';
 import { analyticsBlockedByBrowser, cleanLang, isAnalyticsEnabled, setAnalyticsEnabled, track } from '@/lib/analytics';
+import { posthogPrivacy } from '@/lib/posthogPrivacy';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://ai-radio-backend.fly.dev/api';
 
@@ -60,6 +61,7 @@ export default function SettingsPage() {
   const [isDeleting, setIsDeleting] = useState(false);
   // Read from localStorage / the browser only on the client (false while rendering on the server)
   const storedUsageStats = useSyncExternalStore(() => () => {}, isAnalyticsEnabled, () => false);
+  const posthogText = posthogPrivacy(process.env.NEXT_PUBLIC_POSTHOG_KEY);
   const usageStatsLocked = useSyncExternalStore(() => () => {}, analyticsBlockedByBrowser, () => false);
   const [usageStatsChoice, setUsageStatsChoice] = useState<boolean | null>(null);
   const usageStats = usageStatsChoice ?? storedUsageStats;
@@ -383,6 +385,8 @@ export default function SettingsPage() {
               className="w-4 h-4 rounded border-gray-300 text-orange-500 focus:ring-orange-500"
             />
           </label>
+          {/* Present only in a build where PostHog is switched on (NEXT_PUBLIC_POSTHOG_KEY set); see lib/posthogPrivacy.ts. */}
+          {posthogText && <p className="mt-3 text-xs text-gray-500">{posthogText}</p>}
         </CardContent>
       </Card>
 

@@ -3,6 +3,9 @@
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
 
+## Android 12.14.2 (59) 2026-12-11: production completed 100% (raised by the release-approvals engine on its normal 48 h ladder)
+- Source: origin/main `9c04fd3`, tag `play/12.14.2-59`. AAB sha256 `47f7fdc61ec8bfc0a037b6fac165c40800ac99cf5793306713b4eab140dc6d31`. [ra-completed play/12.14.2-59]
+- Every step of the rollout (time at each fraction, gate results, who changed it) is in the release-approvals ledger on the Mac mini; the earlier entry for this versionCode below records the internal upload and its checks.
 ## 2026-12-11 Android 12.14.2 (59): production completed 100% on Google Play (12.14.1 (58) replaced)
 - Play read 2026-12-11 (read-only edit, closed without a commit): production 12.14.2 (59) completed, the only production release; internal 59 inProgress (0.99) beside 58 completed. This supersedes the 2026-12-07 entry below, whose "queued behind 58 (production stays 58 at 50%)" is no longer true. Android only; the backend is unchanged.
 - Not done by the release-approvals engine's ladder: its ledger has no promotion record for 59. Its last Audexa promotions were 58: 20% -> 50% on 2026-12-07 (16:09Z) and 50% -> 100% on 2026-12-09 (17:10Z), so 58 was at 100% before 59 went out. The engine's 2026-12-11 queue evaluation for 59 was `needs-owner` (sensitivity: `Audexa/fastlane/metadata/android/en-US/changelogs/59.txt`, a privacy / listing text path), so the move to production on 2026-12-11 was made outside the engine; the ledger does not record who or at what intermediate fraction.

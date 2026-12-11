@@ -62,6 +62,24 @@
     <string name="privacy_policy">Privacy Policy</string>
     <string name="analytics_title">Share anonymous usage statistics</string>
     <string name="analytics_subtitle">Which topics and languages are used and for how long. A random id on this device, no name, email or IP address. Turning this off deletes the id.</string>
+    <!-- Install lifecycle record + feedback question (build flag OFF by default). Texts that need a native read are in every values-* folder. -->
+    <string name="lifecycle_notice_title">Help us fix problems?</string>
+    <string name="lifecycle_notice_body">Audexa can send a short anonymous update to our own server once a day: a random app ID, app version, phone model, Android version, country and language from your phone settings, how often you opened the app, and the last screen or error code. We use it to find and fix problems, such as radio that will not play, and to see when the app stops being used. If something goes wrong, we may also ask one short question, which you can skip. The update contains no name, email or account, and nothing you listen to or type. You can turn this off at any time in Profile, under Share anonymous usage statistics.</string>
+    <string name="lifecycle_notice_allow">Allow</string>
+    <string name="lifecycle_notice_decline">No thanks</string>
+    <string name="analytics_subtitle_lifecycle">Which topics and languages are used and for how long, plus a once-a-day app health update (app version, phone model, Android version, country, last screen or error). A random id on this device, no name or email. Turning this off deletes the id.</string>
+    <string name="lifecycle_q_problem">Something went wrong. What happened?</string>
+    <string name="lifecycle_a_no_sound">No sound, or it stopped</string>
+    <string name="lifecycle_a_cant_load">It would not load</string>
+    <string name="lifecycle_a_too_slow">It was too slow</string>
+    <string name="lifecycle_a_other">Something else</string>
+    <string name="lifecycle_q_return">Welcome back. What kept you away?</string>
+    <string name="lifecycle_a_not_working">It was not working well</string>
+    <string name="lifecycle_a_forgot">I forgot about it</string>
+    <string name="lifecycle_a_other_app">I used another app</string>
+    <string name="lifecycle_a_busy">I was just busy</string>
+    <string name="lifecycle_note_hint">Anything else? (optional, no personal details)</string>
+    <string name="lifecycle_never">Don\'t ask again</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Go Ad-Free</string>
     <string name="ad_free">Ad-Free</string>

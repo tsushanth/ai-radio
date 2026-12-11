@@ -215,7 +215,9 @@ fun ProfileScreen(
                 SettingsRow(
                     icon = Icons.Default.Info,
                     title = stringResource(R.string.analytics_title),
-                    subtitle = stringResource(R.string.analytics_subtitle),
+                    subtitle = stringResource(
+                        if (com.kreativekoala.audexa.lifecycle.LifecycleReporter.featureOn) R.string.analytics_subtitle_lifecycle else R.string.analytics_subtitle
+                    ),
                     showChevron = false,
                     onClick = {
                         shareStats = !shareStats

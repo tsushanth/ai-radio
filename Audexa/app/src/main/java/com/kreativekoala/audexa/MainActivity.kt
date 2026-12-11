@@ -146,6 +146,10 @@ class MainActivity : AppCompatActivity() {
             lifecycleScope.launch {
                 preferencesManager.incrementAppOpenCount()
             }
+            // Install lifecycle record (off unless switched on, see lifecycle/): counts this cold start, may ask the "welcome back" question.
+            lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                runCatching { com.kreativekoala.audexa.lifecycle.LifecycleReporter.onSessionStart() }
+            }
         }
 
         // Morning briefing: ask for the daily reminder once, right after the
@@ -416,6 +420,15 @@ fun AudexaApp(
         ) {
             SplashScreen()
         }
+
+        // Install lifecycle notice and question (off by default). Never over audio, the splash or the paywall.
+        com.kreativekoala.audexa.lifecycle.LifecycleHost(
+            canShow = !showSplash && startDestinationDetermined && !shouldShowPaywall && !audioState && !isBuffering,
+            isPlaying = audioState,
+            isBuffering = isBuffering,
+            playbackError = playbackError,
+            currentRoute = ratingRoute,
+        )
 
         // Soft paywall gate - shown after FREE_OPEN_LIMIT opens for non-subscribers
         if (shouldShowPaywall && !showSplash && startDestinationDetermined) {

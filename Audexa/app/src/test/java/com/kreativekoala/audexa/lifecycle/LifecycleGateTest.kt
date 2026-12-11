@@ -10,7 +10,7 @@ class LifecycleGateTest {
     private val url = "https://x.supabase.co/functions/v1/lifecycle"
 
     @Test fun theDefaultBuildHasNoEndpointNoKeyAndTheFlagOff() {
-        // Guards the shipped defaults. A test build passes -PlifecycleDefault/-PlifecycleBaseUrl/-PlifecycleAppKey and skips this run.
+        // Guards the shipped defaults. A test build passes -PlifecycleDefault/-PlifecycleBaseUrl/-PlifecycleAppKey and fails this on purpose.
         assertEquals("", BuildConfig.LIFECYCLE_BASE_URL)
         assertEquals("", BuildConfig.LIFECYCLE_APP_KEY)
         assertFalse(BuildConfig.LIFECYCLE_DEFAULT)
@@ -31,19 +31,62 @@ class LifecycleGateTest {
         assertFalse(LifecycleGate.featureOn("", "", true, true))
     }
 
-    @Test fun activeNeedsTheStatsSwitchAndAnAcceptedNotice() {
-        assertTrue(LifecycleGate.active(true, true, NoticeState.ACCEPTED))
-        assertFalse(LifecycleGate.active(true, false, NoticeState.ACCEPTED)) // Profile switch off
-        assertFalse(LifecycleGate.active(true, true, NoticeState.UNSET)) // never agreed to the new wording
-        assertFalse(LifecycleGate.active(true, true, NoticeState.DECLINED))
-        assertFalse(LifecycleGate.active(false, true, NoticeState.ACCEPTED))
+    // ---- outside the restricted countries: the notice only has to have been shown, no tap ----
+
+    @Test fun outsideTheRestrictedCountriesShowingTheNoticeIsEnough() {
+        for (n in listOf(NoticeState.SHOWN, NoticeState.DISMISSED, NoticeState.ACCEPTED)) {
+            assertTrue("$n", LifecycleGate.active(true, true, n, restricted = false))
+        }
     }
 
-    @Test fun theNoticeIsAskedOnlyWhenItCouldMatterAndOnlyOnce() {
-        assertTrue(LifecycleGate.shouldAskNotice(true, true, NoticeState.UNSET))
-        assertFalse(LifecycleGate.shouldAskNotice(false, true, NoticeState.UNSET)) // feature off: nothing changes for anyone
-        assertFalse(LifecycleGate.shouldAskNotice(true, false, NoticeState.UNSET)) // switch off: they already said no
-        assertFalse(LifecycleGate.shouldAskNotice(true, true, NoticeState.ACCEPTED))
-        assertFalse(LifecycleGate.shouldAskNotice(true, true, NoticeState.DECLINED))
+    @Test fun nothingStartsBeforeTheNoticeHasBeenOnScreen() {
+        assertFalse(LifecycleGate.active(true, true, NoticeState.UNSET, restricted = false))
+    }
+
+    @Test fun theProfileSwitchOrTheFlagOffStopsEverythingInEveryCountry() {
+        for (r in listOf(false, true)) for (n in NoticeState.values()) {
+            assertFalse(LifecycleGate.active(true, false, n, r)) // Profile switch off
+            assertFalse(LifecycleGate.active(false, true, n, r)) // flag / endpoint off
+        }
+    }
+
+    @Test fun anInformationalNoticeIsShownUntilItIsClosedAndNeverAfter() {
+        assertEquals(NoticeKind.INFO, LifecycleGate.noticeToShow(true, true, NoticeState.UNSET, false))
+        assertEquals(NoticeKind.INFO, LifecycleGate.noticeToShow(true, true, NoticeState.SHOWN, false))
+        assertEquals(NoticeKind.NONE, LifecycleGate.noticeToShow(true, true, NoticeState.DISMISSED, false))
+    }
+
+    // ---- EEA, UK, Switzerland or unknown country: off until Allow ----
+
+    @Test fun inTheRestrictedCountriesNothingStartsWithoutAllow() {
+        for (n in listOf(NoticeState.UNSET, NoticeState.SHOWN, NoticeState.DISMISSED, NoticeState.DECLINED)) {
+            assertFalse("$n", LifecycleGate.active(true, true, n, restricted = true))
+        }
+        assertTrue(LifecycleGate.active(true, true, NoticeState.ACCEPTED, restricted = true))
+    }
+
+    @Test fun theConsentNoticeIsAskedUntilTheyChoose() {
+        for (n in listOf(NoticeState.UNSET, NoticeState.SHOWN, NoticeState.DISMISSED)) {
+            assertEquals("$n", NoticeKind.CONSENT, LifecycleGate.noticeToShow(true, true, n, restricted = true))
+        }
+        assertEquals(NoticeKind.NONE, LifecycleGate.noticeToShow(true, true, NoticeState.ACCEPTED, true))
+        assertEquals(NoticeKind.NONE, LifecycleGate.noticeToShow(true, true, NoticeState.DECLINED, true))
+    }
+
+    @Test fun aDeclineIsRespectedEvenIfThePhoneLaterReportsAnotherCountry() {
+        assertFalse(LifecycleGate.active(true, true, NoticeState.DECLINED, restricted = false))
+        assertEquals(NoticeKind.NONE, LifecycleGate.noticeToShow(true, true, NoticeState.DECLINED, false))
+    }
+
+    @Test fun someoneWhoOnlySawTheInfoNoticeIsAskedForConsentWhenTheyAppearInARestrictedCountry() {
+        assertFalse(LifecycleGate.active(true, true, NoticeState.DISMISSED, restricted = true))
+        assertEquals(NoticeKind.CONSENT, LifecycleGate.noticeToShow(true, true, NoticeState.DISMISSED, true))
+    }
+
+    @Test fun noNoticeWhileTheFeatureOrTheProfileSwitchIsOff() {
+        for (r in listOf(false, true)) for (n in NoticeState.values()) {
+            assertEquals(NoticeKind.NONE, LifecycleGate.noticeToShow(false, true, n, r))
+            assertEquals(NoticeKind.NONE, LifecycleGate.noticeToShow(true, false, n, r))
+        }
     }
 }

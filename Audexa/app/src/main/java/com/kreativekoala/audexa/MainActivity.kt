@@ -421,9 +421,10 @@ fun AudexaApp(
             SplashScreen()
         }
 
-        // Install lifecycle notice and question (off by default). Never over audio, the splash or the paywall.
+        // Install lifecycle notice (a small card) and question (a dialog, never over audio). Off by default; never over the splash or the paywall.
         com.kreativekoala.audexa.lifecycle.LifecycleHost(
             canShow = !showSplash && startDestinationDetermined && !shouldShowPaywall && !audioState && !isBuffering,
+            canShowNotice = !showSplash && startDestinationDetermined && !shouldShowPaywall,
             isPlaying = audioState,
             isBuffering = isBuffering,
             playbackError = playbackError,

@@ -1,8 +1,16 @@
 package com.kreativekoala.audexa.lifecycle
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.Surface
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -19,7 +27,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
@@ -37,11 +44,13 @@ import kotlinx.coroutines.delay
  * nothing is shown.
  *
  * [canShow] must be false while audio plays or buffers, during the splash and while another full-screen flow (paywall) is up:
- * nothing here ever appears over playback, and a waiting prompt is dropped when audio starts.
+ * the question dialog never appears over playback, and a waiting prompt is dropped when audio starts. [canShowNotice] is the same
+ * without the audio condition, because the notice is a small card that blocks nothing.
  */
 @Composable
 fun LifecycleHost(
     canShow: Boolean,
+    canShowNotice: Boolean,
     isPlaying: Boolean,
     isBuffering: Boolean,
     playbackError: PlaybackError?,
@@ -60,28 +69,48 @@ fun LifecycleHost(
     val ui by LifecycleReporter.ui.collectAsState()
     when (val current = ui) {
         null -> Unit
-        LifecycleUi.Notice -> NoticeDialog(canShow)
+        is LifecycleUi.Notice -> NoticeBanner(current.consent, canShowNotice)
         is LifecycleUi.Prompt -> PromptDialog(current.pending, canShow)
     }
 }
 
+/**
+ * The notice is a card at the top of the screen, not a dialog: it does not block anything, can sit there while audio plays, and
+ * is gone with one tap. Outside the restricted countries it informs (OK); inside them it asks (Allow / Not now).
+ */
 @Composable
-private fun NoticeDialog(canShow: Boolean) {
-    // Back or a tap outside closes it for this session only: it is asked again next start, never counted as yes or no.
-    var closed by rememberSaveable { mutableStateOf(false) }
-    var ready by remember { mutableStateOf(false) }
-    LaunchedEffect(canShow) {
-        ready = false
-        if (canShow) { delay(3_000); ready = true }
+private fun NoticeBanner(consent: Boolean, canShow: Boolean) {
+    // Shown once the splash is gone. For the informational kind, being on screen is what lets the record start.
+    LaunchedEffect(canShow, consent) {
+        if (canShow && !consent) { delay(1_500); LifecycleReporter.noticeShown() }
     }
-    if (!ready || closed) return
-    AlertDialog(
-        onDismissRequest = { closed = true },
-        title = { Text(stringResource(R.string.lifecycle_notice_title)) },
-        text = { Text(stringResource(R.string.lifecycle_notice_body), modifier = Modifier.verticalScroll(rememberScrollState())) },
-        confirmButton = { TextButton(onClick = { LifecycleReporter.acceptNotice() }) { Text(stringResource(R.string.lifecycle_notice_allow)) } },
-        dismissButton = { TextButton(onClick = { LifecycleReporter.declineNotice() }) { Text(stringResource(R.string.lifecycle_notice_decline)) } },
-    )
+    if (!canShow) return
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        Surface(
+            modifier = Modifier.statusBarsPadding().padding(12.dp).widthIn(max = 560.dp),
+            shape = MaterialTheme.shapes.large, tonalElevation = 6.dp, shadowElevation = 8.dp,
+        ) {
+            Column(Modifier.padding(16.dp)) {
+                if (consent) {
+                    Text(stringResource(R.string.lifecycle_notice_title), style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(8.dp))
+                }
+                Text(
+                    stringResource(if (consent) R.string.lifecycle_notice_body else R.string.lifecycle_notice_body_info),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.heightIn(max = 260.dp).verticalScroll(rememberScrollState()),
+                )
+                Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.End) {
+                    if (consent) {
+                        TextButton(onClick = { LifecycleReporter.declineNotice() }) { Text(stringResource(R.string.briefing_optin_decline)) }
+                        TextButton(onClick = { LifecycleReporter.acceptNotice() }) { Text(stringResource(R.string.lifecycle_notice_allow)) }
+                    } else {
+                        TextButton(onClick = { LifecycleReporter.dismissNotice() }) { Text(stringResource(R.string.ok)) }
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable

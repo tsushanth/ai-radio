@@ -40,9 +40,14 @@ class LifecycleOffByDefaultTest {
         assertFalse("no preferences file", java.io.File(ctx.applicationInfo.dataDir, "shared_prefs/lifecycle_flags.xml").exists())
     }
 
-    @Test fun noticeCannotBeAcceptedWhileTheFeatureIsOff() {
+    @Test fun noticeCallsCannotSwitchItOnWhileTheFeatureIsOff() {
         LifecycleReporter.init(ctx)
+        LifecycleReporter.noticeShown()
+        LifecycleReporter.dismissNotice()
         LifecycleReporter.acceptNotice()
+        LifecycleReporter.declineNotice()
         assertFalse(LifecycleReporter.enabled)
+        assertNull(LifecycleReporter.ui.value)
+        assertFalse(java.io.File(ctx.applicationInfo.dataDir, "shared_prefs/lifecycle_flags.xml").exists())
     }
 }

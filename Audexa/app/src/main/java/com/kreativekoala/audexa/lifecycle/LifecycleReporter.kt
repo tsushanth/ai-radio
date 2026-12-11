@@ -35,7 +35,8 @@ data class PendingPrompt(val form: FeedbackForm, val requestedAtMs: Long, val ex
 
 /** What the UI should show next. The notice (what is sent, why, how to turn it off) always comes before any prompt. */
 sealed interface LifecycleUi {
-    data object Notice : LifecycleUi
+    /** [consent] = Allow / Not now (EEA, UK, Switzerland or unknown country); otherwise an informational notice with OK. */
+    data class Notice(val consent: Boolean) : LifecycleUi
     data class Prompt(val pending: PendingPrompt) : LifecycleUi
 }
 
@@ -45,9 +46,11 @@ sealed interface LifecycleUi {
  * back off), plus the rare "is something not working?" question.
  *
  * Does nothing at all unless [LifecycleGate] says so: https endpoint and key compiled in (empty by default), build flag on
- * (OFF by default), the Profile usage-statistics switch on, and the notice accepted. Switching usage statistics off stops
- * the work and deletes the on-phone record. Android never tells an app it is uninstalled, so "probably gone" is inferred on
- * the server from missing heartbeats.
+ * (OFF by default), the Profile usage-statistics switch on (default on), and consent: a one-time informational notice that has
+ * been shown (no tap needed), or, in the EEA, UK, Switzerland and wherever the country is unknown, a tap on Allow. Switching
+ * usage statistics off stops the work and deletes the on-phone record. The lifecycle code never changes the app's other
+ * analytics: the Profile switch was already one switch for all of it, and a "Not now" only keeps this record off.
+ * Android never tells an app it is uninstalled, so "probably gone" is inferred on the server from missing heartbeats.
  */
 object LifecycleReporter {
     private const val TAG = "Lifecycle"
@@ -78,7 +81,9 @@ object LifecycleReporter {
 
     /** Call once from Application.onCreate, after Analytics.init. Cheap; never throws; does nothing while the feature is off. */
     fun init(context: Context) {
-        appCtx = context.applicationContext
+        val app = context.applicationContext
+        if (appCtx !== app) recorder = null // a different app context (tests) must not keep writing to the old files dir
+        appCtx = app
         refresh()
     }
 
@@ -94,8 +99,9 @@ object LifecycleReporter {
         try {
             val statsOn = Analytics.isEnabled()
             val n = notice(c)
+            val restricted = isRestricted(c)
             feature = LifecycleGate.featureOn(BuildConfig.LIFECYCLE_BASE_URL, BuildConfig.LIFECYCLE_APP_KEY, debugOverride(c), BuildConfig.LIFECYCLE_DEFAULT)
-            on = LifecycleGate.active(feature, statsOn, n)
+            on = LifecycleGate.active(feature, statsOn, n, restricted)
             if (on) {
                 prefs(c).edit().putBoolean("scheduled", true).apply()
                 WorkManager.getInstance(c).enqueueUniquePeriodicWork(
@@ -110,10 +116,12 @@ object LifecycleReporter {
                 wm.cancelUniqueWork(WORK_NOW)
                 prefs(c).edit().putBoolean("scheduled", false).apply()
             }
-            if (LifecycleGate.shouldAskNotice(feature, statsOn, n)) {
-                if (_ui.value == null) _ui.value = LifecycleUi.Notice
-            } else if (_ui.value == LifecycleUi.Notice) {
-                _ui.value = null
+            val kind = LifecycleGate.noticeToShow(feature, statsOn, n, restricted)
+            val cur = _ui.value
+            if (kind == NoticeKind.NONE) {
+                if (cur is LifecycleUi.Notice) _ui.value = null
+            } else if (cur == null || (cur is LifecycleUi.Notice && cur.consent != (kind == NoticeKind.CONSENT))) {
+                _ui.value = LifecycleUi.Notice(consent = kind == NoticeKind.CONSENT)
             }
             if (!on && _ui.value is LifecycleUi.Prompt) _ui.value = null
         } catch (t: Throwable) {
@@ -125,9 +133,30 @@ object LifecycleReporter {
 
     private fun compiledIn() = LifecycleSender.validBase(BuildConfig.LIFECYCLE_BASE_URL) != null && BuildConfig.LIFECYCLE_APP_KEY.isNotBlank()
 
-    // ---- consent ----
+    // ---- notice ----
 
-    /** The user tapped Allow on the notice. */
+    /**
+     * The informational notice is on screen (called once it is composed). Outside the restricted countries this is what starts the
+     * record: it is never sent before the person could read what it is. No tap is needed. Ignored where Allow is required.
+     */
+    fun noticeShown() {
+        val c = appCtx ?: return
+        if (!feature || isRestricted(c)) return
+        if (notice(c) == NoticeState.UNSET) {
+            prefs(c).edit().putString("notice", NoticeState.SHOWN.name).apply()
+            refresh()
+        }
+    }
+
+    /** OK on the informational notice: it is not shown again. The record keeps running. */
+    fun dismissNotice() {
+        val c = appCtx ?: return
+        if (!feature) return
+        if (notice(c) != NoticeState.ACCEPTED) prefs(c).edit().putString("notice", NoticeState.DISMISSED.name).apply()
+        refresh()
+    }
+
+    /** Allow on the consent notice (EEA, UK, Switzerland or unknown country). */
     fun acceptNotice() {
         val c = appCtx ?: return
         if (!feature) return
@@ -135,11 +164,23 @@ object LifecycleReporter {
         refresh()
     }
 
-    /** The user tapped No thanks. Nothing is sent and the question is not asked again; the usage-statistics switch is not touched. */
+    /**
+     * Not now on the consent notice. Nothing is sent and it is not asked again until the Profile switch is turned off and on.
+     * The app's other anonymous usage statistics are not touched.
+     */
     fun declineNotice() {
         val c = appCtx ?: return
+        if (!feature) return
         prefs(c).edit().putString("notice", NoticeState.DECLINED.name).apply()
         refresh()
+    }
+
+    /** SIM country, network country and the phone's locale region. Any restricted one wins; none at all counts as restricted. */
+    private fun isRestricted(c: Context): Boolean {
+        val tm = try { c.getSystemService(Context.TELEPHONY_SERVICE) as? android.telephony.TelephonyManager } catch (_: Throwable) { null }
+        val sim = try { tm?.simCountryIso } catch (_: Throwable) { null }
+        val net = try { tm?.networkCountryIso } catch (_: Throwable) { null }
+        return RegionPolicy.restricted(sim, net, systemLocale().country)
     }
 
     /** The Profile usage-statistics switch changed. Turning it off removes everything this feature keeps on the phone. */

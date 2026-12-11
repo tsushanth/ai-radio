@@ -360,14 +360,21 @@ class AudioManager @Inject constructor(
         _currentPosition.value = positionMs
     }
 
-    fun skipForward(seconds: Int = 15) {
-        val newPosition = (_currentPosition.value + seconds * 1000).coerceAtMost(_duration.value)
-        seekTo(newPosition)
-    }
+    fun skipForward(seconds: Int = 15) = skipBy(seconds)
 
-    fun skipBackward(seconds: Int = 15) {
-        val newPosition = (_currentPosition.value - seconds * 1000).coerceAtLeast(0)
-        seekTo(newPosition)
+    fun skipBackward(seconds: Int = 15) = skipBy(-seconds)
+
+    /** Skips from the player's live position; the cached _currentPosition is only refreshed on some screens. */
+    private fun skipBy(deltaSeconds: Int) {
+        updatePosition()
+        val liveDuration = mediaController?.duration ?: _duration.value
+        val target = SkipLogic.target(
+            positionMs = _currentPosition.value,
+            durationMs = if (liveDuration > 0) liveDuration else _duration.value,
+            deltaSeconds = deltaSeconds,
+            isLive = ListeningMoments.isRadio(_currentEpisodeId.value)
+        ) ?: return
+        seekTo(target)
     }
 
     fun updatePosition() {

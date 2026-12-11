@@ -186,7 +186,7 @@ fun ProfileScreen(
                 SettingsRow(
                     icon = Icons.Default.Info,
                     title = stringResource(R.string.version),
-                    subtitle = "1.0.0",
+                    subtitle = versionLabel(),
                     showChevron = false,
                     onClick = { tapCount++ }
                 )

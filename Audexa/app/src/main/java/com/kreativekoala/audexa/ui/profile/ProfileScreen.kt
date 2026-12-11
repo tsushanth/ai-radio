@@ -25,6 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.ui.graphics.Color
+import com.kreativekoala.audexa.BuildConfig
 import com.kreativekoala.audexa.R
 import com.kreativekoala.audexa.ui.theme.*
 import com.kreativekoala.crosspromokit.models.AppId
@@ -32,6 +33,12 @@ import com.kreativekoala.crosspromokit.view.CrossPromoSection
 import com.kreativekoala.paywallkit.models.PaywallFeature
 import com.kreativekoala.paywallkit.models.PaywallTheme
 import com.kreativekoala.paywallkit.view.PaywallPreview
+
+/** Version shown in Profile > About, e.g. "12.14.2 (59)", taken from the build. */
+internal fun appVersionLabel(
+    versionName: String = BuildConfig.VERSION_NAME,
+    versionCode: Int = BuildConfig.VERSION_CODE
+): String = "$versionName ($versionCode)"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -186,7 +193,7 @@ fun ProfileScreen(
                 SettingsRow(
                     icon = Icons.Default.Info,
                     title = stringResource(R.string.version),
-                    subtitle = "1.0.0",
+                    subtitle = appVersionLabel(),
                     showChevron = false,
                     onClick = { tapCount++ }
                 )

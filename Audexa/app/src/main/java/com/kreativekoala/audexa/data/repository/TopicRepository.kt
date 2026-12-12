@@ -134,11 +134,18 @@ class TopicRepository @Inject constructor(
         apiService.getTopicEpisode(topicId, language)
     }
 
+    /**
+     * Asks the server for an episode and waits until it is ready. Success means a completed episode. Anything else is a failure whose
+     * stable stage and cause come from [GenerateFailures.from] (a refusal, a timeout, a failed episode, a wait that ran out).
+     * Cancellation (the person left the screen) is not turned into a failure: it is rethrown so the caller can count it as abandoned.
+     * [onQueued] is called once the server has accepted the request and the wait starts.
+     */
     suspend fun generateTopicEpisode(
         topicId: String,
         language: String = "en",
-        forceRegenerate: Boolean = false
-    ): Result<TopicEpisodeResponse> = runCatching {
+        forceRegenerate: Boolean = false,
+        onQueued: () -> Unit = {}
+    ): Result<TopicEpisodeResponse> = try {
         val initial = apiService.generateTopicEpisode(
             topicId,
             GenerateTopicRequest(
@@ -152,17 +159,37 @@ class TopicRepository @Inject constructor(
         // callers can simply await this method and receive the completed
         // episode. Matches the iOS TopicService.pollForEpisodeCompletion
         // ceiling of 30 minutes.
-        if (initial.data?.episode?.status == "generating") {
-            pollUntilCompleted(topicId, language, initial)
+        val resp = if (initial.data?.episode?.status == "generating") {
+            onQueued()
+            pollUntilCompleted(topicId, language)
         } else {
             initial
         }
+        Result.success(requireCompleted(resp))
+    } catch (e: kotlin.coroutines.cancellation.CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Result.failure(e)
     }
 
+    /** A completed episode, or the failure that says why not. A "failed" or unfinished episode used to be reported as a success. */
+    private fun requireCompleted(resp: TopicEpisodeResponse): TopicEpisodeResponse {
+        val episode = resp.data?.episode
+            ?: throw GenerateFailedException(GenerateFailure("episode_missing", "request"), "No episode in the response")
+        return when (episode.status) {
+            "completed" -> resp
+            "failed" -> throw GenerateFailedException(
+                GenerateFailures.fromFailedEpisode(resp.data?.stage, resp.data?.causeCode),
+                episode.error ?: "Generation failed"
+            )
+            else -> throw GenerateFailedException(GenerateFailure("episode_not_ready", "queue"), "The episode is not ready yet")
+        }
+    }
+
+    /** Polls until the episode is completed or failed; a wait that runs out ends as a failure (cause poll_timeout), not as a success. */
     private suspend fun pollUntilCompleted(
         topicId: String,
         language: String,
-        fallback: TopicEpisodeResponse,
         maxWaitMs: Long = 30 * 60 * 1000L,
     ): TopicEpisodeResponse {
         val start = System.currentTimeMillis()
@@ -172,6 +199,8 @@ class TopicRepository @Inject constructor(
             kotlinx.coroutines.delay(delayMs)
             val resp = try {
                 apiService.getTopicEpisode(topicId, language)
+            } catch (e: kotlin.coroutines.cancellation.CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.w(TAG, "poll fetch failed, retrying: ${e.message}")
                 delayMs = (delayMs * 3 / 2).coerceAtMost(maxDelayMs)
@@ -183,8 +212,8 @@ class TopicRepository @Inject constructor(
                 else -> delayMs = (delayMs * 3 / 2).coerceAtMost(maxDelayMs)
             }
         }
-        Log.w(TAG, "polling timed out after ${maxWaitMs}ms; returning last known state")
-        return fallback
+        Log.w(TAG, "polling timed out after ${maxWaitMs}ms")
+        throw GenerateFailedException(GenerateFailure("poll_timeout", "queue"), "The episode took too long")
     }
 
     suspend fun getTopicEpisodes(

@@ -62,6 +62,23 @@
     <string name="privacy_policy">Dasar Privasi</string>
     <string name="analytics_title">Kongsi statistik penggunaan tanpa nama</string>
     <string name="analytics_subtitle">Topik dan bahasa yang digunakan serta tempohnya. ID rawak pada peranti ini, tanpa nama, e-mel atau alamat IP. Mematikan ini akan memadam ID tersebut.</string>
+    <string name="lifecycle_notice_title">Bantu kami membetulkan masalah?</string>
+    <string name="lifecycle_notice_body">Audexa boleh menghantar kemas kini tanpa nama yang ringkas ke pelayan kami sendiri sekali sehari: ID apl rawak, versi apl, model telefon, versi Android, negara dan bahasa daripada tetapan telefon anda, berapa kali anda membuka apl, serta skrin atau kod ralat terakhir. Kami menggunakannya untuk mencari dan membetulkan masalah, seperti radio yang tidak dimainkan, dan untuk melihat bila apl tidak lagi digunakan. Jika sesuatu tidak kena, kami mungkin juga bertanya satu soalan ringkas yang boleh anda langkau. Kemas kini ini tidak mengandungi nama, e-mel atau akaun, dan tiada apa-apa yang anda dengar atau taip. Anda boleh mematikannya pada bila-bila masa dalam Profil, di bawah Kongsi statistik penggunaan tanpa nama.</string>
+    <string name="lifecycle_notice_body_info">Audexa kini menghantar kemas kini tanpa nama yang ringkas ke pelayan kami sendiri sekali sehari: ID apl rawak, versi apl, model telefon, versi Android, negara dan bahasa daripada tetapan telefon anda, berapa kali anda membuka apl, serta skrin atau kod ralat terakhir. Kami menggunakannya untuk mencari dan membetulkan masalah, seperti radio yang tidak dimainkan. Jika sesuatu tidak kena, kami mungkin bertanya satu soalan ringkas yang boleh anda langkau. Ia tidak mengandungi nama, e-mel atau akaun, dan tiada apa-apa yang anda dengar atau taip. Untuk mematikannya, pergi ke Profil dan matikan “Kongsi statistik penggunaan tanpa nama”. Ini turut menghentikan statistik penggunaan tanpa nama yang lain.</string>
+    <string name="lifecycle_notice_allow">Benarkan</string>
+    <string name="analytics_subtitle_lifecycle">Topik dan bahasa yang digunakan serta tempohnya, ditambah kemas kini harian tentang keadaan apl (versi apl, model telefon, versi Android, negara, skrin atau ralat terakhir). ID rawak pada peranti ini, tanpa nama atau e-mel. Jika dimatikan, ID dipadamkan.</string>
+    <string name="lifecycle_q_problem">Sesuatu tidak kena. Apa yang berlaku?</string>
+    <string name="lifecycle_a_no_sound">Tiada bunyi, atau ia berhenti</string>
+    <string name="lifecycle_a_cant_load">Ia tidak dapat dimuatkan</string>
+    <string name="lifecycle_a_too_slow">Terlalu perlahan</string>
+    <string name="lifecycle_a_other">Perkara lain</string>
+    <string name="lifecycle_q_return">Selamat kembali. Apa yang membuat anda menjauh?</string>
+    <string name="lifecycle_a_not_working">Ia tidak berfungsi dengan baik</string>
+    <string name="lifecycle_a_forgot">Saya terlupa</string>
+    <string name="lifecycle_a_other_app">Saya guna apl lain</string>
+    <string name="lifecycle_a_busy">Saya cuma sibuk</string>
+    <string name="lifecycle_note_hint">Ada apa-apa lagi? (pilihan, tanpa maklumat peribadi)</string>
+    <string name="lifecycle_never">Jangan tanya lagi</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Tanpa Iklan</string>
     <string name="ad_free">Tanpa Iklan</string>
@@ -386,4 +403,14 @@
     <string name="kokoro_err_download">Muat turun gagal</string>
     <string name="radio_slow_playing_episode">Strim langsung perlahan, jadi kami memainkan episod yang sudah sedia: %1$s</string>
     <string name="radio_back_to_live">Kembali ke radio langsung</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Padam data penggunaan saya</string>
+    <string name="lifecycle_delete_subtitle">Mengalih keluar rekod penggunaan tanpa nama yang kami simpan untuk pemasangan ini dan mematikan perkongsian penggunaan.</string>
+    <string name="lifecycle_delete_id">ID pemasangan: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Padam data penggunaan?</string>
+    <string name="lifecycle_delete_confirm_body">Ini memadam rekod penggunaan dan sebarang jawapan yang kami simpan untuk ID pemasangan %1$s daripada pelayan kami dan mematikan perkongsian penggunaan pada telefon ini. Ia tidak boleh dibuat asal.</string>
+    <string name="lifecycle_delete_confirm_ok">Padam</string>
+    <string name="lifecycle_delete_cancel">Batal</string>
+    <string name="lifecycle_delete_done">Data penggunaan anda telah dipadam. Perkongsian penggunaan dimatikan.</string>
+    <string name="lifecycle_delete_failed">Tidak dapat memadam sekarang. Tiada apa yang diubah. Sila cuba lagi nanti.</string>
 </resources>

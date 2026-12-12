@@ -62,6 +62,23 @@
     <string name="privacy_policy">Patakaran sa Privacy</string>
     <string name="analytics_title">Magbahagi ng anonymous na usage statistics</string>
     <string name="analytics_subtitle">Kung anong mga paksa at wika ang ginagamit at gaano katagal. Random na id sa device na ito, walang pangalan, email o IP address. Kapag pinatay ito, ide-delete ang id.</string>
+    <string name="lifecycle_notice_title">Tutulungan kaming ayusin ang mga problema?</string>
+    <string name="lifecycle_notice_body">Maaaring magpadala ang Audexa ng maikli at anonymous na update sa sarili naming server isang beses bawat araw: random na app ID, bersyon ng app, modelo ng telepono, bersyon ng Android, bansa at wika mula sa mga setting ng telepono mo, ilang beses mong binuksan ang app, at ang huling screen o error code. Ginagamit namin ito para hanapin at ayusin ang mga problema, gaya ng radyong hindi tumutugtog, at para makita kung kailan hindi na ginagamit ang app. Kung may magkamali, maaari ka rin naming tanungin ng isang maikling tanong na puwede mong laktawan. Walang pangalan, email o account sa update, at walang anumang pinakikinggan o tina-type mo. Maaari mo itong i-off anumang oras sa Profile, sa ilalim ng Magbahagi ng anonymous na istatistika ng paggamit.</string>
+    <string name="lifecycle_notice_body_info">Nagpapadala na ngayon ang Audexa ng maikli at anonymous na update sa sarili naming server isang beses bawat araw: random na app ID, bersyon ng app, modelo ng telepono, bersyon ng Android, bansa at wika mula sa mga setting ng telepono mo, ilang beses mong binuksan ang app, at ang huling screen o error code. Ginagamit namin ito para hanapin at ayusin ang mga problema, gaya ng radyong hindi tumutugtog. Kung may magkamali, maaari ka rin naming tanungin ng isang maikling tanong na puwede mong laktawan. Walang pangalan, email o account dito, at walang anumang pinakikinggan o tina-type mo. Para i-off, pumunta sa Profile at i-off ang “Magbahagi ng anonymous na usage statistics”. Itinitigil din nito ang iba pang anonymous na istatistika ng paggamit.</string>
+    <string name="lifecycle_notice_allow">Payagan</string>
+    <string name="analytics_subtitle_lifecycle">Anong mga paksa at wika ang ginagamit at gaano katagal, kasama ang pang-araw-araw na update sa kalagayan ng app (bersyon ng app, modelo ng telepono, bersyon ng Android, bansa, huling screen o error). Isang random na ID sa device na ito, walang pangalan o email. Kapag in-off ito, made-delete ang ID.</string>
+    <string name="lifecycle_q_problem">May nagkamali. Ano ang nangyari?</string>
+    <string name="lifecycle_a_no_sound">Walang tunog, o huminto</string>
+    <string name="lifecycle_a_cant_load">Hindi ito nag-load</string>
+    <string name="lifecycle_a_too_slow">Masyadong mabagal</string>
+    <string name="lifecycle_a_other">Iba pa</string>
+    <string name="lifecycle_q_return">Welcome back. Ano ang naglayo sa iyo?</string>
+    <string name="lifecycle_a_not_working">Hindi ito gumagana nang maayos</string>
+    <string name="lifecycle_a_forgot">Nakalimutan ko ito</string>
+    <string name="lifecycle_a_other_app">Gumamit ako ng ibang app</string>
+    <string name="lifecycle_a_busy">Abala lang ako</string>
+    <string name="lifecycle_note_hint">May iba pa? (opsyonal, walang personal na detalye)</string>
+    <string name="lifecycle_never">Huwag nang magtanong muli</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Walang Ads</string>
     <string name="ad_free">Walang Ads</string>
@@ -387,4 +404,14 @@
     <string name="kokoro_err_download">Nabigo ang pag-download</string>
     <string name="radio_slow_playing_episode">Mabagal ang live stream, kaya nagpatugtog kami ng episode na handa na: %1$s</string>
     <string name="radio_back_to_live">Bumalik sa live na radyo</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Burahin ang aking data sa paggamit</string>
+    <string name="lifecycle_delete_subtitle">Inaalis ang anonymous na talaan ng paggamit na hawak namin para sa install na ito at ino-off ang pagbabahagi ng paggamit.</string>
+    <string name="lifecycle_delete_id">ID ng pag-install: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Burahin ang data sa paggamit?</string>
+    <string name="lifecycle_delete_confirm_body">Buburahin nito sa aming server ang talaan ng paggamit at anumang sagot na hawak namin para sa install ID %1$s, at ino-off ang pagbabahagi ng paggamit sa teleponong ito. Hindi na ito mababawi.</string>
+    <string name="lifecycle_delete_confirm_ok">Burahin</string>
+    <string name="lifecycle_delete_cancel">Kanselahin</string>
+    <string name="lifecycle_delete_done">Nabura na ang iyong data sa paggamit. Naka-off ang pagbabahagi ng paggamit.</string>
+    <string name="lifecycle_delete_failed">Hindi makapagbura ngayon. Walang binago. Subukan ulit mamaya.</string>
 </resources>

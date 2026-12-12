@@ -62,6 +62,23 @@
     <string name="privacy_policy">Privacybeleid</string>
     <string name="analytics_title">Deel anonieme gebruiksstatistieken</string>
     <string name="analytics_subtitle">Welke onderwerpen en talen worden gebruikt en hoe lang. Een willekeurige id op dit apparaat, geen naam, e-mailadres of IP-adres. Als je dit uitzet, wordt de id verwijderd.</string>
+    <string name="lifecycle_notice_title">Help je ons problemen op te lossen?</string>
+    <string name="lifecycle_notice_body">Audexa kan één keer per dag een korte anonieme update naar onze eigen server sturen: een willekeurige app-ID, de appversie, het telefoonmodel, de Android-versie, land en taal uit je telefooninstellingen, hoe vaak je de app hebt geopend en het laatste scherm of de laatste foutcode. We gebruiken dit om problemen te vinden en op te lossen, zoals een radio die niet afspeelt, en om te zien wanneer de app niet meer wordt gebruikt. Als er iets misgaat, stellen we je mogelijk ook één korte vraag, die je kunt overslaan. De update bevat geen naam, e-mailadres of account en niets van wat je beluistert of typt. Je kunt dit altijd uitzetten in Profiel, onder Anonieme gebruiksstatistieken delen.</string>
+    <string name="lifecycle_notice_body_info">Audexa stuurt nu één keer per dag een korte anonieme update naar onze eigen server: een willekeurige app-ID, de appversie, het telefoonmodel, de Android-versie, land en taal uit je telefooninstellingen, hoe vaak je de app hebt geopend en het laatste scherm of de laatste foutcode. We gebruiken dit om problemen te vinden en op te lossen, zoals een radio die niet afspeelt. Als er iets misgaat, stellen we je mogelijk één korte vraag, die je kunt overslaan. De update bevat geen naam, e-mailadres of account en niets van wat je beluistert of typt. Zet het uit via Profiel door “Deel anonieme gebruiksstatistieken” uit te schakelen. Dit stopt ook de andere anonieme gebruiksstatistieken.</string>
+    <string name="lifecycle_notice_allow">Toestaan</string>
+    <string name="analytics_subtitle_lifecycle">Welke onderwerpen en talen worden gebruikt en hoe lang, plus een dagelijkse update over de staat van de app (appversie, telefoonmodel, Android-versie, land, laatste scherm of fout). Een willekeurige ID op dit apparaat, geen naam of e-mailadres. Als je dit uitzet, wordt de ID verwijderd.</string>
+    <string name="lifecycle_q_problem">Er ging iets mis. Wat is er gebeurd?</string>
+    <string name="lifecycle_a_no_sound">Geen geluid, of het stopte</string>
+    <string name="lifecycle_a_cant_load">Het laadde niet</string>
+    <string name="lifecycle_a_too_slow">Het was te traag</string>
+    <string name="lifecycle_a_other">Iets anders</string>
+    <string name="lifecycle_q_return">Welkom terug. Waarom bleef je weg?</string>
+    <string name="lifecycle_a_not_working">Het werkte niet goed</string>
+    <string name="lifecycle_a_forgot">Ik was het vergeten</string>
+    <string name="lifecycle_a_other_app">Ik gebruikte een andere app</string>
+    <string name="lifecycle_a_busy">Ik had het gewoon druk</string>
+    <string name="lifecycle_note_hint">Nog iets? (optioneel, geen persoonlijke gegevens)</string>
+    <string name="lifecycle_never">Niet meer vragen</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Advertentievrij worden</string>
     <string name="ad_free">Advertentievrij</string>
@@ -387,4 +404,14 @@
     <string name="kokoro_err_download">Download mislukt</string>
     <string name="radio_slow_playing_episode">De livestream is traag, daarom hebben we een aflevering gestart die klaarstaat: %1$s</string>
     <string name="radio_back_to_live">Terug naar liveradio</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Mijn gebruiksgegevens verwijderen</string>
+    <string name="lifecycle_delete_subtitle">Verwijdert het anonieme gebruiksrecord dat we voor deze installatie bewaren en schakelt het delen van gebruik uit.</string>
+    <string name="lifecycle_delete_id">Installatie-ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Gebruiksgegevens verwijderen?</string>
+    <string name="lifecycle_delete_confirm_body">Hiermee worden het gebruiksrecord en eventuele antwoorden die we voor installatie-ID %1$s op onze server bewaren verwijderd en wordt het delen van gebruik op deze telefoon uitgeschakeld. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="lifecycle_delete_confirm_ok">Verwijderen</string>
+    <string name="lifecycle_delete_cancel">Annuleren</string>
+    <string name="lifecycle_delete_done">Je gebruiksgegevens zijn verwijderd. Het delen van gebruik staat uit.</string>
+    <string name="lifecycle_delete_failed">Verwijderen lukt nu niet. Er is niets gewijzigd. Probeer het later opnieuw.</string>
 </resources>

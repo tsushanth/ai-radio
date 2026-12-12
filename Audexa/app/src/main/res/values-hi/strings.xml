@@ -62,6 +62,23 @@
     <string name="privacy_policy">गोपनीयता नीति</string>
     <string name="analytics_title">गुमनाम उपयोग आंकड़े साझा करें</string>
     <string name="analytics_subtitle">कौन-से विषय और भाषाएं इस्तेमाल होती हैं और कितनी देर तक। इस डिवाइस पर एक रैंडम आईडी, कोई नाम, ईमेल या IP पता नहीं। इसे बंद करने पर यह आईडी हटा दी जाती है।</string>
+    <string name="lifecycle_notice_title">क्या आप समस्याएँ ठीक करने में हमारी मदद करेंगे?</string>
+    <string name="lifecycle_notice_body">Audexa दिन में एक बार हमारे अपने सर्वर को एक छोटा अनाम अपडेट भेज सकता है: एक यादृच्छिक ऐप आईडी, ऐप संस्करण, फ़ोन का मॉडल, Android संस्करण, आपके फ़ोन की सेटिंग से देश और भाषा, आपने ऐप कितनी बार खोला, और आख़िरी स्क्रीन या त्रुटि कोड। हम इसका उपयोग समस्याएँ खोजने और ठीक करने के लिए करते हैं, जैसे रेडियो न चलना, और यह देखने के लिए कि ऐप का उपयोग कब बंद हो जाता है। कुछ गड़बड़ होने पर हम एक छोटा प्रश्न भी पूछ सकते हैं, जिसे आप छोड़ सकते हैं। अपडेट में कोई नाम, ईमेल या खाता नहीं होता, और न ही वह कुछ जो आप सुनते या लिखते हैं। आप इसे कभी भी प्रोफ़ाइल में अनाम उपयोग आँकड़े साझा करें के अंतर्गत बंद कर सकते हैं।</string>
+    <string name="lifecycle_notice_body_info">Audexa अब दिन में एक बार हमारे अपने सर्वर को एक छोटा अनाम अपडेट भेजता है: एक यादृच्छिक ऐप आईडी, ऐप संस्करण, फ़ोन का मॉडल, Android संस्करण, आपके फ़ोन की सेटिंग से देश और भाषा, आपने ऐप कितनी बार खोला, और आख़िरी स्क्रीन या त्रुटि कोड। हम इसका उपयोग समस्याएँ खोजने और ठीक करने के लिए करते हैं, जैसे रेडियो न चलना। कुछ गड़बड़ होने पर हम एक छोटा प्रश्न भी पूछ सकते हैं, जिसे आप छोड़ सकते हैं। इसमें कोई नाम, ईमेल या खाता नहीं होता, और न ही वह कुछ जो आप सुनते या लिखते हैं। इसे बंद करने के लिए प्रोफ़ाइल में जाकर “गुमनाम उपयोग आंकड़े साझा करें” बंद करें। इससे बाकी अनाम उपयोग आँकड़े भी बंद हो जाते हैं।</string>
+    <string name="lifecycle_notice_allow">अनुमति दें</string>
+    <string name="analytics_subtitle_lifecycle">कौन-से विषय और भाषाएँ कितनी देर उपयोग होती हैं, साथ ही ऐप की स्थिति पर दिन में एक अपडेट (ऐप संस्करण, फ़ोन मॉडल, Android संस्करण, देश, आख़िरी स्क्रीन या त्रुटि)। इस डिवाइस पर एक यादृच्छिक आईडी, कोई नाम या ईमेल नहीं। इसे बंद करने पर आईडी हटा दी जाती है।</string>
+    <string name="lifecycle_q_problem">कुछ गड़बड़ हो गई। क्या हुआ?</string>
+    <string name="lifecycle_a_no_sound">आवाज़ नहीं आई, या रुक गया</string>
+    <string name="lifecycle_a_cant_load">लोड नहीं हुआ</string>
+    <string name="lifecycle_a_too_slow">बहुत धीमा था</string>
+    <string name="lifecycle_a_other">कुछ और</string>
+    <string name="lifecycle_q_return">वापसी पर स्वागत है। आपको क्या दूर रखे हुए था?</string>
+    <string name="lifecycle_a_not_working">यह ठीक से काम नहीं कर रहा था</string>
+    <string name="lifecycle_a_forgot">मैं इसे भूल गया था</string>
+    <string name="lifecycle_a_other_app">मैंने दूसरा ऐप इस्तेमाल किया</string>
+    <string name="lifecycle_a_busy">मैं बस व्यस्त था</string>
+    <string name="lifecycle_note_hint">कुछ और? (वैकल्पिक, निजी जानकारी नहीं)</string>
+    <string name="lifecycle_never">दोबारा न पूछें</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">विज्ञापन-मुक्त बनें</string>
     <string name="ad_free">विज्ञापन-मुक्त</string>
@@ -387,5 +404,15 @@
     <string name="kokoro_err_download">डाउनलोड विफल रहा</string>
     <string name="radio_slow_playing_episode">लाइव स्ट्रीम धीमी है, इसलिए हमने एक तैयार एपिसोड चला दिया है: %1$s</string>
     <string name="radio_back_to_live">लाइव रेडियो पर वापस जाएँ</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">मेरा उपयोग डेटा हटाएं</string>
+    <string name="lifecycle_delete_subtitle">इस इंस्टॉल के लिए हमारे पास मौजूद गुमनाम उपयोग रिकॉर्ड को हटाता है और उपयोग साझा करना बंद कर देता है।</string>
+    <string name="lifecycle_delete_id">इंस्टॉल आईडी: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">उपयोग डेटा हटाएं?</string>
+    <string name="lifecycle_delete_confirm_body">इससे इंस्टॉल आईडी %1$s के लिए हमारे सर्वर पर मौजूद उपयोग रिकॉर्ड और कोई भी उत्तर हट जाएंगे, और इस फ़ोन पर उपयोग साझा करना बंद हो जाएगा। इसे पूर्ववत नहीं किया जा सकता।</string>
+    <string name="lifecycle_delete_confirm_ok">हटाएं</string>
+    <string name="lifecycle_delete_cancel">रद्द करें</string>
+    <string name="lifecycle_delete_done">आपका उपयोग डेटा हटा दिया गया। उपयोग साझा करना बंद है।</string>
+    <string name="lifecycle_delete_failed">अभी हटाया नहीं जा सका। कुछ भी नहीं बदला। कृपया बाद में फिर प्रयास करें।</string>
 </resources>
 

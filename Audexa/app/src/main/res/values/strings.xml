@@ -62,6 +62,24 @@
     <string name="privacy_policy">Privacy Policy</string>
     <string name="analytics_title">Share anonymous usage statistics</string>
     <string name="analytics_subtitle">Which topics and languages are used and for how long. A random id on this device, no name, email or IP address. Turning this off deletes the id.</string>
+    <!-- Install lifecycle record + feedback question (build flag OFF by default). Texts that need a native read are in every values-* folder. -->
+    <string name="lifecycle_notice_title">Help us fix problems?</string>
+    <string name="lifecycle_notice_body">Audexa can send a short anonymous update to our own server once a day: a random app ID, app version, phone model, Android version, country and language from your phone settings, how often you opened the app, and the last screen or error code. We use it to find and fix problems, such as radio that will not play, and to see when the app stops being used. If something goes wrong, we may also ask one short question, which you can skip. The update contains no name, email or account, and nothing you listen to or type. You can turn this off at any time in Profile, under Share anonymous usage statistics.</string>
+    <string name="lifecycle_notice_body_info">Audexa now sends a short anonymous update to our own server once a day: a random app ID, app version, phone model, Android version, country and language from your phone settings, how often you opened the app, and the last screen or error code. We use it to find and fix problems, such as radio that will not play. If something goes wrong, we may ask one short question, which you can skip. It contains no name, email or account, and nothing you listen to or type. To turn it off, go to Profile and switch off Share anonymous usage statistics. This also stops the other anonymous usage statistics.</string>
+    <string name="lifecycle_notice_allow">Allow</string>
+    <string name="analytics_subtitle_lifecycle">Which topics and languages are used and for how long, plus a once-a-day app health update (app version, phone model, Android version, country, last screen or error). A random id on this device, no name or email. Turning this off deletes the id.</string>
+    <string name="lifecycle_q_problem">Something went wrong. What happened?</string>
+    <string name="lifecycle_a_no_sound">No sound, or it stopped</string>
+    <string name="lifecycle_a_cant_load">It would not load</string>
+    <string name="lifecycle_a_too_slow">It was too slow</string>
+    <string name="lifecycle_a_other">Something else</string>
+    <string name="lifecycle_q_return">Welcome back. What kept you away?</string>
+    <string name="lifecycle_a_not_working">It was not working well</string>
+    <string name="lifecycle_a_forgot">I forgot about it</string>
+    <string name="lifecycle_a_other_app">I used another app</string>
+    <string name="lifecycle_a_busy">I was just busy</string>
+    <string name="lifecycle_note_hint">Anything else? (optional, no personal details)</string>
+    <string name="lifecycle_never">Don\'t ask again</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Go Ad-Free</string>
     <string name="ad_free">Ad-Free</string>
@@ -389,4 +407,14 @@
     <string name="kokoro_err_download">Download failed</string>
     <string name="radio_slow_playing_episode">The live stream is slow, so we started an episode that is ready: %1$s</string>
     <string name="radio_back_to_live">Back to live radio</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Delete my usage data</string>
+    <string name="lifecycle_delete_subtitle">Removes the anonymous usage record we hold for this install and turns usage sharing off.</string>
+    <string name="lifecycle_delete_id">Install ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Delete usage data?</string>
+    <string name="lifecycle_delete_confirm_body">This deletes the usage record and any answers we hold for install ID %1$s from our server and turns usage sharing off on this phone. It cannot be undone.</string>
+    <string name="lifecycle_delete_confirm_ok">Delete</string>
+    <string name="lifecycle_delete_cancel">Cancel</string>
+    <string name="lifecycle_delete_done">Your usage data was deleted. Usage sharing is off.</string>
+    <string name="lifecycle_delete_failed">Could not delete right now. Nothing was changed. Please try again later.</string>
 </resources>

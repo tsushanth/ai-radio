@@ -62,6 +62,23 @@
     <string name="privacy_policy">นโยบายความเป็นส่วนตัว</string>
     <string name="analytics_title">แชร์สถิติการใช้งานแบบไม่ระบุตัวตน</string>
     <string name="analytics_subtitle">หัวข้อและภาษาที่ใช้ รวมถึงระยะเวลาที่ใช้ โดยใช้รหัสสุ่มบนอุปกรณ์เครื่องนี้ ไม่มีชื่อ อีเมล หรือที่อยู่ IP การปิดตัวเลือกนี้จะลบรหัสดังกล่าว</string>
+    <string name="lifecycle_notice_title">ช่วยเราแก้ไขปัญหาหรือไม่</string>
+    <string name="lifecycle_notice_body">Audexa สามารถส่งข้อมูลอัปเดตสั้น ๆ แบบไม่ระบุตัวตนไปยังเซิร์ฟเวอร์ของเราเองวันละหนึ่งครั้ง ได้แก่ รหัสแอปแบบสุ่ม เวอร์ชันแอป รุ่นโทรศัพท์ เวอร์ชัน Android ประเทศและภาษาจากการตั้งค่าโทรศัพท์ จำนวนครั้งที่คุณเปิดแอป และหน้าจอหรือรหัสข้อผิดพลาดล่าสุด เราใช้ข้อมูลนี้เพื่อค้นหาและแก้ไขปัญหา เช่น วิทยุที่เล่นไม่ได้ และเพื่อดูว่าเมื่อใดที่ผู้ใช้เลิกใช้แอป หากมีบางอย่างผิดพลาด เราอาจถามคำถามสั้น ๆ หนึ่งข้อ ซึ่งคุณข้ามได้ ข้อมูลอัปเดตไม่มีชื่อ อีเมล หรือบัญชี และไม่มีสิ่งที่คุณฟังหรือพิมพ์ คุณปิดได้ทุกเมื่อในโปรไฟล์ ภายใต้แชร์สถิติการใช้งานแบบไม่ระบุตัวตน</string>
+    <string name="lifecycle_notice_body_info">ตอนนี้ Audexa ส่งข้อมูลอัปเดตสั้น ๆ แบบไม่ระบุตัวตนไปยังเซิร์ฟเวอร์ของเราเองวันละหนึ่งครั้ง ได้แก่ รหัสแอปแบบสุ่ม เวอร์ชันแอป รุ่นโทรศัพท์ เวอร์ชัน Android ประเทศและภาษาจากการตั้งค่าโทรศัพท์ จำนวนครั้งที่คุณเปิดแอป และหน้าจอหรือรหัสข้อผิดพลาดล่าสุด เราใช้ข้อมูลนี้เพื่อค้นหาและแก้ไขปัญหา เช่น วิทยุที่เล่นไม่ได้ หากมีบางอย่างผิดพลาด เราอาจถามคำถามสั้น ๆ หนึ่งข้อ ซึ่งคุณข้ามได้ ข้อมูลอัปเดตไม่มีชื่อ อีเมล หรือบัญชี และไม่มีสิ่งที่คุณฟังหรือพิมพ์ หากต้องการปิด ให้ไปที่โปรไฟล์แล้วปิด “แชร์สถิติการใช้งานแบบไม่ระบุตัวตน” ซึ่งจะหยุดสถิติการใช้งานแบบไม่ระบุตัวตนอื่น ๆ ด้วย</string>
+    <string name="lifecycle_notice_allow">อนุญาต</string>
+    <string name="analytics_subtitle_lifecycle">หัวข้อและภาษาที่ใช้และใช้นานเท่าใด พร้อมข้อมูลอัปเดตสถานะแอปวันละครั้ง (เวอร์ชันแอป รุ่นโทรศัพท์ เวอร์ชัน Android ประเทศ หน้าจอหรือข้อผิดพลาดล่าสุด) รหัสสุ่มบนอุปกรณ์นี้ ไม่มีชื่อหรืออีเมล เมื่อปิดตัวเลือกนี้ รหัสจะถูกลบ</string>
+    <string name="lifecycle_q_problem">มีบางอย่างผิดพลาด เกิดอะไรขึ้น</string>
+    <string name="lifecycle_a_no_sound">ไม่มีเสียง หรือเสียงหยุด</string>
+    <string name="lifecycle_a_cant_load">โหลดไม่ขึ้น</string>
+    <string name="lifecycle_a_too_slow">ช้าเกินไป</string>
+    <string name="lifecycle_a_other">เรื่องอื่น</string>
+    <string name="lifecycle_q_return">ยินดีต้อนรับกลับ อะไรทำให้คุณห่างหายไป</string>
+    <string name="lifecycle_a_not_working">ใช้งานได้ไม่ดี</string>
+    <string name="lifecycle_a_forgot">ลืมไปเลย</string>
+    <string name="lifecycle_a_other_app">ฉันใช้แอปอื่น</string>
+    <string name="lifecycle_a_busy">ฉันแค่ยุ่ง</string>
+    <string name="lifecycle_note_hint">มีอะไรเพิ่มเติมไหม (ไม่บังคับ ไม่ต้องใส่ข้อมูลส่วนตัว)</string>
+    <string name="lifecycle_never">ไม่ต้องถามอีก</string>
     <string name="premium">พรีเมียม</string>
     <string name="go_ad_free">ไร้โฆษณา</string>
     <string name="ad_free">ไร้โฆษณา</string>
@@ -386,4 +403,14 @@
     <string name="kokoro_err_download">ดาวน์โหลดไม่สำเร็จ</string>
     <string name="radio_slow_playing_episode">สตรีมสดโหลดช้า เราจึงเล่นตอนที่พร้อมแล้วแทน: %1$s</string>
     <string name="radio_back_to_live">กลับไปที่วิทยุสด</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">ลบข้อมูลการใช้งานของฉัน</string>
+    <string name="lifecycle_delete_subtitle">ลบบันทึกการใช้งานแบบไม่ระบุตัวตนที่เราเก็บไว้สำหรับการติดตั้งนี้ และปิดการแชร์ข้อมูลการใช้งาน</string>
+    <string name="lifecycle_delete_id">รหัสการติดตั้ง: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">ลบข้อมูลการใช้งานหรือไม่</string>
+    <string name="lifecycle_delete_confirm_body">การดำเนินการนี้จะลบบันทึกการใช้งานและคำตอบใดๆ ที่เราเก็บไว้สำหรับรหัสการติดตั้ง %1$s ออกจากเซิร์ฟเวอร์ของเรา และปิดการแชร์ข้อมูลการใช้งานบนโทรศัพท์เครื่องนี้ ไม่สามารถย้อนกลับได้</string>
+    <string name="lifecycle_delete_confirm_ok">ลบ</string>
+    <string name="lifecycle_delete_cancel">ยกเลิก</string>
+    <string name="lifecycle_delete_done">ลบข้อมูลการใช้งานของคุณแล้ว การแชร์ข้อมูลการใช้งานปิดอยู่</string>
+    <string name="lifecycle_delete_failed">ไม่สามารถลบได้ในขณะนี้ ไม่มีการเปลี่ยนแปลงใดๆ โปรดลองอีกครั้งในภายหลัง</string>
 </resources>

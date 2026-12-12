@@ -215,7 +215,9 @@ fun ProfileScreen(
                 SettingsRow(
                     icon = Icons.Default.Info,
                     title = stringResource(R.string.analytics_title),
-                    subtitle = stringResource(R.string.analytics_subtitle),
+                    subtitle = stringResource(
+                        if (com.kreativekoala.audexa.lifecycle.LifecycleReporter.featureOn) R.string.analytics_subtitle_lifecycle else R.string.analytics_subtitle
+                    ),
                     showChevron = false,
                     onClick = {
                         shareStats = !shareStats
@@ -231,6 +233,8 @@ fun ProfileScreen(
                         )
                     }
                 )
+                // Delete the usage record we hold for this install id (only while the lifecycle record is on): see ui/profile/LifecycleDeleteSection.kt
+                LifecycleDeleteSection(statsOn = shareStats, onDeleted = { shareStats = false })
                 HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
                 SettingsRow(
                     icon = Icons.Default.Security,

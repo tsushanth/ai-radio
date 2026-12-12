@@ -307,6 +307,7 @@ class TopicDetailViewModel @Inject constructor(
             }
             .onFailure { e ->
                 Log.e(TAG, "Failed to load episode: ${e.message}")
+                com.kreativekoala.audexa.lifecycle.LifecycleReporter.onEpisodeLoadFailed()
                 _uiState.value = _uiState.value.copy(error = e.message)
             }
     }

@@ -62,6 +62,23 @@
     <string name="privacy_policy">Politique de confidentialité</string>
     <string name="analytics_title">Partager des statistiques d\'utilisation anonymes</string>
     <string name="analytics_subtitle">Quels sujets et quelles langues sont utilisés, et pendant combien de temps. Un identifiant aléatoire sur cet appareil, sans nom, e-mail ni adresse IP. Désactiver cette option supprime l\'identifiant.</string>
+    <string name="lifecycle_notice_title">Nous aider à corriger les problèmes ?</string>
+    <string name="lifecycle_notice_body">Audexa peut envoyer une courte mise à jour anonyme à notre propre serveur une fois par jour : un identifiant aléatoire de l\'application, la version de l\'application, le modèle du téléphone, la version d\'Android, le pays et la langue des réglages du téléphone, le nombre d\'ouvertures de l\'application, ainsi que le dernier écran ou code d\'erreur. Nous l\'utilisons pour trouver et corriger des problèmes, par exemple une radio qui ne se lance pas, et pour voir quand l\'application n\'est plus utilisée. En cas de problème, nous pouvons aussi poser une courte question, à laquelle vous pouvez ne pas répondre. Cette mise à jour ne contient ni nom, ni e-mail, ni compte, ni rien de ce que vous écoutez ou saisissez. Vous pouvez la désactiver à tout moment dans Profil, sous Partager des statistiques d\'utilisation anonymes.</string>
+    <string name="lifecycle_notice_body_info">Audexa envoie désormais une courte mise à jour anonyme à notre propre serveur une fois par jour : un identifiant aléatoire de l\'application, la version de l\'application, le modèle du téléphone, la version d\'Android, le pays et la langue des réglages du téléphone, le nombre d\'ouvertures de l\'application, ainsi que le dernier écran ou code d\'erreur. Nous l\'utilisons pour trouver et corriger des problèmes, par exemple une radio qui ne se lance pas. En cas de problème, nous pouvons aussi poser une courte question, à laquelle vous pouvez ne pas répondre. Elle ne contient ni nom, ni e-mail, ni compte, ni rien de ce que vous écoutez ou saisissez. Pour la désactiver, allez dans Profil et désactivez « Partager des statistiques d\'utilisation anonymes ». Cela arrête aussi les autres statistiques d\'utilisation anonymes.</string>
+    <string name="lifecycle_notice_allow">Autoriser</string>
+    <string name="analytics_subtitle_lifecycle">Quels sujets et quelles langues sont utilisés et pendant combien de temps, plus une mise à jour quotidienne sur l\'état de l\'application (version, modèle du téléphone, version d\'Android, pays, dernier écran ou erreur). Un identifiant aléatoire sur cet appareil, sans nom ni e-mail. Si vous la désactivez, l\'identifiant est supprimé.</string>
+    <string name="lifecycle_q_problem">Un problème est survenu. Que s\'est-il passé ?</string>
+    <string name="lifecycle_a_no_sound">Pas de son, ou il s\'est arrêté</string>
+    <string name="lifecycle_a_cant_load">Le contenu ne se chargeait pas</string>
+    <string name="lifecycle_a_too_slow">C\'était trop lent</string>
+    <string name="lifecycle_a_other">Autre chose</string>
+    <string name="lifecycle_q_return">Content de vous revoir. Qu\'est-ce qui vous a éloigné ?</string>
+    <string name="lifecycle_a_not_working">Ça ne marchait pas bien</string>
+    <string name="lifecycle_a_forgot">J\'avais oublié</string>
+    <string name="lifecycle_a_other_app">J\'ai utilisé une autre application</string>
+    <string name="lifecycle_a_busy">J\'étais simplement occupé</string>
+    <string name="lifecycle_note_hint">Autre chose ? (facultatif, sans informations personnelles)</string>
+    <string name="lifecycle_never">Ne plus demander</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Sans publicité</string>
     <string name="ad_free">Sans publicité</string>
@@ -388,4 +405,14 @@
     <string name="kokoro_err_download">Échec du téléchargement</string>
     <string name="radio_slow_playing_episode">Le direct est lent, nous avons donc lancé un épisode déjà prêt : %1$s</string>
     <string name="radio_back_to_live">Revenir à la radio en direct</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Supprimer mes données d\'utilisation</string>
+    <string name="lifecycle_delete_subtitle">Supprime l\'enregistrement d\'utilisation anonyme que nous détenons pour cette installation et désactive le partage des données d\'utilisation.</string>
+    <string name="lifecycle_delete_id">ID d\'installation : %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Supprimer les données d\'utilisation ?</string>
+    <string name="lifecycle_delete_confirm_body">Cela supprime de notre serveur l\'enregistrement d\'utilisation et les réponses que nous détenons pour l\'ID d\'installation %1$s, et désactive le partage des données d\'utilisation sur ce téléphone. Cette action est irréversible.</string>
+    <string name="lifecycle_delete_confirm_ok">Supprimer</string>
+    <string name="lifecycle_delete_cancel">Annuler</string>
+    <string name="lifecycle_delete_done">Vos données d\'utilisation ont été supprimées. Le partage est désactivé.</string>
+    <string name="lifecycle_delete_failed">Suppression impossible pour le moment. Rien n\'a été modifié. Réessayez plus tard.</string>
 </resources>

@@ -62,6 +62,23 @@
     <string name="privacy_policy">プライバシーポリシー</string>
     <string name="analytics_title">匿名の利用統計を共有</string>
     <string name="analytics_subtitle">どのトピックや言語がどれくらいの時間使われたかを共有します。この端末のランダムなIDのみを使用し、名前、メールアドレス、IPアドレスは含まれません。オフにするとIDは削除されます。</string>
+    <string name="lifecycle_notice_title">問題の修正にご協力いただけますか？</string>
+    <string name="lifecycle_notice_body">Audexaは、1日に1回、短い匿名の情報を当社のサーバーに送信することがあります。内容は、ランダムなアプリID、アプリのバージョン、端末の機種、Androidのバージョン、端末設定の国と言語、アプリを開いた回数、最後の画面またはエラーコードです。ラジオが再生されないなどの問題を見つけて修正するため、またアプリが使われなくなる時期を把握するために使います。問題が起きたときは、スキップできる短い質問をすることもあります。この情報には、名前、メールアドレス、アカウント、聴いた内容や入力した内容は含まれません。プロフィールの「匿名の利用統計を共有」でいつでもオフにできます。</string>
+    <string name="lifecycle_notice_body_info">Audexaは現在、1日に1回、短い匿名の情報を当社のサーバーに送信しています。内容は、ランダムなアプリID、アプリのバージョン、端末の機種、Androidのバージョン、端末設定の国と言語、アプリを開いた回数、最後の画面またはエラーコードです。ラジオが再生されないなどの問題を見つけて修正するために使います。問題が起きたときは、スキップできる短い質問をすることもあります。この情報には、名前、メールアドレス、アカウント、聴いた内容や入力した内容は含まれません。オフにするには、プロフィールで「匿名の利用統計を共有」をオフにしてください。ほかの匿名の利用統計も停止します。</string>
+    <string name="lifecycle_notice_allow">許可する</string>
+    <string name="analytics_subtitle_lifecycle">どのトピックや言語がどれくらい使われたか、および1日1回のアプリの状態の情報（アプリのバージョン、端末の機種、Androidのバージョン、国、最後の画面またはエラー）を共有します。この端末のランダムなIDのみを使用し、名前やメールアドレスは含まれません。オフにするとIDは削除されます。</string>
+    <string name="lifecycle_q_problem">問題が発生しました。何が起きましたか？</string>
+    <string name="lifecycle_a_no_sound">音が出ない、または止まった</string>
+    <string name="lifecycle_a_cant_load">読み込めなかった</string>
+    <string name="lifecycle_a_too_slow">遅すぎた</string>
+    <string name="lifecycle_a_other">その他</string>
+    <string name="lifecycle_q_return">おかえりなさい。しばらく使わなかった理由は何ですか？</string>
+    <string name="lifecycle_a_not_working">うまく動かなかった</string>
+    <string name="lifecycle_a_forgot">忘れていた</string>
+    <string name="lifecycle_a_other_app">別のアプリを使っていた</string>
+    <string name="lifecycle_a_busy">忙しかっただけ</string>
+    <string name="lifecycle_note_hint">ほかにありますか？（任意、個人情報は書かないでください）</string>
+    <string name="lifecycle_never">今後は表示しない</string>
     <string name="premium">プレミアム</string>
     <string name="go_ad_free">広告なしにする</string>
     <string name="ad_free">広告なし</string>
@@ -386,4 +403,14 @@
     <string name="kokoro_err_download">ダウンロードに失敗しました</string>
     <string name="radio_slow_playing_episode">ライブ配信の読み込みに時間がかかるため、用意できているエピソードを再生しました：%1$s</string>
     <string name="radio_back_to_live">ライブラジオに戻る</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">使用データを削除</string>
+    <string name="lifecycle_delete_subtitle">このインストールについて保管している匿名の使用記録を削除し、使用データの共有をオフにします。</string>
+    <string name="lifecycle_delete_id">インストール ID：%1$s</string>
+    <string name="lifecycle_delete_confirm_title">使用データを削除しますか？</string>
+    <string name="lifecycle_delete_confirm_body">インストール ID %1$s について当社サーバーに保管している使用記録と回答をすべて削除し、この端末での使用データの共有をオフにします。この操作は元に戻せません。</string>
+    <string name="lifecycle_delete_confirm_ok">削除</string>
+    <string name="lifecycle_delete_cancel">キャンセル</string>
+    <string name="lifecycle_delete_done">使用データを削除しました。使用データの共有はオフです。</string>
+    <string name="lifecycle_delete_failed">現在は削除できません。何も変更されていません。後でもう一度お試しください。</string>
 </resources>

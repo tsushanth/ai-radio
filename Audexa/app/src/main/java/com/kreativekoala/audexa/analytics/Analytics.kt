@@ -103,7 +103,11 @@ object Analytics {
     fun isEnabled(): Boolean = try { engine?.isEnabled() ?: false } catch (_: Throwable) { false }
 
     /** The Profile switch. Off: stops collecting and deletes the install id, the queue and the first-play flag. */
-    fun setEnabled(on: Boolean) { try { engine?.setEnabled(on) } catch (_: Throwable) {} }
+    fun setEnabled(on: Boolean) {
+        try { engine?.setEnabled(on) } catch (_: Throwable) {}
+        // The install lifecycle record follows this switch: off deletes its on-phone data and stops it (see lifecycle/LifecycleReporter.kt).
+        try { com.kreativekoala.audexa.lifecycle.LifecycleReporter.onAnalyticsChanged(on) } catch (_: Throwable) {}
+    }
 
     // Plain HttpURLConnection on purpose: no auth header, no cookies, no interceptors, and a fixed neutral User-Agent
     // (the default one carries the device model and Android version).

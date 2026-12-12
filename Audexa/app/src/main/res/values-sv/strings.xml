@@ -62,6 +62,23 @@
     <string name="privacy_policy">Integritetspolicy</string>
     <string name="analytics_title">Dela anonym användningsstatistik</string>
     <string name="analytics_subtitle">Vilka ämnen och språk som används och hur länge. Ett slumpmässigt id på den här enheten, inget namn, ingen e-postadress och ingen IP-adress. Om du stänger av detta raderas id:t.</string>
+    <string name="lifecycle_notice_title">Vill du hjälpa oss att rätta till problem?</string>
+    <string name="lifecycle_notice_body">Audexa kan skicka en kort anonym uppdatering till vår egen server en gång om dagen: ett slumpmässigt app-ID, appversion, telefonmodell, Android-version, land och språk från telefonens inställningar, hur ofta du har öppnat appen och den senaste skärmen eller felkoden. Vi använder det för att hitta och rätta till problem, till exempel radio som inte spelas upp, och för att se när appen inte längre används. Om något går fel kan vi också ställa en kort fråga, som du kan hoppa över. Uppdateringen innehåller inget namn, ingen e-postadress, inget konto och inget du lyssnar på eller skriver. Du kan stänga av det när som helst i Profil under Dela anonym användningsstatistik.</string>
+    <string name="lifecycle_notice_body_info">Audexa skickar nu en kort anonym uppdatering till vår egen server en gång om dagen: ett slumpmässigt app-ID, appversion, telefonmodell, Android-version, land och språk från telefonens inställningar, hur ofta du har öppnat appen och den senaste skärmen eller felkoden. Vi använder det för att hitta och rätta till problem, till exempel radio som inte spelas upp. Om något går fel kan vi ställa en kort fråga, som du kan hoppa över. Uppdateringen innehåller inget namn, ingen e-postadress, inget konto och inget du lyssnar på eller skriver. Stäng av det i Profil genom att stänga av ”Dela anonym användningsstatistik”. Det stoppar också den andra anonyma användningsstatistiken.</string>
+    <string name="lifecycle_notice_allow">Tillåt</string>
+    <string name="analytics_subtitle_lifecycle">Vilka ämnen och språk som används och hur länge, plus en daglig uppdatering om appens status (appversion, telefonmodell, Android-version, land, senaste skärm eller fel). Ett slumpmässigt ID på den här enheten, inget namn eller e-postadress. Om du stänger av detta raderas ID:t.</string>
+    <string name="lifecycle_q_problem">Något gick fel. Vad hände?</string>
+    <string name="lifecycle_a_no_sound">Inget ljud, eller det stannade</string>
+    <string name="lifecycle_a_cant_load">Det laddades inte</string>
+    <string name="lifecycle_a_too_slow">Det var för långsamt</string>
+    <string name="lifecycle_a_other">Något annat</string>
+    <string name="lifecycle_q_return">Välkommen tillbaka. Vad höll dig borta?</string>
+    <string name="lifecycle_a_not_working">Det fungerade inte bra</string>
+    <string name="lifecycle_a_forgot">Jag glömde bort den</string>
+    <string name="lifecycle_a_other_app">Jag använde en annan app</string>
+    <string name="lifecycle_a_busy">Jag hade bara fullt upp</string>
+    <string name="lifecycle_note_hint">Något mer? (valfritt, inga personuppgifter)</string>
+    <string name="lifecycle_never">Fråga inte igen</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Bli reklamfri</string>
     <string name="ad_free">Reklamfri</string>
@@ -387,4 +404,14 @@
     <string name="kokoro_err_download">Nedladdningen misslyckades</string>
     <string name="radio_slow_playing_episode">Livesändningen är långsam, så vi startade ett avsnitt som är klart: %1$s</string>
     <string name="radio_back_to_live">Tillbaka till liveradion</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Radera mina användningsdata</string>
+    <string name="lifecycle_delete_subtitle">Tar bort den anonyma användningsposten vi har för den här installationen och stänger av delning av användning.</string>
+    <string name="lifecycle_delete_id">Installations-ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Radera användningsdata?</string>
+    <string name="lifecycle_delete_confirm_body">Detta raderar användningsposten och eventuella svar vi har för installations-ID %1$s på vår server och stänger av delning av användning på den här telefonen. Det går inte att ångra.</string>
+    <string name="lifecycle_delete_confirm_ok">Radera</string>
+    <string name="lifecycle_delete_cancel">Avbryt</string>
+    <string name="lifecycle_delete_done">Dina användningsdata har raderats. Delning av användning är avstängd.</string>
+    <string name="lifecycle_delete_failed">Det gick inte att radera just nu. Inget har ändrats. Försök igen senare.</string>
 </resources>

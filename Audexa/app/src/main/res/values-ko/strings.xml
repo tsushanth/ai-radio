@@ -62,6 +62,23 @@
     <string name="privacy_policy">개인정보 처리방침</string>
     <string name="analytics_title">익명 사용 통계 공유</string>
     <string name="analytics_subtitle">어떤 주제와 언어를 얼마나 오래 사용하는지 공유합니다. 이 기기의 임의 ID만 사용하며 이름, 이메일, IP 주소는 포함되지 않습니다. 끄면 ID가 삭제됩니다.</string>
+    <string name="lifecycle_notice_title">문제를 고치는 데 도움을 주시겠어요?</string>
+    <string name="lifecycle_notice_body">Audexa는 하루에 한 번 자체 서버로 짧은 익명 정보를 보낼 수 있습니다. 무작위 앱 ID, 앱 버전, 휴대전화 모델, Android 버전, 휴대전화 설정의 국가와 언어, 앱을 연 횟수, 마지막 화면 또는 오류 코드입니다. 라디오가 재생되지 않는 것과 같은 문제를 찾아 고치고, 앱 사용이 중단되는 시점을 파악하는 데 사용합니다. 문제가 생기면 건너뛸 수 있는 짧은 질문을 드릴 수도 있습니다. 이 정보에는 이름, 이메일, 계정, 듣거나 입력한 내용이 포함되지 않습니다. 프로필의 \'익명 사용 통계 공유\'에서 언제든지 끌 수 있습니다.</string>
+    <string name="lifecycle_notice_body_info">Audexa는 이제 하루에 한 번 자체 서버로 짧은 익명 정보를 보냅니다. 무작위 앱 ID, 앱 버전, 휴대전화 모델, Android 버전, 휴대전화 설정의 국가와 언어, 앱을 연 횟수, 마지막 화면 또는 오류 코드입니다. 라디오가 재생되지 않는 것과 같은 문제를 찾아 고치는 데 사용합니다. 문제가 생기면 건너뛸 수 있는 짧은 질문을 드릴 수도 있습니다. 이 정보에는 이름, 이메일, 계정, 듣거나 입력한 내용이 포함되지 않습니다. 끄려면 프로필에서 \'익명 사용 통계 공유\'을(를) 끄세요. 다른 익명 사용 통계도 함께 중지됩니다.</string>
+    <string name="lifecycle_notice_allow">허용</string>
+    <string name="analytics_subtitle_lifecycle">어떤 주제와 언어가 얼마나 사용되는지와 하루 한 번 앱 상태 정보(앱 버전, 휴대전화 모델, Android 버전, 국가, 마지막 화면 또는 오류)를 공유합니다. 이 기기의 무작위 ID만 사용하며 이름이나 이메일은 포함되지 않습니다. 끄면 ID가 삭제됩니다.</string>
+    <string name="lifecycle_q_problem">문제가 발생했습니다. 무슨 일이 있었나요?</string>
+    <string name="lifecycle_a_no_sound">소리가 나지 않거나 멈췄어요</string>
+    <string name="lifecycle_a_cant_load">불러오지 못했어요</string>
+    <string name="lifecycle_a_too_slow">너무 느렸어요</string>
+    <string name="lifecycle_a_other">기타</string>
+    <string name="lifecycle_q_return">다시 오신 것을 환영합니다. 무엇 때문에 오래 안 쓰셨나요?</string>
+    <string name="lifecycle_a_not_working">잘 작동하지 않았어요</string>
+    <string name="lifecycle_a_forgot">잊고 있었어요</string>
+    <string name="lifecycle_a_other_app">다른 앱을 썼어요</string>
+    <string name="lifecycle_a_busy">그냥 바빴어요</string>
+    <string name="lifecycle_note_hint">더 하실 말씀이 있나요? (선택 사항, 개인 정보 제외)</string>
+    <string name="lifecycle_never">다시 묻지 않기</string>
     <string name="premium">프리미엄</string>
     <string name="go_ad_free">광고 제거</string>
     <string name="ad_free">광고 없음</string>
@@ -386,4 +403,14 @@
     <string name="kokoro_err_download">다운로드 실패</string>
     <string name="radio_slow_playing_episode">라이브 스트림이 느려서 준비된 에피소드를 재생했습니다: %1$s</string>
     <string name="radio_back_to_live">라이브 라디오로 돌아가기</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">내 사용 데이터 삭제</string>
+    <string name="lifecycle_delete_subtitle">이 설치에 대해 보관 중인 익명 사용 기록을 삭제하고 사용 데이터 공유를 끕니다.</string>
+    <string name="lifecycle_delete_id">설치 ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">사용 데이터를 삭제할까요?</string>
+    <string name="lifecycle_delete_confirm_body">설치 ID %1$s에 대해 서버에 보관 중인 사용 기록과 답변을 모두 삭제하고 이 휴대전화에서 사용 데이터 공유를 끕니다. 이 작업은 되돌릴 수 없습니다.</string>
+    <string name="lifecycle_delete_confirm_ok">삭제</string>
+    <string name="lifecycle_delete_cancel">취소</string>
+    <string name="lifecycle_delete_done">사용 데이터가 삭제되었습니다. 사용 데이터 공유가 꺼져 있습니다.</string>
+    <string name="lifecycle_delete_failed">지금은 삭제할 수 없습니다. 변경된 내용은 없습니다. 나중에 다시 시도해 주세요.</string>
 </resources>

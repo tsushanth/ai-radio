@@ -34,6 +34,12 @@ import com.kreativekoala.paywallkit.models.PaywallFeature
 import com.kreativekoala.paywallkit.models.PaywallTheme
 import com.kreativekoala.paywallkit.view.PaywallPreview
 
+/** Version shown in Profile > About, e.g. "12.14.2 (59)", taken from the build. */
+internal fun appVersionLabel(
+    versionName: String = BuildConfig.VERSION_NAME,
+    versionCode: Int = BuildConfig.VERSION_CODE
+): String = "${versionLabel(versionName)} ($versionCode)"
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
@@ -188,7 +194,7 @@ fun ProfileScreen(
                 SettingsRow(
                     icon = Icons.Default.Info,
                     title = stringResource(R.string.version),
-                    subtitle = versionLabel(),
+                    subtitle = appVersionLabel(),
                     showChevron = false,
                     onClick = { tapCount++ }
                 )

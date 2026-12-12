@@ -386,4 +386,6 @@
     <string name="kokoro_err_download">다운로드 실패</string>
     <string name="radio_slow_playing_episode">라이브 스트림이 느려서 준비된 에피소드를 재생했습니다: %1$s</string>
     <string name="radio_back_to_live">라이브 라디오로 돌아가기</string>
+    <string name="update_ready">업데이트 준비 완료</string>
+    <string name="update_restart">다시 시작</string>
 </resources>

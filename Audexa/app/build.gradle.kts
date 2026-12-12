@@ -185,6 +185,9 @@ dependencies {
     // Google Sign-In
     implementation(libs.play.services.auth)
 
+    // Google Play in-app updates (flexible)
+    implementation(libs.play.app.update.ktx)
+
     // RevenueCat
     implementation(libs.revenuecat.purchases)
     implementation(libs.revenuecat.purchases.ui)

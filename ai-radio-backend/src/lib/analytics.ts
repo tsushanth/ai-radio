@@ -131,6 +131,11 @@ export const EVENT_SCHEMAS: Record<string, Record<string, PropSpec>> = {
     reason: opt(oneOf(FALLBACK_REASONS)),
     topic_id: opt(str(TOPIC_ID_RE)),
   },
+  // Android only: the Google Play in-app update (flexible). No properties at all; the app version is already on every row.
+  update_prompt_shown: {},
+  update_accepted: {},
+  update_downloaded: {},
+  update_completed: {},
   rating_prompt: {
     step: req(oneOf(RATING_STEPS)),
     reason: opt(str(CODE_RE)),

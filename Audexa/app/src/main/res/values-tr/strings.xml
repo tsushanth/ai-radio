@@ -387,4 +387,6 @@
     <string name="kokoro_err_download">İndirme başarısız</string>
     <string name="radio_slow_playing_episode">Canlı yayın yavaş, bu yüzden hazır bir bölüm başlattık: %1$s</string>
     <string name="radio_back_to_live">Canlı radyoya dön</string>
+    <string name="update_ready">Güncelleme hazır</string>
+    <string name="update_restart">Yeniden başlat</string>
 </resources>

@@ -389,4 +389,6 @@
     <string name="kokoro_err_download">Stažení se nezdařilo</string>
     <string name="radio_slow_playing_episode">Živé vysílání je pomalé, proto jsme spustili hotovou epizodu: %1$s</string>
     <string name="radio_back_to_live">Zpět na živé rádio</string>
+    <string name="update_ready">Aktualizace je připravena</string>
+    <string name="update_restart">Restartovat</string>
 </resources>

@@ -39,6 +39,10 @@ import com.kreativekoala.audexa.ui.navigation.AudexaNavGraph
 import com.kreativekoala.audexa.ui.navigation.Screen
 import com.kreativekoala.audexa.ui.theme.AppTheme
 import com.kreativekoala.audexa.ui.theme.AudexaTheme
+import com.kreativekoala.audexa.analytics.Analytics
+import com.kreativekoala.audexa.service.StartStatus
+import com.kreativekoala.audexa.update.InAppUpdateManager
+import com.kreativekoala.audexa.update.UpdateGuard
 import com.kreativekoala.audexa.util.LiveShare
 import com.kreativekoala.audexa.ui.topic.TopicDetailScreen
 import com.kreativekoala.paywallkit.manager.PromoCodeManager
@@ -77,6 +81,22 @@ class MainActivity : AppCompatActivity() {
 
     @Inject
     lateinit var briefingManager: BriefingManager
+
+    // Google Play in-app update (flexible). Created here because its result launcher must be registered before the activity starts.
+    // canInterrupt is false while audio plays or starts, and while the app is on splash, sign-in, onboarding, the paywall, a first
+    // launch, or generating a brief or an episode (see UpdateGuard).
+    private var updateReady by mutableStateOf(false)
+    private val inAppUpdate = InAppUpdateManager(
+        activity = this,
+        canInterrupt = {
+            !UpdateGuard.isBusy() &&
+                !audioManager.isPlaying.value &&
+                !audioManager.isBuffering.value &&
+                audioManager.startAttempt.value.status != StartStatus.WAITING
+        },
+        onReadyToInstall = { updateReady = true },
+        track = { Analytics.track(it) }
+    )
 
     // True only while the system permission prompt was launched from the
     // morning-briefing opt-in dialog (so a denial is attributed correctly).
@@ -176,7 +196,13 @@ class MainActivity : AppCompatActivity() {
                     preferencesManager = preferencesManager,
                     appTheme = appTheme,
                     pendingLiveLang = pendingLiveLang,
-                    onLiveLinkHandled = { pendingLiveLang = null }
+                    onLiveLinkHandled = { pendingLiveLang = null },
+                    updateReady = updateReady,
+                    onRestartForUpdate = {
+                        updateReady = false
+                        inAppUpdate.completeUpdate()
+                    },
+                    onUpdateNoticeDismissed = { updateReady = false }
                 )
             }
         }
@@ -198,9 +224,16 @@ class MainActivity : AppCompatActivity() {
         lifecycleScope.launch {
             radioReminderManager.refresh()
         }
+        inAppUpdate.onResume()
+    }
+
+    override fun onPause() {
+        inAppUpdate.onPause()
+        super.onPause()
     }
 
     override fun onDestroy() {
+        inAppUpdate.onDestroy()
         super.onDestroy()
         audioManager.release()
     }
@@ -326,6 +359,9 @@ fun AudexaApp(
     appTheme: AppTheme = AppTheme.SYSTEM,
     pendingLiveLang: String? = null,
     onLiveLinkHandled: () -> Unit = {},
+    updateReady: Boolean = false,
+    onRestartForUpdate: () -> Unit = {},
+    onUpdateNoticeDismissed: () -> Unit = {},
     mainViewModel: MainViewModel = hiltViewModel()
 ) {
     val navController = rememberNavController()
@@ -378,6 +414,15 @@ fun AudexaApp(
         showSplash = false
     }
 
+    // The in-app update prompt stays quiet until the app is past splash, sign-in, onboarding, the paywall and the very first launch.
+    // UpdateGuard starts held, so a prompt can never beat this screen's first composition.
+    val updateBlocked = showSplash || !startDestinationDetermined || shouldShowPaywall || appOpenCount <= 1 ||
+        ratingRoute == null || ratingRoute == Screen.Auth.route || ratingRoute == Screen.Onboarding.route
+    DisposableEffect(updateBlocked) {
+        UpdateGuard.set(UpdateGuard.APP_STATE, updateBlocked)
+        onDispose { UpdateGuard.set(UpdateGuard.APP_STATE, true) }
+    }
+
     com.kreativekoala.audexa.ui.AskForRatingWhenIdle(
         idle = !showSplash && !shouldShowPaywall &&
             (ratingRoute == Screen.Home.route || ratingRoute == Screen.TopicDetail.route) &&
@@ -404,6 +449,9 @@ fun AudexaApp(
                 onSelectedTopicChange = { selectedTopic = it },
                 pendingLiveLang = pendingLiveLang,
                 onLiveLinkHandled = onLiveLinkHandled,
+                updateReady = updateReady,
+                onRestartForUpdate = onRestartForUpdate,
+                onUpdateNoticeDismissed = onUpdateNoticeDismissed,
                 mainViewModel = mainViewModel
             )
         }
@@ -498,8 +546,27 @@ private fun MainContent(
     onSelectedTopicChange: (Topic?) -> Unit,
     pendingLiveLang: String?,
     onLiveLinkHandled: () -> Unit,
+    updateReady: Boolean,
+    onRestartForUpdate: () -> Unit,
+    onUpdateNoticeDismissed: () -> Unit,
     mainViewModel: MainViewModel
 ) {
+    // "Update ready" (Google Play in-app update finished downloading): stays until Restart or dismissed; shown again on the next resume.
+    val snackbarHostState = remember { SnackbarHostState() }
+    val updateReadyText = stringResource(R.string.update_ready)
+    val updateRestartText = stringResource(R.string.update_restart)
+    LaunchedEffect(updateReady) {
+        if (updateReady) {
+            val result = snackbarHostState.showSnackbar(
+                message = updateReadyText,
+                actionLabel = updateRestartText,
+                withDismissAction = true,
+                duration = SnackbarDuration.Indefinite
+            )
+            if (result == SnackbarResult.ActionPerformed) onRestartForUpdate() else onUpdateNoticeDismissed()
+        }
+    }
+
     // A shared live link opens the live radio (which starts the stream) once the user is on Home.
     // Not logged in / still onboarding: the link waits and is applied when Home is reached.
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -518,6 +585,7 @@ private fun MainContent(
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets(0),
+        snackbarHost = { SnackbarHost(snackbarHostState, modifier = Modifier.navigationBarsPadding()) },
         bottomBar = {
             // Mini player shown when audio is available
             val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route

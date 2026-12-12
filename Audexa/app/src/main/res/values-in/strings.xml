@@ -386,4 +386,6 @@
     <string name="kokoro_err_download">Unduhan gagal</string>
     <string name="radio_slow_playing_episode">Siaran langsung lambat, jadi kami memutar episode yang sudah siap: %1$s</string>
     <string name="radio_back_to_live">Kembali ke radio langsung</string>
+    <string name="update_ready">Pembaruan siap</string>
+    <string name="update_restart">Mulai ulang</string>
 </resources>

@@ -21,6 +21,7 @@ playServicesAuth = "21.2.0"
 ksp = "2.0.0-1.0.21"
 coroutines = "1.8.1"
 revenuecat = "10.0.0"
+playAppUpdate = "2.1.0"
 
 [libraries]
 # Core Android
@@ -79,6 +80,9 @@ ktor-client-android = { group = "io.ktor", name = "ktor-client-android", version
 
 # Google Sign-In
 play-services-auth = { group = "com.google.android.gms", name = "play-services-auth", version.ref = "playServicesAuth" }
+
+# Google Play in-app updates
+play-app-update-ktx = { group = "com.google.android.play", name = "app-update-ktx", version.ref = "playAppUpdate" }
 
 # RevenueCat
 revenuecat-purchases = { group = "com.revenuecat.purchases", name = "purchases", version.ref = "revenuecat" }

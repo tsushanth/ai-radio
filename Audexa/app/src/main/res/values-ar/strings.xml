@@ -391,4 +391,6 @@
     <string name="kokoro_err_download">فشل التنزيل</string>
     <string name="radio_slow_playing_episode">البث المباشر بطيء، لذا شغّلنا حلقة جاهزة: %1$s</string>
     <string name="radio_back_to_live">العودة إلى الراديو المباشر</string>
+    <string name="update_ready">التحديث جاهز</string>
+    <string name="update_restart">إعادة التشغيل</string>
 </resources>

@@ -233,6 +233,8 @@ fun ProfileScreen(
                         )
                     }
                 )
+                // Delete the usage record we hold for this install id (only while the lifecycle record is on): see ui/profile/LifecycleDeleteSection.kt
+                LifecycleDeleteSection(statsOn = shareStats, onDeleted = { shareStats = false })
                 HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
                 SettingsRow(
                     icon = Icons.Default.Security,

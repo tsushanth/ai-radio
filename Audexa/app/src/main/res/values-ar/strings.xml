@@ -408,4 +408,14 @@
     <string name="kokoro_err_download">فشل التنزيل</string>
     <string name="radio_slow_playing_episode">البث المباشر بطيء، لذا شغّلنا حلقة جاهزة: %1$s</string>
     <string name="radio_back_to_live">العودة إلى الراديو المباشر</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">حذف بيانات استخدامي</string>
+    <string name="lifecycle_delete_subtitle">يزيل سجل الاستخدام المجهول الذي نحتفظ به لهذا التثبيت ويوقف مشاركة الاستخدام.</string>
+    <string name="lifecycle_delete_id">معرّف التثبيت: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">حذف بيانات الاستخدام؟</string>
+    <string name="lifecycle_delete_confirm_body">سيؤدي هذا إلى حذف سجل الاستخدام وأي إجابات نحتفظ بها لمعرّف التثبيت %1$s من خادمنا وإيقاف مشاركة الاستخدام على هذا الهاتف. لا يمكن التراجع عن ذلك.</string>
+    <string name="lifecycle_delete_confirm_ok">حذف</string>
+    <string name="lifecycle_delete_cancel">إلغاء</string>
+    <string name="lifecycle_delete_done">تم حذف بيانات استخدامك. مشاركة الاستخدام متوقفة.</string>
+    <string name="lifecycle_delete_failed">تعذر الحذف الآن. لم يتغير شيء. يُرجى المحاولة لاحقًا.</string>
 </resources>

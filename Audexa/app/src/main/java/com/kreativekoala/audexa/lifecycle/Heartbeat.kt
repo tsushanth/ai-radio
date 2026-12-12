@@ -70,7 +70,8 @@ object HeartbeatPayload {
     }
 }
 
-enum class SendOutcome { SENT, RETRY_LATER }
+/** DELETED: HTTP 410, the server says this install id was deleted; the caller switches capture off on the device. */
+enum class SendOutcome { SENT, RETRY_LATER, DELETED }
 
 /**
  * POST {baseUrl}{path} with X-Report-Key. Never throws. 2xx = sent; everything else (network, 4xx, 5xx) = try again later,
@@ -88,6 +89,9 @@ class LifecycleSender(
     fun sendHeartbeat(body: String): SendOutcome = send(PATH_HEARTBEAT, body)
     fun sendSignal(body: String): SendOutcome = send(PATH_SIGNAL, body)
 
+    /** POST /v1/delete: SENT means the server confirmed the deletion (2xx); anything else is a failure. */
+    fun sendDelete(body: String): SendOutcome = send(PATH_DELETE, body)
+
     private fun send(path: String, body: String): SendOutcome {
         val b = base ?: return SendOutcome.RETRY_LATER
         if (appKey.isBlank()) return SendOutcome.RETRY_LATER
@@ -96,7 +100,7 @@ class LifecycleSender(
                 b + path, mapOf("Content-Type" to "application/json; charset=utf-8", "X-Report-Key" to appKey),
                 body.toByteArray(Charsets.UTF_8), 8_000, 8_000,
             )
-            if (code in 200..299) SendOutcome.SENT else SendOutcome.RETRY_LATER
+            if (code in 200..299) SendOutcome.SENT else if (code == 410) SendOutcome.DELETED else SendOutcome.RETRY_LATER
         } catch (e: IOException) {
             SendOutcome.RETRY_LATER
         } catch (e: RuntimeException) {
@@ -107,6 +111,7 @@ class LifecycleSender(
     companion object {
         const val PATH_HEARTBEAT = "/v1/heartbeat"
         const val PATH_SIGNAL = "/v1/signal"
+        const val PATH_DELETE = "/v1/delete"
 
         /** https only (http for localhost tests). Null for an empty or unusable value, which keeps the feature inert. */
         fun validBase(base: String): String? {

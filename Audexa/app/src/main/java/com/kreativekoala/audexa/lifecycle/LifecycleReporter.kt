@@ -305,7 +305,11 @@ object LifecycleReporter {
             try {
                 val sender = LifecycleSender(BuildConfig.LIFECYCLE_BASE_URL, BuildConfig.LIFECYCLE_APP_KEY)
                 if (!sender.configured) return@execute
-                if (sender.sendSignal(body) == SendOutcome.RETRY_LATER && queueIfFailed) queueAnswer(c, body)
+                when (sender.sendSignal(body)) {
+                    SendOutcome.RETRY_LATER -> if (queueIfFailed) queueAnswer(c, body)
+                    SendOutcome.DELETED -> onServerDeleted()
+                    SendOutcome.SENT -> {}
+                }
             } catch (_: Throwable) {
             }
         }
@@ -323,14 +327,27 @@ object LifecycleReporter {
         val sender = LifecycleSender(BuildConfig.LIFECYCLE_BASE_URL, BuildConfig.LIFECYCLE_APP_KEY)
         if (!sender.configured) return true
         if (r.heartbeatDue(now)) {
-            when (sender.sendHeartbeat(HeartbeatPayload.build(r.snapshot(), facts(c)))) {
-                SendOutcome.SENT -> r.markHeartbeatSent(now)
-                SendOutcome.RETRY_LATER -> r.markHeartbeatFailed(now)
-            }
+            LifecycleDeletion.afterHeartbeat(sender.sendHeartbeat(HeartbeatPayload.build(r.snapshot(), facts(c))), r, now, ::onServerDeleted)
         }
-        flushPendingAnswers(c, sender)
+        if (on) flushPendingAnswers(c, sender)
         return true
     }
+
+    /** The random install id while the record is being kept (so Profile can show it for copying), else null. */
+    fun installId(): String? = if (on) recorder()?.installId() else null
+
+    /**
+     * Profile > "Delete my usage data". Blocking network call: run it off the main thread. Asks the server to delete every record for this
+     * install id; only when the server confirms does the usage-statistics switch go off (the same path as turning it off in Profile: the
+     * local id, counters and waiting answers are wiped). A failure changes nothing, so the person can try again.
+     */
+    fun deleteMyData(): DeleteOutcome {
+        val sender = LifecycleSender(BuildConfig.LIFECYCLE_BASE_URL, BuildConfig.LIFECYCLE_APP_KEY)
+        return LifecycleDeletion.deleteMyData(on, recorder()?.snapshot()?.installId?.takeIf { it.isNotEmpty() }, { sender.sendDelete(it) }, ::onServerDeleted)
+    }
+
+    /** The server holds nothing more for this install (the person's delete, or an HTTP 410 on a heartbeat or an answer): usage statistics off, local record wiped. */
+    internal fun onServerDeleted() { Analytics.setEnabled(false) }
 
     private fun audioBusy(c: Context): Boolean = audioBusyHint || try {
         (c.getSystemService(Context.AUDIO_SERVICE) as SystemAudioManager).isMusicActive
@@ -393,7 +410,9 @@ object LifecycleReporter {
     }
 
     @Synchronized private fun flushPendingAnswers(c: Context, sender: LifecycleSender) {
-        val left = pendingAnswers(c).filter { sender.sendSignal(it) == SendOutcome.RETRY_LATER }
+        var deleted = false
+        val left = pendingAnswers(c).filter { val o = sender.sendSignal(it); if (o == SendOutcome.DELETED) deleted = true; o == SendOutcome.RETRY_LATER }
+        if (deleted) { onServerDeleted(); return }
         prefs(c).edit().apply { if (left.isEmpty()) remove("pending") else putString("pending", JsonArray(left.map { JsonPrimitive(it) }).toString()) }.apply()
     }
 }

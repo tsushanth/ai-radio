@@ -406,4 +406,14 @@
     <string name="kokoro_err_download">Не удалось загрузить</string>
     <string name="radio_slow_playing_episode">Прямой эфир загружается медленно, поэтому мы включили готовый выпуск: %1$s</string>
     <string name="radio_back_to_live">Вернуться к прямому эфиру</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Удалить мои данные об использовании</string>
+    <string name="lifecycle_delete_subtitle">Удаляет анонимную запись об использовании, которую мы храним для этой установки, и отключает передачу данных об использовании.</string>
+    <string name="lifecycle_delete_id">ID установки: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Удалить данные об использовании?</string>
+    <string name="lifecycle_delete_confirm_body">Это удалит с нашего сервера запись об использовании и все ответы, которые мы храним для ID установки %1$s, и отключит передачу данных об использовании на этом телефоне. Это действие нельзя отменить.</string>
+    <string name="lifecycle_delete_confirm_ok">Удалить</string>
+    <string name="lifecycle_delete_cancel">Отмена</string>
+    <string name="lifecycle_delete_done">Ваши данные об использовании удалены. Передача отключена.</string>
+    <string name="lifecycle_delete_failed">Сейчас удалить не удалось. Ничего не изменилось. Повторите попытку позже.</string>
 </resources>

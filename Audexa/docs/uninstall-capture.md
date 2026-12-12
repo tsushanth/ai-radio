@@ -75,6 +75,21 @@ at most 2 shows per failure trigger and 1 for the return prompt over the life of
 
 The server must have an `audexa` row in `app_lifecycle.apps` first (not done; registration happens when the flag is turned on).
 
+## Delete my usage data and reboots (owner decisions 2026-12-11)
+
+Profile, under the usage-statistics switch, only while the record is being kept: shows the install id (selectable, to copy or email us),
+asks to confirm, then `POST {base}/v1/delete {"app","iid"}` with `X-Report-Key`. The server deletes the install row and every answer for
+that id, answers 200 (also on a repeat, so it is idempotent) and refuses the id afterwards (HTTP 410 `{"ok":false,"deleted":true}` on the
+heartbeat and on answers). Only when the server confirms does the app turn the usage-statistics switch off (`Analytics.setEnabled(false)`,
+the same path as the Profile switch: it also stops the app's other anonymous statistics, and wipes the local id, counters and waiting
+answers). A failure changes nothing and can be retried. A 410 on the heartbeat or an answer does the same, so an id deleted by email also
+stops sending. Switching on again later creates a new random id with no link to the old one. Not covered: aggregate counts that carry no
+install id. Owner-only path by id: `sql/admin_delete_by_install_id.sql` in the report folder. Strings `lifecycle_delete_*` in English and
+the 29 shipped locales (machine-translated, no native read).
+
+`RECEIVE_BOOT_COMPLETED` is allowed: the app already declared it explicitly (unchanged by this PR), so WorkManager's daily check-in is
+rescheduled after a reboot. `DataDeletionTest` pins it.
+
 ## Before the flag is turned on
 
 1. Register `audexa` (own key) in `app_lifecycle.apps`. Put the endpoint and key into the release build (Gradle properties).
@@ -101,10 +116,10 @@ names change and the form could not be opened from here, so check the placement 
 
 Because the record is on by default outside the EEA, UK and Switzerland, do **not** answer that the data is only collected after the user opts in. Answer that collection is optional because it can be turned off in the app, and keep the in-app card and privacy text as the disclosure.
 
-Form answers: encrypted in transit **Yes** (https only; cleartext is off in the manifest). Deletion: **do not tick a deletion path for
-this record**: the record is not tied to the account, there is no delete-by-install-id path yet, and we can only say records expire
-(installs 400 days after the last heartbeat, answers 540 days). Not used for advertising, not sold. Consistency: the in-app notice, the
-privacy text and `HeartbeatPayload.KEYS` must list the same fields.
+Form answers: encrypted in transit **Yes** (https only; cleartext is off in the manifest). Deletion: **Yes, in the app** (Profile > Delete my
+usage data, next to the usage-statistics switch) **and by email with the install id**; records also expire (installs 400 days after the last
+heartbeat, answers 540 days). Aggregate counts with no install id are not deletable and are not personal data. Not used for advertising,
+not sold. Consistency: the in-app notice, the privacy text and `HeartbeatPayload.KEYS` must list the same fields.
 
 ## Privacy text (draft, add to the Audexa section once it exists; publish only with the flag; counsel should read the legal-basis sentence)
 
@@ -123,9 +138,11 @@ next to "Anonymous usage statistics":
 > nothing is sent unless you tap Send, and the answer is stored with the same random ID, the app version, Android version, language and
 > the last screen and error, for 540 days. Please do not put personal details in the note. You can choose Not now or Don't ask again.
 > To turn the record off, switch off Share anonymous usage statistics in Profile. That also stops the app's other anonymous usage
-> statistics, deletes the ID and counters from your phone, and nothing further is sent. Records already on our server are deleted
-> automatically 400 days after the last daily record arrives. We cannot yet look up or delete one record on request, because the app
-> does not show you the ID. Legal basis (for the EEA, UK and Switzerland): your consent, given with Allow and withdrawn by switching the
+> statistics, deletes the ID and counters from your phone, and nothing further is sent. Profile also shows your install ID and has
+> "Delete my usage data", which deletes the daily record and every answer stored under that ID from our server and switches usage statistics
+> off; you can also email us your install ID and we will do the same. Counts that carry no install ID (for example how many installs sent a
+> record per app version per day) are not removed. Otherwise records already on our server are deleted automatically 400 days after the last
+> daily record arrives. Legal basis (for the EEA, UK and Switzerland): your consent, given with Allow and withdrawn by switching the
 > setting off. Elsewhere: our interest in keeping the app working [owner/counsel to confirm wording]. Our hosting provider's request
 > logs may contain your IP address for a short time [NOT VERIFIED: retention; fill in before publishing].
 

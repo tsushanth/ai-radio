@@ -24,6 +24,7 @@ import adsRoutes from './ads';
 import configRoutes from './config';
 import askRoutes from './ask';
 import eventsRoutes from './events';
+import languageInterestRoutes from './language-interest';
 
 const router = express.Router();
 
@@ -48,6 +49,7 @@ router.use('/batch', batchRoutes);
 router.use('/ads', adsRoutes);
 router.use('/ask', askRoutes); // 404 ask_disabled unless ASK_HOSTS_ENABLED is on
 router.use('/events', eventsRoutes);
+router.use('/language-interest', languageInterestRoutes); // records "coming soon" language picks (needs migration 022)
 
 // API root
 router.get('/', (req, res) => {

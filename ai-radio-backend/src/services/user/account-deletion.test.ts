@@ -14,7 +14,7 @@ class FakeDb {
   absentTables = new Set<string>();
   failTables = new Set<string>();
   /** Columns that are uuid-typed in the live database: matching a non-uuid value there is an error, as in Postgres. */
-  uuidCols = new Set(['podcast_episodes.user_id', 'oauth_tokens.user_id']);
+  uuidCols = new Set(['podcast_episodes.user_id', 'oauth_tokens.user_id', 'language_interest.user_id']);
   calls: string[] = [];
 
   from(table: string) {
@@ -103,6 +103,12 @@ function seed(): FakeDb {
     ad_impressions: [{ id: 'a1', user_id: ME }, { id: 'a2', user_id: OTHER }],
     linked_accounts: [{ id: 'l1', user_email: ME, provider: 'google' }, { id: 'l2', user_email: OTHER, provider: 'google' }],
     oauth_tokens: [{ id: 'o1', user_id: UME }, { id: 'o2', user_id: UOTHER }],
+    language_interest: [
+      { id: 1, user_id: UME, install_id: null, language: 'cs' },
+      { id: 2, user_id: UME, install_id: null, language: 'ko' },
+      { id: 3, user_id: UOTHER, install_id: null, language: 'cs' },
+      { id: 4, user_id: null, install_id: 'abc', language: 'cs' },
+    ],
     topic_episodes: [{ id: 'te1' }],
     analytics_events: [{ id: 1, install_id: 'abc' }],
   };
@@ -151,6 +157,8 @@ test('deletes every per-user row and file for the owner and nothing of anyone el
   assert.equal(db.tables.topic_requests.length, 2);
   assert.equal(db.tables.topic_episodes.length, 1);
   assert.equal(db.tables.analytics_events.length, 1);
+  // language requests: the user's rows are gone; another user's and an anonymous install's stay
+  assert.deepEqual(db.tables.language_interest.map((x) => x.id), [3, 4]);
   // provider revoke happened, memory purged, sign-in identity removed
   assert.deepEqual(d.revoked, [ME]);
   assert.ok(d.purged.includes(ME));

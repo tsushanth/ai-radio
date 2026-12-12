@@ -25,6 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.ui.graphics.Color
+import com.kreativekoala.audexa.BuildConfig
 import com.kreativekoala.audexa.R
 import com.kreativekoala.audexa.ui.theme.*
 import com.kreativekoala.crosspromokit.models.AppId
@@ -61,7 +62,8 @@ fun ProfileScreen(
         }
     }
 
-    if (showPaywallPreview) {
+    // Developer tool: the paywall preview exists only in debug builds.
+    if (BuildConfig.DEBUG && showPaywallPreview) {
         PaywallPreview(
             appId = "audexa",
             appName = "Audexa",
@@ -190,7 +192,8 @@ fun ProfileScreen(
                     showChevron = false,
                     onClick = { tapCount++ }
                 )
-                if (tapCount >= 5) {
+                // Developer tool (five taps on Version): hidden from release builds so users never see it.
+                if (BuildConfig.DEBUG && tapCount >= 5) {
                     Button(
                         onClick = { showPaywallPreview = true },
                         modifier = Modifier

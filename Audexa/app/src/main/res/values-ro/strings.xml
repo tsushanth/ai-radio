@@ -62,6 +62,23 @@
     <string name="privacy_policy">Politica de confidențialitate</string>
     <string name="analytics_title">Trimite statistici de utilizare anonime</string>
     <string name="analytics_subtitle">Ce subiecte și limbi sunt folosite și cât timp. Un identificator aleatoriu pe acest dispozitiv, fără nume, e-mail sau adresă IP. Dacă dezactivezi opțiunea, identificatorul este șters.</string>
+    <string name="lifecycle_notice_title">Ne ajuți să remediem problemele?</string>
+    <string name="lifecycle_notice_body">Audexa poate trimite o dată pe zi o scurtă actualizare anonimă către propriul nostru server: un ID aleatoriu al aplicației, versiunea aplicației, modelul telefonului, versiunea Android, țara și limba din setările telefonului, de câte ori ai deschis aplicația și ultimul ecran sau cod de eroare. Folosim aceste date pentru a găsi și remedia probleme, de exemplu un radio care nu pornește, și pentru a vedea când aplicația nu mai este folosită. Dacă ceva nu merge, putem să-ți punem și o întrebare scurtă, la care poți să nu răspunzi. Actualizarea nu conține nume, e-mail sau cont și nici ceea ce asculți sau scrii. Poți dezactiva oricând din Profil, la Partajează statistici anonime de utilizare.</string>
+    <string name="lifecycle_notice_body_info">Audexa trimite acum o dată pe zi o scurtă actualizare anonimă către propriul nostru server: un ID aleatoriu al aplicației, versiunea aplicației, modelul telefonului, versiunea Android, țara și limba din setările telefonului, de câte ori ai deschis aplicația și ultimul ecran sau cod de eroare. Folosim aceste date pentru a găsi și remedia probleme, de exemplu un radio care nu pornește. Dacă ceva nu merge, îți putem pune o întrebare scurtă, la care poți să nu răspunzi. Nu conține nume, e-mail sau cont și nici ceea ce asculți sau scrii. Pentru a o opri, mergi la Profil și dezactivează „Trimite statistici de utilizare anonime”. Aceasta oprește și celelalte statistici anonime de utilizare.</string>
+    <string name="lifecycle_notice_allow">Permite</string>
+    <string name="analytics_subtitle_lifecycle">Ce subiecte și limbi sunt folosite și cât timp, plus o actualizare zilnică despre starea aplicației (versiunea aplicației, modelul telefonului, versiunea Android, țara, ultimul ecran sau eroare). Un ID aleatoriu pe acest dispozitiv, fără nume sau e-mail. Dacă dezactivezi, ID-ul este șters.</string>
+    <string name="lifecycle_q_problem">Ceva nu a mers. Ce s-a întâmplat?</string>
+    <string name="lifecycle_a_no_sound">Fără sunet sau s-a oprit</string>
+    <string name="lifecycle_a_cant_load">Nu se încărca</string>
+    <string name="lifecycle_a_too_slow">A fost prea lent</string>
+    <string name="lifecycle_a_other">Altceva</string>
+    <string name="lifecycle_q_return">Bine ai revenit. Ce te-a ținut departe?</string>
+    <string name="lifecycle_a_not_working">Nu funcționa bine</string>
+    <string name="lifecycle_a_forgot">Am uitat de ea</string>
+    <string name="lifecycle_a_other_app">Am folosit altă aplicație</string>
+    <string name="lifecycle_a_busy">Am fost doar ocupat</string>
+    <string name="lifecycle_note_hint">Altceva? (opțional, fără date personale)</string>
+    <string name="lifecycle_never">Nu mai întreba</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Fără reclame</string>
     <string name="ad_free">Fără reclame</string>
@@ -388,4 +405,14 @@
     <string name="kokoro_err_download">Descărcarea a eșuat</string>
     <string name="radio_slow_playing_episode">Transmisiunea live se încarcă greu, așa că am pornit un episod deja pregătit: %1$s</string>
     <string name="radio_back_to_live">Înapoi la radio live</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Șterge datele mele de utilizare</string>
+    <string name="lifecycle_delete_subtitle">Elimină înregistrarea anonimă de utilizare pe care o păstrăm pentru această instalare și dezactivează partajarea datelor de utilizare.</string>
+    <string name="lifecycle_delete_id">ID instalare: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Ștergi datele de utilizare?</string>
+    <string name="lifecycle_delete_confirm_body">Aceasta șterge de pe serverul nostru înregistrarea de utilizare și răspunsurile păstrate pentru ID-ul de instalare %1$s și dezactivează partajarea datelor de utilizare pe acest telefon. Nu poate fi anulată.</string>
+    <string name="lifecycle_delete_confirm_ok">Șterge</string>
+    <string name="lifecycle_delete_cancel">Anulează</string>
+    <string name="lifecycle_delete_done">Datele tale de utilizare au fost șterse. Partajarea este dezactivată.</string>
+    <string name="lifecycle_delete_failed">Acum nu s-a putut șterge. Nu s-a modificat nimic. Încearcă din nou mai târziu.</string>
 </resources>

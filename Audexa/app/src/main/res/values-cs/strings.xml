@@ -62,6 +62,23 @@
     <string name="privacy_policy">Zásady ochrany osobních údajů</string>
     <string name="analytics_title">Sdílet anonymní statistiky používání</string>
     <string name="analytics_subtitle">Která témata a jazyky se používají a jak dlouho. Náhodné ID na tomto zařízení, bez jména, e-mailu nebo IP adresy. Po vypnutí se ID smaže.</string>
+    <string name="lifecycle_notice_title">Pomůžete nám opravovat problémy?</string>
+    <string name="lifecycle_notice_body">Audexa může jednou denně odeslat na náš vlastní server krátkou anonymní aktualizaci: náhodné ID aplikace, verzi aplikace, model telefonu, verzi Androidu, zemi a jazyk z nastavení telefonu, kolikrát jste aplikaci otevřeli a poslední obrazovku nebo kód chyby. Používáme to k hledání a opravám problémů, například rádia, které nehraje, a abychom viděli, kdy se aplikace přestane používat. Když se něco pokazí, můžeme také položit jednu krátkou otázku, kterou můžete přeskočit. Aktualizace neobsahuje jméno, e-mail ani účet ani nic, co posloucháte nebo píšete. Můžete to kdykoli vypnout v Profilu v části Sdílet anonymní statistiky používání.</string>
+    <string name="lifecycle_notice_body_info">Audexa nyní jednou denně odesílá na náš vlastní server krátkou anonymní aktualizaci: náhodné ID aplikace, verzi aplikace, model telefonu, verzi Androidu, zemi a jazyk z nastavení telefonu, kolikrát jste aplikaci otevřeli a poslední obrazovku nebo kód chyby. Používáme to k hledání a opravám problémů, například rádia, které nehraje. Když se něco pokazí, můžeme položit jednu krátkou otázku, kterou můžete přeskočit. Aktualizace neobsahuje jméno, e-mail ani účet ani nic, co posloucháte nebo píšete. Vypnete to v Profilu vypnutím „Sdílet anonymní statistiky používání“. Tím se zastaví i ostatní anonymní statistiky používání.</string>
+    <string name="lifecycle_notice_allow">Povolit</string>
+    <string name="analytics_subtitle_lifecycle">Která témata a jazyky se používají a jak dlouho, plus denní aktualizace o stavu aplikace (verze aplikace, model telefonu, verze Androidu, země, poslední obrazovka nebo chyba). Náhodné ID v tomto zařízení, žádné jméno ani e-mail. Po vypnutí se ID smaže.</string>
+    <string name="lifecycle_q_problem">Něco se pokazilo. Co se stalo?</string>
+    <string name="lifecycle_a_no_sound">Žádný zvuk, nebo se zastavil</string>
+    <string name="lifecycle_a_cant_load">Nenačetlo se to</string>
+    <string name="lifecycle_a_too_slow">Bylo to příliš pomalé</string>
+    <string name="lifecycle_a_other">Něco jiného</string>
+    <string name="lifecycle_q_return">Vítejte zpět. Co vás drželo stranou?</string>
+    <string name="lifecycle_a_not_working">Nefungovalo to dobře</string>
+    <string name="lifecycle_a_forgot">Zapomněl jsem na ni</string>
+    <string name="lifecycle_a_other_app">Používal jsem jinou aplikaci</string>
+    <string name="lifecycle_a_busy">Měl jsem jen hodně práce</string>
+    <string name="lifecycle_note_hint">Ještě něco? (volitelné, žádné osobní údaje)</string>
+    <string name="lifecycle_never">Příště se neptat</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Přejít na verzi bez reklam</string>
     <string name="ad_free">Bez reklam</string>
@@ -389,4 +406,14 @@
     <string name="kokoro_err_download">Stažení se nezdařilo</string>
     <string name="radio_slow_playing_episode">Živé vysílání je pomalé, proto jsme spustili hotovou epizodu: %1$s</string>
     <string name="radio_back_to_live">Zpět na živé rádio</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Smazat moje data o používání</string>
+    <string name="lifecycle_delete_subtitle">Odstraní anonymní záznam o používání, který o této instalaci uchováváme, a vypne sdílení dat o používání.</string>
+    <string name="lifecycle_delete_id">ID instalace: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Smazat data o používání?</string>
+    <string name="lifecycle_delete_confirm_body">Tím se z našeho serveru smaže záznam o používání a všechny odpovědi uchované pro ID instalace %1$s a vypne se sdílení dat o používání v tomto telefonu. Nelze to vrátit zpět.</string>
+    <string name="lifecycle_delete_confirm_ok">Smazat</string>
+    <string name="lifecycle_delete_cancel">Zrušit</string>
+    <string name="lifecycle_delete_done">Vaše data o používání byla smazána. Sdílení je vypnuto.</string>
+    <string name="lifecycle_delete_failed">Nyní nelze smazat. Nic se nezměnilo. Zkuste to prosím později.</string>
 </resources>

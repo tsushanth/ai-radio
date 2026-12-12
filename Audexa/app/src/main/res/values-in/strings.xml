@@ -62,6 +62,23 @@
     <string name="privacy_policy">Kebijakan Privasi</string>
     <string name="analytics_title">Bagikan statistik penggunaan anonim</string>
     <string name="analytics_subtitle">Topik dan bahasa apa yang dipakai, serta berapa lama. ID acak di perangkat ini, tanpa nama, email, atau alamat IP. Mematikan ini akan menghapus ID tersebut.</string>
+    <string name="lifecycle_notice_title">Bantu kami memperbaiki masalah?</string>
+    <string name="lifecycle_notice_body">Audexa dapat mengirim pembaruan anonim singkat ke server kami sendiri sekali sehari: ID aplikasi acak, versi aplikasi, model ponsel, versi Android, negara dan bahasa dari pengaturan ponsel, berapa kali Anda membuka aplikasi, serta layar atau kode kesalahan terakhir. Kami menggunakannya untuk menemukan dan memperbaiki masalah, misalnya radio yang tidak mau diputar, dan untuk melihat kapan aplikasi tidak lagi digunakan. Jika terjadi masalah, kami mungkin juga mengajukan satu pertanyaan singkat yang boleh Anda lewati. Pembaruan ini tidak berisi nama, email, atau akun, dan tidak berisi apa pun yang Anda dengarkan atau ketik. Anda dapat mematikannya kapan saja di Profil, di bawah Bagikan statistik penggunaan anonim.</string>
+    <string name="lifecycle_notice_body_info">Audexa kini mengirim pembaruan anonim singkat ke server kami sendiri sekali sehari: ID aplikasi acak, versi aplikasi, model ponsel, versi Android, negara dan bahasa dari pengaturan ponsel, berapa kali Anda membuka aplikasi, serta layar atau kode kesalahan terakhir. Kami menggunakannya untuk menemukan dan memperbaiki masalah, misalnya radio yang tidak mau diputar. Jika terjadi masalah, kami mungkin mengajukan satu pertanyaan singkat yang boleh Anda lewati. Pembaruan ini tidak berisi nama, email, atau akun, dan tidak berisi apa pun yang Anda dengarkan atau ketik. Untuk mematikannya, buka Profil dan matikan “Bagikan statistik penggunaan anonim”. Ini juga menghentikan statistik penggunaan anonim lainnya.</string>
+    <string name="lifecycle_notice_allow">Izinkan</string>
+    <string name="analytics_subtitle_lifecycle">Topik dan bahasa apa yang digunakan dan berapa lama, ditambah pembaruan harian tentang kondisi aplikasi (versi aplikasi, model ponsel, versi Android, negara, layar atau kesalahan terakhir). ID acak di perangkat ini, tanpa nama atau email. Jika dimatikan, ID dihapus.</string>
+    <string name="lifecycle_q_problem">Terjadi masalah. Apa yang terjadi?</string>
+    <string name="lifecycle_a_no_sound">Tidak ada suara, atau berhenti</string>
+    <string name="lifecycle_a_cant_load">Tidak mau dimuat</string>
+    <string name="lifecycle_a_too_slow">Terlalu lambat</string>
+    <string name="lifecycle_a_other">Hal lain</string>
+    <string name="lifecycle_q_return">Selamat datang kembali. Apa yang membuat Anda menjauh?</string>
+    <string name="lifecycle_a_not_working">Tidak berfungsi dengan baik</string>
+    <string name="lifecycle_a_forgot">Saya lupa</string>
+    <string name="lifecycle_a_other_app">Saya memakai aplikasi lain</string>
+    <string name="lifecycle_a_busy">Saya hanya sedang sibuk</string>
+    <string name="lifecycle_note_hint">Ada lagi? (opsional, tanpa data pribadi)</string>
+    <string name="lifecycle_never">Jangan tanya lagi</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Bebas Iklan</string>
     <string name="ad_free">Bebas Iklan</string>
@@ -386,4 +403,14 @@
     <string name="kokoro_err_download">Unduhan gagal</string>
     <string name="radio_slow_playing_episode">Siaran langsung lambat, jadi kami memutar episode yang sudah siap: %1$s</string>
     <string name="radio_back_to_live">Kembali ke radio langsung</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Hapus data penggunaan saya</string>
+    <string name="lifecycle_delete_subtitle">Menghapus catatan penggunaan anonim yang kami simpan untuk instalasi ini dan mematikan berbagi penggunaan.</string>
+    <string name="lifecycle_delete_id">ID instalasi: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Hapus data penggunaan?</string>
+    <string name="lifecycle_delete_confirm_body">Ini menghapus catatan penggunaan dan jawaban apa pun yang kami simpan untuk ID instalasi %1$s dari server kami dan mematikan berbagi penggunaan di ponsel ini. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="lifecycle_delete_confirm_ok">Hapus</string>
+    <string name="lifecycle_delete_cancel">Batal</string>
+    <string name="lifecycle_delete_done">Data penggunaan Anda telah dihapus. Berbagi penggunaan dimatikan.</string>
+    <string name="lifecycle_delete_failed">Tidak dapat menghapus sekarang. Tidak ada yang diubah. Silakan coba lagi nanti.</string>
 </resources>

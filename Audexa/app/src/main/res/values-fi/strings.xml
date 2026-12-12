@@ -62,6 +62,23 @@
     <string name="privacy_policy">Tietosuojakäytäntö</string>
     <string name="analytics_title">Jaa nimettömiä käyttötilastoja</string>
     <string name="analytics_subtitle">Mitä aiheita ja kieliä käytetään ja kuinka kauan. Satunnainen tunnus tällä laitteella, ei nimeä, sähköpostiosoitetta eikä IP-osoitetta. Kun poistat tämän käytöstä, tunnus poistetaan.</string>
+    <string name="lifecycle_notice_title">Autatko meitä korjaamaan ongelmia?</string>
+    <string name="lifecycle_notice_body">Audexa voi lähettää kerran päivässä lyhyen anonyymin päivityksen omalle palvelimellemme: satunnaisen sovellus-ID:n, sovellusversion, puhelimen mallin, Android-version, maan ja kielen puhelimen asetuksista, kuinka monta kertaa avasit sovelluksen sekä viimeisen näkymän tai virhekoodin. Käytämme tietoa ongelmien löytämiseen ja korjaamiseen, esimerkiksi kun radio ei soi, sekä sen näkemiseen, milloin sovelluksen käyttö loppuu. Jos jokin menee pieleen, voimme myös esittää yhden lyhyen kysymyksen, jonka voit ohittaa. Päivitys ei sisällä nimeä, sähköpostiosoitetta eikä tiliä eikä mitään, mitä kuuntelet tai kirjoitat. Voit poistaa tämän käytöstä milloin tahansa Profiilissa kohdassa Jaa anonyymit käyttötilastot.</string>
+    <string name="lifecycle_notice_body_info">Audexa lähettää nyt kerran päivässä lyhyen anonyymin päivityksen omalle palvelimellemme: satunnaisen sovellus-ID:n, sovellusversion, puhelimen mallin, Android-version, maan ja kielen puhelimen asetuksista, kuinka monta kertaa avasit sovelluksen sekä viimeisen näkymän tai virhekoodin. Käytämme tietoa ongelmien löytämiseen ja korjaamiseen, esimerkiksi kun radio ei soi. Jos jokin menee pieleen, voimme esittää yhden lyhyen kysymyksen, jonka voit ohittaa. Päivitys ei sisällä nimeä, sähköpostiosoitetta eikä tiliä eikä mitään, mitä kuuntelet tai kirjoitat. Voit poistaa sen käytöstä menemällä Profiiliin ja poistamalla käytöstä kohdan ”Jaa nimettömiä käyttötilastoja”. Tämä pysäyttää myös muut anonyymit käyttötilastot.</string>
+    <string name="lifecycle_notice_allow">Salli</string>
+    <string name="analytics_subtitle_lifecycle">Mitä aiheita ja kieliä käytetään ja kuinka kauan, sekä päivittäinen sovelluksen tilaa koskeva päivitys (sovellusversio, puhelimen malli, Android-versio, maa, viimeinen näkymä tai virhe). Satunnainen tunnus tällä laitteella, ei nimeä eikä sähköpostiosoitetta. Kun poistat tämän käytöstä, tunnus poistetaan.</string>
+    <string name="lifecycle_q_problem">Jokin meni pieleen. Mitä tapahtui?</string>
+    <string name="lifecycle_a_no_sound">Ei ääntä tai se katkesi</string>
+    <string name="lifecycle_a_cant_load">Se ei latautunut</string>
+    <string name="lifecycle_a_too_slow">Se oli liian hidas</string>
+    <string name="lifecycle_a_other">Jotain muuta</string>
+    <string name="lifecycle_q_return">Tervetuloa takaisin. Mikä piti sinut poissa?</string>
+    <string name="lifecycle_a_not_working">Se ei toiminut hyvin</string>
+    <string name="lifecycle_a_forgot">Unohdin sen</string>
+    <string name="lifecycle_a_other_app">Käytin toista sovellusta</string>
+    <string name="lifecycle_a_busy">Minulla oli vain kiire</string>
+    <string name="lifecycle_note_hint">Muuta? (valinnainen, ei henkilötietoja)</string>
+    <string name="lifecycle_never">Älä kysy uudelleen</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Poista mainokset</string>
     <string name="ad_free">Mainoksiton</string>
@@ -387,4 +404,14 @@
     <string name="kokoro_err_download">Lataus epäonnistui</string>
     <string name="radio_slow_playing_episode">Suora lähetys on hidas, joten aloitimme valmiin jakson: %1$s</string>
     <string name="radio_back_to_live">Takaisin suoraan radioon</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Poista käyttötietoni</string>
+    <string name="lifecycle_delete_subtitle">Poistaa tästä asennuksesta säilyttämämme anonyymin käyttötietueen ja poistaa käyttötietojen jakamisen käytöstä.</string>
+    <string name="lifecycle_delete_id">Asennuksen tunnus: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Poistetaanko käyttötiedot?</string>
+    <string name="lifecycle_delete_confirm_body">Tämä poistaa palvelimeltamme asennuksen tunnuksen %1$s käyttötietueen ja mahdolliset vastaukset sekä poistaa käyttötietojen jakamisen käytöstä tässä puhelimessa. Tätä ei voi peruuttaa.</string>
+    <string name="lifecycle_delete_confirm_ok">Poista</string>
+    <string name="lifecycle_delete_cancel">Peruuta</string>
+    <string name="lifecycle_delete_done">Käyttötietosi poistettiin. Käyttötietojen jakaminen on pois päältä.</string>
+    <string name="lifecycle_delete_failed">Poistaminen ei onnistunut juuri nyt. Mitään ei muutettu. Yritä myöhemmin uudelleen.</string>
 </resources>

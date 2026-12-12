@@ -1,0 +1,1 @@
+Adds a short notice about anonymous usage statistics, a "Delete my usage data" option in Profile, and an optional question when something is not working.

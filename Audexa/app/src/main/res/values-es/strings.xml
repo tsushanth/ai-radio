@@ -62,6 +62,23 @@
     <string name="privacy_policy">Política de privacidad</string>
     <string name="analytics_title">Compartir estadísticas de uso anónimas</string>
     <string name="analytics_subtitle">Qué temas e idiomas se usan y durante cuánto tiempo. Un identificador aleatorio en este dispositivo, sin nombre, correo ni dirección IP. Si lo desactivas, se elimina el identificador.</string>
+    <string name="lifecycle_notice_title">¿Nos ayudas a corregir problemas?</string>
+    <string name="lifecycle_notice_body">Audexa puede enviar una breve actualización anónima a nuestro propio servidor una vez al día: un ID aleatorio de la app, la versión de la app, el modelo del teléfono, la versión de Android, el país y el idioma de los ajustes del teléfono, cuántas veces abriste la app y la última pantalla o código de error. Lo usamos para encontrar y corregir problemas, como una radio que no suena, y para saber cuándo se deja de usar la app. Si algo falla, también podemos hacerte una pregunta breve, que puedes omitir. La actualización no contiene nombre, correo ni cuenta, ni nada de lo que escuchas o escribes. Puedes desactivarlo en cualquier momento en Perfil, en Compartir estadísticas de uso anónimas.</string>
+    <string name="lifecycle_notice_body_info">Audexa ahora envía una breve actualización anónima a nuestro propio servidor una vez al día: un ID aleatorio de la app, la versión de la app, el modelo del teléfono, la versión de Android, el país y el idioma de los ajustes del teléfono, cuántas veces abriste la app y la última pantalla o código de error. Lo usamos para encontrar y corregir problemas, como una radio que no suena. Si algo falla, también podemos hacerte una pregunta breve, que puedes omitir. No contiene nombre, correo ni cuenta, ni nada de lo que escuchas o escribes. Para desactivarlo, ve a Perfil y apaga «Compartir estadísticas de uso anónimas». Esto también detiene las demás estadísticas de uso anónimas.</string>
+    <string name="lifecycle_notice_allow">Permitir</string>
+    <string name="analytics_subtitle_lifecycle">Qué temas e idiomas se usan y durante cuánto tiempo, más una actualización diaria del estado de la app (versión de la app, modelo del teléfono, versión de Android, país, última pantalla o error). Un ID aleatorio en este dispositivo, sin nombre ni correo. Si lo desactivas, se elimina el ID.</string>
+    <string name="lifecycle_q_problem">Algo salió mal. ¿Qué pasó?</string>
+    <string name="lifecycle_a_no_sound">No hay sonido o se detuvo</string>
+    <string name="lifecycle_a_cant_load">No se cargó</string>
+    <string name="lifecycle_a_too_slow">Fue demasiado lento</string>
+    <string name="lifecycle_a_other">Otra cosa</string>
+    <string name="lifecycle_q_return">Qué bueno verte de nuevo. ¿Qué te mantuvo alejado?</string>
+    <string name="lifecycle_a_not_working">No funcionaba bien</string>
+    <string name="lifecycle_a_forgot">Se me olvidó</string>
+    <string name="lifecycle_a_other_app">Usé otra app</string>
+    <string name="lifecycle_a_busy">Estuve ocupado</string>
+    <string name="lifecycle_note_hint">¿Algo más? (opcional, sin datos personales)</string>
+    <string name="lifecycle_never">No volver a preguntar</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Sin anuncios</string>
     <string name="ad_free">Sin anuncios</string>
@@ -388,4 +405,14 @@
     <string name="kokoro_err_download">Error en la descarga</string>
     <string name="radio_slow_playing_episode">La emisión en directo va lenta, así que hemos puesto un episodio ya listo: %1$s</string>
     <string name="radio_back_to_live">Volver a la radio en directo</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Eliminar mis datos de uso</string>
+    <string name="lifecycle_delete_subtitle">Elimina el registro de uso anónimo que tenemos de esta instalación y desactiva el uso compartido de datos de uso.</string>
+    <string name="lifecycle_delete_id">ID de instalación: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">¿Eliminar los datos de uso?</string>
+    <string name="lifecycle_delete_confirm_body">Esto elimina de nuestro servidor el registro de uso y las respuestas que tenemos para el ID de instalación %1$s, y desactiva el uso compartido de datos de uso en este teléfono. No se puede deshacer.</string>
+    <string name="lifecycle_delete_confirm_ok">Eliminar</string>
+    <string name="lifecycle_delete_cancel">Cancelar</string>
+    <string name="lifecycle_delete_done">Tus datos de uso se han eliminado. El uso compartido está desactivado.</string>
+    <string name="lifecycle_delete_failed">No se pudo eliminar ahora. No se cambió nada. Inténtalo de nuevo más tarde.</string>
 </resources>

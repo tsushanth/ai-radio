@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { playUrl } from '@/lib/playLinks';
+import { GaugemintTag } from '@/components/analytics/GaugemintTag';
 import { Radio, Smartphone, Mail, Calendar, Headphones, ArrowLeft } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -9,6 +10,7 @@ import { Button } from '@/components/ui/button';
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-orange-50 to-amber-100">
+      <GaugemintTag />
       {/* Header */}
       <div className="bg-gradient-to-br from-amber-800 via-orange-700 to-orange-500 text-white p-6 pb-12">
         <Link href="/episodes" className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6">

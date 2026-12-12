@@ -11,6 +11,7 @@ import { fetchTopicEpisode, generateTopicEpisode, getTopicEpisodes } from '@/lib
 import { PODCAST_LANGUAGES, isPodcastLanguage, localizeTopic, podcastLanguageFor } from '@/lib/topic-language';
 import { GenerationTimeout, topicErrorMessage, waitForEpisode } from '@/lib/topic-generation';
 import { cleanTopicId, track } from '@/lib/analytics';
+import { trackFailure } from '@/lib/posthog';
 import {
   ArrowLeft,
   Bookmark,
@@ -175,6 +176,7 @@ export default function TopicDetailPage() {
       console.error('Generation error:', err);
       const code = err instanceof GenerationTimeout ? 'generate_timeout' : 'generate_failed';
       if (analyticsTopicId) track('topic_generate_failed', { topic_id: analyticsTopicId, language: lang, code });
+      trackFailure('topic_generate', code);
       if (aliveRef.current) track('error_shown', { code });
       if (aliveRef.current) setError(err instanceof GenerationTimeout ? err.message : topicErrorMessage(err));
     } finally {

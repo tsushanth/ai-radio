@@ -18,6 +18,12 @@ ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 ARG NEXT_PUBLIC_FAILURE_REPORTER_KEY
 ENV NEXT_PUBLIC_FAILURE_REPORTER_KEY=$NEXT_PUBLIC_FAILURE_REPORTER_KEY
 
+# PostHog for the signed-in pages (src/lib/posthog.ts). Unset or empty = PostHog is not loaded and Settings does not mention it. Host defaults to https://us.i.posthog.com.
+ARG NEXT_PUBLIC_POSTHOG_KEY
+ENV NEXT_PUBLIC_POSTHOG_KEY=$NEXT_PUBLIC_POSTHOG_KEY
+ARG NEXT_PUBLIC_POSTHOG_HOST
+ENV NEXT_PUBLIC_POSTHOG_HOST=$NEXT_PUBLIC_POSTHOG_HOST
+
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 

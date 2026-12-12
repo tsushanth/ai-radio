@@ -38,7 +38,7 @@ import com.kreativekoala.paywallkit.view.PaywallPreview
 internal fun appVersionLabel(
     versionName: String = BuildConfig.VERSION_NAME,
     versionCode: Int = BuildConfig.VERSION_CODE
-): String = "$versionName ($versionCode)"
+): String = "${versionLabel(versionName)} ($versionCode)"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -68,7 +68,8 @@ fun ProfileScreen(
         }
     }
 
-    if (showPaywallPreview) {
+    // Developer tool: the paywall preview exists only in debug builds.
+    if (BuildConfig.DEBUG && showPaywallPreview) {
         PaywallPreview(
             appId = "audexa",
             appName = "Audexa",
@@ -197,7 +198,8 @@ fun ProfileScreen(
                     showChevron = false,
                     onClick = { tapCount++ }
                 )
-                if (tapCount >= 5) {
+                // Developer tool (five taps on Version): hidden from release builds so users never see it.
+                if (BuildConfig.DEBUG && tapCount >= 5) {
                     Button(
                         onClick = { showPaywallPreview = true },
                         modifier = Modifier

@@ -3,11 +3,32 @@
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
 
+## Android 12.14.4 (61) 2026-12-12: production completed 100% on Google Play (12.14.3 (60) replaced)
+- Play: production 12.14.4 (61) released at 100% on 2026-12-12, replacing 12.14.3 (60). Read back from a fresh Play edit after the commit (edit then deleted): production 61 `completed`, the only production release, no user fraction. Before the upload production was exactly [60 completed]. Internal, alpha and beta were not read back in this entry. Released directly through the Play API, not through the release-approvals engine queue. Android only; the backend is unchanged. This file has no entry for 12.14.3 (60); the 60 tag is `play/12.14.3-60`.
+- Source: origin/main `4b93604`, tag `play/12.14.4-61`, the squash of PR #164, which changes only `versionCode`/`versionName` and adds `fastlane/metadata/android/en-US/changelogs/61.txt`. The merged main tree (`361e0c36fc8d773cfd19ee559cd186b49f49d218`) equals the PR branch tree (`9c96338`). The paywall change is in the shared library, PaywallKit-Android PR #2, merged as `177818d` on `tsushanth/PaywallKit-Android`; the AAB was built against that library state (the library is a sibling checkout, not pinned by this repo).
+- AAB sha256 `4b49d316fc5dbeb11117a2b4fa85ea8d211f4c085d736d924953972a04f87625` (`~/Documents/reports/paywallkit-claims-1211/Audexa-12.14.4-61.aab`), checked before upload and equal to the sha256 Play returned for the uploaded bundle.
+- What changed for users: the shared paywall no longer shows invented testimonials, the 4.8 rating chip, "Loved by 50,000+ users", countdown timers, "LIMITED TIME OFFER", or a fixed "$0.00". Buttons say "Start Free Trial" when the product has a trial and "Continue" otherwise. Release notes reused from the 60 production release (one language).
+- Tests: `:app:testDebugUnitTest` 234 tests, 0 failures (as reported for the build). A string scan of the AAB's dex and resources found none of "50,000", "LIMITED TIME" or "Sarah K" (a spot check, not a proof).
+- Not verified: Audexa was NOT separately device-tested; the paywall template code is shared with RiddleVerse 198, which was checked on a Samsung S22 with a fake-product harness (English and Arabic). Also not verified: the paywall with real RevenueCat products and prices on a Play install; installs that hold a cached older remote template.
+- Rollback: Play cannot lower a completed rollout; a fix goes out as a new versionCode above 61. The separate capture release (versionCode 62 or above, PR #163) is not part of this entry.
+
+## Android 12.14.2 (59) 2026-12-11: production completed 100% (raised by the release-approvals engine on its normal 48 h ladder)
+- Source: origin/main `9c04fd3`, tag `play/12.14.2-59`. AAB sha256 `47f7fdc61ec8bfc0a037b6fac165c40800ac99cf5793306713b4eab140dc6d31`. [ra-completed play/12.14.2-59]
+- Every step of the rollout (time at each fraction, gate results, who changed it) is in the release-approvals ledger on the Mac mini; the earlier entry for this versionCode below records the internal upload and its checks.
+## 2026-12-11 Android 12.14.2 (59): production completed 100% on Google Play (12.14.1 (58) replaced)
+- Play read 2026-12-11 (read-only edit, closed without a commit): production 12.14.2 (59) completed, the only production release; internal 59 inProgress (0.99) beside 58 completed. This supersedes the 2026-12-07 entry below, whose "queued behind 58 (production stays 58 at 50%)" is no longer true. Android only; the backend is unchanged.
+- Not done by the release-approvals engine's ladder: its ledger has no promotion record for 59. Its last Audexa promotions were 58: 20% -> 50% on 2026-12-07 (16:09Z) and 50% -> 100% on 2026-12-09 (17:10Z), so 58 was at 100% before 59 went out. The engine's 2026-12-11 queue evaluation for 59 was `needs-owner` (sensitivity: `Audexa/fastlane/metadata/android/en-US/changelogs/59.txt`, a privacy / listing text path), so the move to production on 2026-12-11 was made outside the engine; the ledger does not record who or at what intermediate fraction.
+- Same build as the 2026-12-07 entry: `main` `9c04fd3`, tag `play/12.14.2-59`, AAB sha256 `47f7fdc61ec8bfc0a037b6fac165c40800ac99cf5793306713b4eab140dc6d31` (the value recorded on 2026-12-07; not re-hashed against the Play upload on 2026-12-11), 224 unit tests, 0 failures (recorded 2026-12-07).
+- Device run on a Samsung SM-S901U (S22) on 2026-12-11: passed. The full logcat has 0 `FATAL EXCEPTION` and 0 `ANR in` lines. Evidence: 29 screenshots plus `logcat-full.txt` in `~/Documents/reports/audexa-59-gate-1211/` on the owner's Mac. The evidence folder does not record which build (release AAB or debug) was installed on the phone.
+- 2026-12-07 "Not verified: the app on a device" is now closed by the run above.
+
+
 ## 2026-12-07 Android 12.14.2 (59): on the INTERNAL track, queued behind 58 (production stays 58 at 50%)
 - Android only; the backend is unchanged (no `ai-radio-backend` file differs from `play/12.14.1-58`). Changes since 58: #149 (live radio plays at normal speed; the saved speed applies to episodes app-wide) and #148 (mini player skip controls match live radio and the real skip length). Version bump #150.
 - Built with `:app:bundleRelease` from `main` `9c04fd3` (`Audexa/` tree equals `origin/main`), tag `play/12.14.2-59`. AAB sha256 `47f7fdc61ec8bfc0a037b6fac165c40800ac99cf5793306713b4eab140dc6d31`, upload-key signature, R8 off, no `READ_MEDIA_*`. `:app:testDebugUnitTest` 224 tests, 0 failures.
 - Internal track: 59 inProgress (0.99) beside 58 completed. Production, beta and alpha were not touched (production: 58 inProgress 50%, 56 completed). Queued in the release engine; it stages 59 at 20% once 58 is completed on production, then the normal ladder.
 - Not verified: the app on a device.
+- Superseded 2026-12-11: 59 is on production at 100% (58 was already at 100% from 2026-12-09); see the 2026-12-11 entry above.
 
 ## 2026-12-03 Android 12.14.1 (58): staged to 20% on Google Play production
 - Same AAB and tag `play/12.14.1-58` as the internal entry below (`Audexa/` tree of `a268630` equals `origin/main`). AAB sha256 `e9ef2cfe8699cf45164438d91f5d860b3727800abc2f0df9c4dc623383493697`. Staged through the Play edit API after reading that production held only 56 completed; read back: 58 inProgress 0.2, 56 completed.

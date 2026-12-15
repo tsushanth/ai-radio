@@ -14,7 +14,10 @@ import { reportCrash, reportFailure } from './lib/failureReporter';
 import { reportServerErrors } from './lib/monitoring';
 import { topicSuggestScheduler } from './services/scheduler/topic-suggest.scheduler';
 import { startInvariantSweep } from './services/monitoring/invariant-sweep';
+import { createClient } from '@supabase/supabase-js';
 import { startAnalyticsRetention } from './routes/events';
+import { startDailyRetention } from './services/storage/retention.daily';
+import { SupabaseRetentionStore } from './services/storage/retention.supabase';
 import { trustedProxyHops } from './lib/proxy';
 
 // Import middleware
@@ -85,6 +88,9 @@ app.listen(PORT, HOST, () => {
 
   // Deletes analytics rows older than 180 days, daily (does nothing unless ANALYTICS_ENABLED is on)
   startAnalyticsRetention();
+
+  // Deletes old episode audio, daily (does nothing unless AUDIO_RETENTION_DAILY=on)
+  startDailyRetention(() => new SupabaseRetentionStore(createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_KEY)), reportFailure);
 
   // Turns pending 'Suggest a topic' requests into topics (does nothing unless TOPIC_SUGGEST_PROCESSING=on)
   topicSuggestScheduler.start();

@@ -39,18 +39,22 @@ common level with `normalizeWavRms`, the pieces are joined with short gaps, and 
 above (one lossy generation, loudness normalised across the whole episode). `LANG_TTS_FORMAT=mp3` instead stores the API's own MP3
 pieces joined (no ffmpeg, no level equalisation across pieces); use it only if the encoder is unavailable.
 
-## Retention (not scheduled, not enabled)
+## Retention (daily run exists, switched off)
 
 `ai-radio-backend/src/services/storage/retention.ts`, CLI `node dist/scripts/audio-retention.js`.
 
 - Policy: audio of an episode is removed when its date is older than **30 days (English)** or **14 days (other languages)**:
   `AUDIO_RETENTION_DAYS_EN`, `AUDIO_RETENTION_DAYS_OTHER`. Never less than 7 days whatever is set.
+- The newest **7** playable episodes of every topic and language are always kept, whatever their age (`AUDIO_RETENTION_KEEP_NEWEST`).
+  The apps list a topic's newest 7 without looking at dates, and most languages are not made daily: by age alone, every Hindi, Korean
+  and Chinese topic would have had nothing left to play (checked 2026-12-15).
 - The `topic_episodes` row stays (title, script, stories, play count). Only `audio_url` is cleared, and `getRecentEpisodes` skips rows
   with no `audio_url`, so the app never lists an episode that cannot play. `audio_path` is kept for the record.
 - Only objects named `<topic>/<yyyy-mm-dd>-<lang>.mp3` are touched. `ask/` audio and anything else is skipped and counted.
 - **Dry run is the default.** The report lists counts and sizes per language, the date range, and how many objects a run would
   target (`AUDIO_RETENTION_MAX_DELETES`, default 500 per run, oldest first).
-- Deleting needs both `--apply` and `AUDIO_RETENTION_APPLY=yes`. Nothing in the repo or on Fly runs it on a schedule.
+- Deleting needs both `--apply` and `AUDIO_RETENTION_APPLY=yes`. 
+- The server runs it once a day, deleting, only when `AUDIO_RETENTION_DAILY=on` (`retention.daily.ts`). Not set today.
 
 ```
 fly ssh console -a ai-radio-backend -C "node dist/scripts/audio-retention.js"            # report only

@@ -6,6 +6,7 @@
 import { getLanguageSpec } from './registry';
 import { CATEGORY_NAMES_I18N, CATEGORY_ORDER } from '../../config/i18n/category-names';
 import { TOPIC_I18N } from '../../config/i18n/topic-names';
+import { DAILY_SHOW_I18N } from '../../config/i18n/daily-show-names';
 import { DAILY_BRIEF_PUSH, type DailyBriefPushCopy } from '../../config/i18n/push-copy';
 import type { TopicCategory, TopicDefinition } from '../../types/topics';
 
@@ -85,12 +86,12 @@ function ownText(obj: Record<string, string> | undefined, key: string): string |
 
 /**
  * Name and description of a topic for a language. Order: the row's own localizedNames / localizedDescriptions (database or catalog),
- * then the built-in translation table, then the topic's base text.
+ * then the built-in translation tables (topic-names.ts, then daily-show-names.ts for es, pt and de), then the topic's base text.
  */
 export function localizeTopic(topic: TopicDefinition, language: string | undefined | null): { name: string; description: string } {
   const lang = normalizeLanguage(language);
   const raw = typeof language === 'string' ? language : lang;
-  const table = ownValue(TOPIC_I18N, topic.id) ? ownValue(TOPIC_I18N[topic.id], lang) : undefined;
+  const table = ownValue(ownValue(TOPIC_I18N, topic.id), lang) ?? ownValue<[string, string]>(ownValue(DAILY_SHOW_I18N, topic.id), lang);
   return {
     name: ownText(topic.localizedNames, raw) || ownText(topic.localizedNames, lang) || table?.[0] || topic.name,
     description: ownText(topic.localizedDescriptions, raw) || ownText(topic.localizedDescriptions, lang) || table?.[1] || topic.description,

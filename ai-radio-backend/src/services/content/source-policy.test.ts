@@ -91,3 +91,23 @@ test('flag defaults: Exa OFF, cache OFF, Reddit and archive ON, cap 80', () => {
   assert.equal(exaDailyCap({ EXA_DAILY_CAP: '25' } as any), 25);
   assert.equal(exaDailyCap({ EXA_DAILY_CAP: 'abc' } as any), 80);
 });
+
+test('repairs for the Spanish and Portuguese shows: dead feeds out, real outlets in, never on a topic of the main table', async () => {
+  const { MARKET_SOURCE_FIXES } = await import('./source-policy');
+  const { contentAggregator } = await import('./aggregator.service');
+  const fix = (sources: any[], id: string) => (contentAggregator as any).applySourceFixes(sources, getSourcePolicy(id)).map((s: any) => s.name);
+  for (const [id, p] of Object.entries(MARKET_SOURCE_FIXES)) {
+    assert.equal(TOPIC_SOURCE_POLICY[id], undefined, id);
+    assert.ok(p.addSources!.length >= 1 && p.removeSources!.length >= 1, id);
+    for (const s of p.addSources!) assert.ok(s.type === 'rss' && s.url!.startsWith('https://') && s.name && !/google news/i.test(s.name), id);
+  }
+  const rss = (name: string, url = `https://x.example/${encodeURIComponent(name)}`) => ({ type: 'rss', name, url });
+  // the source names in the production rows on 2026-12-15
+  assert.deepEqual(fix([rss('BBC Mundo'), rss('El Pais')], 'noticias-latinoamerica'), ['France 24', 'El País América']);
+  assert.deepEqual(fix([rss('Marca'), rss('AS')], 'futbol-mundial'), ['Mundo Deportivo', 'ge']);
+  assert.deepEqual(fix([rss('Hola'), rss('People en Español'), rss('FilmAffinity')], 'entretenimiento-es'), ['Cinemanía', 'El País']);
+  assert.deepEqual(fix([rss('G1 Globo'), rss('Folha')], 'noticias-brasil'), ['G1 Globo', 'Agência Brasil']);
+  // a row somebody already repaired does not read the same feed twice
+  assert.deepEqual(fix([rss('ge do Brasil', 'https://ge.globo.com/rss/ge/futebol/')], 'futbol-mundial'), ['ge do Brasil', 'Mundo Deportivo']);
+  assert.equal(getSourcePolicy('constructor'), undefined);
+});

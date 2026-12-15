@@ -9,6 +9,7 @@ import {
 } from './localized.ts';
 import { CATEGORY_ORDER, CATEGORY_NAMES_I18N, CATEGORY_LANGUAGES } from '../../config/i18n/category-names.ts';
 import { TOPIC_I18N } from '../../config/i18n/topic-names.ts';
+import { DAILY_SHOW_I18N, DAILY_SHOW_LANGUAGES } from '../../config/i18n/daily-show-names.ts';
 import { TOPICS, CATEGORY_NAMES } from '../../config/topics.ts';
 import { NEW_LANGUAGES } from './registry.ts';
 import { PodcastErrorCode, createPodcastError } from '../../types/podcast-errors.ts';
@@ -126,6 +127,20 @@ test('the built-in topic table has a name and description for every language of 
   // 14 topics + the Chinese-only topic (Traditional wording only); 7 built-in languages have all 14, the 25 additional languages have the 12 launch topics.
   assert.equal(Object.keys(TOPIC_I18N).length, 15);
   for (const lang of ['es', 'fr', 'de', 'pt', 'it', 'ko', 'fil']) for (const id of Object.keys(TOPIC_I18N).filter((i) => i !== 'zhongguo-xinwen')) assert.ok(TOPIC_I18N[id][lang], `${id}/${lang}`);
+});
+
+test('the daily shows have a name and description in es, pt and de; a database row still wins; other languages keep the base text', () => {
+  for (const [id, byLang] of Object.entries(DAILY_SHOW_I18N)) {
+    assert.ok(!(id in TOPIC_I18N), `${id} is in both tables`);
+    for (const lang of DAILY_SHOW_LANGUAGES) for (const v of byLang[lang]) assert.ok(v.trim().length > 3 && v.length <= 90, `${id}/${lang}`);
+  }
+  const f1: any = { id: 'f1-racing', name: 'formula-one-racing', description: 'A radio topic configuration for Formula One Racing in English.', languages: ['all'] };
+  assert.deepEqual(localizeTopic(f1, 'es'), { name: 'Fórmula 1', description: 'Noticias y carreras de la Fórmula 1' });
+  assert.equal(localizeTopic(f1, 'pt-BR').name, 'Fórmula 1');
+  assert.equal(localizeTopic(f1, 'de').name, 'Formel 1');
+  assert.equal(localizeTopic({ ...f1, localizedNames: { es: 'F1 (base de datos)' } }, 'es').name, 'F1 (base de datos)');
+  for (const lang of ['en', 'fr', 'ja', '__proto__', 'constructor']) assert.equal(localizeTopic(f1, lang).name, 'formula-one-racing');
+  assert.equal(localizeTopic({ ...f1, id: 'constructor' }, 'es').name, 'formula-one-racing');
 });
 
 test('topics service: the list endpoint returns names and categories in the requested language, English fallback', async () => {

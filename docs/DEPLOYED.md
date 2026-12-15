@@ -3,6 +3,9 @@
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
 
+## Android 12.14.5 (62) 2026-12-15: production inProgress 20% (staged by hand through the Play API on the owner's instruction of 2026-12-15 ("yes to 53 and 57"), after the release-approvals engine's checks were run read-only: all pass, sensitivity waived by that answer; 12.14.4 / 61 stays completed)
+- Source: origin/main `afc7071`, tag `play/12.14.5-62`. AAB sha256 `a8f0c403b9d83576b40ca408d51ebee8d615bc62c1dde91ce1ab3e5f2f3e0743`. [ra-staged play/12.14.5-62]
+- Every step of the rollout (time at each fraction, gate results, who changed it) is in the release-approvals ledger on the Mac mini; the earlier entry for this versionCode below records the internal upload and its checks.
 ## Android 12.14.5 (62) 2026-12-15: on the INTERNAL track, queued in the release engine (production stays 12.14.4 (61) at 100%)
 - Play: internal 62 `completed`, replacing 60. Read back from a fresh Play edit after the commit (edit then deleted): internal [62 completed], production [61 completed], beta and alpha [56 completed]. Only the internal track was written. Play returned the same AAB sha256.
 - Source: origin/main `afc7071` (#175), tag `play/12.14.5-62`, `Audexa/` tree `badff34583029dbd5e5b06fbc92a301673d88066`. Version 62 itself came in with #163. Android only; the backend side of #168 is live since v67.

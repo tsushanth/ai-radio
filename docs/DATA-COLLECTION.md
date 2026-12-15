@@ -44,8 +44,8 @@ The server stores `received_at`, `install_id`, `platform`, `app_version`, `name`
 table `analytics_events`, plus `is_test` (true when the request said `test_device: true`). Nothing else.
 
 **Test devices.** A client marks itself as a test device so that summaries leave it out: the web app does so in an automated browser
-(`navigator.webdriver`) or after the page was opened once with `?test_device=1` (`?test_device=0` clears it). Android (from the
-first release after 12.14.5) does so in debug builds, on the Android SDK's emulators, in Firebase Test Lab, on two robot device identities
+(`navigator.webdriver`) or after the page was opened once with `?test_device=1` (`?test_device=0` clears it). Android (from
+12.14.5 (62)) does so in debug builds, on the Android SDK's emulators, in Firebase Test Lab, on two robot device identities
 that run the app after each Play upload (`analytics/TestDevice.kt`), and on a phone where `https://audexa.app/live?test_device=1` was
 opened in the app (`?test_device=0` clears it; switching usage statistics off does not). The check happens on the device; only true or
 false is sent, never the model or Android version. Summaries and checks read the view `analytics_events_real`, which drops every row of an install that ever sent it.

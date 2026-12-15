@@ -30,7 +30,7 @@
     <string name="good_morning">Selamat Pagi</string>
     <string name="good_afternoon">Selamat Tengah Hari</string>
     <string name="good_evening">Selamat Petang</string>
-    <string name="daily_brief">Ringkasan Harian</string>
+    <string name="daily_reminder">Peringatan harian</string>
     <string name="keep_listening">Teruskan mendengar</string>
     <string name="your_topics">Topik Anda</string>
     <string name="topic_podcasts">Podcast Topik</string>
@@ -49,7 +49,6 @@
     <string name="linked_accounts">Akaun Dipautkan</string>
     <string name="preferences">Keutamaan</string>
     <string name="podcast_language">Bahasa Podcast</string>
-    <string name="briefing_time">Masa Ringkasan</string>
     <string name="topics">Topik</string>
     <string name="voice_preference">Keutamaan Suara</string>
     <string name="hidden_topics">Topik Tersembunyi</string>
@@ -86,7 +85,6 @@
     <string name="choose_podcast_voices">Pilih suara podcast</string>
     <string name="hidden_count">%d tersembunyi</string>
     <string name="notifications">Pemberitahuan</string>
-    <string name="daily_brief_reminders">Peringatan ringkasan harian</string>
     <string name="sign_out_confirm">Adakah anda pasti mahu log keluar?</string>
     <string name="delete_account_confirm">Adakah anda pasti mahu memadam akaun anda? Ini akan memadam semua data anda secara kekal termasuk podcast, keutamaan dan akaun yang dipautkan. Tindakan ini tidak boleh dibuat asal.</string>
     <string name="delete_account_signin_again">Log masuk anda telah tamat tempoh, jadi akaun anda tidak dipadam dan tiada apa-apa dibuang. Log keluar, log masuk semula, kemudian cuba Padam Akaun sekali lagi.</string>
@@ -236,12 +234,6 @@
     <string name="permission">Kebenaran</string>
     <string name="enabled">Didayakan</string>
     <string name="not_enabled">Tidak Didayakan</string>
-    <string name="daily_brief_schedule">Jadual Ringkasan Harian</string>
-    <string name="daily_brief_notifications">Pemberitahuan Ringkasan Harian</string>
-    <string name="daily_brief_notify_hint">Dapatkan pemberitahuan apabila ringkasan anda sedia</string>
-    <string name="daily_brief_content">Kandungan Ringkasan Harian</string>
-    <string name="include_topic_updates">Sertakan Kemas Kini Topik</string>
-    <string name="include_topic_updates_hint">Tambah tajuk berita daripada topik anda ke Ringkasan Harian</string>
     <string name="notification_info">Ringkasan harian anda akan dijana dan sedia pada masa yang dijadualkan. Anda akan menerima pemberitahuan apabila ia sedia untuk dimainkan.</string>
     <string name="select_time">Pilih Masa</string>
 
@@ -276,7 +268,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Selamat Pagi!</string>
-    <string name="daily_brief_channel_description">Pemberitahuan peringatan ringkasan harian</string>
     <string name="radio_topic_channel_name">Peringatan topik radio</string>
     <string name="radio_topic_channel_description">Dapatkan pemberitahuan apabila topik yang anda tandakan sedang dimainkan di Audexa Radio</string>
     <string name="radio_topic_notification_title">Kini di Audexa Radio</string>

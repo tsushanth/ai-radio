@@ -30,7 +30,7 @@
     <string name="good_morning">Доброго ранку</string>
     <string name="good_afternoon">Добрий день</string>
     <string name="good_evening">Добрий вечір</string>
-    <string name="daily_brief">Щоденний брифінг</string>
+    <string name="daily_reminder">Щоденне нагадування</string>
     <string name="keep_listening">Продовжити слухати</string>
     <string name="your_topics">Твої теми</string>
     <string name="topic_podcasts">Подкасти за темами</string>
@@ -49,7 +49,6 @@
     <string name="linked_accounts">Прив\'язані акаунти</string>
     <string name="preferences">Налаштування</string>
     <string name="podcast_language">Мова подкастів</string>
-    <string name="briefing_time">Час брифінгу</string>
     <string name="topics">Теми</string>
     <string name="voice_preference">Вибір голосу</string>
     <string name="hidden_topics">Приховані теми</string>
@@ -86,7 +85,6 @@
     <string name="choose_podcast_voices">Обери голоси для подкастів</string>
     <string name="hidden_count">Приховано: %d</string>
     <string name="notifications">Сповіщення</string>
-    <string name="daily_brief_reminders">Нагадування про щоденний брифінг</string>
     <string name="sign_out_confirm">Точно хочеш вийти?</string>
     <string name="delete_account_confirm">Точно хочеш видалити свій акаунт? Усі твої дані, зокрема подкасти, налаштування та прив\'язані акаунти, буде видалено назавжди. Цю дію не можна скасувати.</string>
     <string name="delete_account_signin_again">Термін дії твого входу минув, тому акаунт не видалено, і нічого не стерто. Вийди, увійди знову, а потім ще раз спробуй «Видалити акаунт».</string>
@@ -236,12 +234,6 @@
     <string name="permission">Дозвіл</string>
     <string name="enabled">Увімкнено</string>
     <string name="not_enabled">Не ввімкнено</string>
-    <string name="daily_brief_schedule">Розклад щоденного брифінгу</string>
-    <string name="daily_brief_notifications">Сповіщення про щоденний брифінг</string>
-    <string name="daily_brief_notify_hint">Отримуй сповіщення, коли брифінг буде готовий</string>
-    <string name="daily_brief_content">Вміст щоденного брифінгу</string>
-    <string name="include_topic_updates">Додавати новини за темами</string>
-    <string name="include_topic_updates_hint">Додавати до щоденного брифінгу заголовки з твоїх тем</string>
     <string name="notification_info">Твій щоденний брифінг буде створено й підготовлено на заплановану годину. Коли його можна буде слухати, ти отримаєш сповіщення.</string>
     <string name="select_time">Обери час</string>
 
@@ -276,7 +268,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Доброго ранку!</string>
-    <string name="daily_brief_channel_description">Нагадування про щоденний брифінг</string>
     <string name="radio_topic_channel_name">Нагадування про теми радіо</string>
     <string name="radio_topic_channel_description">Отримуй сповіщення, коли тема із закладок грає на Audexa Radio</string>
     <string name="radio_topic_notification_title">Зараз на Audexa Radio</string>

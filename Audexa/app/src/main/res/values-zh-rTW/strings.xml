@@ -30,7 +30,7 @@
     <string name="good_morning">早上好</string>
     <string name="good_afternoon">下午好</string>
     <string name="good_evening">晚上好</string>
-    <string name="daily_brief">每日簡報</string>
+    <string name="daily_reminder">每日提醒</string>
     <string name="keep_listening">繼續收聽</string>
     <string name="your_topics">你的主題</string>
     <string name="topic_podcasts">主題播客</string>
@@ -49,7 +49,6 @@
     <string name="linked_accounts">關聯帳戶</string>
     <string name="preferences">偏好設定</string>
     <string name="podcast_language">播客語言</string>
-    <string name="briefing_time">簡報時間</string>
     <string name="topics">主題</string>
     <string name="voice_preference">語音偏好</string>
     <string name="hidden_topics">隱藏的主題</string>
@@ -86,7 +85,6 @@
     <string name="choose_podcast_voices">選擇播客語音</string>
     <string name="hidden_count">%d 個已隱藏</string>
     <string name="notifications">通知</string>
-    <string name="daily_brief_reminders">每日簡報提醒</string>
     <string name="sign_out_confirm">確定要退出登入嗎？</string>
     <string name="delete_account_confirm">確定要刪除帳戶嗎？這將永久刪除你的所有資料，包括播客、偏好設定和關聯帳戶。此操作無法撤銷。</string>
     <string name="delete_account_signin_again">你的登入已過期，因此帳戶沒有被刪除，也沒有任何內容被移除。請退出登入，重新登入後再次嘗試刪除帳戶。</string>
@@ -236,12 +234,6 @@
     <string name="permission">權限</string>
     <string name="enabled">已啟用</string>
     <string name="not_enabled">未啟用</string>
-    <string name="daily_brief_schedule">每日簡報時間表</string>
-    <string name="daily_brief_notifications">每日簡報通知</string>
-    <string name="daily_brief_notify_hint">簡報準備好時接收通知</string>
-    <string name="daily_brief_content">每日簡報內容</string>
-    <string name="include_topic_updates">包含主題更新</string>
-    <string name="include_topic_updates_hint">將主題標題新增到每日簡報</string>
     <string name="notification_info">你的每日簡報將在預定時間生成並準備就緒。準備好播放時你將收到通知。</string>
     <string name="select_time">選擇時間</string>
 
@@ -276,7 +268,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">早上好！</string>
-    <string name="daily_brief_channel_description">每日簡報提醒通知</string>
     <string name="radio_topic_channel_name">電臺主題提醒</string>
     <string name="radio_topic_channel_description">當收藏的主題在 Audexa 電臺播放時收到通知</string>
     <string name="radio_topic_notification_title">Audexa 電臺正在播放</string>

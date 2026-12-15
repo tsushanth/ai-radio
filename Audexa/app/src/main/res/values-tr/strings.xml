@@ -30,7 +30,7 @@
     <string name="good_morning">Günaydın</string>
     <string name="good_afternoon">İyi Öğlenler</string>
     <string name="good_evening">İyi Akşamlar</string>
-    <string name="daily_brief">Günlük Özet</string>
+    <string name="daily_reminder">Günlük hatırlatıcı</string>
     <string name="keep_listening">Dinlemeye devam et</string>
     <string name="your_topics">Konularınız</string>
     <string name="topic_podcasts">Konu Podcast\'leri</string>
@@ -49,7 +49,6 @@
     <string name="linked_accounts">Bağlı Hesaplar</string>
     <string name="preferences">Tercihler</string>
     <string name="podcast_language">Podcast Dili</string>
-    <string name="briefing_time">Özet Saati</string>
     <string name="topics">Konular</string>
     <string name="voice_preference">Ses Tercihi</string>
     <string name="hidden_topics">Gizli Konular</string>
@@ -86,7 +85,6 @@
     <string name="choose_podcast_voices">Podcast seslerini seçin</string>
     <string name="hidden_count">%d gizli</string>
     <string name="notifications">Bildirimler</string>
-    <string name="daily_brief_reminders">Günlük özet hatırlatıcıları</string>
     <string name="sign_out_confirm">Çıkış yapmak istediğinizden emin misiniz?</string>
     <string name="delete_account_confirm">Hesabınızı silmek istediğinizden emin misiniz? Bu işlem podcast\'ler, tercihler ve bağlı hesaplar dahil tüm verilerinizi kalıcı olarak silecektir. Bu işlem geri alınamaz.</string>
     <string name="delete_account_signin_again">Oturumunuzun süresi doldu; bu yüzden hesabınız silinmedi ve hiçbir şey kaldırılmadı. Çıkış yapın, tekrar giriş yapın ve Hesabı Sil işlemini yeniden deneyin.</string>
@@ -236,12 +234,6 @@
     <string name="permission">İzin</string>
     <string name="enabled">Etkin</string>
     <string name="not_enabled">Etkin Değil</string>
-    <string name="daily_brief_schedule">Günlük Özet Programı</string>
-    <string name="daily_brief_notifications">Günlük Özet Bildirimleri</string>
-    <string name="daily_brief_notify_hint">Özetiniz hazır olduğunda bildirim alın</string>
-    <string name="daily_brief_content">Günlük Özet İçeriği</string>
-    <string name="include_topic_updates">Konu Güncellemelerini Ekle</string>
-    <string name="include_topic_updates_hint">Konularınızdan başlıkları Günlük Özete ekleyin</string>
     <string name="notification_info">Günlük özetiniz planlanan zamanda oluşturulacak ve hazır olacaktır. Dinlemeye hazır olduğunda bir bildirim alacaksınız.</string>
     <string name="select_time">Saat Seçin</string>
 
@@ -276,7 +268,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Günaydın!</string>
-    <string name="daily_brief_channel_description">Günlük özet hatırlatma bildirimleri</string>
     <string name="radio_topic_channel_name">Radyo konu hatırlatıcıları</string>
     <string name="radio_topic_channel_description">Yer imi eklediğiniz bir konu Audexa Radyo\'da çaldığında bildirim alın</string>
     <string name="radio_topic_notification_title">Şu anda Audexa Radyo\'da</string>

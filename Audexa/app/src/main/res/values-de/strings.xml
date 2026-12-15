@@ -30,7 +30,7 @@
     <string name="good_morning">Guten Morgen</string>
     <string name="good_afternoon">Guten Tag</string>
     <string name="good_evening">Guten Abend</string>
-    <string name="daily_brief">Tagesbriefing</string>
+    <string name="daily_reminder">Tägliche Erinnerung</string>
     <string name="keep_listening">Weiterhören</string>
     <string name="your_topics">Deine Themen</string>
     <string name="topic_podcasts">Themen-Podcasts</string>
@@ -49,7 +49,6 @@
     <string name="linked_accounts">Verknüpfte Konten</string>
     <string name="preferences">Einstellungen</string>
     <string name="podcast_language">Podcast-Sprache</string>
-    <string name="briefing_time">Briefing-Zeit</string>
     <string name="topics">Themen</string>
     <string name="voice_preference">Stimmeinstellung</string>
     <string name="hidden_topics">Ausgeblendete Themen</string>
@@ -86,7 +85,6 @@
     <string name="choose_podcast_voices">Podcast-Stimmen wählen</string>
     <string name="hidden_count">%d ausgeblendet</string>
     <string name="notifications">Benachrichtigungen</string>
-    <string name="daily_brief_reminders">Tagesbriefing-Erinnerungen</string>
     <string name="sign_out_confirm">Möchtest du dich wirklich abmelden?</string>
     <string name="delete_account_confirm">Möchtest du dein Konto wirklich löschen? Dadurch werden alle deine Daten dauerhaft gelöscht, einschließlich Podcasts, Einstellungen und verknüpfter Konten. Diese Aktion kann nicht rückgängig gemacht werden.</string>
     <string name="delete_account_signin_again">Deine Anmeldung ist abgelaufen, daher wurde dein Konto nicht gelöscht und nichts entfernt. Melde dich ab, melde dich erneut an und versuche dann noch einmal, das Konto zu löschen.</string>
@@ -236,12 +234,6 @@
     <string name="permission">Berechtigung</string>
     <string name="enabled">Aktiviert</string>
     <string name="not_enabled">Nicht aktiviert</string>
-    <string name="daily_brief_schedule">Tagesbriefing-Zeitplan</string>
-    <string name="daily_brief_notifications">Tagesbriefing-Benachrichtigungen</string>
-    <string name="daily_brief_notify_hint">Benachrichtigt werden, wenn dein Briefing bereit ist</string>
-    <string name="daily_brief_content">Tagesbriefing-Inhalt</string>
-    <string name="include_topic_updates">Themen-Updates einbeziehen</string>
-    <string name="include_topic_updates_hint">Schlagzeilen deiner Themen zum Tagesbriefing hinzufügen</string>
     <string name="notification_info">Dein Tagesbriefing wird zur geplanten Zeit generiert und bereitgestellt. Du erhältst eine Benachrichtigung, wenn es abspielbereit ist.</string>
     <string name="select_time">Zeit wählen</string>
 
@@ -276,7 +268,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Guten Morgen!</string>
-    <string name="daily_brief_channel_description">Erinnerungsbenachrichtigungen für das Tagesbriefing</string>
     <string name="radio_topic_channel_name">Erinnerungen an Radio-Themen</string>
     <string name="radio_topic_channel_description">Werde benachrichtigt, wenn ein Thema mit Lesezeichen bei Audexa Radio läuft</string>
     <string name="radio_topic_notification_title">Jetzt bei Audexa Radio</string>

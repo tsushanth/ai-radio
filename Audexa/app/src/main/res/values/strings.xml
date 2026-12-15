@@ -30,7 +30,7 @@
     <string name="good_morning">Good Morning</string>
     <string name="good_afternoon">Good Afternoon</string>
     <string name="good_evening">Good Evening</string>
-    <string name="daily_brief">Daily Brief</string>
+    <string name="daily_reminder">Daily reminder</string>
     <string name="keep_listening">Keep listening</string>
     <string name="your_topics">Your Topics</string>
     <string name="topic_podcasts">Topic Podcasts</string>
@@ -49,7 +49,6 @@
     <string name="linked_accounts">Linked Accounts</string>
     <string name="preferences">Preferences</string>
     <string name="podcast_language">Podcast Language</string>
-    <string name="briefing_time">Briefing Time</string>
     <string name="topics">Topics</string>
     <string name="voice_preference">Voice Preference</string>
     <string name="hidden_topics">Hidden Topics</string>
@@ -87,7 +86,6 @@
     <string name="choose_podcast_voices">Choose podcast voices</string>
     <string name="hidden_count">%d hidden</string>
     <string name="notifications">Notifications</string>
-    <string name="daily_brief_reminders">Daily brief reminders</string>
     <string name="sign_out_confirm">Are you sure you want to sign out?</string>
     <string name="delete_account_confirm">Are you sure you want to delete your account? This will permanently delete all your data including podcasts, preferences, and linked accounts. This action cannot be undone.</string>
     <string name="delete_account_signin_again">Your sign-in has expired, so your account was not deleted and nothing was removed. Sign out, sign in again, then try Delete Account again.</string>
@@ -237,12 +235,6 @@
     <string name="permission">Permission</string>
     <string name="enabled">Enabled</string>
     <string name="not_enabled">Not Enabled</string>
-    <string name="daily_brief_schedule">Daily Brief Schedule</string>
-    <string name="daily_brief_notifications">Daily Brief Notifications</string>
-    <string name="daily_brief_notify_hint">Get notified when your brief is ready</string>
-    <string name="daily_brief_content">Daily Brief Content</string>
-    <string name="include_topic_updates">Include Topic Updates</string>
-    <string name="include_topic_updates_hint">Add headlines from your topics to Daily Brief</string>
     <string name="notification_info">Your daily brief will be generated and ready at the scheduled time. You\'ll receive a notification when it\'s ready to play.</string>
     <string name="select_time">Select Time</string>
 
@@ -279,7 +271,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Good Morning!</string>
-    <string name="daily_brief_channel_description">Daily brief reminder notifications</string>
     <string name="radio_topic_channel_name">Radio topic reminders</string>
     <string name="radio_topic_channel_description">Get notified when a bookmarked topic is playing on Audexa Radio</string>
     <string name="radio_topic_notification_title">On Audexa Radio now</string>

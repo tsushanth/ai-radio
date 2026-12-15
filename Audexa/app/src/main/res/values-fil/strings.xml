@@ -30,7 +30,7 @@
     <string name="good_morning">Magandang Umaga</string>
     <string name="good_afternoon">Magandang Hapon</string>
     <string name="good_evening">Magandang Gabi</string>
-    <string name="daily_brief">Araw-araw na Buod</string>
+    <string name="daily_reminder">Araw-araw na paalala</string>
     <string name="keep_listening">Magpatuloy sa pakikinig</string>
     <string name="your_topics">Mga Paksa Mo</string>
     <string name="topic_podcasts">Mga Podcast ng Paksa</string>
@@ -49,7 +49,6 @@
     <string name="linked_accounts">Mga Naka-link na Account</string>
     <string name="preferences">Mga Kagustuhan</string>
     <string name="podcast_language">Wika ng Podcast</string>
-    <string name="briefing_time">Oras ng Buod</string>
     <string name="topics">Mga Paksa</string>
     <string name="voice_preference">Kagustuhan sa Boses</string>
     <string name="hidden_topics">Mga Nakatagong Paksa</string>
@@ -86,7 +85,6 @@
     <string name="choose_podcast_voices">Pumili ng mga boses ng podcast</string>
     <string name="hidden_count">%d nakatago</string>
     <string name="notifications">Mga Notification</string>
-    <string name="daily_brief_reminders">Mga paalala ng araw-araw na buod</string>
     <string name="sign_out_confirm">Sigurado ka bang gusto mong mag-sign out?</string>
     <string name="delete_account_confirm">Sigurado ka bang gusto mong i-delete ang iyong account? Permanenteng ide-delete nito ang lahat ng iyong data kasama ang mga podcast, kagustuhan, at naka-link na account. Hindi na maibabalik ang aksyong ito.</string>
     <string name="delete_account_signin_again">Nag-expire na ang iyong sign-in, kaya hindi na-delete ang iyong account at walang naalis. Mag-sign out, mag-sign in ulit, at subukan muli ang Delete Account.</string>
@@ -236,12 +234,6 @@
     <string name="permission">Pahintulot</string>
     <string name="enabled">Naka-enable</string>
     <string name="not_enabled">Hindi Naka-enable</string>
-    <string name="daily_brief_schedule">Iskedyul ng Araw-araw na Buod</string>
-    <string name="daily_brief_notifications">Mga Notification ng Araw-araw na Buod</string>
-    <string name="daily_brief_notify_hint">Maabisuhan kapag handa na ang iyong buod</string>
-    <string name="daily_brief_content">Nilalaman ng Araw-araw na Buod</string>
-    <string name="include_topic_updates">Isama ang Mga Update ng Paksa</string>
-    <string name="include_topic_updates_hint">Magdagdag ng mga headline mula sa iyong mga paksa sa Araw-araw na Buod</string>
     <string name="notification_info">Ang iyong araw-araw na buod ay gagawin at magiging handa sa naka-iskedyul na oras. Makakatanggap ka ng notification kapag handa na itong i-play.</string>
     <string name="select_time">Pumili ng Oras</string>
 
@@ -276,7 +268,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Magandang Umaga!</string>
-    <string name="daily_brief_channel_description">Mga paalala ng araw-araw na buod</string>
     <string name="radio_topic_channel_name">Mga paalala sa paksa ng radio</string>
     <string name="radio_topic_channel_description">Maabisuhan kapag pinapatugtog sa Audexa Radio ang paksang na-bookmark mo</string>
     <string name="radio_topic_notification_title">Ngayon sa Audexa Radio</string>

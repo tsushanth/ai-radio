@@ -30,7 +30,7 @@
     <string name="good_morning">สวัสดีตอนเช้า</string>
     <string name="good_afternoon">สวัสดีตอนบ่าย</string>
     <string name="good_evening">สวัสดีตอนเย็น</string>
-    <string name="daily_brief">สรุปรายวัน</string>
+    <string name="daily_reminder">การเตือนรายวัน</string>
     <string name="keep_listening">ฟังต่อ</string>
     <string name="your_topics">หัวข้อของคุณ</string>
     <string name="topic_podcasts">พอดแคสต์หัวข้อ</string>
@@ -49,7 +49,6 @@
     <string name="linked_accounts">บัญชีที่เชื่อมต่อ</string>
     <string name="preferences">การตั้งค่า</string>
     <string name="podcast_language">ภาษาพอดแคสต์</string>
-    <string name="briefing_time">เวลาสรุป</string>
     <string name="topics">หัวข้อ</string>
     <string name="voice_preference">การตั้งค่าเสียง</string>
     <string name="hidden_topics">หัวข้อที่ซ่อน</string>
@@ -86,7 +85,6 @@
     <string name="choose_podcast_voices">เลือกเสียงพอดแคสต์</string>
     <string name="hidden_count">ซ่อน %d รายการ</string>
     <string name="notifications">การแจ้งเตือน</string>
-    <string name="daily_brief_reminders">การเตือนสรุปรายวัน</string>
     <string name="sign_out_confirm">คุณแน่ใจหรือไม่ว่าต้องการออกจากระบบ?</string>
     <string name="delete_account_confirm">คุณแน่ใจหรือไม่ว่าต้องการลบบัญชี? การดำเนินการนี้จะลบข้อมูลทั้งหมดของคุณอย่างถาวร รวมถึงพอดแคสต์ การตั้งค่า และบัญชีที่เชื่อมต่อ การดำเนินการนี้ไม่สามารถเลิกทำได้</string>
     <string name="delete_account_signin_again">การลงชื่อเข้าใช้ของคุณหมดอายุ บัญชีของคุณจึงไม่ถูกลบและไม่มีสิ่งใดถูกนำออก โปรดออกจากระบบ ลงชื่อเข้าใช้อีกครั้ง แล้วลองลบบัญชีอีกครั้ง</string>
@@ -236,12 +234,6 @@
     <string name="permission">สิทธิ์</string>
     <string name="enabled">เปิดใช้งานแล้ว</string>
     <string name="not_enabled">ไม่ได้เปิดใช้งาน</string>
-    <string name="daily_brief_schedule">กำหนดการสรุปรายวัน</string>
-    <string name="daily_brief_notifications">การแจ้งเตือนสรุปรายวัน</string>
-    <string name="daily_brief_notify_hint">รับการแจ้งเตือนเมื่อสรุปของคุณพร้อมแล้ว</string>
-    <string name="daily_brief_content">เนื้อหาสรุปรายวัน</string>
-    <string name="include_topic_updates">รวมการอัปเดตหัวข้อ</string>
-    <string name="include_topic_updates_hint">เพิ่มหัวข้อข่าวจากหัวข้อของคุณในสรุปรายวัน</string>
     <string name="notification_info">สรุปรายวันของคุณจะถูกสร้างและพร้อมในเวลาที่กำหนด คุณจะได้รับการแจ้งเตือนเมื่อพร้อมเล่น</string>
     <string name="select_time">เลือกเวลา</string>
 
@@ -276,7 +268,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">สวัสดีตอนเช้า!</string>
-    <string name="daily_brief_channel_description">การแจ้งเตือนเตือนความจำสรุปรายวัน</string>
     <string name="radio_topic_channel_name">การเตือนหัวข้อวิทยุ</string>
     <string name="radio_topic_channel_description">รับการแจ้งเตือนเมื่อหัวข้อที่บุ๊กมาร์กไว้กำลังเล่นบน Audexa Radio</string>
     <string name="radio_topic_notification_title">ตอนนี้ใน Audexa Radio</string>

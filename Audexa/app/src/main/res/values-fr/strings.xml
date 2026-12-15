@@ -30,7 +30,7 @@
     <string name="good_morning">Bonjour</string>
     <string name="good_afternoon">Bon après-midi</string>
     <string name="good_evening">Bonsoir</string>
-    <string name="daily_brief">Résumé quotidien</string>
+    <string name="daily_reminder">Rappel quotidien</string>
     <string name="keep_listening">Continuer à écouter</string>
     <string name="your_topics">Vos sujets</string>
     <string name="topic_podcasts">Podcasts par sujet</string>
@@ -49,7 +49,6 @@
     <string name="linked_accounts">Comptes associés</string>
     <string name="preferences">Préférences</string>
     <string name="podcast_language">Langue du podcast</string>
-    <string name="briefing_time">Heure du résumé</string>
     <string name="topics">Sujets</string>
     <string name="voice_preference">Préférence vocale</string>
     <string name="hidden_topics">Sujets masqués</string>
@@ -86,7 +85,6 @@
     <string name="choose_podcast_voices">Choisir les voix du podcast</string>
     <string name="hidden_count">%d masqué(s)</string>
     <string name="notifications">Notifications</string>
-    <string name="daily_brief_reminders">Rappels du résumé quotidien</string>
     <string name="sign_out_confirm">Voulez-vous vraiment vous déconnecter ?</string>
     <string name="delete_account_confirm">Voulez-vous vraiment supprimer votre compte ? Cela supprimera définitivement toutes vos données, y compris les podcasts, les préférences et les comptes associés. Cette action est irréversible.</string>
     <string name="delete_account_signin_again">Votre connexion a expiré : votre compte n\'a pas été supprimé et rien n\'a été effacé. Déconnectez-vous, reconnectez-vous, puis réessayez de supprimer le compte.</string>
@@ -236,12 +234,6 @@
     <string name="permission">Autorisation</string>
     <string name="enabled">Activé</string>
     <string name="not_enabled">Non activé</string>
-    <string name="daily_brief_schedule">Horaire du résumé quotidien</string>
-    <string name="daily_brief_notifications">Notifications du résumé quotidien</string>
-    <string name="daily_brief_notify_hint">Recevez une notification quand votre résumé est prêt</string>
-    <string name="daily_brief_content">Contenu du résumé quotidien</string>
-    <string name="include_topic_updates">Inclure l\'actualité des sujets</string>
-    <string name="include_topic_updates_hint">Ajouter les titres de vos sujets au résumé quotidien</string>
     <string name="notification_info">Votre résumé quotidien sera généré et prêt à l\'heure programmée. Vous recevrez une notification lorsqu\'il sera prêt à être écouté.</string>
     <string name="select_time">Sélectionner l\'heure</string>
 
@@ -276,7 +268,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Bonjour !</string>
-    <string name="daily_brief_channel_description">Notifications de rappel du résumé quotidien</string>
     <string name="radio_topic_channel_name">Rappels des sujets de la radio</string>
     <string name="radio_topic_channel_description">Recevez une notification quand un sujet en favori passe sur Audexa Radio</string>
     <string name="radio_topic_notification_title">En ce moment sur Audexa Radio</string>

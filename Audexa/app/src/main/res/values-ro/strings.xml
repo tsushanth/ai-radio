@@ -30,7 +30,7 @@
     <string name="good_morning">Bună dimineața</string>
     <string name="good_afternoon">Bună ziua</string>
     <string name="good_evening">Bună seara</string>
-    <string name="daily_brief">Briefing zilnic</string>
+    <string name="daily_reminder">Memento zilnic</string>
     <string name="keep_listening">Continuă să asculți</string>
     <string name="your_topics">Subiectele tale</string>
     <string name="topic_podcasts">Podcasturi pe subiecte</string>
@@ -49,7 +49,6 @@
     <string name="linked_accounts">Conturi conectate</string>
     <string name="preferences">Preferințe</string>
     <string name="podcast_language">Limba podcasturilor</string>
-    <string name="briefing_time">Ora briefingului</string>
     <string name="topics">Subiecte</string>
     <string name="voice_preference">Preferință de voce</string>
     <string name="hidden_topics">Subiecte ascunse</string>
@@ -86,7 +85,6 @@
     <string name="choose_podcast_voices">Alege vocile podcasturilor</string>
     <string name="hidden_count">%d ascunse</string>
     <string name="notifications">Notificări</string>
-    <string name="daily_brief_reminders">Mementouri pentru briefingul zilnic</string>
     <string name="sign_out_confirm">Sigur vrei să te deconectezi?</string>
     <string name="delete_account_confirm">Sigur vrei să îți ștergi contul? Se vor șterge definitiv toate datele tale, inclusiv podcasturile, preferințele și conturile conectate. Această acțiune nu poate fi anulată.</string>
     <string name="delete_account_signin_again">Sesiunea ta a expirat, așa că nu ți-am șters contul și nu s-a eliminat nimic. Deconectează-te, conectează-te din nou, apoi încearcă din nou să ștergi contul.</string>
@@ -236,12 +234,6 @@
     <string name="permission">Permisiune</string>
     <string name="enabled">Activat</string>
     <string name="not_enabled">Dezactivat</string>
-    <string name="daily_brief_schedule">Programul briefingului zilnic</string>
-    <string name="daily_brief_notifications">Notificări pentru briefingul zilnic</string>
-    <string name="daily_brief_notify_hint">Primești o notificare când briefingul este gata</string>
-    <string name="daily_brief_content">Conținutul briefingului zilnic</string>
-    <string name="include_topic_updates">Include noutăți din subiecte</string>
-    <string name="include_topic_updates_hint">Adaugă în briefingul zilnic titluri din subiectele tale</string>
     <string name="notification_info">Briefingul tău zilnic va fi generat și va fi gata la ora programată. Vei primi o notificare când poate fi ascultat.</string>
     <string name="select_time">Alege ora</string>
 
@@ -276,7 +268,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Bună dimineața!</string>
-    <string name="daily_brief_channel_description">Notificări cu mementouri pentru briefingul zilnic</string>
     <string name="radio_topic_channel_name">Mementouri pentru subiectele radioului</string>
     <string name="radio_topic_channel_description">Primești o notificare când un subiect marcat rulează la Audexa Radio</string>
     <string name="radio_topic_notification_title">Acum la Audexa Radio</string>

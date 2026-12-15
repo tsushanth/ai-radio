@@ -30,7 +30,7 @@
     <string name="good_morning">Доброе утро</string>
     <string name="good_afternoon">Добрый день</string>
     <string name="good_evening">Добрый вечер</string>
-    <string name="daily_brief">Ежедневная сводка</string>
+    <string name="daily_reminder">Ежедневное напоминание</string>
     <string name="keep_listening">Продолжить прослушивание</string>
     <string name="your_topics">Ваши темы</string>
     <string name="topic_podcasts">Подкасты по темам</string>
@@ -49,7 +49,6 @@
     <string name="linked_accounts">Привязанные аккаунты</string>
     <string name="preferences">Настройки</string>
     <string name="podcast_language">Язык подкаста</string>
-    <string name="briefing_time">Время сводки</string>
     <string name="topics">Темы</string>
     <string name="voice_preference">Предпочитаемый голос</string>
     <string name="hidden_topics">Скрытые темы</string>
@@ -86,7 +85,6 @@
     <string name="choose_podcast_voices">Выберите голоса подкаста</string>
     <string name="hidden_count">%d скрыто</string>
     <string name="notifications">Уведомления</string>
-    <string name="daily_brief_reminders">Напоминания о ежедневной сводке</string>
     <string name="sign_out_confirm">Вы уверены, что хотите выйти?</string>
     <string name="delete_account_confirm">Вы уверены, что хотите удалить свой аккаунт? Это навсегда удалит все ваши данные, включая подкасты, настройки и привязанные аккаунты. Это действие нельзя отменить.</string>
     <string name="delete_account_signin_again">Срок действия вашего входа истёк, поэтому аккаунт не был удалён и ничего не стёрто. Выйдите, войдите снова и повторите удаление аккаунта.</string>
@@ -236,12 +234,6 @@
     <string name="permission">Разрешение</string>
     <string name="enabled">Включено</string>
     <string name="not_enabled">Не включено</string>
-    <string name="daily_brief_schedule">Расписание ежедневной сводки</string>
-    <string name="daily_brief_notifications">Уведомления о ежедневной сводке</string>
-    <string name="daily_brief_notify_hint">Получать уведомление, когда сводка готова</string>
-    <string name="daily_brief_content">Содержание ежедневной сводки</string>
-    <string name="include_topic_updates">Включить обновления тем</string>
-    <string name="include_topic_updates_hint">Добавить заголовки из ваших тем в ежедневную сводку</string>
     <string name="notification_info">Ваша ежедневная сводка будет создана и готова в запланированное время. Вы получите уведомление, когда она будет готова к воспроизведению.</string>
     <string name="select_time">Выбрать время</string>
 
@@ -276,7 +268,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Доброе утро!</string>
-    <string name="daily_brief_channel_description">Уведомления-напоминания о ежедневной сводке</string>
     <string name="radio_topic_channel_name">Напоминания о темах на радио</string>
     <string name="radio_topic_channel_description">Уведомлять, когда тема из закладок звучит на Audexa Radio</string>
     <string name="radio_topic_notification_title">Сейчас на Audexa Radio</string>

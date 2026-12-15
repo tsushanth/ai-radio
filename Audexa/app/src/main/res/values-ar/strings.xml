@@ -30,7 +30,7 @@
     <string name="good_morning">صباح الخير</string>
     <string name="good_afternoon">مساء الخير</string>
     <string name="good_evening">مساء الخير</string>
-    <string name="daily_brief">الملخص اليومي</string>
+    <string name="daily_reminder">تذكير يومي</string>
     <string name="keep_listening">تابع الاستماع</string>
     <string name="your_topics">مواضيعك</string>
     <string name="topic_podcasts">بودكاست المواضيع</string>
@@ -49,7 +49,6 @@
     <string name="linked_accounts">الحسابات المرتبطة</string>
     <string name="preferences">التفضيلات</string>
     <string name="podcast_language">لغة البودكاست</string>
-    <string name="briefing_time">وقت الملخص</string>
     <string name="topics">المواضيع</string>
     <string name="voice_preference">تفضيل الصوت</string>
     <string name="hidden_topics">المواضيع المخفية</string>
@@ -86,7 +85,6 @@
     <string name="choose_podcast_voices">اختر أصوات البودكاست</string>
     <string name="hidden_count">%d مخفية</string>
     <string name="notifications">الإشعارات</string>
-    <string name="daily_brief_reminders">تذكيرات الملخص اليومي</string>
     <string name="sign_out_confirm">هل أنت متأكد أنك تريد تسجيل الخروج؟</string>
     <string name="delete_account_confirm">هل أنت متأكد أنك تريد حذف حسابك؟ سيؤدي ذلك إلى حذف جميع بياناتك نهائياً بما في ذلك البودكاست والتفضيلات والحسابات المرتبطة. لا يمكن التراجع عن هذا الإجراء.</string>
     <string name="delete_account_signin_again">انتهت صلاحية تسجيل دخولك، لذلك لم يتم حذف حسابك ولم تتم إزالة أي شيء. سجّل الخروج ثم سجّل الدخول مجدداً وحاول حذف الحساب مرة أخرى.</string>
@@ -236,12 +234,6 @@
     <string name="permission">الإذن</string>
     <string name="enabled">مُفعّل</string>
     <string name="not_enabled">غير مُفعّل</string>
-    <string name="daily_brief_schedule">جدول الملخص اليومي</string>
-    <string name="daily_brief_notifications">إشعارات الملخص اليومي</string>
-    <string name="daily_brief_notify_hint">تلقي إشعار عندما يكون ملخصك جاهزاً</string>
-    <string name="daily_brief_content">محتوى الملخص اليومي</string>
-    <string name="include_topic_updates">تضمين تحديثات المواضيع</string>
-    <string name="include_topic_updates_hint">إضافة عناوين من مواضيعك إلى الملخص اليومي</string>
     <string name="notification_info">سيتم إنشاء ملخصك اليومي وسيكون جاهزاً في الوقت المحدد. ستتلقى إشعاراً عندما يكون جاهزاً للتشغيل.</string>
     <string name="select_time">اختر الوقت</string>
 
@@ -276,7 +268,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">صباح الخير!</string>
-    <string name="daily_brief_channel_description">إشعارات تذكير الملخص اليومي</string>
     <string name="radio_topic_channel_name">تذكيرات مواضيع الراديو</string>
     <string name="radio_topic_channel_description">تلقَّ إشعاراً عند تشغيل موضوع محفوظ في راديو Audexa</string>
     <string name="radio_topic_notification_title">الآن في راديو Audexa</string>

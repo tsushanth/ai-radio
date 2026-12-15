@@ -30,7 +30,7 @@
     <string name="good_morning">좋은 아침</string>
     <string name="good_afternoon">좋은 오후</string>
     <string name="good_evening">좋은 저녁</string>
-    <string name="daily_brief">일일 브리핑</string>
+    <string name="daily_reminder">매일 알림</string>
     <string name="keep_listening">계속 듣기</string>
     <string name="your_topics">내 주제</string>
     <string name="topic_podcasts">주제 팟캐스트</string>
@@ -49,7 +49,6 @@
     <string name="linked_accounts">연결된 계정</string>
     <string name="preferences">환경 설정</string>
     <string name="podcast_language">팟캐스트 언어</string>
-    <string name="briefing_time">브리핑 시간</string>
     <string name="topics">주제</string>
     <string name="voice_preference">음성 설정</string>
     <string name="hidden_topics">숨겨진 주제</string>
@@ -86,7 +85,6 @@
     <string name="choose_podcast_voices">팟캐스트 음성 선택</string>
     <string name="hidden_count">%d개 숨겨짐</string>
     <string name="notifications">알림</string>
-    <string name="daily_brief_reminders">일일 브리핑 알림</string>
     <string name="sign_out_confirm">로그아웃하시겠습니까?</string>
     <string name="delete_account_confirm">계정을 삭제하시겠습니까? 팟캐스트, 환경 설정, 연결된 계정을 포함한 모든 데이터가 영구적으로 삭제됩니다. 이 작업은 취소할 수 없습니다.</string>
     <string name="delete_account_signin_again">로그인이 만료되어 계정이 삭제되지 않았고 아무것도 제거되지 않았습니다. 로그아웃한 후 다시 로그인하고 계정 삭제를 다시 시도해 주세요.</string>
@@ -236,12 +234,6 @@
     <string name="permission">권한</string>
     <string name="enabled">활성화됨</string>
     <string name="not_enabled">비활성화됨</string>
-    <string name="daily_brief_schedule">일일 브리핑 일정</string>
-    <string name="daily_brief_notifications">일일 브리핑 알림</string>
-    <string name="daily_brief_notify_hint">브리핑이 준비되면 알림 받기</string>
-    <string name="daily_brief_content">일일 브리핑 내용</string>
-    <string name="include_topic_updates">주제 업데이트 포함</string>
-    <string name="include_topic_updates_hint">주제 헤드라인을 일일 브리핑에 추가</string>
     <string name="notification_info">일일 브리핑은 예약된 시간에 생성되어 준비됩니다. 재생 준비가 되면 알림을 받습니다.</string>
     <string name="select_time">시간 선택</string>
 
@@ -276,7 +268,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">좋은 아침입니다!</string>
-    <string name="daily_brief_channel_description">일일 브리핑 알림</string>
     <string name="radio_topic_channel_name">라디오 주제 알림</string>
     <string name="radio_topic_channel_description">북마크한 주제가 Audexa 라디오에서 방송될 때 알림을 받습니다</string>
     <string name="radio_topic_notification_title">지금 Audexa 라디오에서</string>

@@ -30,7 +30,7 @@
     <string name="good_morning">Goedemorgen</string>
     <string name="good_afternoon">Goedemiddag</string>
     <string name="good_evening">Goedenavond</string>
-    <string name="daily_brief">Dagelijkse samenvatting</string>
+    <string name="daily_reminder">Dagelijkse herinnering</string>
     <string name="keep_listening">Blijf luisteren</string>
     <string name="your_topics">Jouw onderwerpen</string>
     <string name="topic_podcasts">Podcasts per onderwerp</string>
@@ -49,7 +49,6 @@
     <string name="linked_accounts">Gekoppelde accounts</string>
     <string name="preferences">Voorkeuren</string>
     <string name="podcast_language">Podcasttaal</string>
-    <string name="briefing_time">Samenvattingstijd</string>
     <string name="topics">Onderwerpen</string>
     <string name="voice_preference">Stemvoorkeur</string>
     <string name="hidden_topics">Verborgen onderwerpen</string>
@@ -86,7 +85,6 @@
     <string name="choose_podcast_voices">Kies podcaststemmen</string>
     <string name="hidden_count">%d verborgen</string>
     <string name="notifications">Meldingen</string>
-    <string name="daily_brief_reminders">Herinneringen dagelijkse samenvatting</string>
     <string name="sign_out_confirm">Weet je zeker dat je wilt uitloggen?</string>
     <string name="delete_account_confirm">Weet je zeker dat je je account wilt verwijderen? Dit verwijdert permanent al je gegevens inclusief podcasts, voorkeuren en gekoppelde accounts. Deze actie kan niet ongedaan worden gemaakt.</string>
     <string name="delete_account_signin_again">Je sessie is verlopen, dus je account is niet verwijderd en er is niets gewist. Log uit, log opnieuw in en probeer dan opnieuw je account te verwijderen.</string>
@@ -236,12 +234,6 @@
     <string name="permission">Toestemming</string>
     <string name="enabled">Ingeschakeld</string>
     <string name="not_enabled">Niet ingeschakeld</string>
-    <string name="daily_brief_schedule">Schema dagelijkse samenvatting</string>
-    <string name="daily_brief_notifications">Meldingen dagelijkse samenvatting</string>
-    <string name="daily_brief_notify_hint">Ontvang een melding wanneer je samenvatting klaar is</string>
-    <string name="daily_brief_content">Inhoud dagelijkse samenvatting</string>
-    <string name="include_topic_updates">Onderwerpupdates opnemen</string>
-    <string name="include_topic_updates_hint">Koppen van je onderwerpen toevoegen aan Dagelijkse samenvatting</string>
     <string name="notification_info">Je dagelijkse samenvatting wordt gegenereerd en is klaar op het geplande tijdstip. Je ontvangt een melding wanneer deze klaar is om af te spelen.</string>
     <string name="select_time">Tijd selecteren</string>
 
@@ -276,7 +268,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Goedemorgen!</string>
-    <string name="daily_brief_channel_description">Herinneringsmeldingen dagelijkse samenvatting</string>
     <string name="radio_topic_channel_name">Herinneringen radio-onderwerpen</string>
     <string name="radio_topic_channel_description">Ontvang een melding wanneer een onderwerp met bladwijzer op Audexa Radio speelt</string>
     <string name="radio_topic_notification_title">Nu op Audexa Radio</string>

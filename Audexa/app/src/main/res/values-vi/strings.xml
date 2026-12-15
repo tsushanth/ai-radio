@@ -30,7 +30,7 @@
     <string name="good_morning">Chào buổi sáng</string>
     <string name="good_afternoon">Chào buổi chiều</string>
     <string name="good_evening">Chào buổi tối</string>
-    <string name="daily_brief">Tóm tắt hàng ngày</string>
+    <string name="daily_reminder">Lời nhắc hằng ngày</string>
     <string name="keep_listening">Tiếp tục nghe</string>
     <string name="your_topics">Chủ đề của bạn</string>
     <string name="topic_podcasts">Podcast theo chủ đề</string>
@@ -49,7 +49,6 @@
     <string name="linked_accounts">Tài khoản đã liên kết</string>
     <string name="preferences">Tùy chọn</string>
     <string name="podcast_language">Ngôn ngữ podcast</string>
-    <string name="briefing_time">Thời gian tóm tắt</string>
     <string name="topics">Chủ đề</string>
     <string name="voice_preference">Tùy chọn giọng nói</string>
     <string name="hidden_topics">Chủ đề đã ẩn</string>
@@ -86,7 +85,6 @@
     <string name="choose_podcast_voices">Chọn giọng nói podcast</string>
     <string name="hidden_count">%d đã ẩn</string>
     <string name="notifications">Thông báo</string>
-    <string name="daily_brief_reminders">Nhắc nhở tóm tắt hàng ngày</string>
     <string name="sign_out_confirm">Bạn có chắc chắn muốn đăng xuất không?</string>
     <string name="delete_account_confirm">Bạn có chắc chắn muốn xóa tài khoản không? Thao tác này sẽ xóa vĩnh viễn tất cả dữ liệu của bạn bao gồm podcast, tùy chọn và tài khoản đã liên kết. Hành động này không thể hoàn tác.</string>
     <string name="delete_account_signin_again">Phiên đăng nhập của bạn đã hết hạn nên tài khoản chưa bị xóa và không có gì bị gỡ bỏ. Hãy đăng xuất, đăng nhập lại rồi thử Xóa tài khoản một lần nữa.</string>
@@ -236,12 +234,6 @@
     <string name="permission">Quyền</string>
     <string name="enabled">Đã bật</string>
     <string name="not_enabled">Chưa bật</string>
-    <string name="daily_brief_schedule">Lịch tóm tắt hàng ngày</string>
-    <string name="daily_brief_notifications">Thông báo tóm tắt hàng ngày</string>
-    <string name="daily_brief_notify_hint">Nhận thông báo khi bản tóm tắt sẵn sàng</string>
-    <string name="daily_brief_content">Nội dung tóm tắt hàng ngày</string>
-    <string name="include_topic_updates">Bao gồm cập nhật chủ đề</string>
-    <string name="include_topic_updates_hint">Thêm tiêu đề từ chủ đề của bạn vào Tóm tắt hàng ngày</string>
     <string name="notification_info">Bản tóm tắt hàng ngày sẽ được tạo và sẵn sàng vào thời gian đã lên lịch. Bạn sẽ nhận được thông báo khi sẵn sàng phát.</string>
     <string name="select_time">Chọn thời gian</string>
 
@@ -276,7 +268,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Chào buổi sáng!</string>
-    <string name="daily_brief_channel_description">Thông báo nhắc nhở tóm tắt hàng ngày</string>
     <string name="radio_topic_channel_name">Nhắc nhở chủ đề Radio</string>
     <string name="radio_topic_channel_description">Nhận thông báo khi chủ đề đã đánh dấu đang phát trên Audexa Radio</string>
     <string name="radio_topic_notification_title">Đang phát trên Audexa Radio</string>

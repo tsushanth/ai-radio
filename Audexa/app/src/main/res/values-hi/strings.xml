@@ -30,7 +30,7 @@
     <string name="good_morning">सुप्रभात</string>
     <string name="good_afternoon">शुभ दोपहर</string>
     <string name="good_evening">शुभ संध्या</string>
-    <string name="daily_brief">दैनिक सारांश</string>
+    <string name="daily_reminder">दैनिक रिमाइंडर</string>
     <string name="keep_listening">सुनते रहें</string>
     <string name="your_topics">आपके विषय</string>
     <string name="topic_podcasts">विषय पॉडकास्ट</string>
@@ -49,7 +49,6 @@
     <string name="linked_accounts">लिंक किए गए खाते</string>
     <string name="preferences">प्राथमिकताएं</string>
     <string name="podcast_language">पॉडकास्ट भाषा</string>
-    <string name="briefing_time">सारांश का समय</string>
     <string name="topics">विषय</string>
     <string name="voice_preference">आवाज़ प्राथमिकता</string>
     <string name="hidden_topics">छिपे हुए विषय</string>
@@ -86,7 +85,6 @@
     <string name="choose_podcast_voices">पॉडकास्ट आवाज़ें चुनें</string>
     <string name="hidden_count">%d छिपे हुए</string>
     <string name="notifications">सूचनाएं</string>
-    <string name="daily_brief_reminders">दैनिक सारांश रिमाइंडर</string>
     <string name="sign_out_confirm">क्या आप वाकई में साइन आउट करना चाहते हैं?</string>
     <string name="delete_account_confirm">क्या आप वाकई में अपना खाता हटाना चाहते हैं? यह पॉडकास्ट, प्राथमिकताएं और लिंक किए गए खातों सहित आपका सभी डेटा स्थायी रूप से हटा देगा। इसे पूर्ववत नहीं किया जा सकता।</string>
     <string name="delete_account_signin_again">आपका साइन-इन समाप्त हो गया है, इसलिए आपका खाता नहीं हटाया गया और कुछ भी नहीं मिटाया गया। साइन आउट करें, फिर से साइन इन करें और खाता हटाने का दोबारा प्रयास करें।</string>
@@ -236,12 +234,6 @@
     <string name="permission">अनुमति</string>
     <string name="enabled">सक्रिय</string>
     <string name="not_enabled">निष्क्रिय</string>
-    <string name="daily_brief_schedule">दैनिक सारांश शेड्यूल</string>
-    <string name="daily_brief_notifications">दैनिक सारांश सूचनाएं</string>
-    <string name="daily_brief_notify_hint">जब आपका सारांश तैयार हो तो सूचना प्राप्त करें</string>
-    <string name="daily_brief_content">दैनिक सारांश सामग्री</string>
-    <string name="include_topic_updates">विषय अपडेट शामिल करें</string>
-    <string name="include_topic_updates_hint">दैनिक सारांश में अपने विषयों की सुर्खियां जोड़ें</string>
     <string name="notification_info">आपका दैनिक सारांश निर्धारित समय पर तैयार होगा। जब यह चलाने के लिए तैयार होगा तो आपको सूचना मिलेगी।</string>
     <string name="select_time">समय चुनें</string>
 
@@ -276,7 +268,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">सुप्रभात!</string>
-    <string name="daily_brief_channel_description">दैनिक सारांश रिमाइंडर सूचनाएं</string>
     <string name="radio_topic_channel_name">रेडियो विषय रिमाइंडर</string>
     <string name="radio_topic_channel_description">बुकमार्क किया हुआ कोई विषय Audexa रेडियो पर चलने पर सूचना पाएं</string>
     <string name="radio_topic_notification_title">अभी Audexa रेडियो पर</string>

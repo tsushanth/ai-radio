@@ -30,7 +30,7 @@
     <string name="good_morning">Buenos días</string>
     <string name="good_afternoon">Buenas tardes</string>
     <string name="good_evening">Buenas noches</string>
-    <string name="daily_brief">Resumen diario</string>
+    <string name="daily_reminder">Recordatorio diario</string>
     <string name="keep_listening">Sigue escuchando</string>
     <string name="your_topics">Tus temas</string>
     <string name="topic_podcasts">Podcasts de temas</string>
@@ -49,7 +49,6 @@
     <string name="linked_accounts">Cuentas vinculadas</string>
     <string name="preferences">Preferencias</string>
     <string name="podcast_language">Idioma del podcast</string>
-    <string name="briefing_time">Hora del resumen</string>
     <string name="topics">Temas</string>
     <string name="voice_preference">Preferencia de voz</string>
     <string name="hidden_topics">Temas ocultos</string>
@@ -86,7 +85,6 @@
     <string name="choose_podcast_voices">Elige las voces del podcast</string>
     <string name="hidden_count">%d ocultos</string>
     <string name="notifications">Notificaciones</string>
-    <string name="daily_brief_reminders">Recordatorios del resumen diario</string>
     <string name="sign_out_confirm">¿Seguro que quieres cerrar sesión?</string>
     <string name="delete_account_confirm">¿Seguro que quieres eliminar tu cuenta? Se eliminarán de forma permanente todos tus datos, incluidos podcasts, preferencias y cuentas vinculadas. Esta acción no se puede deshacer.</string>
     <string name="delete_account_signin_again">Tu inicio de sesión ha caducado, así que tu cuenta no se eliminó y no se borró nada. Cierra sesión, vuelve a iniciar sesión e inténtalo de nuevo con Eliminar cuenta.</string>
@@ -236,12 +234,6 @@
     <string name="permission">Permiso</string>
     <string name="enabled">Activado</string>
     <string name="not_enabled">No activado</string>
-    <string name="daily_brief_schedule">Horario del resumen diario</string>
-    <string name="daily_brief_notifications">Notificaciones del resumen diario</string>
-    <string name="daily_brief_notify_hint">Recibe una notificación cuando tu resumen esté listo</string>
-    <string name="daily_brief_content">Contenido del resumen diario</string>
-    <string name="include_topic_updates">Incluir novedades de temas</string>
-    <string name="include_topic_updates_hint">Añade titulares de tus temas al resumen diario</string>
     <string name="notification_info">Tu resumen diario se generará y estará listo a la hora programada. Recibirás una notificación cuando esté listo para reproducirse.</string>
     <string name="select_time">Seleccionar hora</string>
 
@@ -276,7 +268,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">¡Buenos días!</string>
-    <string name="daily_brief_channel_description">Notificaciones de recordatorio del resumen diario</string>
     <string name="radio_topic_channel_name">Recordatorios de temas de la radio</string>
     <string name="radio_topic_channel_description">Recibe un aviso cuando un tema marcado suene en Audexa Radio</string>
     <string name="radio_topic_notification_title">Ahora en Audexa Radio</string>

@@ -53,7 +53,6 @@ class PreferencesManager @Inject constructor(
         val BRIEFING_TIME_MINUTE = intPreferencesKey("briefing_time_minute")
         val BRIEFING_TIMEZONE = stringPreferencesKey("briefing_timezone")
         val FCM_TOKEN = stringPreferencesKey("fcm_token")
-        val INCLUDE_TOPIC_UPDATES = booleanPreferencesKey("include_topic_updates")
 
         // Radio languages (comma-separated codes, e.g. "en,es,hi")
         val RADIO_LANGUAGES = stringPreferencesKey("radio_languages")
@@ -188,9 +187,6 @@ class PreferencesManager @Inject constructor(
     }
     val fcmToken: Flow<String?> = dataStore.data.map {
         it[Keys.FCM_TOKEN]
-    }
-    val includeTopicUpdates: Flow<Boolean> = dataStore.data.map {
-        it[Keys.INCLUDE_TOPIC_UPDATES] ?: true  // Default to true
     }
 
     // Subscription (cached for offline/instant access)
@@ -427,12 +423,6 @@ class PreferencesManager @Inject constructor(
         }
     }
 
-    suspend fun setIncludeTopicUpdates(enabled: Boolean) {
-        dataStore.edit { prefs ->
-            prefs[Keys.INCLUDE_TOPIC_UPDATES] = enabled
-        }
-    }
-
     suspend fun setSubscribed(subscribed: Boolean) {
         dataStore.edit { prefs ->
             prefs[Keys.IS_SUBSCRIBED] = subscribed
@@ -445,8 +435,7 @@ class PreferencesManager @Inject constructor(
                 enabled = prefs[Keys.NOTIFICATIONS_ENABLED] ?: true,
                 hour = prefs[Keys.BRIEFING_TIME_HOUR] ?: 7,
                 minute = prefs[Keys.BRIEFING_TIME_MINUTE] ?: 0,
-                timezone = prefs[Keys.BRIEFING_TIMEZONE] ?: java.util.TimeZone.getDefault().id,
-                includeTopicUpdates = prefs[Keys.INCLUDE_TOPIC_UPDATES] ?: true
+                timezone = prefs[Keys.BRIEFING_TIMEZONE] ?: java.util.TimeZone.getDefault().id
             )
         }.first()
     }
@@ -455,8 +444,7 @@ class PreferencesManager @Inject constructor(
         val enabled: Boolean,
         val hour: Int,
         val minute: Int,
-        val timezone: String,
-        val includeTopicUpdates: Boolean
+        val timezone: String
     )
 
     // Playback speed

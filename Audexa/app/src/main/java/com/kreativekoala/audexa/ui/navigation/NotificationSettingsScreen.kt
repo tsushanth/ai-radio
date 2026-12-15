@@ -136,8 +136,8 @@ fun NotificationSettingsScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Daily Brief Schedule Section
-            SettingsSectionCard(title = stringResource(R.string.daily_brief_schedule)) {
+            // Daily reminder
+            SettingsSectionCard(title = stringResource(R.string.daily_reminder)) {
                 // Enable toggle
                 Row(
                     modifier = Modifier
@@ -156,7 +156,7 @@ fun NotificationSettingsScreen(
 
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = stringResource(R.string.daily_brief_notifications),
+                            text = stringResource(R.string.briefing_optin_accept),
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -202,7 +202,7 @@ fun NotificationSettingsScreen(
 
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = stringResource(R.string.briefing_time),
+                                    text = stringResource(R.string.select_time),
                                     style = MaterialTheme.typography.bodyLarge,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -220,46 +220,6 @@ fun NotificationSettingsScreen(
                             )
                         }
                     }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            // Daily Brief Content Section
-            SettingsSectionCard(title = stringResource(R.string.daily_brief_content)) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        Icons.Default.Newspaper,
-                        contentDescription = null,
-                        tint = AccentOrange,
-                        modifier = Modifier.size(24.dp)
-                    )
-
-                    Spacer(modifier = Modifier.width(16.dp))
-
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.include_topic_updates),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = stringResource(R.string.include_topic_updates_hint),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-
-                    Switch(
-                        checked = uiState.includeTopicUpdates,
-                        onCheckedChange = { viewModel.setIncludeTopicUpdates(it) },
-                        colors = SwitchDefaults.colors(checkedTrackColor = AccentOrange)
-                    )
                 }
             }
         }

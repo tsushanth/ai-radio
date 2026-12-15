@@ -30,7 +30,7 @@
     <string name="good_morning">God morgon</string>
     <string name="good_afternoon">God eftermiddag</string>
     <string name="good_evening">God kväll</string>
-    <string name="daily_brief">Daglig briefing</string>
+    <string name="daily_reminder">Daglig påminnelse</string>
     <string name="keep_listening">Fortsätt lyssna</string>
     <string name="your_topics">Dina ämnen</string>
     <string name="topic_podcasts">Ämnespoddar</string>
@@ -49,7 +49,6 @@
     <string name="linked_accounts">Länkade konton</string>
     <string name="preferences">Inställningar</string>
     <string name="podcast_language">Poddspråk</string>
-    <string name="briefing_time">Tid för briefing</string>
     <string name="topics">Ämnen</string>
     <string name="voice_preference">Röstval</string>
     <string name="hidden_topics">Dolda ämnen</string>
@@ -86,7 +85,6 @@
     <string name="choose_podcast_voices">Välj poddröster</string>
     <string name="hidden_count">%d dolda</string>
     <string name="notifications">Aviseringar</string>
-    <string name="daily_brief_reminders">Påminnelser om daglig briefing</string>
     <string name="sign_out_confirm">Vill du verkligen logga ut?</string>
     <string name="delete_account_confirm">Vill du verkligen radera ditt konto? Då raderas all din data permanent, inklusive poddar, inställningar och länkade konton. Det här går inte att ångra.</string>
     <string name="delete_account_signin_again">Din inloggning har gått ut, så ditt konto raderades inte och inget togs bort. Logga ut, logga in igen och försök sedan med Radera konto en gång till.</string>
@@ -236,12 +234,6 @@
     <string name="permission">Behörighet</string>
     <string name="enabled">Aktiverad</string>
     <string name="not_enabled">Inte aktiverad</string>
-    <string name="daily_brief_schedule">Schema för daglig briefing</string>
-    <string name="daily_brief_notifications">Aviseringar om daglig briefing</string>
-    <string name="daily_brief_notify_hint">Få en avisering när din briefing är klar</string>
-    <string name="daily_brief_content">Innehåll i daglig briefing</string>
-    <string name="include_topic_updates">Ta med ämnesuppdateringar</string>
-    <string name="include_topic_updates_hint">Lägg till rubriker från dina ämnen i daglig briefing</string>
     <string name="notification_info">Din dagliga briefing skapas och är klar vid den schemalagda tiden. Du får en avisering när den kan spelas.</string>
     <string name="select_time">Välj tid</string>
 
@@ -276,7 +268,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">God morgon!</string>
-    <string name="daily_brief_channel_description">Påminnelser om daglig briefing</string>
     <string name="radio_topic_channel_name">Påminnelser om radioämnen</string>
     <string name="radio_topic_channel_description">Få en avisering när ett bokmärkt ämne spelas på Audexa Radio</string>
     <string name="radio_topic_notification_title">På Audexa Radio just nu</string>

@@ -30,7 +30,7 @@
     <string name="good_morning">Dobré ráno</string>
     <string name="good_afternoon">Dobré odpoledne</string>
     <string name="good_evening">Dobrý večer</string>
-    <string name="daily_brief">Denní přehled</string>
+    <string name="daily_reminder">Denní připomínka</string>
     <string name="keep_listening">Poslouchej dál</string>
     <string name="your_topics">Tvoje témata</string>
     <string name="topic_podcasts">Podcasty k tématům</string>
@@ -49,7 +49,6 @@
     <string name="linked_accounts">Propojené účty</string>
     <string name="preferences">Předvolby</string>
     <string name="podcast_language">Jazyk podcastů</string>
-    <string name="briefing_time">Čas přehledu</string>
     <string name="topics">Témata</string>
     <string name="voice_preference">Preferovaný hlas</string>
     <string name="hidden_topics">Skrytá témata</string>
@@ -86,7 +85,6 @@
     <string name="choose_podcast_voices">Vyber hlasy podcastů</string>
     <string name="hidden_count">Skrytých: %d</string>
     <string name="notifications">Oznámení</string>
-    <string name="daily_brief_reminders">Připomínky denního přehledu</string>
     <string name="sign_out_confirm">Opravdu se chceš odhlásit?</string>
     <string name="delete_account_confirm">Opravdu chceš smazat svůj účet? Tím se trvale smažou všechna tvoje data včetně podcastů, předvoleb a propojených účtů. Tuto akci nelze vrátit zpět.</string>
     <string name="delete_account_signin_again">Platnost tvého přihlášení vypršela, takže tvůj účet nebyl smazán a nic se neodstranilo. Odhlas se, přihlas se znovu a zkus Smazat účet ještě jednou.</string>
@@ -236,12 +234,6 @@
     <string name="permission">Oprávnění</string>
     <string name="enabled">Zapnuto</string>
     <string name="not_enabled">Vypnuto</string>
-    <string name="daily_brief_schedule">Plán denního přehledu</string>
-    <string name="daily_brief_notifications">Oznámení denního přehledu</string>
-    <string name="daily_brief_notify_hint">Upozorni mě, až bude přehled připravený</string>
-    <string name="daily_brief_content">Obsah denního přehledu</string>
-    <string name="include_topic_updates">Zahrnout novinky z témat</string>
-    <string name="include_topic_updates_hint">Přidat do denního přehledu titulky z tvých témat</string>
     <string name="notification_info">Tvůj denní přehled se vytvoří a bude připravený v naplánovaný čas. Až bude připravený k přehrání, dostaneš oznámení.</string>
     <string name="select_time">Vyber čas</string>
 
@@ -276,7 +268,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Dobré ráno!</string>
-    <string name="daily_brief_channel_description">Oznámení s připomínkou denního přehledu</string>
     <string name="radio_topic_channel_name">Připomínky témat v rádiu</string>
     <string name="radio_topic_channel_description">Upozorníme tě, když v Audexa Rádiu hraje téma s tvou záložkou</string>
     <string name="radio_topic_notification_title">Právě v Audexa Rádiu</string>

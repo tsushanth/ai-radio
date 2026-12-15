@@ -163,7 +163,7 @@ fun ProfileScreen(
                 SettingsRow(
                     icon = Icons.Default.Notifications,
                     title = stringResource(R.string.notifications),
-                    subtitle = stringResource(R.string.daily_brief_reminders),
+                    subtitle = stringResource(R.string.daily_reminder),
                     onClick = onNavigateToNotificationSettings
                 )
             }

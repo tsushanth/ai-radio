@@ -30,7 +30,7 @@
     <string name="good_morning">Hyvää huomenta</string>
     <string name="good_afternoon">Hyvää päivää</string>
     <string name="good_evening">Hyvää iltaa</string>
-    <string name="daily_brief">Päivän katsaus</string>
+    <string name="daily_reminder">Päivittäinen muistutus</string>
     <string name="keep_listening">Jatka kuuntelua</string>
     <string name="your_topics">Omat aiheesi</string>
     <string name="topic_podcasts">Aihepodcastit</string>
@@ -49,7 +49,6 @@
     <string name="linked_accounts">Yhdistetyt tilit</string>
     <string name="preferences">Asetukset</string>
     <string name="podcast_language">Podcastien kieli</string>
-    <string name="briefing_time">Katsauksen aika</string>
     <string name="topics">Aiheet</string>
     <string name="voice_preference">Äänen valinta</string>
     <string name="hidden_topics">Piilotetut aiheet</string>
@@ -86,7 +85,6 @@
     <string name="choose_podcast_voices">Valitse podcastien äänet</string>
     <string name="hidden_count">%d piilotettu</string>
     <string name="notifications">Ilmoitukset</string>
-    <string name="daily_brief_reminders">Päivän katsauksen muistutukset</string>
     <string name="sign_out_confirm">Haluatko varmasti kirjautua ulos?</string>
     <string name="delete_account_confirm">Haluatko varmasti poistaa tilisi? Kaikki tietosi poistetaan pysyvästi, mukaan lukien podcastit, asetukset ja yhdistetyt tilit. Tätä toimintoa ei voi perua.</string>
     <string name="delete_account_signin_again">Kirjautumisesi on vanhentunut, joten tiliäsi ei poistettu eikä mitään poistettu. Kirjaudu ulos, kirjaudu uudelleen sisään ja yritä sitten Poista tili uudelleen.</string>
@@ -236,12 +234,6 @@
     <string name="permission">Lupa</string>
     <string name="enabled">Käytössä</string>
     <string name="not_enabled">Ei käytössä</string>
-    <string name="daily_brief_schedule">Päivän katsauksen aikataulu</string>
-    <string name="daily_brief_notifications">Päivän katsauksen ilmoitukset</string>
-    <string name="daily_brief_notify_hint">Saat ilmoituksen, kun katsauksesi on valmis</string>
-    <string name="daily_brief_content">Päivän katsauksen sisältö</string>
-    <string name="include_topic_updates">Ota aiheiden uutiset mukaan</string>
-    <string name="include_topic_updates_hint">Lisää aiheidesi otsikot Päivän katsaukseen</string>
     <string name="notification_info">Päivän katsauksesi luodaan ja on valmis ajastettuna aikana. Saat ilmoituksen, kun se on valmis toistettavaksi.</string>
     <string name="select_time">Valitse aika</string>
 
@@ -276,7 +268,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Hyvää huomenta!</string>
-    <string name="daily_brief_channel_description">Päivän katsauksen muistutusilmoitukset</string>
     <string name="radio_topic_channel_name">Radion aihemuistutukset</string>
     <string name="radio_topic_channel_description">Saat ilmoituksen, kun kirjanmerkillä merkitty aihe on esillä Audexa Radiossa</string>
     <string name="radio_topic_notification_title">Nyt Audexa Radiossa</string>

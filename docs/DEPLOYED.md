@@ -3,6 +3,14 @@
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
 
+## Backend v67 2026-12-15: reminder events accepted; audio clean-up keeps each topic's newest 7 (switched off)
+- Fly `ai-radio-backend` v67, image `registry.fly.io/ai-radio-backend:deployment-01M9XBSD04TDDEPWVB3P4P0T11`, `flyctl deploy --remote-only` from `ai-radio-backend/` of a clean checkout at origin/main `4dab893` (PRs #166, #167; #147 and #145 were tidy-ups already on main). No secret or `fly.toml` change.
+- `AUDIO_RETENTION_DAILY` is not set, so nothing is deleted. Deleting the old audio waits for the owner.
+- Tests: backend 654 of 654, `tsc` clean. Verified live: `/health` 200; `reminder_shown` and `reminder_permission` accepted (test-marked install), a reminder event with an extra property refused; the clean-up's dry run lists 8,737 files (82 GiB) and keeps 424 old ones as the newest of their topic.
+- Android #168 (reminder events, test-device mark) is on main and in no release yet.
+- Not verified: an apply run of the clean-up; a reminder event from a real phone.
+- Rollback image: v66 `registry.fly.io/ai-radio-backend:deployment-01M8YG9T1VYCQAVN5HWTWQA3VN`.
+
 ## Android 12.14.4 (61) 2026-12-12: production completed 100% on Google Play (12.14.3 (60) replaced)
 - Play: production 12.14.4 (61) released at 100% on 2026-12-12, replacing 12.14.3 (60). Read back from a fresh Play edit after the commit (edit then deleted): production 61 `completed`, the only production release, no user fraction. Before the upload production was exactly [60 completed]. Internal, alpha and beta were not read back in this entry. Released directly through the Play API, not through the release-approvals engine queue. Android only; the backend is unchanged. This file has no entry for 12.14.3 (60); the 60 tag is `play/12.14.3-60`.
 - Source: origin/main `4b93604`, tag `play/12.14.4-61`, the squash of PR #164, which changes only `versionCode`/`versionName` and adds `fastlane/metadata/android/en-US/changelogs/61.txt`. The merged main tree (`361e0c36fc8d773cfd19ee559cd186b49f49d218`) equals the PR branch tree (`9c96338`). The paywall change is in the shared library, PaywallKit-Android PR #2, merged as `177818d` on `tsushanth/PaywallKit-Android`; the AAB was built against that library state (the library is a sibling checkout, not pinned by this repo).

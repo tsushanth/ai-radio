@@ -1,22 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="auth_err_gmail_not_granted">Gmail access was not granted. Please tap Connect again and make sure to allow Gmail access when prompted.</string>
-    <string name="auth_err_calendar_not_granted">Calendar access was not granted. Please tap Connect again and make sure to allow Calendar access when prompted.</string>
-    <string name="auth_err_more_permissions">Additional permissions required. Please try again.</string>
-    <string name="auth_err_gmail_failed">Failed to connect Gmail. Please try again.</string>
-    <string name="auth_err_calendar_failed">Failed to connect Calendar. Please try again.</string>
     <string name="auth_err_sign_in_failed">Sign in failed</string>
     <string name="auth_err_continue_failed">Failed to continue</string>
-    <string name="linked_gmail_connected">Gmail connected successfully! Your Daily Brief will now include email summaries.</string>
-    <string name="linked_gmail_link_failed">Failed to link Gmail account</string>
-    <string name="linked_gmail_link_error">Gmail linking failed: %1$d - %2$s</string>
-    <string name="linked_gmail_unlinked">Gmail account unlinked</string>
-    <string name="linked_calendar_connected">Calendar connected successfully! Your Daily Brief will now include upcoming events.</string>
-    <string name="linked_calendar_link_failed">Failed to link Calendar</string>
-    <string name="linked_calendar_link_error">Calendar linking failed: %1$d - %2$s</string>
-    <string name="linked_calendar_disconnected">Calendar disconnected</string>
-    <string name="linked_calendar_disconnect_failed">Failed to disconnect calendar: %1$s</string>
-    <string name="linked_unlink_failed">Failed to unlink account: %1$s</string>
     <string name="onboarding_topics_load_failed">Couldn\'t load topics. You can continue and pick them later.</string>
     <string name="home_suggest_topic_failed">Failed to suggest topic</string>
     <string name="live_badge">● LIVE</string>

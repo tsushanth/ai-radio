@@ -18,13 +18,10 @@ ESCUCHA SIN COMPLICARTE
 - Cambia la velocidad, salta hacia adelante o hacia atrás y usa el temporizador para dormir.
 - Sigue escuchando con la pantalla apagada.
 
-TU RESUMEN PERSONAL (OPCIONAL)
-Si conectas tu Gmail y tu calendario, Audexa prepara un resumen con tus correos recientes y los eventos de hoy.
-
 HECHO CON IA
 Los guiones y las voces se generan con inteligencia artificial, sobre todo a partir de titulares y resúmenes de medios. Pueden contener errores: si algo es importante para ti, compruébalo en el medio original.
 
 OTROS IDIOMAS
 También hay episodios en inglés, alemán, portugués, francés e italiano, y más idiomas en beta. La radio en vivo es en inglés.
 
-Tu privacidad: Gmail y Calendario son opcionales. Si los conectas, nuestro servidor lee tus mensajes recientes y los eventos de hoy para escribir tu resumen. Extractos cortos (nombre del remitente, asunto, el inicio de la vista previa, títulos, horarios y lugares de los eventos) los procesa el servicio de IA que usamos para escribir el guion. El audio del resumen terminado se conserva hasta que elimines tu cuenta desde el perfil de la app. Detalles: kreativekoala.llc/privacy
+Detalles: kreativekoala.llc/privacy

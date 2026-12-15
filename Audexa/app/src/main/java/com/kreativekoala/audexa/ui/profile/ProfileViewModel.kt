@@ -17,7 +17,6 @@ import javax.inject.Inject
 data class ProfileUiState(
     val userName: String = "",
     val userEmail: String = "",
-    val hasLinkedGoogle: Boolean = false,
     val appTheme: AppTheme = AppTheme.SYSTEM,
     val preferredLanguage: String = "English",
     val radioLanguagesSummary: String = "English",
@@ -47,23 +46,20 @@ class ProfileViewModel @Inject constructor(
             combine(
                 preferencesManager.userName,
                 preferencesManager.userEmail,
-                preferencesManager.hasLinkedGoogle,
                 preferencesManager.preferredLanguage,
                 preferencesManager.hiddenTopics,
                 preferencesManager.appTheme
             ) { values ->
                 val name = values[0] as? String
                 val email = values[1] as? String
-                val hasGoogle = values[2] as? Boolean ?: false
-                val language = values[3] as? String ?: "en"
+                val language = values[2] as? String ?: "en"
                 @Suppress("UNCHECKED_CAST")
-                val hidden = values[4] as? Set<String> ?: emptySet()
-                val theme = values[5] as? String ?: "system"
+                val hidden = values[3] as? Set<String> ?: emptySet()
+                val theme = values[4] as? String ?: "system"
 
                 ProfileUiState(
                     userName = name ?: "",
                     userEmail = email ?: "",
-                    hasLinkedGoogle = hasGoogle,
                     appTheme = AppTheme.fromValue(theme),
                     preferredLanguage = SupportedLanguage.fromCode(language).displayName,
                     hiddenTopicsCount = hidden.size

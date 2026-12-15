@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">Войти через Google</string>
     <string name="sign_out">Выйти</string>
     <string name="delete_account">Удалить аккаунт</string>
-    <string name="auth_description">Слушайте подкасты, созданные ИИ, на интересующие вас темы. Привяжите email в настройках для получения персонализированных ежедневных сводок.</string>
+    <string name="auth_description">Слушайте подкасты, созданные ИИ, на интересующие вас темы.</string>
     <string name="auth_terms">Продолжая, вы соглашаетесь с Условиями использования и Политикой конфиденциальности</string>
     <string name="start">Начать</string>
 
@@ -31,7 +31,6 @@
     <string name="good_afternoon">Добрый день</string>
     <string name="good_evening">Добрый вечер</string>
     <string name="daily_brief">Ежедневная сводка</string>
-    <string name="daily_brief_subtitle">Ежедневная сводка • %s</string>
     <string name="keep_listening">Продолжить прослушивание</string>
     <string name="your_topics">Ваши темы</string>
     <string name="topic_podcasts">Подкасты по темам</string>
@@ -40,8 +39,6 @@
     <string name="all_topics">Все темы</string>
     <string name="matching_topics">Подходящие темы</string>
     <string name="tap_to_explore">Нажмите для просмотра и воспроизведения</string>
-    <string name="link_account_prompt">Привяжите email для создания персонализированных сводок</string>
-    <string name="link_account">Привязать аккаунт</string>
     <string name="find_new_shows">Найти новые шоу</string>
     <string name="search">Поиск</string>
     <string name="clear">Очистить</string>
@@ -84,7 +81,6 @@
     <string name="ad_free">Без рекламы</string>
     <string name="active_subscription">Активная подписка</string>
     <string name="remove_all_ads">Убрать всю рекламу</string>
-    <string name="email_accounts">Почтовые аккаунты</string>
     <string name="app_theme">Тема приложения</string>
     <string name="voice_settings">Настройки голоса</string>
     <string name="choose_podcast_voices">Выберите голоса подкаста</string>
@@ -130,33 +126,18 @@
 
     <!-- Errors -->
     <string name="error_generic">Что-то пошло не так</string>
-    <string name="error_network">Ошибка сети. Проверьте подключение.</string>
     <string name="error_auth">Ошибка аутентификации</string>
-    <string name="error_no_internet">Нет подключения к интернету. Проверьте сеть и попробуйте снова.</string>
-    <string name="generation_failed">Ошибка генерации</string>
 
     <!-- Misc -->
     <string name="min_daily">%d мин в день</string>
-    <string name="connected">Подключено</string>
-    <string name="not_connected">Не подключено</string>
-    <string name="not_connected_lower">Не подключено</string>
-    <string name="coming_soon">Скоро</string>
     <string name="microsoft_coming_soon">Интеграция с аккаунтом Microsoft скоро появится. Следите за обновлениями!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">Добро пожаловать в Audexa</string>
     <string name="welcome_description">Ваше персонализированное ИИ-радио, которое превращает последние новости, технологии и темы в увлекательные сводки в стиле подкастов.</string>
     <string name="get_started">Начать</string>
-    <string name="connect_your_account">Подключите аккаунт</string>
-    <string name="connect_account_description">Привяжите аккаунт Google для получения персонализированных ежедневных сводок из почты и календаря.</string>
-    <string name="gmail">Gmail</string>
-    <string name="calendar">Календарь</string>
-    <string name="include_email_highlights">Включить основные моменты из почты в сводку</string>
-    <string name="include_calendar_events">Включить предстоящие события в сводку</string>
     <string name="continue_button">Продолжить</string>
     <string name="skip_for_now">Пропустить</string>
-    <string name="connect_later_hint">Вы всегда можете подключиться позже в Настройках</string>
-    <string name="connect">Подключить</string>
     <string name="choose_your_interests">Выберите интересы</string>
     <string name="choose_interests_description">Выберите темы, о которых хотите слушать. Мы будем создавать ежедневные выпуски специально для вас.</string>
     <string name="topics_selected">Выбрано тем: %d</string>
@@ -164,23 +145,7 @@
     <string name="complete_setup">Завершить настройку</string>
 
     <!-- Linked Accounts -->
-    <string name="enable_daily_brief">Включить ежедневную сводку</string>
-    <string name="enable_daily_brief_description">Подключите Gmail для получения персонализированных ежедневных сводок на основе ваших писем. Мы обобщим важные обновления, чтобы вы начинали день в курсе событий.</string>
-    <string name="google_calendar">Google Calendar</string>
-    <string name="outlook">Outlook</string>
-    <string name="daily_brief_sources">Источники ежедневной сводки</string>
-    <string name="email_summaries">Сводки по email</string>
-    <string name="include_email_in_brief">Включить сводки по email в ежедневную сводку</string>
-    <string name="calendar_events">События календаря</string>
-    <string name="include_calendar_in_brief">Включить предстоящие события в ежедневную сводку</string>
-    <string name="unlink">Отвязать</string>
     <string name="soon">Скоро</string>
-    <string name="your_privacy">Ваша конфиденциальность</string>
-    <string name="privacy_note">Чтобы создать сводку, наш сервер читает ваши недавние письма Gmail и события календаря. Имя отправителя, тема и первые 100 символов важнейших писем, а также названия, время и места событий отправляются в Anthropic, нашему поставщику ИИ, для написания сценария. Мы не храним текст ваших писем, но готовая аудиосводка хранится, пока вы не удалите аккаунт. Отвязывание не удаляет доступ к Google, сохранённый на нашем сервере; это делает «Удалить аккаунт» в профиле.</string>
-    <string name="microsoft_outlook_coming_soon">Привязка Microsoft Outlook будет доступна в будущем обновлении.</string>
-    <string name="gmail_linking_cancelled">Привязка Gmail отменена</string>
-    <string name="calendar_linking_cancelled">Привязка календаря отменена</string>
-    <string name="reconnect">Переподключить</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">Нет скрытых тем</string>
@@ -311,7 +276,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Доброе утро!</string>
-    <string name="notification_daily_brief_text">Время для ежедневной сводки. Нажмите, чтобы узнать о письмах, календаре и новостях.</string>
     <string name="daily_brief_channel_description">Уведомления-напоминания о ежедневной сводке</string>
     <string name="radio_topic_channel_name">Напоминания о темах на радио</string>
     <string name="radio_topic_channel_description">Уведомлять, когда тема из закладок звучит на Audexa Radio</string>
@@ -319,8 +283,6 @@
     <string name="radio_topic_notification_body">%1$s сейчас в эфире. Нажмите, чтобы подключиться.</string>
 
     <!-- Daily Brief Playback -->
-    <string name="daily_brief_title_format">Ежедневная сводка - %s</string>
-    <string name="daily_brief_description">Ваша персонализированная утренняя сводка</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">Сегодня в Audexa</string>
@@ -379,10 +341,6 @@
     <string name="ask_err_no_coverage">Мы не нашли достаточно свежих новостей по этой теме, поэтому выпуск не создан.</string>
     <string name="ask_err_failed">Не удалось создать выпуск. Попробуйте ещё раз.</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
-    <string name="job_error_relink">Подключение вашей почты нужно обновить. Пожалуйста, подключите аккаунт заново.</string>
-    <string name="job_error_no_content">Сейчас недостаточно материала для подкаста. Попробуйте позже, когда писем станет больше.</string>
-    <string name="job_error_retry">Не удалось создать подкаст. Пожалуйста, попробуйте ещё раз.</string>
-    <string name="job_error_unknown">Что-то пошло не так. Попробуйте ещё раз или обратитесь в поддержку, если проблема не исчезнет.</string>
     <string name="category_news">Новости</string>
     <string name="category_technology">Технологии</string>
     <string name="category_business">Бизнес</string>

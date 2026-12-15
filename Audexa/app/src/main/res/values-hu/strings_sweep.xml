@@ -1,22 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="auth_err_gmail_not_granted">A Gmail-hozzáférés nem lett megadva. Koppints újra az Összekapcsolás gombra, és a kérésre feltétlenül engedélyezd a Gmail-hozzáférést.</string>
-    <string name="auth_err_calendar_not_granted">A naptárhozzáférés nem lett megadva. Koppints újra az Összekapcsolás gombra, és a kérésre feltétlenül engedélyezd a naptárhozzáférést.</string>
-    <string name="auth_err_more_permissions">További engedélyek szükségesek. Próbáld újra.</string>
-    <string name="auth_err_gmail_failed">Nem sikerült összekapcsolni a Gmailt. Próbáld újra.</string>
-    <string name="auth_err_calendar_failed">Nem sikerült összekapcsolni a naptárt. Próbáld újra.</string>
     <string name="auth_err_sign_in_failed">Sikertelen bejelentkezés</string>
     <string name="auth_err_continue_failed">Nem sikerült folytatni</string>
-    <string name="linked_gmail_connected">A Gmail sikeresen összekapcsolva! A napi összefoglalód mostantól e-mail-összefoglalókat is tartalmaz.</string>
-    <string name="linked_gmail_link_failed">Nem sikerült összekapcsolni a Gmail-fiókot</string>
-    <string name="linked_gmail_link_error">A Gmail összekapcsolása sikertelen: %1$d - %2$s</string>
-    <string name="linked_gmail_unlinked">Gmail-fiók leválasztva</string>
-    <string name="linked_calendar_connected">A naptár sikeresen összekapcsolva! A napi összefoglalód mostantól a közelgő eseményeket is tartalmazza.</string>
-    <string name="linked_calendar_link_failed">Nem sikerült összekapcsolni a naptárt</string>
-    <string name="linked_calendar_link_error">A naptár összekapcsolása sikertelen: %1$d - %2$s</string>
-    <string name="linked_calendar_disconnected">Naptár leválasztva</string>
-    <string name="linked_calendar_disconnect_failed">Nem sikerült leválasztani a naptárt: %1$s</string>
-    <string name="linked_unlink_failed">Nem sikerült leválasztani a fiókot: %1$s</string>
     <string name="onboarding_topics_load_failed">Nem sikerült betölteni a témákat. Folytathatod, és később is kiválaszthatod őket.</string>
     <string name="home_suggest_topic_failed">Nem sikerült témát javasolni</string>
     <string name="live_badge">● ÉLŐ</string>

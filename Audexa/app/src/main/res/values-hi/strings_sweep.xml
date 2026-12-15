@@ -1,22 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="auth_err_gmail_not_granted">Gmail एक्सेस की अनुमति नहीं दी गई। कृपया फिर से \"जोड़ें\" पर टैप करें और संकेत मिलने पर Gmail एक्सेस की अनुमति ज़रूर दें।</string>
-    <string name="auth_err_calendar_not_granted">कैलेंडर एक्सेस की अनुमति नहीं दी गई। कृपया फिर से \"जोड़ें\" पर टैप करें और संकेत मिलने पर कैलेंडर एक्सेस की अनुमति ज़रूर दें।</string>
-    <string name="auth_err_more_permissions">अतिरिक्त अनुमतियां आवश्यक हैं। कृपया फिर से प्रयास करें।</string>
-    <string name="auth_err_gmail_failed">Gmail जोड़ने में विफल। कृपया फिर से प्रयास करें।</string>
-    <string name="auth_err_calendar_failed">कैलेंडर जोड़ने में विफल। कृपया फिर से प्रयास करें।</string>
     <string name="auth_err_sign_in_failed">साइन इन विफल रहा</string>
     <string name="auth_err_continue_failed">जारी रखने में विफल</string>
-    <string name="linked_gmail_connected">Gmail सफलतापूर्वक जुड़ गया! आपके दैनिक सारांश में अब ईमेल सारांश शामिल होंगे।</string>
-    <string name="linked_gmail_link_failed">Gmail खाता लिंक करने में विफल</string>
-    <string name="linked_gmail_link_error">Gmail लिंक करना विफल: %1$d - %2$s</string>
-    <string name="linked_gmail_unlinked">Gmail खाता अनलिंक किया गया</string>
-    <string name="linked_calendar_connected">कैलेंडर सफलतापूर्वक जुड़ गया! आपके दैनिक सारांश में अब आगामी कार्यक्रम शामिल होंगे।</string>
-    <string name="linked_calendar_link_failed">कैलेंडर लिंक करने में विफल</string>
-    <string name="linked_calendar_link_error">कैलेंडर लिंक करना विफल: %1$d - %2$s</string>
-    <string name="linked_calendar_disconnected">कैलेंडर डिस्कनेक्ट किया गया</string>
-    <string name="linked_calendar_disconnect_failed">कैलेंडर डिस्कनेक्ट करने में विफल: %1$s</string>
-    <string name="linked_unlink_failed">खाता अनलिंक करने में विफल: %1$s</string>
     <string name="onboarding_topics_load_failed">विषय लोड नहीं हो सके। आप आगे बढ़ सकते हैं और बाद में उन्हें चुन सकते हैं।</string>
     <string name="home_suggest_topic_failed">विषय सुझाने में विफल</string>
     <string name="live_badge">● LIVE</string>

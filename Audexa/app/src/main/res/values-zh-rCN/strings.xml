@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">使用 Google 登录</string>
     <string name="sign_out">退出登录</string>
     <string name="delete_account">删除账户</string>
-    <string name="auth_description">收听关于你感兴趣主题的 AI 生成播客。在设置中关联你的邮箱，获取个性化每日简报。</string>
+    <string name="auth_description">收听关于你感兴趣主题的 AI 生成播客。</string>
     <string name="auth_terms">继续即表示你同意我们的服务条款和隐私政策</string>
     <string name="start">开始</string>
 
@@ -31,7 +31,6 @@
     <string name="good_afternoon">下午好</string>
     <string name="good_evening">晚上好</string>
     <string name="daily_brief">每日简报</string>
-    <string name="daily_brief_subtitle">每日简报 • %s</string>
     <string name="keep_listening">继续收听</string>
     <string name="your_topics">你的主题</string>
     <string name="topic_podcasts">主题播客</string>
@@ -40,8 +39,6 @@
     <string name="all_topics">所有主题</string>
     <string name="matching_topics">匹配的主题</string>
     <string name="tap_to_explore">点击探索和播放</string>
-    <string name="link_account_prompt">关联你的邮箱以生成个性化简报</string>
-    <string name="link_account">关联账户</string>
     <string name="find_new_shows">发现新节目</string>
     <string name="search">搜索</string>
     <string name="clear">清除</string>
@@ -84,7 +81,6 @@
     <string name="ad_free">无广告</string>
     <string name="active_subscription">活跃订阅</string>
     <string name="remove_all_ads">移除所有广告</string>
-    <string name="email_accounts">邮箱账户</string>
     <string name="app_theme">应用主题</string>
     <string name="voice_settings">语音设置</string>
     <string name="choose_podcast_voices">选择播客语音</string>
@@ -130,33 +126,18 @@
 
     <!-- Errors -->
     <string name="error_generic">出了点问题</string>
-    <string name="error_network">网络错误。请检查你的连接。</string>
     <string name="error_auth">身份验证失败</string>
-    <string name="error_no_internet">无网络连接。请检查你的网络并重试。</string>
-    <string name="generation_failed">生成失败</string>
 
     <!-- Misc -->
     <string name="min_daily">每日 %d 分钟</string>
-    <string name="connected">已连接</string>
-    <string name="not_connected">未连接</string>
-    <string name="not_connected_lower">未连接</string>
-    <string name="coming_soon">即将推出</string>
     <string name="microsoft_coming_soon">微软账户集成即将推出。敬请期待！</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">欢迎使用 Audexa</string>
     <string name="welcome_description">你的个性化 AI 电台，将最新新闻、科技和主题转化为引人入胜的播客式简报。</string>
     <string name="get_started">开始使用</string>
-    <string name="connect_your_account">连接你的账户</string>
-    <string name="connect_account_description">关联你的 Google 账户，从邮件和日历中获取个性化每日简报。</string>
-    <string name="gmail">Gmail</string>
-    <string name="calendar">日历</string>
-    <string name="include_email_highlights">在简报中包含邮件要点</string>
-    <string name="include_calendar_events">在简报中包含即将到来的事件</string>
     <string name="continue_button">继续</string>
     <string name="skip_for_now">暂时跳过</string>
-    <string name="connect_later_hint">你可以稍后在设置中连接</string>
-    <string name="connect">连接</string>
     <string name="choose_your_interests">选择你的兴趣</string>
     <string name="choose_interests_description">选择你想收听的主题。我们将专为你生成每日节目。</string>
     <string name="topics_selected">已选择 %d 个主题%s</string>
@@ -164,23 +145,7 @@
     <string name="complete_setup">完成设置</string>
 
     <!-- Linked Accounts -->
-    <string name="enable_daily_brief">启用每日简报</string>
-    <string name="enable_daily_brief_description">连接你的 Gmail，根据邮件获取个性化每日简报。我们会概括重要更新，让你在了解最新动态的情况下开始新的一天。</string>
-    <string name="google_calendar">Google 日历</string>
-    <string name="outlook">Outlook</string>
-    <string name="daily_brief_sources">每日简报来源</string>
-    <string name="email_summaries">邮件摘要</string>
-    <string name="include_email_in_brief">在每日简报中包含邮件摘要</string>
-    <string name="calendar_events">日历事件</string>
-    <string name="include_calendar_in_brief">在每日简报中包含即将到来的事件</string>
-    <string name="unlink">取消关联</string>
     <string name="soon">即将</string>
-    <string name="your_privacy">你的隐私</string>
-    <string name="privacy_note">为了生成你的简报，我们的服务器会读取你最近的 Gmail 邮件和日历事件。重要邮件的发件人姓名、主题和前 100 个字符，以及事件的标题、时间和地点，会发送给我们的 AI 提供商 Anthropic 以撰写脚本。我们不会保存你的邮件文本，但生成的简报音频会保留到你删除账户为止。取消关联不会移除保存在我们服务器上的 Google 访问权限；在“个人资料”中选择“删除账户”才会移除。</string>
-    <string name="microsoft_outlook_coming_soon">微软 Outlook 关联将在未来的更新中提供。</string>
-    <string name="gmail_linking_cancelled">Gmail 关联已取消</string>
-    <string name="calendar_linking_cancelled">日历关联已取消</string>
-    <string name="reconnect">重新连接</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">没有隐藏的主题</string>
@@ -311,7 +276,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">早上好！</string>
-    <string name="notification_daily_brief_text">每日简报时间到了。点击了解邮件、日历和新闻的最新动态。</string>
     <string name="daily_brief_channel_description">每日简报提醒通知</string>
     <string name="radio_topic_channel_name">电台主题提醒</string>
     <string name="radio_topic_channel_description">当收藏的主题在 Audexa 电台播放时收到通知</string>
@@ -319,8 +283,6 @@
     <string name="radio_topic_notification_body">%1$s 正在直播。点击收听。</string>
 
     <!-- Daily Brief Playback -->
-    <string name="daily_brief_title_format">每日简报 - %s</string>
-    <string name="daily_brief_description">你的个性化晨间简报</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">今日 Audexa</string>
@@ -376,10 +338,6 @@
     <string name="ask_err_no_coverage">我们没有找到足够的近期新闻报道，所以没有制作节目。</string>
     <string name="ask_err_failed">无法制作节目。请重试。</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
-    <string name="job_error_relink">你的邮箱账号连接需要更新，请重新连接账号。</string>
-    <string name="job_error_no_content">目前内容不足，无法生成播客。等邮件多一些后再试。</string>
-    <string name="job_error_retry">生成播客时遇到问题，请重试。</string>
-    <string name="job_error_unknown">出了点问题。请重试；如果问题仍然存在，请联系客服。</string>
     <string name="category_news">新闻</string>
     <string name="category_technology">科技</string>
     <string name="category_business">商业</string>

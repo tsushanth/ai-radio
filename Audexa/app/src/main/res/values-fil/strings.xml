@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">Mag-sign in gamit ang Google</string>
     <string name="sign_out">Mag-sign out</string>
     <string name="delete_account">I-delete ang Account</string>
-    <string name="auth_description">Makinig ng mga podcast na gawa ng AI tungkol sa mga paksang interesado ka. I-link ang iyong email sa settings para makakuha ng mga personalized na araw-araw na buod.</string>
+    <string name="auth_description">Makinig ng mga podcast na gawa ng AI tungkol sa mga paksang interesado ka.</string>
     <string name="auth_terms">Sa pagpapatuloy, sumasang-ayon ka sa aming Mga Tuntunin ng Serbisyo at Patakaran sa Privacy</string>
     <string name="start">Magsimula</string>
 
@@ -31,7 +31,6 @@
     <string name="good_afternoon">Magandang Hapon</string>
     <string name="good_evening">Magandang Gabi</string>
     <string name="daily_brief">Araw-araw na Buod</string>
-    <string name="daily_brief_subtitle">Araw-araw na Buod \u2022 %s</string>
     <string name="keep_listening">Magpatuloy sa pakikinig</string>
     <string name="your_topics">Mga Paksa Mo</string>
     <string name="topic_podcasts">Mga Podcast ng Paksa</string>
@@ -40,8 +39,6 @@
     <string name="all_topics">Lahat ng Paksa</string>
     <string name="matching_topics">Mga Tumutugmang Paksa</string>
     <string name="tap_to_explore">I-tap para tuklasin at i-play</string>
-    <string name="link_account_prompt">I-link ang iyong email para gumawa ng mga personalized na buod</string>
-    <string name="link_account">I-link ang Account</string>
     <string name="find_new_shows">Maghanap ng mga bagong palabas</string>
     <string name="search">Maghanap</string>
     <string name="clear">I-clear</string>
@@ -84,7 +81,6 @@
     <string name="ad_free">Walang Ads</string>
     <string name="active_subscription">Aktibong subscription</string>
     <string name="remove_all_ads">Alisin lahat ng ads</string>
-    <string name="email_accounts">Mga Email Account</string>
     <string name="app_theme">Tema ng App</string>
     <string name="voice_settings">Mga Setting ng Boses</string>
     <string name="choose_podcast_voices">Pumili ng mga boses ng podcast</string>
@@ -130,33 +126,18 @@
 
     <!-- Errors -->
     <string name="error_generic">May nangyaring mali</string>
-    <string name="error_network">Error sa network. Pakisuri ang iyong koneksyon.</string>
     <string name="error_auth">Nabigo ang pag-authenticate</string>
-    <string name="error_no_internet">Walang koneksyon sa internet. Pakisuri ang iyong network at subukan muli.</string>
-    <string name="generation_failed">Nabigo ang paggawa</string>
 
     <!-- Misc -->
     <string name="min_daily">%d min araw-araw</string>
-    <string name="connected">Nakakonekta</string>
-    <string name="not_connected">Hindi Nakakonekta</string>
-    <string name="not_connected_lower">Hindi nakakonekta</string>
-    <string name="coming_soon">Paparating Na</string>
     <string name="microsoft_coming_soon">Ang pag-integrate ng Microsoft account ay paparating na. Abangan!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">Maligayang Pagdating sa Audexa</string>
     <string name="welcome_description">Ang iyong personalized na AI radio na ginagawang nakakaengganyong podcast-style na buod ang mga pinakabagong balita, tech, at paksa.</string>
     <string name="get_started">Magsimula</string>
-    <string name="connect_your_account">Ikonekta ang Iyong Account</string>
-    <string name="connect_account_description">I-link ang iyong Google account para makakuha ng mga personalized na araw-araw na buod mula sa iyong email at calendar.</string>
-    <string name="gmail">Gmail</string>
-    <string name="calendar">Calendar</string>
-    <string name="include_email_highlights">Isama ang mga highlight ng email sa iyong buod</string>
-    <string name="include_calendar_events">Isama ang mga paparating na event sa iyong buod</string>
     <string name="continue_button">Magpatuloy</string>
     <string name="skip_for_now">Laktawan Muna</string>
-    <string name="connect_later_hint">Maaari kang kumonekta mamaya sa Settings</string>
-    <string name="connect">Ikonekta</string>
     <string name="choose_your_interests">Piliin ang Iyong mga Interes</string>
     <string name="choose_interests_description">Pumili ng mga paksang gusto mong marinig. Gagawa kami ng mga araw-araw na episode para sa iyo.</string>
     <string name="topics_selected">%d na paksa ang napili</string>
@@ -164,23 +145,7 @@
     <string name="complete_setup">Kumpletuhin ang Setup</string>
 
     <!-- Linked Accounts -->
-    <string name="enable_daily_brief">I-enable ang Araw-araw na Buod</string>
-    <string name="enable_daily_brief_description">Ikonekta ang iyong Gmail para makakuha ng mga personalized na araw-araw na buod batay sa iyong mga email. Bubuodin namin ang mga mahahalagang update para makapagsimula ka ng araw na may kaalaman.</string>
-    <string name="google_calendar">Google Calendar</string>
-    <string name="outlook">Outlook</string>
-    <string name="daily_brief_sources">Mga Pinagmulan ng Araw-araw na Buod</string>
-    <string name="email_summaries">Mga Buod ng Email</string>
-    <string name="include_email_in_brief">Isama ang mga buod ng email sa Araw-araw na Buod</string>
-    <string name="calendar_events">Mga Event sa Calendar</string>
-    <string name="include_calendar_in_brief">Isama ang mga paparating na event sa Araw-araw na Buod</string>
-    <string name="unlink">I-unlink</string>
     <string name="soon">Malapit Na</string>
-    <string name="your_privacy">Ang Iyong Privacy</string>
-    <string name="privacy_note">Para gawin ang iyong buod, binabasa ng aming server ang mga kamakailang Gmail message at event sa calendar mo. Ang pangalan ng nagpadala, paksa at unang 100 character ng iyong mga pangunahing email, pati ang pamagat, oras at lugar ng mga event, ay ipinapadala sa Anthropic, ang aming AI provider, para isulat ang script. Hindi namin iniimbak ang teksto ng email mo, pero ang natapos na audio ng buod ay itinatago hanggang i-delete mo ang account mo. Hindi inaalis ng Unlink ang Google access na nakaimbak sa server namin; inaalis ito ng Delete Account sa Profile.</string>
-    <string name="microsoft_outlook_coming_soon">Ang pag-link ng Microsoft Outlook ay magiging available sa hinaharap na update.</string>
-    <string name="gmail_linking_cancelled">Nakansela ang pag-link ng Gmail</string>
-    <string name="calendar_linking_cancelled">Nakansela ang pag-link ng calendar</string>
-    <string name="reconnect">Muling Ikonekta</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">Walang Nakatagong Paksa</string>
@@ -311,7 +276,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Magandang Umaga!</string>
-    <string name="notification_daily_brief_text">Oras na para sa iyong Araw-araw na Buod. I-tap para malaman ang mga email, calendar, at balita.</string>
     <string name="daily_brief_channel_description">Mga paalala ng araw-araw na buod</string>
     <string name="radio_topic_channel_name">Mga paalala sa paksa ng radio</string>
     <string name="radio_topic_channel_description">Maabisuhan kapag pinapatugtog sa Audexa Radio ang paksang na-bookmark mo</string>
@@ -319,8 +283,6 @@
     <string name="radio_topic_notification_body">Live na ang %1$s. I-tap para makinig.</string>
 
     <!-- Daily Brief Playback -->
-    <string name="daily_brief_title_format">Araw-araw na Buod - %s</string>
-    <string name="daily_brief_description">Ang iyong personalized na buod sa umaga</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">Ngayon sa Audexa</string>
@@ -377,10 +339,6 @@
     <string name="ask_err_no_coverage">Wala kaming nakitang sapat na kamakailang coverage ng balita tungkol dito, kaya hindi kami gumawa ng episode.</string>
     <string name="ask_err_failed">Hindi nagawa ang episode. Pakisubukan ulit.</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
-    <string name="job_error_relink">Kailangang i-renew ang koneksyon ng iyong email account. Pakikonekta muli ang iyong account.</string>
-    <string name="job_error_no_content">Kulang pa ang nilalaman para makagawa ng podcast ngayon. Subukan ulit mamaya kapag mas marami ka nang email.</string>
-    <string name="job_error_retry">Nagkaproblema kami sa paggawa ng iyong podcast. Pakisubukan ulit.</string>
-    <string name="job_error_unknown">May nangyaring mali. Pakisubukan ulit o makipag-ugnayan sa suporta kung magpapatuloy ang problema.</string>
     <string name="category_news">Balita</string>
     <string name="category_technology">Teknolohiya</string>
     <string name="category_business">Negosyo</string>

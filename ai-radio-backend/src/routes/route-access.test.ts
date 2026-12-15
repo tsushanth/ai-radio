@@ -61,17 +61,6 @@ async function load() {
   const runtime = await import('../lib/user-auth-runtime');
   runtime.setTokenVerifierForTests(async (t) => USERS[t] ?? null);
 
-  const { podcastGenerator } = await import('../services/podcast/podcast.generator');
-  const episode = { script: { segments: [] }, episode_id: 'e1', audio_url: 'https://example.invalid/a.mp3', duration_seconds: 60 };
-  stub(podcastGenerator, 'validatePrerequisites', { valid: true, issues: [] });
-  stub(podcastGenerator, 'estimateGenerationCost', { script_cost_usd: 0, tts_cost_usd: 0, total_cost_usd: 0, estimated_duration_seconds: 1 });
-  stub(podcastGenerator, 'generateEpisode', episode);
-  stub(podcastGenerator, 'generateScheduledPodcast', episode);
-  stub(podcastGenerator, 'getGenerationStats', { total_episodes: 0, successful: 0, failed: 0, average_duration_seconds: 0, total_cost_usd: 0 });
-
-  const { dailyBriefScheduler } = await import('../services/scheduler/daily-brief.scheduler');
-  stub(dailyBriefScheduler, 'triggerForUser', { success: true, episodeId: 'e1', audioUrl: 'https://example.invalid/a.mp3' });
-
   const { tokenManager } = await import('../services/auth/token.manager');
   stub(tokenManager, 'getToken', { accessToken: 'a', refreshToken: 'r', expiresAt: new Date(), scopes: [], provider: 'google' });
   stub(tokenManager, 'refreshToken', { expiresAt: new Date() });
@@ -157,11 +146,10 @@ async function served(c: Call, authorization?: string) {
   return res;
 }
 
-const prefs = { briefing_time: '07:00', include_email: true, include_calendar: true };
 const OPERATOR: Call[] = [
-  { method: 'POST', path: '/podcast/generate', body: { user_id: ME, preferences: prefs } },
-  { method: 'POST', path: '/podcast/estimate', body: { user_id: ME, preferences: prefs } },
-  { method: 'POST', path: '/podcast/validate', body: { user_id: ME } },
+  { method: 'POST', path: '/podcast/generate' },
+  { method: 'POST', path: '/podcast/estimate' },
+  { method: 'POST', path: '/podcast/validate' },
   { method: 'POST', path: `/podcast/scheduled/${ME}` },
   { method: 'GET', path: '/podcast/stats' },
   { method: 'POST', path: `/notifications/trigger/${ME}` },
@@ -182,7 +170,7 @@ for (const c of OPERATOR) {
 
 const OWNER: Call[] = [
   { method: 'GET', path: `/notifications/settings/${ME}` },
-  { method: 'POST', path: '/auth/refresh', body: { provider: 'google', userId: ME } },
+  { method: 'POST', path: '/auth/refresh', body: { provider: 'microsoft', userId: ME } },
   { method: 'GET', path: `/auth/status?userId=${encodeURIComponent(ME)}` },
   { method: 'GET', path: `/user/${ME}` },
   { method: 'PUT', path: `/user/${ME}`, body: {} },
@@ -278,17 +266,12 @@ test('install id: an address inside a list or object, or beside an install id, s
 });
 
 test('browser sign-in: only our web app can be named as the return address', async () => {
-  for (const provider of ['google', 'microsoft']) {
-    for (const bad of [
-      'https://elsewhere.example/x', 'http://audexa.app/settings', '//elsewhere.example', '/settings', 'javascript:alert(1)',
-      'https://audexa.app.elsewhere.example/', 'https://u@audexa.app/settings',
-    ]) {
-      const res = await send({ method: 'GET', path: `/auth/oauth/${provider}?redirect_url=${encodeURIComponent(bad)}` });
-      assert.equal(res.status, 400, `${provider} ${bad}`);
-    }
-  }
-  for (const good of ['', `?redirect_url=${encodeURIComponent('https://audexa.app/settings')}&scope=gmail.modify`]) {
-    assert.equal((await send({ method: 'GET', path: `/auth/oauth/google${good}` })).status, 302, good);
+  for (const bad of [
+    'https://elsewhere.example/x', 'http://audexa.app/settings', '//elsewhere.example', '/settings', 'javascript:alert(1)',
+    'https://audexa.app.elsewhere.example/', 'https://u@audexa.app/settings',
+  ]) {
+    const res = await send({ method: 'GET', path: `/auth/oauth/microsoft?redirect_url=${encodeURIComponent(bad)}` });
+    assert.equal(res.status, 400, bad);
   }
 });
 
@@ -305,7 +288,7 @@ test('return address check: normalized, and extendable by setting', async () => 
 });
 
 const link = (userId: string, token = 'provider-token'): Call => ({
-  method: 'POST', path: `/linked-accounts/${userId}`, body: { provider: 'google', email: userId, access_token: token },
+  method: 'POST', path: `/linked-accounts/${userId}`, body: { provider: 'microsoft', email: userId, access_token: token },
 });
 
 test('linking without a session: the provider token must belong to the account in the URL', async () => {
@@ -338,7 +321,7 @@ test('linking without a session: the provider token must belong to the account i
   }
 });
 
-test('token owner lookup: first source that names an account wins; outages are not refusals', async () => {
+test('token owner lookup: an outage is not a refusal', async () => {
   const { lookupTokenOwner } = await import('../services/auth/account-proof');
   const answers = (...list: Array<[number, unknown] | 'down'>) => {
     let i = 0;
@@ -348,12 +331,8 @@ test('token owner lookup: first source that names an account wins; outages are n
       return new Response(JSON.stringify(a[1]), { status: a[0] });
     }) as unknown as typeof fetch;
   };
-  assert.deepEqual(await lookupTokenOwner('google', 't', answers([200, { emailAddress: ME }])), { kind: 'ok', addresses: [ME] });
-  assert.deepEqual(await lookupTokenOwner('google', 't', answers([403, {}], [200, { email: ME }])), { kind: 'ok', addresses: [ME] });
-  assert.deepEqual(await lookupTokenOwner('google', 't', answers([403, {}], [401, {}], [200, { id: ME }])), { kind: 'ok', addresses: [ME] });
-  assert.deepEqual(await lookupTokenOwner('google', 't', answers([403, {}], [200, { email: ME, email_verified: false }], [403, {}])), { kind: 'rejected' });
-  assert.deepEqual(await lookupTokenOwner('google', 't', answers([401, {}])), { kind: 'rejected' });
-  assert.deepEqual(await lookupTokenOwner('google', 't', answers([503, {}], [403, {}])), { kind: 'unavailable' });
-  assert.deepEqual(await lookupTokenOwner('google', 't', answers('down')), { kind: 'unavailable' });
+  assert.deepEqual(await lookupTokenOwner('microsoft', 't', answers([401, {}])), { kind: 'rejected' });
+  assert.deepEqual(await lookupTokenOwner('microsoft', 't', answers([503, {}])), { kind: 'unavailable' });
+  assert.deepEqual(await lookupTokenOwner('microsoft', 't', answers('down')), { kind: 'unavailable' });
   assert.deepEqual(await lookupTokenOwner('microsoft', 't', answers([200, { mail: ME, userPrincipalName: OTHER }])), { kind: 'ok', addresses: [OTHER] });
 });

@@ -2,9 +2,6 @@ Audexa ist dein persönliches KI-Radio, das die neuesten Nachrichten, Technologi
 
 HAUPTFUNKTIONEN:
 
-Tägliche Briefings
-Verbinde dein Gmail, um ein personalisiertes Morgenbriefing zu erhalten, das deine wichtigen E-Mails, Kalendertermine und Top-Nachrichten zusammenfasst. Starte jeden Tag informiert und vorbereitet.
-
 KI-Generierte Podcasts
 Wähle aus Dutzenden von Themen wie Technologie, Finanzen, Sport, Wissenschaft, Unterhaltung und mehr. Audexa generiert täglich frische, hochwertige Podcast-Episoden mit fortschrittlichen KI-Stimmen.
 
@@ -23,9 +20,8 @@ Stelle einen Schlaf-Timer ein, springe vor oder zurück und genieße nahtlose Wi
 SO FUNKTIONIERT ES:
 1. Öffne Audexa und tippe auf Starten (keine Anmeldung nötig)
 2. Wähle deine Interessengebiete
-3. Verknüpfe optional deine E-Mail für personalisierte Briefings
-4. Höre KI-generierte Episoden auf Abruf
+3. Höre KI-generierte Episoden auf Abruf
 
-Deine Privatsphäre: Gmail und Kalender sind optional. Wenn du sie verknüpfst, liest unser Server deine letzten Nachrichten und die heutigen Termine, um dein Briefing zu schreiben. Kurze Auszüge (Absendername, Betreff, der Anfang der Vorschau, Termintitel, Zeiten und Orte) werden von dem KI-Dienst verarbeitet, den wir zum Schreiben des Skripts nutzen. Das fertige Briefing-Audio wird gespeichert, bis du dein Konto im Profil der App löschst. Details: kreativekoala.llc/privacy
+Details: kreativekoala.llc/privacy
 
 Lade Audexa noch heute herunter und erlebe die Zukunft des personalisierten Audios.

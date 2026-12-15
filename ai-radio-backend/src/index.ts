@@ -9,7 +9,6 @@ import cors from 'cors';
 import helmet from 'helmet';
 import { env } from './config/environment';
 import { flushLlmUsage } from './lib/llm';
-import { dailyBriefScheduler } from './services/scheduler/daily-brief.scheduler';
 import { reportCrash, reportFailure } from './lib/failureReporter';
 import { reportServerErrors } from './lib/monitoring';
 import { topicSuggestScheduler } from './services/scheduler/topic-suggest.scheduler';
@@ -94,12 +93,6 @@ app.listen(PORT, HOST, () => {
 
   // Turns pending 'Suggest a topic' requests into topics (does nothing unless TOPIC_SUGGEST_PROCESSING=on)
   topicSuggestScheduler.start();
-
-  // Start the daily brief scheduler
-  if (env.ENABLE_SCHEDULER) {
-    dailyBriefScheduler.start();
-    console.log(`⏰ Daily brief scheduler started`);
-  }
 });
 
 // On SIGTERM/SIGINT send pending Claude usage rows (capped at 2.5 s), then re-raise the signal with the default handler so the

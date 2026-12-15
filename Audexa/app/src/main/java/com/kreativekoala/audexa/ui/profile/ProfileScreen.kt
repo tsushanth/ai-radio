@@ -38,7 +38,6 @@ import com.kreativekoala.paywallkit.view.PaywallPreview
 @Composable
 fun ProfileScreen(
     onNavigateBack: () -> Unit,
-    onNavigateToLinkedAccounts: () -> Unit,
     onNavigateToHiddenTopics: () -> Unit,
     onNavigateToLanguageSettings: () -> Unit,
     onNavigateToThemeSettings: () -> Unit,
@@ -123,18 +122,6 @@ fun ProfileScreen(
 
             // No "Premium / Ad-free" row: the Android app has no ads SDK and no paywall (removed 2026-07-22), so every user
             // is treated as subscribed and the row claimed an "Active subscription" that does not exist.
-
-            // Linked Accounts Section
-            SettingsSection(title = stringResource(R.string.linked_accounts)) {
-                SettingsRow(
-                    icon = Icons.Default.Link,
-                    title = stringResource(R.string.email_accounts),
-                    subtitle = if (uiState.hasLinkedGoogle) stringResource(R.string.connected) else stringResource(R.string.not_connected),
-                    onClick = onNavigateToLinkedAccounts
-                )
-            }
-
-            Spacer(modifier = Modifier.height(24.dp))
 
             // Preferences Section
             SettingsSection(title = stringResource(R.string.preferences)) {

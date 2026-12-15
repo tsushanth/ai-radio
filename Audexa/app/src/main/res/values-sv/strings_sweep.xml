@@ -1,22 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="auth_err_gmail_not_granted">Åtkomst till Gmail beviljades inte. Tryck på Anslut igen och se till att tillåta åtkomst till Gmail när du blir ombedd.</string>
-    <string name="auth_err_calendar_not_granted">Åtkomst till Kalender beviljades inte. Tryck på Anslut igen och se till att tillåta åtkomst till Kalender när du blir ombedd.</string>
-    <string name="auth_err_more_permissions">Ytterligare behörigheter krävs. Försök igen.</string>
-    <string name="auth_err_gmail_failed">Det gick inte att ansluta Gmail. Försök igen.</string>
-    <string name="auth_err_calendar_failed">Det gick inte att ansluta Kalender. Försök igen.</string>
     <string name="auth_err_sign_in_failed">Inloggningen misslyckades</string>
     <string name="auth_err_continue_failed">Det gick inte att fortsätta</string>
-    <string name="linked_gmail_connected">Gmail är anslutet! Din dagliga briefing kommer nu att innehålla e-postsammanfattningar.</string>
-    <string name="linked_gmail_link_failed">Det gick inte att länka Gmail-kontot</string>
-    <string name="linked_gmail_link_error">Länkningen av Gmail misslyckades: %1$d - %2$s</string>
-    <string name="linked_gmail_unlinked">Gmail-kontot har kopplats bort</string>
-    <string name="linked_calendar_connected">Kalendern är ansluten! Din dagliga briefing kommer nu att innehålla kommande händelser.</string>
-    <string name="linked_calendar_link_failed">Det gick inte att länka Kalender</string>
-    <string name="linked_calendar_link_error">Länkningen av Kalender misslyckades: %1$d - %2$s</string>
-    <string name="linked_calendar_disconnected">Kalendern har kopplats bort</string>
-    <string name="linked_calendar_disconnect_failed">Det gick inte att koppla bort kalendern: %1$s</string>
-    <string name="linked_unlink_failed">Det gick inte att koppla bort kontot: %1$s</string>
     <string name="onboarding_topics_load_failed">Det gick inte att ladda ämnen. Du kan fortsätta och välja dem senare.</string>
     <string name="home_suggest_topic_failed">Det gick inte att föreslå ämnet</string>
     <string name="live_badge">● LIVE</string>

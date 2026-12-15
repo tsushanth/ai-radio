@@ -101,13 +101,6 @@ test('script generator labels its call "script", but an outer daily_brief label 
   }
 });
 
-test('the daily brief scheduler wraps generation in the daily_brief label', () => {
-  const src = fs.readFileSync(path.join(__dirname, '../services/scheduler/daily-brief.scheduler.ts'), 'utf8');
-  assert.match(src, /withFeature\('daily_brief',\s*\(\) => this\.generateForUserUnlabelled\(user\)\)/);
-  // both entry points (batch loop and manual trigger) go through generateForUser
-  assert.equal((src.match(/this\.generateForUser\(user\)/g) || []).length, 2);
-});
-
 test('every Anthropic client is instrumented and every messages.create is labelled (guards future call sites)', () => {
   const root = path.join(__dirname, '..');
   const expected: Record<string, string[]> = {

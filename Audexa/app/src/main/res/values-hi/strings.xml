@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">Google से साइन इन करें</string>
     <string name="sign_out">साइन आउट</string>
     <string name="delete_account">खाता हटाएं</string>
-    <string name="auth_description">आपकी रुचि के विषयों पर AI द्वारा बनाए गए पॉडकास्ट सुनें। व्यक्तिगत दैनिक सारांश प्राप्त करने के लिए सेटिंग्स में अपना ईमेल लिंक करें।</string>
+    <string name="auth_description">आपकी रुचि के विषयों पर AI द्वारा बनाए गए पॉडकास्ट सुनें।</string>
     <string name="auth_terms">जारी रखकर, आप हमारी सेवा शर्तों और गोपनीयता नीति से सहमत होते हैं</string>
     <string name="start">शुरू करें</string>
 
@@ -31,7 +31,6 @@
     <string name="good_afternoon">शुभ दोपहर</string>
     <string name="good_evening">शुभ संध्या</string>
     <string name="daily_brief">दैनिक सारांश</string>
-    <string name="daily_brief_subtitle">दैनिक सारांश • %s</string>
     <string name="keep_listening">सुनते रहें</string>
     <string name="your_topics">आपके विषय</string>
     <string name="topic_podcasts">विषय पॉडकास्ट</string>
@@ -40,8 +39,6 @@
     <string name="all_topics">सभी विषय</string>
     <string name="matching_topics">मेल खाते विषय</string>
     <string name="tap_to_explore">खोजने और चलाने के लिए टैप करें</string>
-    <string name="link_account_prompt">व्यक्तिगत सारांश बनाने के लिए अपना ईमेल लिंक करें</string>
-    <string name="link_account">खाता लिंक करें</string>
     <string name="find_new_shows">नए शो खोजें</string>
     <string name="search">खोजें</string>
     <string name="clear">साफ़ करें</string>
@@ -84,7 +81,6 @@
     <string name="ad_free">विज्ञापन-मुक्त</string>
     <string name="active_subscription">सक्रिय सदस्यता</string>
     <string name="remove_all_ads">सभी विज्ञापन हटाएं</string>
-    <string name="email_accounts">ईमेल खाते</string>
     <string name="app_theme">ऐप थीम</string>
     <string name="voice_settings">आवाज़ सेटिंग्स</string>
     <string name="choose_podcast_voices">पॉडकास्ट आवाज़ें चुनें</string>
@@ -130,33 +126,18 @@
 
     <!-- Errors -->
     <string name="error_generic">कुछ गलत हो गया</string>
-    <string name="error_network">नेटवर्क त्रुटि। अपना कनेक्शन जांचें।</string>
     <string name="error_auth">प्रमाणीकरण विफल</string>
-    <string name="error_no_internet">इंटरनेट कनेक्शन नहीं है। अपना नेटवर्क जांचें और पुनः प्रयास करें।</string>
-    <string name="generation_failed">बनाने में विफल</string>
 
     <!-- Misc -->
     <string name="min_daily">प्रतिदिन %d मिनट</string>
-    <string name="connected">जुड़ा हुआ</string>
-    <string name="not_connected">जुड़ा नहीं</string>
-    <string name="not_connected_lower">जुड़ा नहीं</string>
-    <string name="coming_soon">जल्द आ रहा है</string>
     <string name="microsoft_coming_soon">Microsoft खाते का एकीकरण जल्द आ रहा है। बने रहें!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">Audexa में आपका स्वागत है</string>
     <string name="welcome_description">आपका व्यक्तिगत AI रेडियो जो नवीनतम समाचार, तकनीक और विषयों को आकर्षक पॉडकास्ट शैली के सारांश में बदलता है।</string>
     <string name="get_started">शुरू करें</string>
-    <string name="connect_your_account">अपना खाता जोड़ें</string>
-    <string name="connect_account_description">अपने ईमेल और कैलेंडर से व्यक्तिगत दैनिक सारांश प्राप्त करने के लिए अपना Google खाता लिंक करें।</string>
-    <string name="gmail">Gmail</string>
-    <string name="calendar">कैलेंडर</string>
-    <string name="include_email_highlights">अपने सारांश में ईमेल हाइलाइट्स शामिल करें</string>
-    <string name="include_calendar_events">अपने सारांश में आगामी कार्यक्रम शामिल करें</string>
     <string name="continue_button">जारी रखें</string>
     <string name="skip_for_now">अभी के लिए छोड़ें</string>
-    <string name="connect_later_hint">आप बाद में सेटिंग्स में कभी भी जोड़ सकते हैं</string>
-    <string name="connect">जोड़ें</string>
     <string name="choose_your_interests">अपनी रुचियां चुनें</string>
     <string name="choose_interests_description">जिन विषयों को आप सुनना चाहते हैं उन्हें चुनें। हम सिर्फ आपके लिए दैनिक एपिसोड बनाएंगे।</string>
     <string name="topics_selected">%d विषय%s चुने गए</string>
@@ -164,23 +145,7 @@
     <string name="complete_setup">सेटअप पूरा करें</string>
 
     <!-- Linked Accounts -->
-    <string name="enable_daily_brief">दैनिक सारांश सक्रिय करें</string>
-    <string name="enable_daily_brief_description">अपने ईमेल के आधार पर व्यक्तिगत दैनिक सारांश प्राप्त करने के लिए अपना Gmail जोड़ें। हम महत्वपूर्ण अपडेट का सारांश देंगे ताकि आप सूचित होकर अपना दिन शुरू कर सकें।</string>
-    <string name="google_calendar">Google कैलेंडर</string>
-    <string name="outlook">Outlook</string>
-    <string name="daily_brief_sources">दैनिक सारांश स्रोत</string>
-    <string name="email_summaries">ईमेल सारांश</string>
-    <string name="include_email_in_brief">दैनिक सारांश में ईमेल सारांश शामिल करें</string>
-    <string name="calendar_events">कैलेंडर कार्यक्रम</string>
-    <string name="include_calendar_in_brief">दैनिक सारांश में आगामी कार्यक्रम शामिल करें</string>
-    <string name="unlink">अनलिंक करें</string>
     <string name="soon">जल्द</string>
-    <string name="your_privacy">आपकी गोपनीयता</string>
-    <string name="privacy_note">आपका सारांश बनाने के लिए हमारा सर्वर आपके हाल के Gmail संदेश और कैलेंडर कार्यक्रम पढ़ता है। आपके मुख्य ईमेल के भेजने वाले का नाम, विषय और पहले 100 अक्षर, साथ ही कार्यक्रमों के शीर्षक, समय और स्थान, स्क्रिप्ट लिखने के लिए हमारे AI प्रदाता Anthropic को भेजे जाते हैं। हम आपके ईमेल का टेक्स्ट नहीं रखते, लेकिन तैयार सारांश ऑडियो तब तक रखा जाता है जब तक आप अपना खाता नहीं हटाते। अनलिंक करने से हमारे सर्वर पर सहेजा गया Google एक्सेस नहीं हटता; प्रोफ़ाइल में खाता हटाएं ऐसा करता है।</string>
-    <string name="microsoft_outlook_coming_soon">Microsoft Outlook लिंकिंग भविष्य के अपडेट में उपलब्ध होगी।</string>
-    <string name="gmail_linking_cancelled">Gmail लिंकिंग रद्द कर दी गई</string>
-    <string name="calendar_linking_cancelled">कैलेंडर लिंकिंग रद्द कर दी गई</string>
-    <string name="reconnect">फिर से जोड़ें</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">कोई छिपे हुए विषय नहीं</string>
@@ -311,7 +276,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">सुप्रभात!</string>
-    <string name="notification_daily_brief_text">आपके दैनिक सारांश का समय है। ईमेल, कैलेंडर और समाचार पर अपडेट पाने के लिए टैप करें।</string>
     <string name="daily_brief_channel_description">दैनिक सारांश रिमाइंडर सूचनाएं</string>
     <string name="radio_topic_channel_name">रेडियो विषय रिमाइंडर</string>
     <string name="radio_topic_channel_description">बुकमार्क किया हुआ कोई विषय Audexa रेडियो पर चलने पर सूचना पाएं</string>
@@ -319,8 +283,6 @@
     <string name="radio_topic_notification_body">%1$s लाइव चल रहा है। सुनने के लिए टैप करें।</string>
 
     <!-- Daily Brief Playback -->
-    <string name="daily_brief_title_format">दैनिक सारांश - %s</string>
-    <string name="daily_brief_description">आपका व्यक्तिगत सुबह का सारांश</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">आज Audexa पर</string>
@@ -377,10 +339,6 @@
     <string name="ask_err_no_coverage">हमें इस बारे में हाल की पर्याप्त समाचार कवरेज नहीं मिली, इसलिए हमने एपिसोड नहीं बनाया।</string>
     <string name="ask_err_failed">एपिसोड नहीं बन सका। कृपया फिर से प्रयास करें।</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
-    <string name="job_error_relink">आपके ईमेल खाते के कनेक्शन को नवीनीकृत करना होगा। कृपया अपना खाता फिर से कनेक्ट करें।</string>
-    <string name="job_error_no_content">अभी पॉडकास्ट बनाने के लिए पर्याप्त सामग्री नहीं है। जब आपके पास और ईमेल हों, तब दोबारा कोशिश करें।</string>
-    <string name="job_error_retry">आपका पॉडकास्ट बनाने में दिक्कत हुई। कृपया फिर से कोशिश करें।</string>
-    <string name="job_error_unknown">कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें, समस्या बनी रहे तो सहायता से संपर्क करें।</string>
     <string name="category_news">समाचार</string>
     <string name="category_technology">प्रौद्योगिकी</string>
     <string name="category_business">व्यापार</string>

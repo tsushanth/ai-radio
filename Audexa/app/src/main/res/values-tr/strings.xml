@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">Google ile giriş yap</string>
     <string name="sign_out">Çıkış Yap</string>
     <string name="delete_account">Hesabı Sil</string>
-    <string name="auth_description">İlgilendiğiniz konularda yapay zeka tarafından oluşturulan podcast\'leri dinleyin. Kişiselleştirilmiş günlük özetler almak için e-postanızı ayarlardan bağlayın.</string>
+    <string name="auth_description">İlgilendiğiniz konularda yapay zeka tarafından oluşturulan podcast\'leri dinleyin.</string>
     <string name="auth_terms">Devam ederek Hizmet Şartlarını ve Gizlilik Politikasını kabul etmiş olursunuz</string>
     <string name="start">Başla</string>
 
@@ -31,7 +31,6 @@
     <string name="good_afternoon">İyi Öğlenler</string>
     <string name="good_evening">İyi Akşamlar</string>
     <string name="daily_brief">Günlük Özet</string>
-    <string name="daily_brief_subtitle">Günlük Özet • %s</string>
     <string name="keep_listening">Dinlemeye devam et</string>
     <string name="your_topics">Konularınız</string>
     <string name="topic_podcasts">Konu Podcast\'leri</string>
@@ -40,8 +39,6 @@
     <string name="all_topics">Tüm Konular</string>
     <string name="matching_topics">Eşleşen Konular</string>
     <string name="tap_to_explore">Keşfetmek ve dinlemek için dokunun</string>
-    <string name="link_account_prompt">Kişiselleştirilmiş özetler oluşturmak için e-postanızı bağlayın</string>
-    <string name="link_account">Hesap Bağla</string>
     <string name="find_new_shows">Yeni programlar bul</string>
     <string name="search">Ara</string>
     <string name="clear">Temizle</string>
@@ -84,7 +81,6 @@
     <string name="ad_free">Reklamsız</string>
     <string name="active_subscription">Aktif abonelik</string>
     <string name="remove_all_ads">Tüm reklamları kaldır</string>
-    <string name="email_accounts">E-posta Hesapları</string>
     <string name="app_theme">Uygulama Teması</string>
     <string name="voice_settings">Ses Ayarları</string>
     <string name="choose_podcast_voices">Podcast seslerini seçin</string>
@@ -130,33 +126,18 @@
 
     <!-- Errors -->
     <string name="error_generic">Bir şeyler ters gitti</string>
-    <string name="error_network">Ağ hatası. Lütfen bağlantınızı kontrol edin.</string>
     <string name="error_auth">Kimlik doğrulama başarısız</string>
-    <string name="error_no_internet">İnternet bağlantısı yok. Lütfen ağınızı kontrol edip tekrar deneyin.</string>
-    <string name="generation_failed">Oluşturma başarısız</string>
 
     <!-- Misc -->
     <string name="min_daily">Günlük %d dk</string>
-    <string name="connected">Bağlandı</string>
-    <string name="not_connected">Bağlı Değil</string>
-    <string name="not_connected_lower">Bağlı değil</string>
-    <string name="coming_soon">Yakında</string>
     <string name="microsoft_coming_soon">Microsoft hesap entegrasyonu yakında geliyor. Takipte kalın!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">Audexa\'ya Hoş Geldiniz</string>
     <string name="welcome_description">En son haberleri, teknolojiyi ve konuları ilgi çekici podcast tarzı özetlere dönüştüren kişiselleştirilmiş yapay zeka radyonuz.</string>
     <string name="get_started">Başlayın</string>
-    <string name="connect_your_account">Hesabınızı Bağlayın</string>
-    <string name="connect_account_description">E-postanızdan ve takviminizden kişiselleştirilmiş günlük özetler almak için Google hesabınızı bağlayın.</string>
-    <string name="gmail">Gmail</string>
-    <string name="calendar">Takvim</string>
-    <string name="include_email_highlights">E-posta önemli noktalarını özetinize ekleyin</string>
-    <string name="include_calendar_events">Yaklaşan etkinlikleri özetinize ekleyin</string>
     <string name="continue_button">Devam</string>
     <string name="skip_for_now">Şimdilik Atla</string>
-    <string name="connect_later_hint">Daha sonra Ayarlar\'dan bağlanabilirsiniz</string>
-    <string name="connect">Bağlan</string>
     <string name="choose_your_interests">İlgi Alanlarınızı Seçin</string>
     <string name="choose_interests_description">Dinlemek istediğiniz konuları seçin. Sizin için günlük bölümler oluşturacağız.</string>
     <string name="topics_selected">%d konu seçildi</string>
@@ -164,23 +145,7 @@
     <string name="complete_setup">Kurulumu Tamamla</string>
 
     <!-- Linked Accounts -->
-    <string name="enable_daily_brief">Günlük Özeti Etkinleştir</string>
-    <string name="enable_daily_brief_description">E-postalarınıza dayalı kişiselleştirilmiş günlük özetler almak için Gmail\'inizi bağlayın. Önemli güncellemeleri özetleyerek güne bilgili başlamanızı sağlayacağız.</string>
-    <string name="google_calendar">Google Takvim</string>
-    <string name="outlook">Outlook</string>
-    <string name="daily_brief_sources">Günlük Özet Kaynakları</string>
-    <string name="email_summaries">E-posta Özetleri</string>
-    <string name="include_email_in_brief">E-posta özetlerini Günlük Özete ekle</string>
-    <string name="calendar_events">Takvim Etkinlikleri</string>
-    <string name="include_calendar_in_brief">Yaklaşan etkinlikleri Günlük Özete ekle</string>
-    <string name="unlink">Bağlantıyı Kaldır</string>
     <string name="soon">Yakında</string>
-    <string name="your_privacy">Gizliliğiniz</string>
-    <string name="privacy_note">Özetinizi oluşturmak için sunucumuz son Gmail iletilerinizi ve takvim etkinliklerinizi okur. En önemli e-postalarınızın gönderen adı, konusu ve ilk 100 karakteri ile etkinlik başlıkları, saatleri ve yerleri, senaryoyu yazmak için yapay zeka sağlayıcımız Anthropic\'e gönderilir. E-posta metninizi saklamayız, ancak hazır özet sesi hesabınızı silene kadar saklanır. Bağlantıyı kaldırmak, sunucumuzda saklanan Google erişimini silmez; Profil\'deki Hesabı Sil siler.</string>
-    <string name="microsoft_outlook_coming_soon">Microsoft Outlook bağlantısı gelecek bir güncellemede kullanılabilir olacaktır.</string>
-    <string name="gmail_linking_cancelled">Gmail bağlantısı iptal edildi</string>
-    <string name="calendar_linking_cancelled">Takvim bağlantısı iptal edildi</string>
-    <string name="reconnect">Yeniden Bağlan</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">Gizli Konu Yok</string>
@@ -311,7 +276,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Günaydın!</string>
-    <string name="notification_daily_brief_text">Günlük özetinizin zamanı geldi. E-postalar, takvim ve haberlerden haberdar olmak için dokunun.</string>
     <string name="daily_brief_channel_description">Günlük özet hatırlatma bildirimleri</string>
     <string name="radio_topic_channel_name">Radyo konu hatırlatıcıları</string>
     <string name="radio_topic_channel_description">Yer imi eklediğiniz bir konu Audexa Radyo\'da çaldığında bildirim alın</string>
@@ -319,8 +283,6 @@
     <string name="radio_topic_notification_body">%1$s canlı yayında. Dinlemek için dokunun.</string>
 
     <!-- Daily Brief Playback -->
-    <string name="daily_brief_title_format">Günlük Özet - %s</string>
-    <string name="daily_brief_description">Kişiselleştirilmiş sabah özetiniz</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">Bugün Audexa\'da</string>
@@ -377,10 +339,6 @@
     <string name="ask_err_no_coverage">Bu konuda yeterli güncel haber kapsamı bulamadık, bu yüzden bölüm oluşturmadık.</string>
     <string name="ask_err_failed">Bölüm oluşturulamadı. Lütfen tekrar deneyin.</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
-    <string name="job_error_relink">E-posta hesabı bağlantını yenilemen gerekiyor. Lütfen hesabını yeniden bağla.</string>
-    <string name="job_error_no_content">Şu anda podcast oluşturmak için yeterli içerik yok. Daha fazla e-postan olduğunda tekrar dene.</string>
-    <string name="job_error_retry">Podcast\'ini oluştururken sorun yaşadık. Lütfen tekrar dene.</string>
-    <string name="job_error_unknown">Bir şeyler ters gitti. Lütfen tekrar dene; sorun sürerse destekle iletişime geç.</string>
     <string name="category_news">Haberler</string>
     <string name="category_technology">Teknoloji</string>
     <string name="category_business">İş Dünyası</string>

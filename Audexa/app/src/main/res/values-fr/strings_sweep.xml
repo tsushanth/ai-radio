@@ -1,22 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="auth_err_gmail_not_granted">L\'accès à Gmail n\'a pas été accordé. Appuyez de nouveau sur Connecter et veillez à autoriser l\'accès à Gmail lorsque vous y êtes invité.</string>
-    <string name="auth_err_calendar_not_granted">L\'accès à l\'agenda n\'a pas été accordé. Appuyez de nouveau sur Connecter et veillez à autoriser l\'accès à l\'agenda lorsque vous y êtes invité.</string>
-    <string name="auth_err_more_permissions">Autorisations supplémentaires requises. Veuillez réessayer.</string>
-    <string name="auth_err_gmail_failed">Échec de la connexion à Gmail. Veuillez réessayer.</string>
-    <string name="auth_err_calendar_failed">Échec de la connexion à l\'agenda. Veuillez réessayer.</string>
     <string name="auth_err_sign_in_failed">Échec de la connexion</string>
     <string name="auth_err_continue_failed">Impossible de continuer</string>
-    <string name="linked_gmail_connected">Gmail connecté avec succès ! Votre résumé quotidien inclura désormais des résumés d\'e-mails.</string>
-    <string name="linked_gmail_link_failed">Échec de l\'association du compte Gmail</string>
-    <string name="linked_gmail_link_error">Échec de l\'association de Gmail : %1$d - %2$s</string>
-    <string name="linked_gmail_unlinked">Compte Gmail dissocié</string>
-    <string name="linked_calendar_connected">Agenda connecté avec succès ! Votre résumé quotidien inclura désormais les événements à venir.</string>
-    <string name="linked_calendar_link_failed">Échec de l\'association de l\'agenda</string>
-    <string name="linked_calendar_link_error">Échec de l\'association de l\'agenda : %1$d - %2$s</string>
-    <string name="linked_calendar_disconnected">Agenda déconnecté</string>
-    <string name="linked_calendar_disconnect_failed">Échec de la déconnexion de l\'agenda : %1$s</string>
-    <string name="linked_unlink_failed">Échec de la dissociation du compte : %1$s</string>
     <string name="onboarding_topics_load_failed">Impossible de charger les sujets. Vous pouvez continuer et les choisir plus tard.</string>
     <string name="home_suggest_topic_failed">Échec de la suggestion du sujet</string>
     <string name="live_badge">● EN DIRECT</string>

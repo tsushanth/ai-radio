@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">Sign in with Google</string>
     <string name="sign_out">Sign Out</string>
     <string name="delete_account">Delete Account</string>
-    <string name="auth_description">Listen to AI-generated podcasts on topics you care about. Link your email in settings to get personalized daily briefings.</string>
+    <string name="auth_description">Listen to AI-generated podcasts on topics you care about.</string>
     <string name="auth_terms">By continuing, you agree to our Terms of Service and Privacy Policy</string>
     <string name="start">Start</string>
 
@@ -31,7 +31,6 @@
     <string name="good_afternoon">Good Afternoon</string>
     <string name="good_evening">Good Evening</string>
     <string name="daily_brief">Daily Brief</string>
-    <string name="daily_brief_subtitle">Daily Brief \u2022 %s</string>
     <string name="keep_listening">Keep listening</string>
     <string name="your_topics">Your Topics</string>
     <string name="topic_podcasts">Topic Podcasts</string>
@@ -40,8 +39,6 @@
     <string name="all_topics">All Topics</string>
     <string name="matching_topics">Matching Topics</string>
     <string name="tap_to_explore">Tap to explore and play</string>
-    <string name="link_account_prompt">Link your email to generate personalized briefings</string>
-    <string name="link_account">Link Account</string>
     <string name="find_new_shows">Find new shows</string>
     <string name="search">Search</string>
     <string name="clear">Clear</string>
@@ -85,7 +82,6 @@
     <string name="ad_free">Ad-Free</string>
     <string name="active_subscription">Active subscription</string>
     <string name="remove_all_ads">Remove all ads</string>
-    <string name="email_accounts">Email Accounts</string>
     <string name="app_theme">App Theme</string>
     <string name="voice_settings">Voice Settings</string>
     <string name="choose_podcast_voices">Choose podcast voices</string>
@@ -131,33 +127,18 @@
 
     <!-- Errors -->
     <string name="error_generic">Something went wrong</string>
-    <string name="error_network">Network error. Please check your connection.</string>
     <string name="error_auth">Authentication failed</string>
-    <string name="error_no_internet">No internet connection. Please check your network and try again.</string>
-    <string name="generation_failed">Generation failed</string>
 
     <!-- Misc -->
     <string name="min_daily">%d min daily</string>
-    <string name="connected">Connected</string>
-    <string name="not_connected">Not Connected</string>
-    <string name="not_connected_lower">Not connected</string>
-    <string name="coming_soon">Coming Soon</string>
     <string name="microsoft_coming_soon">Microsoft account integration is coming soon. Stay tuned!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">Welcome to Audexa</string>
     <string name="welcome_description">Your personalized AI radio that turns the latest news, tech, and topics into engaging podcast-style briefings.</string>
     <string name="get_started">Get Started</string>
-    <string name="connect_your_account">Connect Your Account</string>
-    <string name="connect_account_description">Link your Google account to get personalized daily briefings from your email and calendar.</string>
-    <string name="gmail">Gmail</string>
-    <string name="calendar">Calendar</string>
-    <string name="include_email_highlights">Include email highlights in your briefing</string>
-    <string name="include_calendar_events">Include upcoming events in your briefing</string>
     <string name="continue_button">Continue</string>
     <string name="skip_for_now">Skip for Now</string>
-    <string name="connect_later_hint">You can always connect later in Settings</string>
-    <string name="connect">Connect</string>
     <string name="choose_your_interests">Choose Your Interests</string>
     <string name="choose_interests_description">Select topics you\'d like to hear about. We\'ll generate daily episodes just for you.</string>
     <string name="topics_selected">%d topic%s selected</string>
@@ -165,23 +146,7 @@
     <string name="complete_setup">Complete Setup</string>
 
     <!-- Linked Accounts -->
-    <string name="enable_daily_brief">Enable Daily Brief</string>
-    <string name="enable_daily_brief_description">Connect your Gmail to get personalized daily briefings based on your emails. We\'ll summarize important updates so you can start your day informed.</string>
-    <string name="google_calendar">Google Calendar</string>
-    <string name="outlook">Outlook</string>
-    <string name="daily_brief_sources">Daily Brief Sources</string>
-    <string name="email_summaries">Email Summaries</string>
-    <string name="include_email_in_brief">Include email summaries in Daily Brief</string>
-    <string name="calendar_events">Calendar Events</string>
-    <string name="include_calendar_in_brief">Include upcoming events in Daily Brief</string>
-    <string name="unlink">Unlink</string>
     <string name="soon">Soon</string>
-    <string name="your_privacy">Your Privacy</string>
-    <string name="privacy_note">To build your briefing, our server reads your recent Gmail messages and calendar events. The sender name, subject and first 100 characters of your top emails, plus event titles, times and places, are sent to Anthropic, our AI provider, to write the script. We do not keep your email text, but the finished briefing audio is kept until you delete your account. Unlink does not remove the Google access stored on our server; Delete Account in Profile does.</string>
-    <string name="microsoft_outlook_coming_soon">Microsoft Outlook linking will be available in a future update.</string>
-    <string name="gmail_linking_cancelled">Gmail linking was cancelled</string>
-    <string name="calendar_linking_cancelled">Calendar linking was cancelled</string>
-    <string name="reconnect">Reconnect</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">No Hidden Topics</string>
@@ -314,7 +279,6 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Good Morning!</string>
-    <string name="notification_daily_brief_text">Time for your Daily Brief. Tap to get caught up on emails, calendar, and news.</string>
     <string name="daily_brief_channel_description">Daily brief reminder notifications</string>
     <string name="radio_topic_channel_name">Radio topic reminders</string>
     <string name="radio_topic_channel_description">Get notified when a bookmarked topic is playing on Audexa Radio</string>
@@ -322,8 +286,6 @@
     <string name="radio_topic_notification_body">%1$s is playing live. Tap to tune in.</string>
 
     <!-- Daily Brief Playback -->
-    <string name="daily_brief_title_format">Daily Brief - %s</string>
-    <string name="daily_brief_description">Your personalized morning briefing</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">Today on Audexa</string>
@@ -380,10 +342,6 @@
     <string name="ask_err_no_coverage">We could not find enough recent news coverage about this, so we did not make an episode.</string>
     <string name="ask_err_failed">The episode could not be made. Please try again.</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
-    <string name="job_error_relink">Your email account connection needs to be renewed. Please reconnect your account.</string>
-    <string name="job_error_no_content">Not enough content to create a podcast right now. Try again later when you have more emails.</string>
-    <string name="job_error_retry">We had trouble creating your podcast. Please try again.</string>
-    <string name="job_error_unknown">Something went wrong. Please try again or contact support if the issue persists.</string>
     <string name="category_news">News</string>
     <string name="category_technology">Technology</string>
     <string name="category_business">Business</string>

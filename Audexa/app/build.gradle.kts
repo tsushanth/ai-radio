@@ -49,9 +49,6 @@ android {
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"sb_publishable_Na10AyQXfYGTgsFAnZYbBw_ixt_2Tof\"")
         buildConfigField("String", "API_BASE_URL", "\"https://ai-radio-backend.fly.dev/api\"")
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"517355381306-o9vf858ti99540b6s21l15gj5dk3d8e2.apps.googleusercontent.com\"")
-        // OAuth client for Gmail/Calendar linking - use same project as sign-in (517355381306)
-        // This project has Android OAuth clients with SHA-1 fingerprints configured
-        buildConfigField("String", "GOOGLE_OAUTH_CLIENT_ID", "\"517355381306-o9vf858ti99540b6s21l15gj5dk3d8e2.apps.googleusercontent.com\"")
         // Install lifecycle record (daily heartbeat) and "is something not working?" prompts. OFF unless ALL hold: this flag,
         // a non-empty https base URL and app key, the Profile usage-statistics switch is on, and the user accepted the notice.
         // Empty and false in git. Test build: -PlifecycleDefault=true -PlifecycleBaseUrl=https://<ref>.supabase.co/functions/v1/lifecycle -PlifecycleAppKey=<key>

@@ -253,3 +253,30 @@ SELECT day, count(*) AS server_rows, count(DISTINCT name) AS event_names
 FROM public.analytics_events
 WHERE platform = 'server' AND day >= current_date - 7
 GROUP BY day ORDER BY day DESC;
+
+-- 14. Live radio start, per app version. Target: under_3s_pct at 90 or more ------------------------------------------------------
+-- Before the first Android version that sends test_device, most "no sound" rows come from automated devices that run the app
+-- right after each upload to Google Play (checked 2026-12-15: 44 of 44 installs that never got sound). Do not read those versions
+-- as listeners.
+SELECT app_version,
+       count(*)                                                                                                  AS starts,
+       count(DISTINCT install_id)                                                                                AS installs,
+       round(100.0 * count(*) FILTER (WHERE props->>'outcome' = 'ok' AND (props->>'ms')::int < 3000) / count(*), 1) AS under_3s_pct,
+       count(*) FILTER (WHERE props->>'outcome' <> 'ok' AND (props->>'ms')::int >= 8000)                           AS no_sound_at_8s
+FROM public.analytics_events_real
+WHERE name = 'first_audio' AND platform = 'android' AND props->>'source' = 'radio' AND day >= current_date - 30
+GROUP BY app_version
+ORDER BY app_version DESC;
+
+-- 15. Daily reminder: permission answers, then shown and tapped per day --------------------------------------------------------
+SELECT props->>'asked_by' AS asked_by, props->>'result' AS result, count(*) AS answers, count(DISTINCT install_id) AS installs
+FROM public.analytics_events_real
+WHERE name = 'reminder_permission' AND day >= current_date - 30
+GROUP BY 1, 2 ORDER BY 1, 2;
+
+SELECT day,
+       count(*) FILTER (WHERE name = 'reminder_shown')  AS shown,
+       count(*) FILTER (WHERE name = 'reminder_tapped') AS tapped
+FROM public.analytics_events_real
+WHERE name IN ('reminder_shown', 'reminder_tapped') AND day >= current_date - 30
+GROUP BY day ORDER BY day DESC;

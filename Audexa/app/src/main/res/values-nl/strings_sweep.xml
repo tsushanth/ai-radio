@@ -1,22 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="auth_err_gmail_not_granted">Gmail-toegang is niet verleend. Tik opnieuw op Verbinden en geef toestemming voor Gmail-toegang wanneer daarom wordt gevraagd.</string>
-    <string name="auth_err_calendar_not_granted">Agendatoegang is niet verleend. Tik opnieuw op Verbinden en geef toestemming voor agendatoegang wanneer daarom wordt gevraagd.</string>
-    <string name="auth_err_more_permissions">Aanvullende toestemmingen vereist. Probeer het opnieuw.</string>
-    <string name="auth_err_gmail_failed">Gmail verbinden is mislukt. Probeer het opnieuw.</string>
-    <string name="auth_err_calendar_failed">Agenda verbinden is mislukt. Probeer het opnieuw.</string>
     <string name="auth_err_sign_in_failed">Inloggen mislukt</string>
     <string name="auth_err_continue_failed">Doorgaan mislukt</string>
-    <string name="linked_gmail_connected">Gmail is gekoppeld! Je dagelijkse samenvatting bevat nu e-mailsamenvattingen.</string>
-    <string name="linked_gmail_link_failed">Gmail-account koppelen mislukt</string>
-    <string name="linked_gmail_link_error">Gmail koppelen mislukt: %1$d - %2$s</string>
-    <string name="linked_gmail_unlinked">Gmail-account ontkoppeld</string>
-    <string name="linked_calendar_connected">Agenda is gekoppeld! Je dagelijkse samenvatting bevat nu aankomende afspraken.</string>
-    <string name="linked_calendar_link_failed">Agenda koppelen mislukt</string>
-    <string name="linked_calendar_link_error">Agenda koppelen mislukt: %1$d - %2$s</string>
-    <string name="linked_calendar_disconnected">Agenda losgekoppeld</string>
-    <string name="linked_calendar_disconnect_failed">Agenda loskoppelen mislukt: %1$s</string>
-    <string name="linked_unlink_failed">Account ontkoppelen mislukt: %1$s</string>
     <string name="onboarding_topics_load_failed">Onderwerpen laden is niet gelukt. Je kunt doorgaan en ze later kiezen.</string>
     <string name="home_suggest_topic_failed">Onderwerp voorstellen mislukt</string>
     <string name="live_badge">● LIVE</string>

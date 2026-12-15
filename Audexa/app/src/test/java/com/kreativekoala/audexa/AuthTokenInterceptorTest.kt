@@ -49,13 +49,7 @@ class AuthTokenInterceptorTest {
 
     @Test fun signedInUserGetsTheBearerTokenOnEveryProtectedRoute() {
         val requests = listOf(
-            post("podcast/generate-async"),
-            post("podcast/script"),
-            get("podcast/job/job_123"),
             get("podcast/episodes/me%40example.com?limit=1&offset=0"),
-            post("linked-accounts/me%40example.com"),
-            get("linked-accounts/me%40example.com"),
-            Request.Builder().url("https://api.example.com/api/linked-accounts/me%40example.com/acc_1").delete().build(),
             post("topics/suggest"),
         )
         for (r in requests) {
@@ -67,7 +61,7 @@ class AuthTokenInterceptorTest {
 
     @Test fun guestRequestsGoOutUnchanged() {
         val tokens = FakeTokens(null)
-        val (resp, seen) = run(tokens, post("podcast/generate-async")) { 200 }
+        val (resp, seen) = run(tokens, post("topics/suggest")) { 200 }
         assertEquals(200, resp.code)
         assertNull(seen.single().header("Authorization"))
         assertEquals("no refresh attempt for a guest", 0, tokens.refreshCalls)
@@ -91,7 +85,7 @@ class AuthTokenInterceptorTest {
     }
 
     @Test fun aHeaderTheCallerSetItselfIsKept() {
-        val r = Request.Builder().url("https://api.example.com/api/linked-accounts/a%40b.c")
+        val r = Request.Builder().url("https://api.example.com/api/podcast/episodes/a%40b.c")
             .header("Authorization", "Bearer from-caller").build()
         val tokens = FakeTokens("tok-1")
         val (_, seen) = run(tokens, r) { 200 }
@@ -123,7 +117,7 @@ class AuthTokenInterceptorTest {
 
     @Test fun aForbiddenIsNotRetried() {
         val tokens = FakeTokens("tok-1", refreshed = "new")
-        val (resp, seen) = run(tokens, get("linked-accounts/someone%40else.com")) { 403 }
+        val (resp, seen) = run(tokens, get("podcast/episodes/someone%40else.com")) { 403 }
         assertEquals(403, resp.code)
         assertEquals(1, seen.size)
         assertEquals(0, tokens.refreshCalls)
@@ -141,7 +135,7 @@ class AuthTokenInterceptorTest {
                 .body("{}".toResponseBody("application/json".toMediaType())).build()
         }
         val client = OkHttpClient.Builder().addInterceptor(AuthTokenInterceptor(base, tokens)).addInterceptor(terminal).build()
-        val req = Request.Builder().url("https://api.example.com/api/podcast/generate-async")
+        val req = Request.Builder().url("https://api.example.com/api/topics/suggest")
             .post("""{"user_id":"me@example.com"}""".toRequestBody("application/json".toMediaType())).build()
         assertEquals(202, client.newCall(req).execute().code)
         assertEquals(listOf("""{"user_id":"me@example.com"}""", """{"user_id":"me@example.com"}"""), bodies)
@@ -153,16 +147,12 @@ class AuthTokenInterceptorTest {
             val b = if (method == "GET") null else "{}".toRequestBody()
             return AuthRoutes.wantsToken(base, Request.Builder().url("https://api.example.com/api/$path").method(method, b).build())
         }
-        assertTrue(wants("POST", "podcast/generate-async"))
-        assertTrue(wants("POST", "podcast/script"))
-        assertTrue(wants("GET", "podcast/job/job_1"))
         assertTrue(wants("GET", "podcast/episodes/u"))
         assertTrue(wants("DELETE", "user/u"))
         assertFalse(wants("GET", "user/u"))
         assertFalse(wants("PUT", "user/u/preferences"))
-        assertFalse(wants("GET", "podcast/script"))
+        assertFalse(wants("POST", "podcast/episodes/u"))
         assertFalse(wants("GET", "topics/suggest"))
-        assertFalse(wants("GET", "linked-accounts") )
         // a path that only looks like the base
         assertFalse(AuthRoutes.wantsToken(base, Request.Builder().url("https://api.example.com/other/podcast/episodes/u").build()))
     }

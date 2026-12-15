@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { playUrl } from '@/lib/playLinks';
-import { Radio, Smartphone, Mail, Calendar, Headphones, ArrowLeft } from 'lucide-react';
+import { Radio, Smartphone, Headphones, ArrowLeft } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
@@ -85,29 +85,11 @@ export default function AboutPage() {
             <div className="space-y-4">
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Mail className="w-5 h-5 text-orange-600" />
-                </div>
-                <div>
-                  <h3 className="font-medium">Email Summaries</h3>
-                  <p className="text-sm text-gray-600">Get your important emails summarized and read to you in a podcast format</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Calendar className="w-5 h-5 text-orange-600" />
-                </div>
-                <div>
-                  <h3 className="font-medium">Calendar Updates</h3>
-                  <p className="text-sm text-gray-600">Know your schedule for the day with calendar event summaries</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
                   <Headphones className="w-5 h-5 text-orange-600" />
                 </div>
                 <div>
                   <h3 className="font-medium">AI Podcast Format</h3>
-                  <p className="text-sm text-gray-600">Two-host conversational style makes your briefing engaging and easy to follow</p>
+                  <p className="text-sm text-gray-600">Two-host conversational style makes each episode engaging and easy to follow</p>
                 </div>
               </div>
             </div>
@@ -119,13 +101,8 @@ export default function AboutPage() {
           <CardContent className="p-6">
             <h2 className="text-xl font-semibold mb-4">About</h2>
             <p className="text-gray-600 mb-4">
-              Audexa transforms your daily information overload into a personalized audio experience.
-              Connect your email and calendar to receive a daily briefing that keeps you informed
+              Audexa turns news and topics you pick into podcast-style audio, and plays live AI radio,
               while you commute, exercise, or start your day.
-            </p>
-            <p className="text-gray-600">
-              Powered by advanced AI, Audexa intelligently summarizes your emails, highlights important
-              calendar events, and delivers everything in a natural two-host podcast format.
             </p>
           </CardContent>
         </Card>

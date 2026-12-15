@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">Logga in med Google</string>
     <string name="sign_out">Logga ut</string>
     <string name="delete_account">Radera konto</string>
-    <string name="auth_description">Lyssna på AI-genererade poddar om ämnen du bryr dig om. Länka din e-post i inställningarna för att få personliga dagliga briefingar.</string>
+    <string name="auth_description">Lyssna på AI-genererade poddar om ämnen du bryr dig om.</string>
     <string name="auth_terms">Genom att fortsätta godkänner du våra användarvillkor och vår integritetspolicy</string>
     <string name="start">Starta</string>
 
@@ -30,8 +30,7 @@
     <string name="good_morning">God morgon</string>
     <string name="good_afternoon">God eftermiddag</string>
     <string name="good_evening">God kväll</string>
-    <string name="daily_brief">Daglig briefing</string>
-    <string name="daily_brief_subtitle">Daglig briefing • %s</string>
+    <string name="daily_reminder">Daglig påminnelse</string>
     <string name="keep_listening">Fortsätt lyssna</string>
     <string name="your_topics">Dina ämnen</string>
     <string name="topic_podcasts">Ämnespoddar</string>
@@ -40,8 +39,6 @@
     <string name="all_topics">Alla ämnen</string>
     <string name="matching_topics">Matchande ämnen</string>
     <string name="tap_to_explore">Tryck för att utforska och spela</string>
-    <string name="link_account_prompt">Länka din e-post för att skapa personliga briefingar</string>
-    <string name="link_account">Länka konto</string>
     <string name="find_new_shows">Hitta nya program</string>
     <string name="search">Sök</string>
     <string name="clear">Rensa</string>
@@ -52,7 +49,6 @@
     <string name="linked_accounts">Länkade konton</string>
     <string name="preferences">Inställningar</string>
     <string name="podcast_language">Poddspråk</string>
-    <string name="briefing_time">Tid för briefing</string>
     <string name="topics">Ämnen</string>
     <string name="voice_preference">Röstval</string>
     <string name="hidden_topics">Dolda ämnen</string>
@@ -84,13 +80,11 @@
     <string name="ad_free">Reklamfri</string>
     <string name="active_subscription">Aktiv prenumeration</string>
     <string name="remove_all_ads">Ta bort all reklam</string>
-    <string name="email_accounts">E-postkonton</string>
     <string name="app_theme">Apptema</string>
     <string name="voice_settings">Röstinställningar</string>
     <string name="choose_podcast_voices">Välj poddröster</string>
     <string name="hidden_count">%d dolda</string>
     <string name="notifications">Aviseringar</string>
-    <string name="daily_brief_reminders">Påminnelser om daglig briefing</string>
     <string name="sign_out_confirm">Vill du verkligen logga ut?</string>
     <string name="delete_account_confirm">Vill du verkligen radera ditt konto? Då raderas all din data permanent, inklusive poddar, inställningar och länkade konton. Det här går inte att ångra.</string>
     <string name="delete_account_signin_again">Din inloggning har gått ut, så ditt konto raderades inte och inget togs bort. Logga ut, logga in igen och försök sedan med Radera konto en gång till.</string>
@@ -130,33 +124,18 @@
 
     <!-- Errors -->
     <string name="error_generic">Något gick fel</string>
-    <string name="error_network">Nätverksfel. Kontrollera din anslutning.</string>
     <string name="error_auth">Autentiseringen misslyckades</string>
-    <string name="error_no_internet">Ingen internetanslutning. Kontrollera ditt nätverk och försök igen.</string>
-    <string name="generation_failed">Det gick inte att skapa</string>
 
     <!-- Misc -->
     <string name="min_daily">%d min per dag</string>
-    <string name="connected">Ansluten</string>
-    <string name="not_connected">Inte ansluten</string>
-    <string name="not_connected_lower">Inte ansluten</string>
-    <string name="coming_soon">Kommer snart</string>
     <string name="microsoft_coming_soon">Integrationen med Microsoft-konton kommer snart. Håll utkik!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">Välkommen till Audexa</string>
     <string name="welcome_description">Din personliga AI-radio som förvandlar de senaste nyheterna, tekniken och ämnena till engagerande briefingar i poddstil.</string>
     <string name="get_started">Kom igång</string>
-    <string name="connect_your_account">Anslut ditt konto</string>
-    <string name="connect_account_description">Länka ditt Google-konto för att få personliga dagliga briefingar baserade på din e-post och din kalender.</string>
-    <string name="gmail">Gmail</string>
-    <string name="calendar">Kalender</string>
-    <string name="include_email_highlights">Ta med e-postsammanfattningar i din briefing</string>
-    <string name="include_calendar_events">Ta med kommande händelser i din briefing</string>
     <string name="continue_button">Fortsätt</string>
     <string name="skip_for_now">Hoppa över</string>
-    <string name="connect_later_hint">Du kan alltid ansluta senare i inställningarna</string>
-    <string name="connect">Anslut</string>
     <string name="choose_your_interests">Välj dina intressen</string>
     <string name="choose_interests_description">Välj ämnen du vill höra om. Vi skapar dagliga avsnitt just för dig.</string>
     <string name="topics_selected">Valda ämnen: %d</string>
@@ -164,23 +143,7 @@
     <string name="complete_setup">Slutför</string>
 
     <!-- Linked Accounts -->
-    <string name="enable_daily_brief">Aktivera daglig briefing</string>
-    <string name="enable_daily_brief_description">Anslut din Gmail för att få personliga dagliga briefingar baserade på din e-post. Vi sammanfattar viktiga uppdateringar så att du kan starta dagen välinformerad.</string>
-    <string name="google_calendar">Google Calendar</string>
-    <string name="outlook">Outlook</string>
-    <string name="daily_brief_sources">Källor för daglig briefing</string>
-    <string name="email_summaries">E-postsammanfattningar</string>
-    <string name="include_email_in_brief">Ta med e-postsammanfattningar i daglig briefing</string>
-    <string name="calendar_events">Kalenderhändelser</string>
-    <string name="include_calendar_in_brief">Ta med kommande händelser i daglig briefing</string>
-    <string name="unlink">Koppla bort</string>
     <string name="soon">Snart</string>
-    <string name="your_privacy">Din integritet</string>
-    <string name="privacy_note">För att skapa din briefing läser vår server dina senaste Gmail-meddelanden och kalenderhändelser. Avsändarens namn, ämnesraden och de första 100 tecknen i dina viktigaste e-postmeddelanden, plus händelsernas titlar, tider och platser, skickas till Anthropic, vår AI-leverantör, för att skriva manuset. Vi sparar inte din e-posttext, men det färdiga ljudet från briefingen sparas tills du raderar ditt konto. Att koppla bort tar inte bort Google-åtkomsten som är sparad på vår server. Det gör Radera konto under Profil.</string>
-    <string name="microsoft_outlook_coming_soon">Länkning av Microsoft Outlook blir tillgänglig i en kommande uppdatering.</string>
-    <string name="gmail_linking_cancelled">Länkningen av Gmail avbröts</string>
-    <string name="calendar_linking_cancelled">Länkningen av kalendern avbröts</string>
-    <string name="reconnect">Anslut igen</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">Inga dolda ämnen</string>
@@ -271,12 +234,6 @@
     <string name="permission">Behörighet</string>
     <string name="enabled">Aktiverad</string>
     <string name="not_enabled">Inte aktiverad</string>
-    <string name="daily_brief_schedule">Schema för daglig briefing</string>
-    <string name="daily_brief_notifications">Aviseringar om daglig briefing</string>
-    <string name="daily_brief_notify_hint">Få en avisering när din briefing är klar</string>
-    <string name="daily_brief_content">Innehåll i daglig briefing</string>
-    <string name="include_topic_updates">Ta med ämnesuppdateringar</string>
-    <string name="include_topic_updates_hint">Lägg till rubriker från dina ämnen i daglig briefing</string>
     <string name="notification_info">Din dagliga briefing skapas och är klar vid den schemalagda tiden. Du får en avisering när den kan spelas.</string>
     <string name="select_time">Välj tid</string>
 
@@ -311,16 +268,12 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">God morgon!</string>
-    <string name="notification_daily_brief_text">Dags för din dagliga briefing. Tryck för att hänga med i e-post, kalender och nyheter.</string>
-    <string name="daily_brief_channel_description">Påminnelser om daglig briefing</string>
     <string name="radio_topic_channel_name">Påminnelser om radioämnen</string>
     <string name="radio_topic_channel_description">Få en avisering när ett bokmärkt ämne spelas på Audexa Radio</string>
     <string name="radio_topic_notification_title">På Audexa Radio just nu</string>
     <string name="radio_topic_notification_body">%1$s spelas live. Tryck för att lyssna.</string>
 
     <!-- Daily Brief Playback -->
-    <string name="daily_brief_title_format">Daglig briefing - %s</string>
-    <string name="daily_brief_description">Din personliga morgonbriefing</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">Idag på Audexa</string>
@@ -377,10 +330,6 @@
     <string name="ask_err_no_coverage">Vi hittade inte tillräckligt med nyhetsbevakning om det här, så vi gjorde inget avsnitt.</string>
     <string name="ask_err_failed">Avsnittet kunde inte skapas. Försök igen.</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
-    <string name="job_error_relink">Anslutningen till ditt e-postkonto behöver förnyas. Anslut kontot igen.</string>
-    <string name="job_error_no_content">Det finns inte tillräckligt med innehåll för att skapa en podd just nu. Försök igen senare när du har fler e-postmeddelanden.</string>
-    <string name="job_error_retry">Vi hade problem med att skapa din podd. Försök igen.</string>
-    <string name="job_error_unknown">Något gick fel. Försök igen eller kontakta supporten om problemet kvarstår.</string>
     <string name="category_news">Nyheter</string>
     <string name="category_technology">Teknik</string>
     <string name="category_business">Affärer</string>

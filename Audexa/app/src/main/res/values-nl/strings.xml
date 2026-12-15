@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">Inloggen met Google</string>
     <string name="sign_out">Uitloggen</string>
     <string name="delete_account">Account verwijderen</string>
-    <string name="auth_description">Luister naar door AI gegenereerde podcasts over onderwerpen die jou interesseren. Koppel je e-mail in de instellingen voor gepersonaliseerde dagelijkse samenvattingen.</string>
+    <string name="auth_description">Luister naar door AI gegenereerde podcasts over onderwerpen die jou interesseren.</string>
     <string name="auth_terms">Door verder te gaan, ga je akkoord met onze Servicevoorwaarden en ons Privacybeleid</string>
     <string name="start">Start</string>
 
@@ -30,8 +30,7 @@
     <string name="good_morning">Goedemorgen</string>
     <string name="good_afternoon">Goedemiddag</string>
     <string name="good_evening">Goedenavond</string>
-    <string name="daily_brief">Dagelijkse samenvatting</string>
-    <string name="daily_brief_subtitle">Dagelijkse samenvatting • %s</string>
+    <string name="daily_reminder">Dagelijkse herinnering</string>
     <string name="keep_listening">Blijf luisteren</string>
     <string name="your_topics">Jouw onderwerpen</string>
     <string name="topic_podcasts">Podcasts per onderwerp</string>
@@ -40,8 +39,6 @@
     <string name="all_topics">Alle onderwerpen</string>
     <string name="matching_topics">Passende onderwerpen</string>
     <string name="tap_to_explore">Tik om te verkennen en af te spelen</string>
-    <string name="link_account_prompt">Koppel je e-mail om gepersonaliseerde samenvattingen te genereren</string>
-    <string name="link_account">Account koppelen</string>
     <string name="find_new_shows">Nieuwe shows vinden</string>
     <string name="search">Zoeken</string>
     <string name="clear">Wissen</string>
@@ -52,7 +49,6 @@
     <string name="linked_accounts">Gekoppelde accounts</string>
     <string name="preferences">Voorkeuren</string>
     <string name="podcast_language">Podcasttaal</string>
-    <string name="briefing_time">Samenvattingstijd</string>
     <string name="topics">Onderwerpen</string>
     <string name="voice_preference">Stemvoorkeur</string>
     <string name="hidden_topics">Verborgen onderwerpen</string>
@@ -84,13 +80,11 @@
     <string name="ad_free">Advertentievrij</string>
     <string name="active_subscription">Actief abonnement</string>
     <string name="remove_all_ads">Alle advertenties verwijderen</string>
-    <string name="email_accounts">E-mailaccounts</string>
     <string name="app_theme">App-thema</string>
     <string name="voice_settings">Steminstellingen</string>
     <string name="choose_podcast_voices">Kies podcaststemmen</string>
     <string name="hidden_count">%d verborgen</string>
     <string name="notifications">Meldingen</string>
-    <string name="daily_brief_reminders">Herinneringen dagelijkse samenvatting</string>
     <string name="sign_out_confirm">Weet je zeker dat je wilt uitloggen?</string>
     <string name="delete_account_confirm">Weet je zeker dat je je account wilt verwijderen? Dit verwijdert permanent al je gegevens inclusief podcasts, voorkeuren en gekoppelde accounts. Deze actie kan niet ongedaan worden gemaakt.</string>
     <string name="delete_account_signin_again">Je sessie is verlopen, dus je account is niet verwijderd en er is niets gewist. Log uit, log opnieuw in en probeer dan opnieuw je account te verwijderen.</string>
@@ -130,33 +124,18 @@
 
     <!-- Errors -->
     <string name="error_generic">Er is iets misgegaan</string>
-    <string name="error_network">Netwerkfout. Controleer je verbinding.</string>
     <string name="error_auth">Authenticatie mislukt</string>
-    <string name="error_no_internet">Geen internetverbinding. Controleer je netwerk en probeer het opnieuw.</string>
-    <string name="generation_failed">Genereren mislukt</string>
 
     <!-- Misc -->
     <string name="min_daily">%d min per dag</string>
-    <string name="connected">Verbonden</string>
-    <string name="not_connected">Niet verbonden</string>
-    <string name="not_connected_lower">Niet verbonden</string>
-    <string name="coming_soon">Binnenkort</string>
     <string name="microsoft_coming_soon">Microsoft-accountintegratie komt binnenkort. Blijf op de hoogte!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">Welkom bij Audexa</string>
     <string name="welcome_description">Jouw gepersonaliseerde AI-radio die het laatste nieuws, tech en onderwerpen omzet in boeiende samenvattingen in podcaststijl.</string>
     <string name="get_started">Aan de slag</string>
-    <string name="connect_your_account">Koppel je account</string>
-    <string name="connect_account_description">Koppel je Google-account om gepersonaliseerde dagelijkse samenvattingen te ontvangen van je e-mail en agenda.</string>
-    <string name="gmail">Gmail</string>
-    <string name="calendar">Agenda</string>
-    <string name="include_email_highlights">E-mailhoogtepunten opnemen in je samenvatting</string>
-    <string name="include_calendar_events">Aankomende afspraken opnemen in je samenvatting</string>
     <string name="continue_button">Doorgaan</string>
     <string name="skip_for_now">Nu overslaan</string>
-    <string name="connect_later_hint">Je kunt later altijd koppelen in Instellingen</string>
-    <string name="connect">Verbinden</string>
     <string name="choose_your_interests">Kies je interesses</string>
     <string name="choose_interests_description">Selecteer onderwerpen waar je over wilt horen. We genereren dagelijkse afleveringen speciaal voor jou.</string>
     <string name="topics_selected">Onderwerpen geselecteerd: %d</string>
@@ -164,23 +143,7 @@
     <string name="complete_setup">Setup voltooien</string>
 
     <!-- Linked Accounts -->
-    <string name="enable_daily_brief">Dagelijkse samenvatting inschakelen</string>
-    <string name="enable_daily_brief_description">Koppel je Gmail om gepersonaliseerde dagelijkse samenvattingen te ontvangen op basis van je e-mails. We vatten belangrijke updates samen zodat je de dag geïnformeerd begint.</string>
-    <string name="google_calendar">Google Agenda</string>
-    <string name="outlook">Outlook</string>
-    <string name="daily_brief_sources">Bronnen dagelijkse samenvatting</string>
-    <string name="email_summaries">E-mailsamenvattingen</string>
-    <string name="include_email_in_brief">E-mailsamenvattingen opnemen in Dagelijkse samenvatting</string>
-    <string name="calendar_events">Agenda-afspraken</string>
-    <string name="include_calendar_in_brief">Aankomende afspraken opnemen in Dagelijkse samenvatting</string>
-    <string name="unlink">Ontkoppelen</string>
     <string name="soon">Binnenkort</string>
-    <string name="your_privacy">Jouw privacy</string>
-    <string name="privacy_note">Om je samenvatting te maken, leest onze server je recente Gmail-berichten en agenda-afspraken. De naam van de afzender, het onderwerp en de eerste 100 tekens van je belangrijkste e-mails, plus titels, tijden en plaatsen van afspraken, worden naar Anthropic, onze AI-leverancier, gestuurd om het script te schrijven. We bewaren je e-mailtekst niet, maar de audio van de samenvatting wordt bewaard tot je je account verwijdert. Ontkoppelen verwijdert de Google-toegang op onze server niet; Account verwijderen in Profiel wel.</string>
-    <string name="microsoft_outlook_coming_soon">Microsoft Outlook-koppeling wordt beschikbaar in een toekomstige update.</string>
-    <string name="gmail_linking_cancelled">Gmail-koppeling is geannuleerd</string>
-    <string name="calendar_linking_cancelled">Agendakoppeling is geannuleerd</string>
-    <string name="reconnect">Opnieuw verbinden</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">Geen verborgen onderwerpen</string>
@@ -271,12 +234,6 @@
     <string name="permission">Toestemming</string>
     <string name="enabled">Ingeschakeld</string>
     <string name="not_enabled">Niet ingeschakeld</string>
-    <string name="daily_brief_schedule">Schema dagelijkse samenvatting</string>
-    <string name="daily_brief_notifications">Meldingen dagelijkse samenvatting</string>
-    <string name="daily_brief_notify_hint">Ontvang een melding wanneer je samenvatting klaar is</string>
-    <string name="daily_brief_content">Inhoud dagelijkse samenvatting</string>
-    <string name="include_topic_updates">Onderwerpupdates opnemen</string>
-    <string name="include_topic_updates_hint">Koppen van je onderwerpen toevoegen aan Dagelijkse samenvatting</string>
     <string name="notification_info">Je dagelijkse samenvatting wordt gegenereerd en is klaar op het geplande tijdstip. Je ontvangt een melding wanneer deze klaar is om af te spelen.</string>
     <string name="select_time">Tijd selecteren</string>
 
@@ -311,16 +268,12 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Goedemorgen!</string>
-    <string name="notification_daily_brief_text">Tijd voor je dagelijkse samenvatting. Tik om bij te praten over e-mails, agenda en nieuws.</string>
-    <string name="daily_brief_channel_description">Herinneringsmeldingen dagelijkse samenvatting</string>
     <string name="radio_topic_channel_name">Herinneringen radio-onderwerpen</string>
     <string name="radio_topic_channel_description">Ontvang een melding wanneer een onderwerp met bladwijzer op Audexa Radio speelt</string>
     <string name="radio_topic_notification_title">Nu op Audexa Radio</string>
     <string name="radio_topic_notification_body">%1$s speelt nu live. Tik om af te stemmen.</string>
 
     <!-- Daily Brief Playback -->
-    <string name="daily_brief_title_format">Dagelijkse samenvatting - %s</string>
-    <string name="daily_brief_description">Jouw gepersonaliseerde ochtendsamenvatting</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">Vandaag op Audexa</string>
@@ -377,10 +330,6 @@
     <string name="ask_err_no_coverage">We konden niet genoeg recente berichtgeving hierover vinden, dus we hebben geen aflevering gemaakt.</string>
     <string name="ask_err_failed">De aflevering kon niet worden gemaakt. Probeer het opnieuw.</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
-    <string name="job_error_relink">De verbinding met je e-mailaccount moet worden vernieuwd. Verbind je account opnieuw.</string>
-    <string name="job_error_no_content">Er is op dit moment niet genoeg inhoud om een podcast te maken. Probeer het later opnieuw als je meer e-mails hebt.</string>
-    <string name="job_error_retry">We konden je podcast niet maken. Probeer het opnieuw.</string>
-    <string name="job_error_unknown">Er ging iets mis. Probeer het opnieuw of neem contact op met support als het probleem blijft bestaan.</string>
     <string name="category_news">Nieuws</string>
     <string name="category_technology">Technologie</string>
     <string name="category_business">Zakelijk</string>

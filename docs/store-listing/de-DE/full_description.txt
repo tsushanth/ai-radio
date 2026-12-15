@@ -18,13 +18,10 @@ EINFACH HÖREN
 - Ändere das Tempo, springe vor oder zurück und nutze den Einschlaf-Timer.
 - Höre bei ausgeschaltetem Bildschirm weiter.
 
-DEIN PERSÖNLICHES BRIEFING (OPTIONAL)
-Wenn du Gmail und deinen Kalender verknüpfst, erstellt Audexa ein Briefing aus deinen letzten E-Mails und den heutigen Terminen.
-
 MIT KI ERSTELLT
 Texte und Stimmen werden von künstlicher Intelligenz erzeugt, vor allem auf Basis von Schlagzeilen und Kurzfassungen von Medien. Fehler sind möglich: Wenn dir etwas wichtig ist, prüfe es beim ursprünglichen Medium.
 
 WEITERE SPRACHEN
 Es gibt auch Folgen auf Englisch, Spanisch, Portugiesisch, Französisch und Italienisch sowie weitere Sprachen als Beta. Das Live-Radio ist auf Englisch.
 
-Deine Privatsphäre: Gmail und Kalender sind optional. Wenn du sie verknüpfst, liest unser Server deine letzten Nachrichten und die heutigen Termine, um dein Briefing zu schreiben. Kurze Auszüge (Absendername, Betreff, der Anfang der Vorschau, Termintitel, Zeiten und Orte) werden von dem KI-Dienst verarbeitet, den wir zum Schreiben des Skripts nutzen. Das fertige Briefing-Audio wird gespeichert, bis du dein Konto im Profil der App löschst. Details: kreativekoala.llc/privacy
+Details: kreativekoala.llc/privacy

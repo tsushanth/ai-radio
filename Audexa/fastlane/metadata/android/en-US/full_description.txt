@@ -2,9 +2,6 @@ Audexa is your personal AI radio that transforms the latest news, technology, bu
 
 KEY FEATURES:
 
-Daily Briefings
-Connect your Gmail to receive a personalized morning briefing that summarizes your important emails, calendar events, and top news. Start every day informed and ready.
-
 AI-Generated Podcasts
 Choose from dozens of topics including Technology, Finance, Sports, Science, Entertainment, and more. Audexa generates fresh, high-quality podcast episodes daily using advanced AI voices.
 
@@ -23,9 +20,8 @@ Set a sleep timer, skip forward or back, and enjoy seamless playback with backgr
 HOW IT WORKS:
 1. Open Audexa and tap Start (no sign-in needed)
 2. Choose your topics of interest
-3. Optionally link your email for personalized briefings
-4. Listen to AI-generated episodes on demand
+3. Listen to AI-generated episodes on demand
 
-Your privacy: Gmail and Calendar are optional. If you link them, our server reads your recent messages and today's events to write your briefing. Short excerpts (sender name, subject, the start of the preview, event titles, times and places) are processed by the AI service we use to write the script. The finished briefing audio is kept until you delete your account in Profile > Delete Account. Full details: kreativekoala.llc/privacy
+Full details: kreativekoala.llc/privacy
 
 Download Audexa today and experience the future of personalized audio.

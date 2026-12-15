@@ -1,22 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="auth_err_gmail_not_granted">Accesul la Gmail nu a fost acordat. Atinge din nou Conectează și nu uita să permiți accesul la Gmail când ți se cere.</string>
-    <string name="auth_err_calendar_not_granted">Accesul la Calendar nu a fost acordat. Atinge din nou Conectează și nu uita să permiți accesul la Calendar când ți se cere.</string>
-    <string name="auth_err_more_permissions">Sunt necesare permisiuni suplimentare. Încearcă din nou.</string>
-    <string name="auth_err_gmail_failed">Nu s-a putut conecta Gmail. Încearcă din nou.</string>
-    <string name="auth_err_calendar_failed">Nu s-a putut conecta Calendarul. Încearcă din nou.</string>
     <string name="auth_err_sign_in_failed">Autentificarea a eșuat</string>
     <string name="auth_err_continue_failed">Nu s-a putut continua</string>
-    <string name="linked_gmail_connected">Gmail a fost conectat cu succes! Briefingul tău zilnic va include acum rezumate ale e-mailurilor.</string>
-    <string name="linked_gmail_link_failed">Nu s-a putut conecta contul Gmail</string>
-    <string name="linked_gmail_link_error">Conectarea Gmail a eșuat: %1$d - %2$s</string>
-    <string name="linked_gmail_unlinked">Contul Gmail a fost deconectat</string>
-    <string name="linked_calendar_connected">Calendarul a fost conectat cu succes! Briefingul tău zilnic va include acum evenimentele viitoare.</string>
-    <string name="linked_calendar_link_failed">Nu s-a putut conecta Calendarul</string>
-    <string name="linked_calendar_link_error">Conectarea Calendarului a eșuat: %1$d - %2$s</string>
-    <string name="linked_calendar_disconnected">Calendarul a fost deconectat</string>
-    <string name="linked_calendar_disconnect_failed">Nu s-a putut deconecta calendarul: %1$s</string>
-    <string name="linked_unlink_failed">Nu s-a putut deconecta contul: %1$s</string>
     <string name="onboarding_topics_load_failed">Subiectele nu s-au putut încărca. Poți continua și le poți alege mai târziu.</string>
     <string name="home_suggest_topic_failed">Nu s-a putut sugera subiectul</string>
     <string name="live_badge">● LIVE</string>

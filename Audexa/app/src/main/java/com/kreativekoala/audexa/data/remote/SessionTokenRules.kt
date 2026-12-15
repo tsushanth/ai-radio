@@ -3,7 +3,6 @@ package com.kreativekoala.audexa.data.remote
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import java.util.Base64
 
@@ -34,14 +33,4 @@ object SessionTokenRules {
     } catch (_: Exception) {
         null
     }
-}
-
-/**
- * Which user id the signed-in app files linked accounts (Gmail / Calendar) under. The server only accepts a request when the
- * session token's email equals this id, and it is also the id the Daily Brief is generated for (the signed-in email).
- */
-object LinkedAccountOwner {
-    /** The signed-in account's email; a guest (no email yet) is filed under the account being linked. */
-    fun userIdFor(signedInEmail: String?, linkedEmail: String): String =
-        signedInEmail?.trim()?.takeIf { it.isNotEmpty() } ?: linkedEmail
 }

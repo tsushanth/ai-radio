@@ -1,0 +1,1 @@
+Audexa no longer connects to Gmail or Google Calendar, and the Daily Brief made from them has ended. Your topics, podcasts and the radio work as before, and the daily reminder now simply says what is new on your topics.

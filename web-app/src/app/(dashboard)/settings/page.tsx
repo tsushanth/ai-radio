@@ -1,21 +1,16 @@
 'use client';
 
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { playUrl } from '@/lib/playLinks';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { User, Mail, Bell, Trash2, Link2, Check, ExternalLink, Info, Smartphone, Clock, Calendar } from 'lucide-react';
-import { disconnectAccount } from '@/lib/api/episodes';
+import { User, Trash2, ExternalLink, Info, Smartphone } from 'lucide-react';
 import { deleteRemoteAccount, isSharedIdentity } from '@/lib/account';
 import { HiddenTopics } from '@/components/settings/HiddenTopics';
-import { useVoices } from '@/hooks/useVoices';
-import { voiceLabel } from '@/lib/voices';
 import { analyticsBlockedByBrowser, cleanLang, isAnalyticsEnabled, setAnalyticsEnabled, track } from '@/lib/analytics';
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://ai-radio-backend.fly.dev/api';
 
 const LANGUAGES = [
   { code: 'en', name: 'English' },
@@ -31,31 +26,7 @@ const LANGUAGES = [
   { code: 'tl', name: 'Tagalog' },
 ];
 
-// Helper to format time for display
-function formatTime(hour: number, minute: number): string {
-  const amPm = hour < 12 ? 'AM' : 'PM';
-  const displayHour = hour === 0 ? 12 : hour > 12 ? hour - 12 : hour;
-  return `${displayHour}:${minute.toString().padStart(2, '0')} ${amPm}`;
-}
-
-// Generate time options for select (every 30 minutes)
-function generateTimeOptions(): { value: string; label: string }[] {
-  const options: { value: string; label: string }[] = [];
-  for (let hour = 0; hour < 24; hour++) {
-    for (const minute of [0, 30]) {
-      options.push({
-        value: `${hour}:${minute}`,
-        label: formatTime(hour, minute),
-      });
-    }
-  }
-  return options;
-}
-
-const TIME_OPTIONS = generateTimeOptions();
-
 export default function SettingsPage() {
-  const searchParams = useSearchParams();
   const router = useRouter();
   const [isDeleting, setIsDeleting] = useState(false);
   // Read from localStorage / the browser only on the client (false while rendering on the server)
@@ -64,54 +35,19 @@ export default function SettingsPage() {
   const [usageStatsChoice, setUsageStatsChoice] = useState<boolean | null>(null);
   const usageStats = usageStatsChoice ?? storedUsageStats;
   const [deleteError, setDeleteError] = useState<string | null>(null);
-  const voiceOptions = useVoices();
   const {
     user,
-    linkedAccounts,
     preferences,
     clearLocalData,
-    linkAccount,
-    refreshLinkedAccounts,
     updatePreferences
   } = useAuth();
-
-  // Handle OAuth callback
-  useEffect(() => {
-    const success = searchParams.get('success');
-    const provider = searchParams.get('provider');
-    const email = searchParams.get('email');
-    const serviceParam = searchParams.get('service');
-
-    // Normalize service - treat anything that's not 'calendar' as 'gmail'
-    const service: 'gmail' | 'calendar' = serviceParam === 'calendar' ? 'calendar' : 'gmail';
-
-    if (success === 'true' && provider && email) {
-      // Link the account with the email from OAuth
-      // Pass the service type to only enable the specific capability
-      linkAccount(provider, decodeURIComponent(email), service);
-      // Clean up URL
-      window.history.replaceState({}, '', '/settings');
-    }
-  }, [searchParams, linkAccount]);
-
-  const handleDisconnect = async (provider: string) => {
-    if (!user?.email) return;
-    if (!confirm(`Are you sure you want to disconnect your ${provider} account?`)) return;
-
-    try {
-      await disconnectAccount(user.email, provider);
-      await refreshLinkedAccounts();
-    } catch (err) {
-      alert('Failed to disconnect account');
-    }
-  };
 
   const isGuest = isSharedIdentity(user?.email);
 
   const handleDeleteAccount = async () => {
     if (isDeleting) return;
     const message = isGuest
-      ? 'You are using the shared guest profile. This clears the preferences, bookmarks and cached brief stored in this browser and signs you out. Nothing is deleted on our servers. Continue?'
+      ? 'You are using the shared guest profile. This clears the preferences and bookmarks stored in this browser and signs you out. Nothing is deleted on our servers. Continue?'
       : 'Are you sure you want to delete your account? This permanently deletes your linked accounts, daily briefs and profile from our servers and clears this browser. This action cannot be undone.';
     if (!confirm(message)) return;
 
@@ -128,24 +64,6 @@ export default function SettingsPage() {
       );
       setIsDeleting(false);
     }
-  };
-
-  // Check for Gmail and Calendar connections separately
-  const gmailAccount = linkedAccounts.find((a) => a.provider === 'google' && a.emailEnabled);
-  const calendarAccount = linkedAccounts.find((a) => a.provider === 'google' && a.calendarEnabled);
-  const isGmailConnected = !!gmailAccount;
-  const isCalendarConnected = !!calendarAccount;
-
-  const handleConnectGmail = () => {
-    // Redirect to backend OAuth endpoint for Gmail scope (gmail.modify is the approved scope)
-    const redirectUrl = `${window.location.origin}/settings`;
-    window.location.href = `${API_URL}/auth/oauth/google?redirect_url=${encodeURIComponent(redirectUrl)}&scope=gmail.modify`;
-  };
-
-  const handleConnectCalendar = () => {
-    // Redirect to backend OAuth endpoint for Calendar scope
-    const redirectUrl = `${window.location.origin}/settings`;
-    window.location.href = `${API_URL}/auth/oauth/google?redirect_url=${encodeURIComponent(redirectUrl)}&scope=calendar`;
   };
 
   return (
@@ -174,165 +92,12 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
 
-      {/* Linked Accounts */}
+      {/* Language */}
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Link2 className="w-5 h-5" />
-            Linked Accounts
-          </CardTitle>
-          <CardDescription>
-            Connect your accounts to personalize your daily briefings
-          </CardDescription>
+          <CardTitle>Podcast language</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          {/* Gmail Account */}
-          <div className="flex items-center justify-between p-4 border rounded-lg">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
-                <Mail className="w-5 h-5 text-red-600" />
-              </div>
-              <div>
-                <p className="font-medium">Gmail</p>
-                {isGmailConnected ? (
-                  <>
-                    <p className="text-sm text-green-600 flex items-center gap-1">
-                      <Check className="w-3 h-3" />
-                      Connected
-                    </p>
-                    {gmailAccount && (
-                      <p className="text-xs text-gray-500">{gmailAccount.email}</p>
-                    )}
-                  </>
-                ) : (
-                  <p className="text-sm text-gray-500">Not connected</p>
-                )}
-              </div>
-            </div>
-            {isGmailConnected ? (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => handleDisconnect('google')}
-                className="text-red-500 hover:text-red-600 hover:bg-red-50"
-              >
-                Disconnect
-              </Button>
-            ) : (
-              <Button
-                onClick={handleConnectGmail}
-                size="sm"
-                className="bg-orange-500 hover:bg-orange-600"
-              >
-                <ExternalLink className="w-4 h-4 mr-2" />
-                Connect
-              </Button>
-            )}
-          </div>
-
-          {!isGmailConnected && (
-            <div className="bg-orange-50 border border-orange-200 rounded-lg p-4">
-              <p className="text-sm text-orange-800">
-                <strong>What we&apos;ll access:</strong>
-              </p>
-              <ul className="text-sm text-orange-700 mt-2 space-y-1">
-                <li>• Read your Gmail messages to include in briefings</li>
-                <li>• Basic profile information (email, name)</li>
-              </ul>
-            </div>
-          )}
-
-          {/* Google Calendar */}
-          <div className="flex items-center justify-between p-4 border rounded-lg">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                <Calendar className="w-5 h-5 text-blue-600" />
-              </div>
-              <div>
-                <p className="font-medium">Google Calendar</p>
-                {isCalendarConnected ? (
-                  <p className="text-sm text-green-600 flex items-center gap-1">
-                    <Check className="w-3 h-3" />
-                    Connected
-                  </p>
-                ) : (
-                  <p className="text-sm text-gray-500">Not connected</p>
-                )}
-              </div>
-            </div>
-            {isCalendarConnected ? (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => handleDisconnect('google')}
-                className="text-red-500 hover:text-red-600 hover:bg-red-50"
-              >
-                Disconnect
-              </Button>
-            ) : (
-              <Button
-                onClick={handleConnectCalendar}
-                size="sm"
-                className="bg-orange-500 hover:bg-orange-600"
-              >
-                <ExternalLink className="w-4 h-4 mr-2" />
-                Connect
-              </Button>
-            )}
-          </div>
-
-          {!isCalendarConnected && (
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <p className="text-sm text-blue-800">
-                <strong>What we&apos;ll access:</strong>
-              </p>
-              <ul className="text-sm text-blue-700 mt-2 space-y-1">
-                <li>• Read your calendar events for daily schedule</li>
-                <li>• Basic profile information</li>
-              </ul>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-
-      {/* Voice Preferences */}
-      <Card className="mb-6">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Bell className="w-5 h-5" />
-            Voice Preferences
-          </CardTitle>
-          <CardDescription>Customize your AI hosts</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium mb-2">Host 1 Voice</label>
-            <select
-              value={preferences.voiceHost1}
-              onChange={(e) => updatePreferences({ voiceHost1: e.target.value })}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 focus:outline-none focus:ring-2 focus:ring-orange-500"
-            >
-              {voiceOptions.map((voice) => (
-                <option key={voice.id} value={voice.id}>
-                  {voiceLabel(voice)}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-2">Host 2 Voice</label>
-            <select
-              value={preferences.voiceHost2}
-              onChange={(e) => updatePreferences({ voiceHost2: e.target.value })}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 focus:outline-none focus:ring-2 focus:ring-orange-500"
-            >
-              {voiceOptions.map((voice) => (
-                <option key={voice.id} value={voice.id}>
-                  {voiceLabel(voice)}
-                </option>
-              ))}
-            </select>
-          </div>
           <div>
             <label className="block text-sm font-medium mb-2">Language</label>
             <select
@@ -383,108 +148,6 @@ export default function SettingsPage() {
               className="w-4 h-4 rounded border-gray-300 text-orange-500 focus:ring-orange-500"
             />
           </label>
-        </CardContent>
-      </Card>
-
-      {/* Content Sources */}
-      <Card className="mb-6">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Mail className="w-5 h-5" />
-            Content Sources
-          </CardTitle>
-          <CardDescription>What to include in your briefings</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <label className="flex items-center gap-3 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={preferences.includeEmail}
-              onChange={(e) => updatePreferences({ includeEmail: e.target.checked })}
-              className="w-4 h-4 rounded border-gray-300 text-orange-500 focus:ring-orange-500"
-            />
-            <span className="text-sm">Include email summaries</span>
-          </label>
-          <label className="flex items-center gap-3 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={preferences.includeCalendar}
-              onChange={(e) => updatePreferences({ includeCalendar: e.target.checked })}
-              className="w-4 h-4 rounded border-gray-300 text-orange-500 focus:ring-orange-500"
-            />
-            <span className="text-sm">Include calendar events</span>
-          </label>
-          <label className="flex items-center gap-3 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={preferences.includeTopicUpdates}
-              onChange={(e) => updatePreferences({ includeTopicUpdates: e.target.checked })}
-              className="w-4 h-4 rounded border-gray-300 text-orange-500 focus:ring-orange-500"
-            />
-            <div>
-              <span className="text-sm">Include topic updates</span>
-              <p className="text-xs text-gray-500">Add headlines from your bookmarked topics</p>
-            </div>
-          </label>
-        </CardContent>
-      </Card>
-
-      {/* Notification Settings */}
-      <Card className="mb-6">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Bell className="w-5 h-5" />
-            Daily Brief Notifications
-          </CardTitle>
-          <CardDescription>Configure when you want to be reminded about your daily brief</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <label className="flex items-center justify-between cursor-pointer">
-            <div>
-              <span className="text-sm font-medium">Enable Daily Notifications</span>
-              <p className="text-xs text-gray-500">Get notified when your brief is ready</p>
-            </div>
-            <input
-              type="checkbox"
-              checked={preferences.notificationsEnabled}
-              onChange={(e) => updatePreferences({ notificationsEnabled: e.target.checked })}
-              className="w-4 h-4 rounded border-gray-300 text-orange-500 focus:ring-orange-500"
-            />
-          </label>
-
-          {preferences.notificationsEnabled && (
-            <>
-              <div>
-                <label className="block text-sm font-medium mb-2 flex items-center gap-2">
-                  <Clock className="w-4 h-4" />
-                  Briefing Time
-                </label>
-                <select
-                  value={`${preferences.briefingHour}:${preferences.briefingMinute}`}
-                  onChange={(e) => {
-                    const [hour, minute] = e.target.value.split(':').map(Number);
-                    updatePreferences({ briefingHour: hour, briefingMinute: minute });
-                  }}
-                  className="w-full h-10 rounded-md border border-gray-300 px-3 focus:outline-none focus:ring-2 focus:ring-orange-500"
-                >
-                  {TIME_OPTIONS.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-                <p className="text-xs text-gray-500 mt-1">
-                  Time is set for your local timezone ({preferences.briefingTimezone})
-                </p>
-              </div>
-            </>
-          )}
-
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-            <p className="text-sm text-blue-800">
-              <strong>Note:</strong> For the best notification experience, download our mobile apps. Web notifications require the browser to be open.
-            </p>
-          </div>
         </CardContent>
       </Card>
 

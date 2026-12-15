@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">Kirjaudu Googlella</string>
     <string name="sign_out">Kirjaudu ulos</string>
     <string name="delete_account">Poista tili</string>
-    <string name="auth_description">Kuuntele tekoälyn tekemiä podcasteja sinua kiinnostavista aiheista. Yhdistä sähköpostisi asetuksissa, niin saat henkilökohtaisia päivittäisiä katsauksia.</string>
+    <string name="auth_description">Kuuntele tekoälyn tekemiä podcasteja sinua kiinnostavista aiheista.</string>
     <string name="auth_terms">Jatkamalla hyväksyt käyttöehdot ja tietosuojakäytännön</string>
     <string name="start">Aloita</string>
 
@@ -30,8 +30,7 @@
     <string name="good_morning">Hyvää huomenta</string>
     <string name="good_afternoon">Hyvää päivää</string>
     <string name="good_evening">Hyvää iltaa</string>
-    <string name="daily_brief">Päivän katsaus</string>
-    <string name="daily_brief_subtitle">Päivän katsaus • %s</string>
+    <string name="daily_reminder">Päivittäinen muistutus</string>
     <string name="keep_listening">Jatka kuuntelua</string>
     <string name="your_topics">Omat aiheesi</string>
     <string name="topic_podcasts">Aihepodcastit</string>
@@ -40,8 +39,6 @@
     <string name="all_topics">Kaikki aiheet</string>
     <string name="matching_topics">Vastaavat aiheet</string>
     <string name="tap_to_explore">Napauta ja tutustu</string>
-    <string name="link_account_prompt">Yhdistä sähköpostisi, niin saat henkilökohtaisia katsauksia</string>
-    <string name="link_account">Yhdistä tili</string>
     <string name="find_new_shows">Löydä uusia ohjelmia</string>
     <string name="search">Haku</string>
     <string name="clear">Tyhjennä</string>
@@ -52,7 +49,6 @@
     <string name="linked_accounts">Yhdistetyt tilit</string>
     <string name="preferences">Asetukset</string>
     <string name="podcast_language">Podcastien kieli</string>
-    <string name="briefing_time">Katsauksen aika</string>
     <string name="topics">Aiheet</string>
     <string name="voice_preference">Äänen valinta</string>
     <string name="hidden_topics">Piilotetut aiheet</string>
@@ -84,13 +80,11 @@
     <string name="ad_free">Mainoksiton</string>
     <string name="active_subscription">Aktiivinen tilaus</string>
     <string name="remove_all_ads">Poista kaikki mainokset</string>
-    <string name="email_accounts">Sähköpostitilit</string>
     <string name="app_theme">Sovelluksen teema</string>
     <string name="voice_settings">Ääniasetukset</string>
     <string name="choose_podcast_voices">Valitse podcastien äänet</string>
     <string name="hidden_count">%d piilotettu</string>
     <string name="notifications">Ilmoitukset</string>
-    <string name="daily_brief_reminders">Päivän katsauksen muistutukset</string>
     <string name="sign_out_confirm">Haluatko varmasti kirjautua ulos?</string>
     <string name="delete_account_confirm">Haluatko varmasti poistaa tilisi? Kaikki tietosi poistetaan pysyvästi, mukaan lukien podcastit, asetukset ja yhdistetyt tilit. Tätä toimintoa ei voi perua.</string>
     <string name="delete_account_signin_again">Kirjautumisesi on vanhentunut, joten tiliäsi ei poistettu eikä mitään poistettu. Kirjaudu ulos, kirjaudu uudelleen sisään ja yritä sitten Poista tili uudelleen.</string>
@@ -130,33 +124,18 @@
 
     <!-- Errors -->
     <string name="error_generic">Jokin meni pieleen</string>
-    <string name="error_network">Verkkovirhe. Tarkista yhteytesi.</string>
     <string name="error_auth">Todennus epäonnistui</string>
-    <string name="error_no_internet">Ei internetyhteyttä. Tarkista verkkosi ja yritä uudelleen.</string>
-    <string name="generation_failed">Luonti epäonnistui</string>
 
     <!-- Misc -->
     <string name="min_daily">%d min päivässä</string>
-    <string name="connected">Yhdistetty</string>
-    <string name="not_connected">Ei yhdistetty</string>
-    <string name="not_connected_lower">Ei yhdistetty</string>
-    <string name="coming_soon">Tulossa pian</string>
     <string name="microsoft_coming_soon">Microsoft-tilin tuki on tulossa pian. Pysy kuulolla!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">Tervetuloa Audexaan</string>
     <string name="welcome_description">Oma tekoälyradiosi, joka muuttaa uusimmat uutiset, tekniikan ja aiheet kiinnostaviksi podcast-tyylisiksi katsauksiksi.</string>
     <string name="get_started">Aloita</string>
-    <string name="connect_your_account">Yhdistä tilisi</string>
-    <string name="connect_account_description">Yhdistä Google-tilisi, niin saat sähköpostistasi ja kalenteristasi koottuja henkilökohtaisia päivittäisiä katsauksia.</string>
-    <string name="gmail">Gmail</string>
-    <string name="calendar">Kalenteri</string>
-    <string name="include_email_highlights">Ota sähköpostien tärkeimmät asiat mukaan katsaukseen</string>
-    <string name="include_calendar_events">Ota tulevat tapahtumat mukaan katsaukseen</string>
     <string name="continue_button">Jatka</string>
     <string name="skip_for_now">Ohita nyt</string>
-    <string name="connect_later_hint">Voit yhdistää tilin myöhemmin asetuksissa</string>
-    <string name="connect">Yhdistä</string>
     <string name="choose_your_interests">Valitse kiinnostuksen kohteesi</string>
     <string name="choose_interests_description">Valitse aiheet, joista haluaisit kuulla. Luomme sinulle omia päivittäisiä jaksoja.</string>
     <string name="topics_selected">Valittuja aiheita: %d</string>
@@ -164,23 +143,7 @@
     <string name="complete_setup">Viimeistele</string>
 
     <!-- Linked Accounts -->
-    <string name="enable_daily_brief">Ota Päivän katsaus käyttöön</string>
-    <string name="enable_daily_brief_description">Yhdistä Gmail, niin saat sähköposteihisi perustuvia henkilökohtaisia päivittäisiä katsauksia. Tiivistämme tärkeimmät uutiset, jotta päiväsi alkaa ajan tasalta.</string>
-    <string name="google_calendar">Google Calendar</string>
-    <string name="outlook">Outlook</string>
-    <string name="daily_brief_sources">Päivän katsauksen lähteet</string>
-    <string name="email_summaries">Sähköpostitiivistelmät</string>
-    <string name="include_email_in_brief">Ota sähköpostitiivistelmät mukaan Päivän katsaukseen</string>
-    <string name="calendar_events">Kalenteritapahtumat</string>
-    <string name="include_calendar_in_brief">Ota tulevat tapahtumat mukaan Päivän katsaukseen</string>
-    <string name="unlink">Poista yhteys</string>
     <string name="soon">Pian</string>
-    <string name="your_privacy">Yksityisyytesi</string>
-    <string name="privacy_note">Katsauksesi luomiseksi palvelimemme lukee viimeisimmät Gmail-viestisi ja kalenteritapahtumasi. Tärkeimpien sähköpostiesi lähettäjän nimi, otsikko ja ensimmäiset 100 merkkiä sekä tapahtumien nimet, ajat ja paikat lähetetään tekoälypalveluntarjoajallemme Anthropicille käsikirjoituksen kirjoittamista varten. Emme säilytä sähköpostiesi tekstiä, mutta valmis katsauksen ääni säilytetään, kunnes poistat tilisi. Yhteyden poistaminen ei poista palvelimellemme tallennettua Google-käyttöoikeutta, mutta Profiilin Poista tili poistaa sen.</string>
-    <string name="microsoft_outlook_coming_soon">Microsoft Outlookin yhdistäminen tulee saataville myöhemmässä päivityksessä.</string>
-    <string name="gmail_linking_cancelled">Gmailin yhdistäminen peruttiin</string>
-    <string name="calendar_linking_cancelled">Kalenterin yhdistäminen peruttiin</string>
-    <string name="reconnect">Yhdistä uudelleen</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">Ei piilotettuja aiheita</string>
@@ -271,12 +234,6 @@
     <string name="permission">Lupa</string>
     <string name="enabled">Käytössä</string>
     <string name="not_enabled">Ei käytössä</string>
-    <string name="daily_brief_schedule">Päivän katsauksen aikataulu</string>
-    <string name="daily_brief_notifications">Päivän katsauksen ilmoitukset</string>
-    <string name="daily_brief_notify_hint">Saat ilmoituksen, kun katsauksesi on valmis</string>
-    <string name="daily_brief_content">Päivän katsauksen sisältö</string>
-    <string name="include_topic_updates">Ota aiheiden uutiset mukaan</string>
-    <string name="include_topic_updates_hint">Lisää aiheidesi otsikot Päivän katsaukseen</string>
     <string name="notification_info">Päivän katsauksesi luodaan ja on valmis ajastettuna aikana. Saat ilmoituksen, kun se on valmis toistettavaksi.</string>
     <string name="select_time">Valitse aika</string>
 
@@ -311,16 +268,12 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Hyvää huomenta!</string>
-    <string name="notification_daily_brief_text">Aika Päivän katsaukselle. Napauta ja pysy ajan tasalla sähköposteista, kalenterista ja uutisista.</string>
-    <string name="daily_brief_channel_description">Päivän katsauksen muistutusilmoitukset</string>
     <string name="radio_topic_channel_name">Radion aihemuistutukset</string>
     <string name="radio_topic_channel_description">Saat ilmoituksen, kun kirjanmerkillä merkitty aihe on esillä Audexa Radiossa</string>
     <string name="radio_topic_notification_title">Nyt Audexa Radiossa</string>
     <string name="radio_topic_notification_body">%1$s on nyt livenä. Napauta ja virittäydy.</string>
 
     <!-- Daily Brief Playback -->
-    <string name="daily_brief_title_format">Päivän katsaus - %s</string>
-    <string name="daily_brief_description">Henkilökohtainen aamukatsauksesi</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">Tänään Audexassa</string>
@@ -377,10 +330,6 @@
     <string name="ask_err_no_coverage">Emme löytäneet aiheesta tarpeeksi tuoretta uutisointia, joten emme tehneet jaksoa.</string>
     <string name="ask_err_failed">Jaksoa ei voitu tehdä. Yritä uudelleen.</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
-    <string name="job_error_relink">Sähköpostitilisi yhteys on uusittava. Yhdistä tili uudelleen.</string>
-    <string name="job_error_no_content">Podcastin luomiseen ei nyt ole tarpeeksi sisältöä. Yritä myöhemmin uudelleen, kun sinulla on enemmän sähköposteja.</string>
-    <string name="job_error_retry">Podcastin luominen ei onnistunut. Yritä uudelleen.</string>
-    <string name="job_error_unknown">Jokin meni pieleen. Yritä uudelleen tai ota yhteyttä tukeen, jos ongelma jatkuu.</string>
     <string name="category_news">Uutiset</string>
     <string name="category_technology">Teknologia</string>
     <string name="category_business">Liiketoiminta</string>

@@ -295,7 +295,7 @@ test('a test browser says so on every batch; an ordinary one sends the same requ
 
 test('the tap-to-play item is the first thing in the home page hero and measures seen, tapped, started', () => {
   const read = (f: string) => readFileSync(new URL(f, import.meta.url), 'utf8');
-  const page = read('../src/app/page.tsx');
+  const page = read('../src/app/LandingPage.tsx');
   assert.ok(page.indexOf('<HomePlayItem />') < page.indexOf('<h1'), 'above the headline');
   const item = read('../src/components/home/HomePlayItem.tsx');
   for (const name of ['home_play_shown', 'home_play_tap', 'home_play_started']) assert.ok(item.includes(`'${name}'`), name);

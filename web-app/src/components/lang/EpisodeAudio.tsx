@@ -21,7 +21,7 @@ export function EpisodeAudio({ src, title, language, topicId }: { src: string; t
       onPause={() => listenStop()}
       onEnded={() => listenStop()}
       onWaiting={() => listenStop()}
-      onError={() => { listenStop(); track('error_shown', { code: 'lang_page_audio_error', source: 'topic' }); }}
+      onError={() => { listenStop(); track('error_shown', { code: 'lang_page_audio_error', source: 'episode' }); }}
     />
   );
 }

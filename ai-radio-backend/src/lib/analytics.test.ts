@@ -71,6 +71,7 @@ test('every allowlisted event name is exactly the agreed list', () => {
     'topic_generate_requested', 'topic_generate_succeeded', 'topic_open', 'topic_suggest_submitted',
     'home_play_shown', 'home_play_tap', 'home_play_started',
     'first_audio', 'stream_fallback', 'rating_prompt',
+    'reminder_permission', 'reminder_shown', 'reminder_tapped',
   ].sort());
 });
 
@@ -150,6 +151,26 @@ test('rating_prompt: only fixed steps and codes', () => {
     { name: 'rating_prompt', props: { step: 'ask', attempt: '1' } },
     { name: 'rating_prompt', props: { step: 'flow', likely_shown: true } },
     { name: 'rating_prompt', props: { step: 'flow', stars: 5 } },
+  ];
+  for (const e of bad) assert.equal(validateEvent(e).ok, false, JSON.stringify(e));
+});
+
+test('daily reminder: fixed answers only, and nothing about the user', () => {
+  const ok: unknown[] = [
+    { name: 'reminder_permission', props: { result: 'allowed', asked_by: 'reminder' } },
+    { name: 'reminder_permission', props: { result: 'denied', asked_by: 'topic_alerts' } },
+    { name: 'reminder_permission', props: { result: 'denied', asked_by: 'settings' } },
+    { name: 'reminder_shown', props: {} },
+    { name: 'reminder_tapped', props: {}, ago_s: 60 },
+  ];
+  for (const e of ok) assert.equal(validateEvent(e).ok, true, JSON.stringify(e));
+  const bad: unknown[] = [
+    { name: 'reminder_permission' },
+    { name: 'reminder_permission', props: { result: 'allowed' } },
+    { name: 'reminder_permission', props: { result: 'maybe', asked_by: 'reminder' } },
+    { name: 'reminder_permission', props: { result: 'allowed', asked_by: 'free text' } },
+    { name: 'reminder_shown', props: { hour: 7 } },
+    { name: 'reminder_tapped', props: { title: 'Good morning' } },
   ];
   for (const e of bad) assert.equal(validateEvent(e).ok, false, JSON.stringify(e));
 });

@@ -66,6 +66,9 @@ export const FALLBACK_OUTCOMES = ['episode_started', 'none_ready', 'user_back'] 
 export const FALLBACK_REASONS = ['slow', 'error'] as const;
 /** How far the Play review ask got (Android). */
 export const RATING_STEPS = ['moment', 'eligible', 'blocked', 'ask', 'request_failed', 'flow'] as const;
+/** Answer to Android's notification permission question, and which part of the app asked it. */
+export const PERMISSION_RESULTS = ['allowed', 'denied'] as const;
+export const PERMISSION_ASKERS = ['reminder', 'topic_alerts', 'settings'] as const;
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const VERSION_RE = /^[0-9A-Za-z._-]{1,20}$/;
@@ -137,6 +140,10 @@ export const EVENT_SCHEMAS: Record<string, Record<string, PropSpec>> = {
     attempt: opt(attemptNo),
     likely_shown: opt(oneOf(['true', 'false'])),
   },
+  // The daily reminder (Android). Deliberately carries neither the chosen hour nor the notification text.
+  reminder_permission: { result: req(oneOf(PERMISSION_RESULTS)), asked_by: req(oneOf(PERMISSION_ASKERS)) },
+  reminder_shown: {},
+  reminder_tapped: {},
 };
 
 export const EVENT_NAMES = Object.keys(EVENT_SCHEMAS);

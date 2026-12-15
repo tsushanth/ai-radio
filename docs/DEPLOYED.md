@@ -2,6 +2,12 @@
 
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
+## Backend v70 2026-12-15: old audio deleted, daily clean-up on (setting only)
+- Owner approved deleting 8,737 files and repeating it daily. A dry run at 22:46 UTC still listed exactly 8,737. Deleted with `audio-retention.js --apply` in 18 runs of at most 500: 8,737 deleted, 0 failed, 8,737 rows cleared. The text of every episode stays. This cannot be undone.
+- `AUDIO_RETENTION_DAILY=on` set at about 22:55 UTC (v70, same image as v69). Runs 20 minutes after a server start, then daily. To stop it: `flyctl secrets unset AUDIO_RETENTION_DAILY -a ai-radio-backend`.
+- Verified: a new dry run finds 0; 424 old episodes are still kept as the newest of their topic; 40 sampled old files that were kept still answer 200; the episodes on /es, /pt and /de play; `/health` 200.
+- Left alone: 12 files with an unexpected name, which the clean-up never touches. Not verified yet: the first automatic daily run.
+
 ## Backend v69 2026-12-15: refused and failing requests are recorded per listener, without the id (#178)
 - Fly `ai-radio-backend` v69, image `registry.fly.io/ai-radio-backend:deployment-01M9XXN7JWWARY0KWCCKYWZRC6`, `flyctl deploy --remote-only` from a clean checkout of origin/main `371b4c2` (`ai-radio-backend/` tree `333d63fc35b60dc64572f9565be2b9de30914f58`). Nothing else under `ai-radio-backend/` had changed since v68. No secret, `fly.toml` or database change.
 - Refusals (4xx) of signed-in listeners' actions go to app-failure-reporter, which mails none of them. `REPORT_USER_REF` is NOT set, so no account id is sent: the privacy text must name it first.

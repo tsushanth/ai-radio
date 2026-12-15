@@ -54,7 +54,7 @@ pieces joined (no ffmpeg, no level equalisation across pieces); use it only if t
 - **Dry run is the default.** The report lists counts and sizes per language, the date range, and how many objects a run would
   target (`AUDIO_RETENTION_MAX_DELETES`, default 500 per run, oldest first).
 - Deleting needs both `--apply` and `AUDIO_RETENTION_APPLY=yes`. 
-- The server runs it once a day, deleting, only when `AUDIO_RETENTION_DAILY=on` (`retention.daily.ts`). Not set today.
+- The server runs it once a day, deleting, only when `AUDIO_RETENTION_DAILY=on` (`retention.daily.ts`). On since 2026-12-15.
 
 ```
 fly ssh console -a ai-radio-backend -C "node dist/scripts/audio-retention.js"            # report only

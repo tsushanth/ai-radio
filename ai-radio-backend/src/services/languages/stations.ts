@@ -60,12 +60,13 @@ const LAUNCH_IDS = LAUNCH_TOPICS.map((t) => t.id);
 /**
  * What a listener of these stations hears, in order. Two problems this fixes: the playlist held only the twelve launch topics, so the
  * shows made FOR the market (Nachrichten Deutschland, Noticias do Brasil, La Liga) were never on its station; and it was ordered by the
- * time an episode was made, so the station opened with whatever was made last (the "simulate this" comedy show), not with the news.
+ * time an episode was made, so the station opened with whatever was made last ("simulate this", a recap of Reddit threads), not with the news.
  * Topics of the station that are not named here follow in their old order. Spanish opens with the general news, not the Latin America
- * show: the app has one Spanish station for Spain and Latin America.
+ * show: the app has one Spanish station for Spain and Latin America. Left out on
+ * purpose: musica-urbana, whose only working music feeds are general English Billboard charts and a rock magazine.
  */
 export const STATION_ORDER: Readonly<Record<string, readonly string[]>> = {
-  es: ['daily-news', 'noticias-latinoamerica', 'futbol-mundial', 'tech-espanol', 'economia-mercados', 'politica-espana', 'liga-espanola', 'entretenimiento-es', 'musica-urbana',
+  es: ['daily-news', 'noticias-latinoamerica', 'futbol-mundial', 'tech-espanol', 'economia-mercados', 'politica-espana', 'liga-espanola', 'entretenimiento-es',
     'science-discoveries', 'health-wellness', 'space-nasa', 'ai-ml', 'markets-finance', 'tech-news', 'world-update', 'gaming', 'eli5', 'simulate-this'],
   pt: ['noticias-brasil', 'daily-news', 'futbol-mundial', 'tech-news', 'markets-finance', 'science-discoveries', 'health-wellness', 'space-nasa', 'ai-ml', 'world-update', 'gaming', 'eli5', 'simulate-this'],
   de: ['nachrichten-deutschland', 'daily-news', 'world-update', 'tech-news', 'markets-finance', 'science-discoveries', 'health-wellness', 'space-nasa', 'ai-ml', 'gaming', 'eli5', 'simulate-this'],

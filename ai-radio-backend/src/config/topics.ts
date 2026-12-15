@@ -512,9 +512,8 @@ export const TOPICS: TopicDefinition[] = [
     localizedNames: { es: 'Latinoamérica Hoy' },
     localizedDescriptions: { es: 'Noticias principales de América Latina' },
     sources: [
-      // Regional feeds. The general BBC Mundo and El País front pages made this show mostly about Spain (see migration 023).
-      { type: 'rss', name: 'France 24 América Latina', url: 'https://www.france24.com/es/am%C3%A9rica-latina/rss', maxItems: 12 },
-      { type: 'rss', name: 'El País América', url: 'https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/america/portada', maxItems: 8 },
+      { type: 'rss', name: 'BBC Mundo', url: 'https://feeds.bbci.co.uk/mundo/rss.xml', maxItems: 12 },
+      { type: 'rss', name: 'El País', url: 'https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada', maxItems: 10 },
     ],
     promptContext: 'Cover Latin American news. Focus on regional politics, economy, and culture.',
     targetDurationMinutes: 4,

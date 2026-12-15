@@ -43,7 +43,7 @@ test('playlist: a configured native language is served; others (not enabled, not
 
 const item = (topicId: string) => ({ episodeId: `${topicId}-x`, topicId, title: topicId, audioUrl: 'https://x/a.mp3', durationSeconds: 1, date: '2026-12-15' });
 
-test('a station opens with its own news and ends with the comedy show; unknown topics go last in the order they came', () => {
+test('a station opens with its own news and ends with the Reddit recap; unknown topics go last in the order they came', () => {
   const made = ['simulate-this', 'unknown-b', 'eli5', 'daily-news', 'unknown-a', 'nachrichten-deutschland', 'world-update'].map(item);
   assert.deepEqual(orderPlaylist('de', made).map((i) => i.topicId), ['nachrichten-deutschland', 'daily-news', 'world-update', 'eli5', 'simulate-this', 'unknown-b', 'unknown-a']);
   assert.equal(orderPlaylist('pt', [item('eli5'), item('noticias-brasil')])[0].topicId, 'noticias-brasil');

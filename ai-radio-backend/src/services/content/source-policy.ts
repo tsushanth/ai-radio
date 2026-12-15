@@ -17,6 +17,8 @@
  * Topics without an entry (user-suggested topics) never use Exa. The full table with reasons is docs/podcast-sources-exa-fallback.md.
  */
 
+import type { ContentSource } from '../../types/topics';
+
 export interface ExaTopicConfig {
   /** Natural-language query sent to Exa (the quickstart recommends full sentences naming the subject and source type). */
   query: string;
@@ -57,6 +59,8 @@ export interface TopicSourcePolicy {
   archive?: ArchiveTopicConfig;
   /** Catalog sources removed because they are dead or off-topic. */
   removeSources?: SourceRemoval[];
+  /** Sources read besides the catalog's own (after removals). The name is what the hosts say on air, so it must be the real outlet. */
+  addSources?: ContentSource[];
   /** Catalog source URLs replaced by a working one, keyed by source name. */
   replaceUrls?: Record<string, string>;
   /** Present when the topic is switched off: why, and what would bring it back. */
@@ -178,9 +182,42 @@ export const TOPIC_SOURCE_POLICY: Record<string, TopicSourcePolicy> = {
   'ai-or-human': off('Disabled: catalog subreddit has 0 posts (invalid name); a game format with no community behind it.'),
 };
 
+/**
+ * Feed repairs for the Spanish and Portuguese shows, checked live on 2026-12-15. Kept apart from the table above, which is the reviewed
+ * list of the English daily topics. Feeds fail silently: a dead one gives nothing, an abandoned one keeps giving its last old stories.
+ */
+export const MARKET_SOURCE_FIXES: Record<string, TopicSourcePolicy> = {
+  'noticias-latinoamerica': feeds('The general front pages made this show mostly about Spain: the 2026-12-14 episode had no Latin American story. Regional feeds instead.', {
+    removeSources: ['BBC Mundo', 'El Pais', 'El País'].map(name => ({ name, why: 'general front page, mostly not about Latin America' })),
+    addSources: [
+      { type: 'rss', name: 'France 24', url: 'https://www.france24.com/es/am%C3%A9rica-latina/rss', maxItems: 12 },
+      { type: 'rss', name: 'El País América', url: 'https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/america/portada', maxItems: 8 },
+    ],
+  }, 'none'),
+  'futbol-mundial': feeds('The Marca feed was abandoned, so the show told the same November 2025 stories every day as news; the AS feed is empty.', {
+    removeSources: [{ name: 'Marca', why: 'abandoned feed, its top stories are from 2025-11-18' }, { name: 'AS', why: 'feed has no items' }],
+    addSources: [
+      { type: 'rss', name: 'Mundo Deportivo', url: 'https://www.mundodeportivo.com/rss/futbol/internacional', maxItems: 10 },
+      { type: 'rss', name: 'ge', url: 'https://ge.globo.com/rss/ge/futebol/', maxItems: 6 },
+    ],
+  }, 'none'),
+  'entretenimiento-es': feeds('All three feeds return 404, so the show ran on the Hacker News fallback: English technology links under the title Entretenimiento.', {
+    removeSources: ['Hola', 'People en Español', 'FilmAffinity'].map(name => ({ name, why: 'feed returns 404' })),
+    addSources: [
+      { type: 'rss', name: 'Cinemanía', url: 'https://www.20minutos.es/rss/cinemania/', maxItems: 10 },
+      { type: 'rss', name: 'El País', url: 'https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/gente/portada', maxItems: 6 },
+    ],
+  }, 'none'),
+  'noticias-brasil': feeds('The Folha feed stopped in May 2015 and its old headlines could still fill the end of the list.', {
+    removeSources: [{ name: 'Folha', why: 'abandoned feed, all items are from 2015-05-15' }],
+    addSources: [{ type: 'rss', name: 'Agência Brasil', url: 'https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml', maxItems: 8 }],
+  }, 'none'),
+};
+
 /** Policy for a topic id, or undefined for topics that never use Exa (user-suggested topics, unknown ids). */
 export function getSourcePolicy(topicId: string): TopicSourcePolicy | undefined {
-  return TOPIC_SOURCE_POLICY[topicId];
+  for (const table of [TOPIC_SOURCE_POLICY, MARKET_SOURCE_FIXES]) if (Object.prototype.hasOwnProperty.call(table, topicId)) return table[topicId];
+  return undefined;
 }
 
 export function getExaConfig(topicId: string): ExaTopicConfig | undefined {

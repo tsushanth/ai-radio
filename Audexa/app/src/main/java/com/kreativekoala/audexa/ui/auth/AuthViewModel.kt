@@ -9,6 +9,7 @@ import androidx.lifecycle.viewModelScope
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.kreativekoala.audexa.data.local.PreferencesManager
 import com.kreativekoala.audexa.data.repository.AuthRepository
+import com.kreativekoala.audexa.ui.onboarding.systemLocaleTag
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -55,6 +56,7 @@ class AuthViewModel @Inject constructor(
             
             authRepository.signInWithGoogle(account)
                 .onSuccess {
+                    savePhoneLanguage()
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
                         isSignedIn = true
@@ -76,6 +78,11 @@ class AuthViewModel @Inject constructor(
         )
     }
 
+    /** Before isSignedIn is set: the first screen and the first audio read the saved language. A storage failure must not block the start. */
+    private suspend fun savePhoneLanguage() {
+        runCatching { preferencesManager.savePhoneLanguageIfNoneChosen(systemLocaleTag()) }
+    }
+
     /**
      * Continue without signing in - allows users to explore the app
      * They can link their email later from Home or Profile
@@ -88,7 +95,9 @@ class AuthViewModel @Inject constructor(
                 .onSuccess {
                     // First-play: skip the 4-page onboarding (it only collects optional
                     // Gmail link + topics for the Daily Brief). Those are reachable later
-                    // from Home / Profile, and defaults (English, no topics) already work.
+                    // from Home / Profile, and the defaults (the phone's language where episodes are
+                    // made daily, else English; no topics) already work.
+                    savePhoneLanguage()
                     preferencesManager.setOnboardingCompleted(true)
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,

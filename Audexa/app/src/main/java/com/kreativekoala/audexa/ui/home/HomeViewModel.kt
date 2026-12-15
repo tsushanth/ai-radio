@@ -25,6 +25,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import com.kreativekoala.audexa.util.CategoryTitles
 import java.text.SimpleDateFormat
 import java.util.*
@@ -44,6 +45,7 @@ class HomeViewModel @Inject constructor(
 
     companion object {
         private const val TAG = "HomeViewModel"
+        private const val FIRST_AUDIO_WAIT_MS = 6_000L
     }
 
     // UI State
@@ -100,13 +102,36 @@ class HomeViewModel @Inject constructor(
                 onUnavailable()
                 return@launch
             }
-            audioManager.play(
-                id = first.episodeId, title = first.title, description = "", audioUrl = first.audioUrl,
-                source = "topic", topicId = first.topicId.ifEmpty { null }, language = code
-            )
-            audioManager.setQueue(items.drop(1).map {
-                QueueItem(it.episodeId, it.title, it.audioUrl, it.topicId, it.durationSeconds)
-            })
+            playItems(code, items)
+        }
+    }
+
+    private fun playItems(code: String, items: List<RemoteStations.PlaylistItem>) {
+        val first = items.first()
+        audioManager.play(
+            id = first.episodeId, title = first.title, description = "", audioUrl = first.audioUrl,
+            source = "topic", topicId = first.topicId.ifEmpty { null }, language = code
+        )
+        audioManager.setQueue(items.drop(1).map {
+            QueueItem(it.episodeId, it.title, it.audioUrl, it.topicId, it.durationSeconds)
+        })
+    }
+
+    /**
+     * The first audio after "Start" or sign-in: the station of the saved language when its episodes are made daily (see [FirstStart]),
+     * otherwise, or when that station does not answer in time, the English live radio. Does nothing if the listener already started
+     * something while the station was loading.
+     */
+    fun startFirstAudio(openEnglishRadio: () -> Unit) {
+        viewModelScope.launch {
+            val code = preferencesManager.preferredLanguage.first()
+            if (!FirstStart.startsWithOwnStation(code)) {
+                openEnglishRadio()
+                return@launch
+            }
+            val items = withTimeoutOrNull(FIRST_AUDIO_WAIT_MS) { remoteStations.playlist(code) }.orEmpty()
+            if (audioManager.isPlaying.value || audioManager.isBuffering.value) return@launch
+            if (items.isNotEmpty()) playItems(code, items) else openEnglishRadio()
         }
     }
 

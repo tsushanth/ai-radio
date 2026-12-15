@@ -3,6 +3,15 @@
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
 
+## Backend v68 and web v27 2026-12-15: Spanish, Portuguese and German shows repaired; public pages /es, /pt, /de (#170, #172)
+- Backend: Fly `ai-radio-backend` v68, image `registry.fly.io/ai-radio-backend:deployment-01M9XE42TZMZ3J0ZP6ZWJAG79K`. Web: Fly `audexa-web` v27, image `registry.fly.io/audexa-web:deployment-01M9XE6BDGN23F2T79XPCRQS2J`. Both `flyctl deploy --remote-only` from a clean checkout of origin/main `e1c0dee`. No secret, `fly.toml` or database schema change.
+- Five of that day's episodes still carried the old sources (made before the deploy) and were made again by hand at 18:10 UTC: futbol-mundial (es, pt), entretenimiento-es, noticias-latinoamerica, noticias-brasil. Read back: the first four now name the new outlets.
+- Tests: backend 659 of 659, web 163 of 163, `tsc` clean. Verified live: `/health` 200; each station opens with its own news; `/`, `/es`, `/pt`, `/de`, `/sitemap.xml`, `/live` 200 with text in the HTML; `/fr` 404; one episode per page answers 206 audio/mpeg.
+- Android #171 (a Spanish, Portuguese or German phone starts in its own language) and #168 are on main and in no release yet. Checked on a Galaxy S22 with a debug build whose phone language was fixed to German in the test copy: Start plays "Nachrichten Deutschland" with sound after 1.0 s; `reminder_permission`, `reminder_shown` and `reminder_tapped` arrive marked as test; no crash.
+- Not verified: the real system language setting on a phone; native review of any new text; the sitemap in Search Console.
+- Store texts in `docs/store-listing/` are drafts; nothing was published.
+- Rollback images: backend v67 `registry.fly.io/ai-radio-backend:deployment-01M9XBSD04TDDEPWVB3P4P0T11`, web v26 `registry.fly.io/audexa-web:deployment-01M8DF9FQ08P71T2SPP0792YWY`.
+
 ## Backend v67 2026-12-15: reminder events accepted; audio clean-up keeps each topic's newest 7 (switched off)
 - Fly `ai-radio-backend` v67, image `registry.fly.io/ai-radio-backend:deployment-01M9XBSD04TDDEPWVB3P4P0T11`, `flyctl deploy --remote-only` from `ai-radio-backend/` of a clean checkout at origin/main `4dab893` (PRs #166, #167; #147 and #145 were tidy-ups already on main). No secret or `fly.toml` change.
 - `AUDIO_RETENTION_DAILY` is not set, so nothing is deleted. Deleting the old audio waits for the owner.

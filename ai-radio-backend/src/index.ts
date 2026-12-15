@@ -11,6 +11,7 @@ import { env } from './config/environment';
 import { flushLlmUsage } from './lib/llm';
 import { dailyBriefScheduler } from './services/scheduler/daily-brief.scheduler';
 import { reportCrash, reportFailure } from './lib/failureReporter';
+import { personalFailures } from './lib/personalFailures';
 import { reportServerErrors } from './lib/monitoring';
 import { topicSuggestScheduler } from './services/scheduler/topic-suggest.scheduler';
 import { startInvariantSweep } from './services/monitoring/invariant-sweep';
@@ -42,6 +43,8 @@ app.use(cors({
 
 // Body parsing middleware
 app.use(reportServerErrors);
+// Per listener: refused and failing actions, and the success after them.
+app.use(personalFailures);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

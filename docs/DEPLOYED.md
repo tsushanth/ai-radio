@@ -3,11 +3,23 @@
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
 
+## Android 12.14.5 (62) 2026-12-15: on the INTERNAL track, queued in the release engine (production stays 12.14.4 (61) at 100%)
+- Play: internal 62 `completed`, replacing 60. Read back from a fresh Play edit after the commit (edit then deleted): internal [62 completed], production [61 completed], beta and alpha [56 completed]. Only the internal track was written. Play returned the same AAB sha256.
+- Source: origin/main `afc7071` (#175), tag `play/12.14.5-62`, `Audexa/` tree `badff34583029dbd5e5b06fbc92a301673d88066`. Version 62 itself came in with #163. Android only; the backend side of #168 is live since v67.
+- AAB sha256 `a8f0c403b9d83576b40ca408d51ebee8d615bc62c1dde91ce1ab3e5f2f3e0743` (`~/Documents/reports/audexa-62-1215/Audexa-12.14.5-62.aab`), `:app:bundleRelease` after `clean`, no daemon, no build cache. `jarsigner -verify` ok, same signing certificate as the 61 AAB. The merged manifest is identical to 61 apart from the version: no permission, component or SDK level changed. R8 off.
+- Sibling libraries, built from private copies: PaywallKit-Android `177818d` (as in 61), RatingKit-Android `c7509a0`, CrossPromoKit-Android (no git history; sources as on disk on 2026-12-15).
+- Changes since 61: a new install on a Spanish, Portuguese or German phone starts in that language (#171); `reminder_permission`, `reminder_shown` and `reminder_tapped` events, `app_open` sent when a screen opens, and the test-device mark (#168); the Preview Paywalls button is gone from release builds (#159); install lifecycle code (#163), switched off.
+- Lifecycle record (#163): OFF. In this build `LIFECYCLE_DEFAULT` is false and the endpoint and key are empty, so it sends, stores and shows nothing, and "Delete my usage data" is hidden. `~/Documents/reports/audexa-lifecycle-rc-1212/audexa-12.14.5-62-lifecycle-on-release.aab` is a different, flag-ON build with the same version number; it was never uploaded, and 62 is now taken on Play, so a flag-ON release takes a higher versionCode.
+- Release note (en-US): "New installs on a phone set to Spanish, Portuguese or German now start in that language. The anonymous usage statistics, which you can turn off in Profile, now also count whether the daily reminder was allowed, shown and tapped."
+- Tests: `:app:testDebugUnitTest` 323 tests, 0 failures, 7 skipped (the lifecycle switched-on tests, which run only with the build flags).
+- Not verified: this AAB on a device (#168 and #171 were checked on a Galaxy S22 with debug builds, the phone language fixed to German in the test copy); the real system language setting on a phone; that robot devices are marked as test after this upload.
+- Rollback: production is untouched. On internal, a fix goes out as a new versionCode above 62.
+
 ## Backend v68 and web v27 2026-12-15: Spanish, Portuguese and German shows repaired; public pages /es, /pt, /de (#170, #172)
 - Backend: Fly `ai-radio-backend` v68, image `registry.fly.io/ai-radio-backend:deployment-01M9XE42TZMZ3J0ZP6ZWJAG79K`. Web: Fly `audexa-web` v27, image `registry.fly.io/audexa-web:deployment-01M9XE6BDGN23F2T79XPCRQS2J`. Both `flyctl deploy --remote-only` from a clean checkout of origin/main `e1c0dee`. No secret, `fly.toml` or database schema change.
 - Five of that day's episodes still carried the old sources (made before the deploy) and were made again by hand at 18:10 UTC: futbol-mundial (es, pt), entretenimiento-es, noticias-latinoamerica, noticias-brasil. Read back: the first four now name the new outlets.
 - Tests: backend 659 of 659, web 163 of 163, `tsc` clean. Verified live: `/health` 200; each station opens with its own news; `/`, `/es`, `/pt`, `/de`, `/sitemap.xml`, `/live` 200 with text in the HTML; `/fr` 404; one episode per page answers 206 audio/mpeg.
-- Android #171 (a Spanish, Portuguese or German phone starts in its own language) and #168 are on main and in no release yet. Checked on a Galaxy S22 with a debug build whose phone language was fixed to German in the test copy: Start plays "Nachrichten Deutschland" with sound after 1.0 s; `reminder_permission`, `reminder_shown` and `reminder_tapped` arrive marked as test; no crash.
+- Android #171 (a Spanish, Portuguese or German phone starts in its own language) and #168 are in 12.14.5 (62), see the entry above. Checked on a Galaxy S22 with a debug build whose phone language was fixed to German in the test copy: Start plays "Nachrichten Deutschland" with sound after 1.0 s; `reminder_permission`, `reminder_shown` and `reminder_tapped` arrive marked as test; no crash.
 - Not verified: the real system language setting on a phone; native review of any new text; the sitemap in Search Console.
 - Store texts in `docs/store-listing/` are drafts; nothing was published.
 - Rollback images: backend v67 `registry.fly.io/ai-radio-backend:deployment-01M9XBSD04TDDEPWVB3P4P0T11`, web v26 `registry.fly.io/audexa-web:deployment-01M8DF9FQ08P71T2SPP0792YWY`.
@@ -16,7 +28,7 @@ Newest first. Parity rule: whatever runs in production is on `main` (tree compar
 - Fly `ai-radio-backend` v67, image `registry.fly.io/ai-radio-backend:deployment-01M9XBSD04TDDEPWVB3P4P0T11`, `flyctl deploy --remote-only` from `ai-radio-backend/` of a clean checkout at origin/main `4dab893` (PRs #166, #167; #147 and #145 were tidy-ups already on main). No secret or `fly.toml` change.
 - `AUDIO_RETENTION_DAILY` is not set, so nothing is deleted. Deleting the old audio waits for the owner.
 - Tests: backend 654 of 654, `tsc` clean. Verified live: `/health` 200; `reminder_shown` and `reminder_permission` accepted (test-marked install), a reminder event with an extra property refused; the clean-up's dry run lists 8,737 files (82 GiB) and keeps 424 old ones as the newest of their topic.
-- Android #168 (reminder events, test-device mark) is on main and in no release yet.
+- Android #168 (reminder events, test-device mark) is in 12.14.5 (62), see the entry above.
 - Not verified: an apply run of the clean-up; a reminder event from a real phone.
 - Rollback image: v66 `registry.fly.io/ai-radio-backend:deployment-01M8YG9T1VYCQAVN5HWTWQA3VN`.
 

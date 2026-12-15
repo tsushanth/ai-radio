@@ -45,7 +45,8 @@ class AnalyticsEngine(
     private val now: () -> Long,
     private val newId: () -> String,
     private val appVersion: String,
-    private val platform: String = "android"
+    private val platform: String = "android",
+    private val testDevice: () -> Boolean = { false }
 ) {
     companion object {
         const val LISTEN_BUCKET_S = 30
@@ -225,6 +226,7 @@ class AnalyticsEngine(
         put("install_id", installId())
         put("platform", platform)
         put("app_version", appVersion)
+        if (testDevice()) put("test_device", true)
         put("events", JsonArray(batch.map { q ->
             buildJsonObject {
                 put("name", q.name)

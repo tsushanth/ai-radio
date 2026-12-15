@@ -36,7 +36,6 @@ class AudexaApplication : Application() {
         // Anonymous product analytics (first party; the user can switch it off in Profile). See docs/DATA-COLLECTION.md.
         val versionName = runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull() ?: "unknown"
         Analytics.init(this, BuildConfig.API_BASE_URL, versionName)
-        Analytics.trackAppOpen()
         // Install lifecycle record + "is something not working?" question. Inert unless an endpoint, key and the build flag are compiled in.
         com.kreativekoala.audexa.lifecycle.LifecycleReporter.init(this)
         CoroutineScope(Dispatchers.IO).launch {

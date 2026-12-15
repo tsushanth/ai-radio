@@ -24,6 +24,7 @@ import java.util.concurrent.TimeUnit
  */
 object Analytics {
     private const val PREFS = "audexa_analytics"
+    private const val KEY_TEST_DEVICE = "test_device"
     private const val FLUSH_EVERY_S = 120L
     private const val NEW_SESSION_AFTER_MS = 30 * 60_000L
 
@@ -37,6 +38,7 @@ object Analytics {
         if (engine != null) return
         val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val endpoint = "$apiBaseUrl/events"
+        val testDevice = TestDevice.detect(app)
         val e = AnalyticsEngine(
             store = object : AnalyticsStore {
                 override fun get(key: String): String? = prefs.getString(key, null)
@@ -46,7 +48,8 @@ object Analytics {
             transport = AnalyticsTransport { body -> post(endpoint, body) },
             now = { System.currentTimeMillis() },
             newId = { UUID.randomUUID().toString() },
-            appVersion = appVersion.takeIf { Regex("^[0-9A-Za-z._-]{1,20}$").matches(it) } ?: "unknown"
+            appVersion = appVersion.takeIf { Regex("^[0-9A-Za-z._-]{1,20}$").matches(it) } ?: "unknown",
+            testDevice = { testDevice || prefs.getBoolean(KEY_TEST_DEVICE, false) }
         )
         engine = e
 
@@ -54,8 +57,10 @@ object Analytics {
         var backgroundedAt = 0L
         app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
             override fun onActivityStarted(activity: Activity) {
-                if (started++ == 0 && backgroundedAt != 0L && System.currentTimeMillis() - backgroundedAt > NEW_SESSION_AFTER_MS) {
-                    trackAppOpen() // back after a long break: a new visit
+                // The first screen of this process, or back after a long break. Not at process start: the daily reminder's alarm starts
+                // the process too, and nobody opened the app then.
+                if (started++ == 0 && (backgroundedAt == 0L || System.currentTimeMillis() - backgroundedAt > NEW_SESSION_AFTER_MS)) {
+                    trackAppOpen()
                 }
             }
             override fun onActivityStopped(activity: Activity) {
@@ -82,8 +87,7 @@ object Analytics {
         }, 60, 60, TimeUnit.SECONDS)
     }
 
-    /** One app_open per process start and per return after a long break. */
-    fun trackAppOpen() {
+    private fun trackAppOpen() {
         track("app_open", mapOf("locale" to AnalyticsEngine.cleanLocale(Locale.getDefault().toLanguageTag())))
     }
 
@@ -95,6 +99,18 @@ object Analytics {
         } catch (_: Throwable) {
             // analytics must never break the app
         }
+    }
+
+    /** Saves and sends what is queued now, for code that runs while no screen is open. Blocking: call it from a background thread. */
+    fun sendNow() {
+        val e = engine ?: return
+        try { e.persist(); e.flush(force = true) } catch (_: Throwable) {}
+    }
+
+    /** Marks or clears this phone as a test device when the app was opened with the owner's link (see [TestDevice.markFromLink]). */
+    fun markTestDevice(context: Context, link: String?) {
+        val on = TestDevice.markFromLink(link) ?: return
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_TEST_DEVICE, on).apply()
     }
 
     fun listenStart(ctx: ListenContext) { try { engine?.listenStart(ctx) } catch (_: Throwable) {} }

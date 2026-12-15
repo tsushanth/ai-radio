@@ -1,1 +1,1 @@
-Adds a short notice about anonymous usage statistics, a "Delete my usage data" option in Profile, and an optional question when something is not working.
+New installs on a phone set to Spanish, Portuguese or German now start in that language. The anonymous usage statistics, which you can turn off in Profile, now also count whether the daily reminder was allowed, shown and tapped.

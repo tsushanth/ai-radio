@@ -2,6 +2,13 @@
 
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
+## Backend v69 2026-12-15: refused and failing requests are recorded per listener, without the id (#178)
+- Fly `ai-radio-backend` v69, image `registry.fly.io/ai-radio-backend:deployment-01M9XXN7JWWARY0KWCCKYWZRC6`, `flyctl deploy --remote-only` from a clean checkout of origin/main `371b4c2` (`ai-radio-backend/` tree `333d63fc35b60dc64572f9565be2b9de30914f58`). Nothing else under `ai-radio-backend/` had changed since v68. No secret, `fly.toml` or database change.
+- Refusals (4xx) of signed-in listeners' actions go to app-failure-reporter, which mails none of them. `REPORT_USER_REF` is NOT set, so no account id is sent: the privacy text must name it first.
+- Tests: 662 of 662, `tsc` clean. No batch or brief was running. Verified: `/health` 200; account deletion and linked accounts without or with a bad token 401, an empty topic suggestion 400, all as before.
+- NOT verified live: a refusal of a signed-in listener.
+- Rollback image: v68 `registry.fly.io/ai-radio-backend:deployment-01M9XE42TZMZ3J0ZP6ZWJAG79K`.
+
 
 ## Android 12.14.5 (62) 2026-12-15: production inProgress 20% (staged by hand through the Play API on the owner's instruction of 2026-12-15 ("yes to 53 and 57"), after the release-approvals engine's checks were run read-only: all pass, sensitivity waived by that answer; 12.14.4 / 61 stays completed)
 - Source: origin/main `afc7071`, tag `play/12.14.5-62`. AAB sha256 `a8f0c403b9d83576b40ca408d51ebee8d615bc62c1dde91ce1ab3e5f2f3e0743`. [ra-staged play/12.14.5-62]

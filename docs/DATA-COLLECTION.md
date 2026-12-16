@@ -8,7 +8,7 @@ unchanged.
 ## In one paragraph
 
 The Android app and the web app record a small set of usage events (app opened, first play, how long audio was listened to and in
-which topic and language, topic opened, episode generated, topic suggested, language changed, share tapped, an error code, how far a store review request got, whether the daily reminder was allowed, shown and tapped). They
+which topic and language, topic opened, episode generated, topic suggested, language changed, share tapped, an error code, how far a store review request got, whether the daily reminder was allowed, shown and tapped, which of our other apps was tapped in "More from us"). They
 are sent, in batches, to our own backend and stored in our own Supabase database. The only identifier is a random id generated on
 the device or in the browser. It is not linked to an account, email address, name, advertising id or device identifier, and the IP
 address is not stored. Users can switch it off (Android: Profile; web: Settings; the web app also respects Do Not Track and Global
@@ -36,6 +36,7 @@ has a name, a small property object, and `ago_s` (how many seconds earlier it ha
 | `reminder_permission` | Android 13 and newer only: the user answered Android's notification permission question | `result` (`allowed`, `denied`), `asked_by` (`reminder` for the daily reminder offer, `topic_alerts` for saved radio topics, `settings`) |
 | `reminder_shown` | Android only: the daily reminder notification was posted while notifications are allowed | none |
 | `reminder_tapped` | Android only: the app was opened by tapping the daily reminder | none |
+| `cross_promo_tap` | Android only: a row in "More from us" (our other apps, in Profile) was tapped, just before Google Play opens | `target` (the tapped app's Play package name, such as `com.listenai`), `placement` (`profile`), `source_app` (`audexa`) |
 | `error_shown` | An error is shown to the user | `code`: a short constant such as a player error code name, never a message; player errors (Android) also carry `source`: `stream` (live radio) or `episode` (episode audio) |
 
 `deepdive` is on the server allowlist for the iOS-only Deep Dive feature; neither the Android nor the web client sends it today.

@@ -76,6 +76,9 @@ const TOPIC_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 const LANG_RE = /^[a-z]{2,3}$/;
 const LOCALE_RE = /^[a-z]{2,3}([-_][A-Za-z0-9]{2,8})?$/;
 const CODE_RE = /^[A-Za-z0-9_.:-]{1,40}$/;
+// A Google Play package name (the app a cross-promotion row points to) and a placement code such as `profile`.
+const PACKAGE_RE = /^[a-z][a-z0-9_]{0,30}(\.[a-z][a-z0-9_]{0,30}){1,5}$/;
+const PLACEMENT_RE = /^[a-z][a-z0-9_]{0,39}$/;
 
 type Props = Record<string, unknown>;
 type PropSpec = { required: boolean; check: (v: unknown) => boolean };
@@ -144,6 +147,8 @@ export const EVENT_SCHEMAS: Record<string, Record<string, PropSpec>> = {
   reminder_permission: { result: req(oneOf(PERMISSION_RESULTS)), asked_by: req(oneOf(PERMISSION_ASKERS)) },
   reminder_shown: {},
   reminder_tapped: {},
+  // Android: a tap on a "More from us" row (CrossPromoKit). Which app was tapped and where; nothing about the user.
+  cross_promo_tap: { target: req(str(PACKAGE_RE)), placement: req(str(PLACEMENT_RE)), source_app: opt(oneOf(['audexa'])) },
 };
 
 export const EVENT_NAMES = Object.keys(EVENT_SCHEMAS);

@@ -72,6 +72,7 @@ test('every allowlisted event name is exactly the agreed list', () => {
     'home_play_shown', 'home_play_tap', 'home_play_started',
     'first_audio', 'stream_fallback', 'rating_prompt',
     'reminder_permission', 'reminder_shown', 'reminder_tapped',
+    'cross_promo_tap',
   ].sort());
 });
 
@@ -356,4 +357,22 @@ test('home page item events need a known item', () => {
     assert.equal(validateEvent({ name, props: { item: 'something else' } }).ok, false);
     assert.equal(validateEvent({ name }).ok, false);
   }
+});
+
+test('cross_promo_tap: a package name and a placement code only', () => {
+  const ok: unknown[] = [
+    { name: 'cross_promo_tap', props: { target: 'com.listenai', placement: 'profile', source_app: 'audexa' } },
+    { name: 'cross_promo_tap', props: { target: 'com.appfactory.taskmasterbrowser', placement: 'profile' } },
+  ];
+  for (const e of ok) assert.equal(validateEvent(e).ok, true, JSON.stringify(e));
+  const bad: unknown[] = [
+    { name: 'cross_promo_tap' },
+    { name: 'cross_promo_tap', props: { target: 'com.listenai' } },
+    { name: 'cross_promo_tap', props: { target: 'ReadAloud', placement: 'profile' } },
+    { name: 'cross_promo_tap', props: { target: 'https://play.google.com/x', placement: 'profile' } },
+    { name: 'cross_promo_tap', props: { target: 'com.listenai', placement: 'free text here' } },
+    { name: 'cross_promo_tap', props: { target: 'com.listenai', placement: 'profile', source_app: 'someone@example.com' } },
+    { name: 'cross_promo_tap', props: { target: 'com.listenai', placement: 'profile', email: 'a@b.c' } },
+  ];
+  for (const e of bad) assert.equal(validateEvent(e).ok, false, JSON.stringify(e));
 });

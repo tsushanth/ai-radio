@@ -280,3 +280,9 @@ SELECT day,
 FROM public.analytics_events_real
 WHERE name IN ('reminder_shown', 'reminder_tapped') AND day >= current_date - 30
 GROUP BY day ORDER BY day DESC;
+
+-- 16. Cross-promotion: taps on "More from us" rows per target app, last 30 days ---------------------------------------------
+SELECT props->>'target' AS target, props->>'placement' AS placement, count(*) AS taps, count(DISTINCT install_id) AS installs
+FROM public.analytics_events_real
+WHERE name = 'cross_promo_tap' AND day >= current_date - 30
+GROUP BY 1, 2 ORDER BY taps DESC;

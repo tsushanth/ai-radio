@@ -148,7 +148,7 @@ fun HomeScreen(
             GradientHeader(
                 modifier = Modifier.onSizeChanged { headerHeightPx = it.height },
                 greeting = getGreeting(),
-                userName = userName,
+                userName = displayUserName(userName),
                 subtitle = viewModel.todayLabel,
                 onProfileTapped = onNavigateToProfile
             )

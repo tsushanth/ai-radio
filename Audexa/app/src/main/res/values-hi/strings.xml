@@ -363,5 +363,5 @@
     <string name="lifecycle_delete_cancel">रद्द करें</string>
     <string name="lifecycle_delete_done">आपका उपयोग डेटा हटा दिया गया। उपयोग साझा करना बंद है।</string>
     <string name="lifecycle_delete_failed">अभी हटाया नहीं जा सका। कुछ भी नहीं बदला। कृपया बाद में फिर प्रयास करें।</string>
+    <string name="guest_name">अतिथि</string>
 </resources>
-

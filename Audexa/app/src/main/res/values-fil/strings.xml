@@ -363,4 +363,5 @@
     <string name="lifecycle_delete_cancel">Kanselahin</string>
     <string name="lifecycle_delete_done">Nabura na ang iyong data sa paggamit. Naka-off ang pagbabahagi ng paggamit.</string>
     <string name="lifecycle_delete_failed">Hindi makapagbura ngayon. Walang binago. Subukan ulit mamaya.</string>
+    <string name="guest_name">Bisita</string>
 </resources>

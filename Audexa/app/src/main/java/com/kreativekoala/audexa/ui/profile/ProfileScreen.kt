@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.Color
 import com.kreativekoala.audexa.BuildConfig
 import com.kreativekoala.audexa.R
 import com.kreativekoala.audexa.ui.theme.*
+import com.kreativekoala.audexa.ui.components.displayUserName
 import com.kreativekoala.crosspromokit.models.AppId
 import com.kreativekoala.crosspromokit.view.CrossPromoSection
 import com.kreativekoala.paywallkit.models.PaywallFeature
@@ -114,7 +115,7 @@ fun ProfileScreen(
         ) {
             // Profile Header
             ProfileHeader(
-                name = uiState.userName.ifBlank { stringResource(R.string.profile_default_user_name) },
+                name = displayUserName(uiState.userName.ifBlank { stringResource(R.string.profile_default_user_name) }),
                 email = uiState.userEmail
             )
 

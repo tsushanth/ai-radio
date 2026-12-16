@@ -363,4 +363,5 @@
     <string name="lifecycle_delete_cancel">Ακύρωση</string>
     <string name="lifecycle_delete_done">Τα δεδομένα χρήσης σας διαγράφηκαν. Η κοινοποίηση χρήσης είναι απενεργοποιημένη.</string>
     <string name="lifecycle_delete_failed">Δεν ήταν δυνατή η διαγραφή αυτή τη στιγμή. Δεν άλλαξε τίποτα. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="guest_name">Επισκέπτης</string>
 </resources>

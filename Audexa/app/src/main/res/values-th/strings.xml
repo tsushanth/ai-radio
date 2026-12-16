@@ -362,4 +362,5 @@
     <string name="lifecycle_delete_cancel">ยกเลิก</string>
     <string name="lifecycle_delete_done">ลบข้อมูลการใช้งานของคุณแล้ว การแชร์ข้อมูลการใช้งานปิดอยู่</string>
     <string name="lifecycle_delete_failed">ไม่สามารถลบได้ในขณะนี้ ไม่มีการเปลี่ยนแปลงใดๆ โปรดลองอีกครั้งในภายหลัง</string>
+    <string name="guest_name">ผู้เยี่ยมชม</string>
 </resources>

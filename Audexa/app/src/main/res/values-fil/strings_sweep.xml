@@ -29,5 +29,5 @@
     <string name="voice_download_channel_description">Progreso ng pag-download ng on-device na boses.</string>
     <string name="paywall_loading_plans">Nilo-load ang mga plan...</string>
     <string name="paywall_offer_code">May offer code ka ba?</string>
-    <string name="profile_default_user_name">User</string>
+    <string name="profile_default_user_name">Gumagamit</string>
 </resources>

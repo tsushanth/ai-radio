@@ -77,10 +77,10 @@ class AudexaApplication : Application() {
             // Daily Brief Channel
             val dailyBriefChannel = NotificationChannel(
                 CHANNEL_ID_DAILY_BRIEF,
-                getString(R.string.daily_brief),
+                getString(R.string.daily_reminder),
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = getString(R.string.daily_brief_channel_description)
+                description = getString(R.string.daily_reminder)
                 enableVibration(true)
                 setShowBadge(true)
             }

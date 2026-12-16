@@ -21,7 +21,6 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.kreativekoala.audexa.data.model.UiLanguages
 import com.kreativekoala.audexa.ui.onboarding.pages.LanguageSelectionPage
-import com.kreativekoala.audexa.ui.onboarding.pages.LinkAccountPage
 import com.kreativekoala.audexa.ui.onboarding.pages.TopicSelectionPage
 import com.kreativekoala.audexa.ui.onboarding.pages.WelcomePage
 import com.kreativekoala.audexa.ui.theme.AccentOrange
@@ -57,12 +56,7 @@ fun OnboardingScreen(
                     onLanguageSelected = { viewModel.selectLanguage(it) },
                     onContinue = { viewModel.nextPage() }
                 )
-                2 -> LinkAccountPage(
-                    uiState = uiState,
-                    viewModel = viewModel,
-                    onContinue = { viewModel.nextPage() }
-                )
-                3 -> TopicSelectionPage(
+                2 -> TopicSelectionPage(
                     uiState = uiState,
                     onToggleTopic = { viewModel.toggleTopic(it) },
                     onComplete = { viewModel.completeOnboarding(onOnboardingComplete) },
@@ -91,7 +85,7 @@ fun OnboardingScreen(
                 .padding(bottom = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            repeat(4) { index ->
+            repeat(3) { index ->
                 Box(
                     modifier = Modifier
                         .size(if (index == uiState.currentPage) 10.dp else 8.dp)

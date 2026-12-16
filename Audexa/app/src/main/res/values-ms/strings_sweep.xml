@@ -1,22 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="auth_err_gmail_not_granted">Akses Gmail tidak diberikan. Sila ketik Sambung sekali lagi dan pastikan anda membenarkan akses Gmail apabila diminta.</string>
-    <string name="auth_err_calendar_not_granted">Akses Kalendar tidak diberikan. Sila ketik Sambung sekali lagi dan pastikan anda membenarkan akses Kalendar apabila diminta.</string>
-    <string name="auth_err_more_permissions">Kebenaran tambahan diperlukan. Sila cuba lagi.</string>
-    <string name="auth_err_gmail_failed">Gagal menyambung Gmail. Sila cuba lagi.</string>
-    <string name="auth_err_calendar_failed">Gagal menyambung Kalendar. Sila cuba lagi.</string>
     <string name="auth_err_sign_in_failed">Log masuk gagal</string>
     <string name="auth_err_continue_failed">Gagal meneruskan</string>
-    <string name="linked_gmail_connected">Gmail berjaya disambung! Ringkasan Harian anda kini akan merangkumi ringkasan e-mel.</string>
-    <string name="linked_gmail_link_failed">Gagal memautkan akaun Gmail</string>
-    <string name="linked_gmail_link_error">Pemautan Gmail gagal: %1$d - %2$s</string>
-    <string name="linked_gmail_unlinked">Akaun Gmail dinyahpautkan</string>
-    <string name="linked_calendar_connected">Kalendar berjaya disambung! Ringkasan Harian anda kini akan merangkumi acara akan datang.</string>
-    <string name="linked_calendar_link_failed">Gagal memautkan Kalendar</string>
-    <string name="linked_calendar_link_error">Pemautan Kalendar gagal: %1$d - %2$s</string>
-    <string name="linked_calendar_disconnected">Kalendar diputuskan sambungan</string>
-    <string name="linked_calendar_disconnect_failed">Gagal memutuskan sambungan kalendar: %1$s</string>
-    <string name="linked_unlink_failed">Gagal menyahpautkan akaun: %1$s</string>
     <string name="onboarding_topics_load_failed">Tidak dapat memuatkan topik. Anda boleh teruskan dan memilihnya kemudian.</string>
     <string name="home_suggest_topic_failed">Gagal mencadangkan topik</string>
     <string name="live_badge">● LANGSUNG</string>

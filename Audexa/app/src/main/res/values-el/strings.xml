@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">Σύνδεση με Google</string>
     <string name="sign_out">Αποσύνδεση</string>
     <string name="delete_account">Διαγραφή λογαριασμού</string>
-    <string name="auth_description">Άκου podcast που δημιουργεί το AI για θέματα που σε ενδιαφέρουν. Σύνδεσε το email σου στις ρυθμίσεις για να λαμβάνεις εξατομικευμένες ημερήσιες ενημερώσεις.</string>
+    <string name="auth_description">Άκου podcast που δημιουργεί το AI για θέματα που σε ενδιαφέρουν.</string>
     <string name="auth_terms">Συνεχίζοντας, αποδέχεσαι τους Όρους Χρήσης και την Πολιτική Απορρήτου μας</string>
     <string name="start">Ξεκίνα</string>
 
@@ -30,8 +30,7 @@
     <string name="good_morning">Καλημέρα</string>
     <string name="good_afternoon">Καλό απόγευμα</string>
     <string name="good_evening">Καλησπέρα</string>
-    <string name="daily_brief">Ημερήσια ενημέρωση</string>
-    <string name="daily_brief_subtitle">Ημερήσια ενημέρωση • %s</string>
+    <string name="daily_reminder">Καθημερινή υπενθύμιση</string>
     <string name="keep_listening">Συνέχισε να ακούς</string>
     <string name="your_topics">Τα θέματά σου</string>
     <string name="topic_podcasts">Podcast θεμάτων</string>
@@ -40,8 +39,6 @@
     <string name="all_topics">Όλα τα θέματα</string>
     <string name="matching_topics">Θέματα που ταιριάζουν</string>
     <string name="tap_to_explore">Πάτα για να εξερευνήσεις και να ακούσεις</string>
-    <string name="link_account_prompt">Σύνδεσε το email σου για εξατομικευμένες ενημερώσεις</string>
-    <string name="link_account">Σύνδεση λογαριασμού</string>
     <string name="find_new_shows">Βρες νέες εκπομπές</string>
     <string name="search">Αναζήτηση</string>
     <string name="clear">Καθαρισμός</string>
@@ -52,7 +49,6 @@
     <string name="linked_accounts">Συνδεδεμένοι λογαριασμοί</string>
     <string name="preferences">Προτιμήσεις</string>
     <string name="podcast_language">Γλώσσα podcast</string>
-    <string name="briefing_time">Ώρα ενημέρωσης</string>
     <string name="topics">Θέματα</string>
     <string name="voice_preference">Προτίμηση φωνής</string>
     <string name="hidden_topics">Κρυφά θέματα</string>
@@ -84,13 +80,11 @@
     <string name="ad_free">Χωρίς διαφημίσεις</string>
     <string name="active_subscription">Ενεργή συνδρομή</string>
     <string name="remove_all_ads">Αφαίρεση όλων των διαφημίσεων</string>
-    <string name="email_accounts">Λογαριασμοί email</string>
     <string name="app_theme">Θέμα εφαρμογής</string>
     <string name="voice_settings">Ρυθμίσεις φωνής</string>
     <string name="choose_podcast_voices">Διάλεξε φωνές για τα podcast</string>
     <string name="hidden_count">%d κρυφά</string>
     <string name="notifications">Ειδοποιήσεις</string>
-    <string name="daily_brief_reminders">Υπενθυμίσεις ημερήσιας ενημέρωσης</string>
     <string name="sign_out_confirm">Θέλεις σίγουρα να αποσυνδεθείς;</string>
     <string name="delete_account_confirm">Θέλεις σίγουρα να διαγράψεις τον λογαριασμό σου; Θα διαγραφούν οριστικά όλα τα δεδομένα σου, συμπεριλαμβανομένων των podcast, των προτιμήσεων και των συνδεδεμένων λογαριασμών. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.</string>
     <string name="delete_account_signin_again">Η σύνδεσή σου έχει λήξει, οπότε ο λογαριασμός σου δεν διαγράφηκε και δεν αφαιρέθηκε τίποτα. Αποσυνδέσου, συνδέσου ξανά και δοκίμασε ξανά τη Διαγραφή λογαριασμού.</string>
@@ -130,33 +124,18 @@
 
     <!-- Errors -->
     <string name="error_generic">Κάτι πήγε στραβά</string>
-    <string name="error_network">Σφάλμα δικτύου. Έλεγξε τη σύνδεσή σου.</string>
     <string name="error_auth">Η ταυτοποίηση απέτυχε</string>
-    <string name="error_no_internet">Δεν υπάρχει σύνδεση στο διαδίκτυο. Έλεγξε το δίκτυό σου και δοκίμασε ξανά.</string>
-    <string name="generation_failed">Η δημιουργία απέτυχε</string>
 
     <!-- Misc -->
     <string name="min_daily">%d λεπτά ημερησίως</string>
-    <string name="connected">Συνδεδεμένος</string>
-    <string name="not_connected">Μη συνδεδεμένος</string>
-    <string name="not_connected_lower">Μη συνδεδεμένος</string>
-    <string name="coming_soon">Σύντομα κοντά σου</string>
     <string name="microsoft_coming_soon">Η ενσωμάτωση λογαριασμού Microsoft έρχεται σύντομα. Μείνε συντονισμένος!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">Καλώς ήρθες στο Audexa</string>
     <string name="welcome_description">Το εξατομικευμένο ραδιόφωνο AI που μετατρέπει τα τελευταία νέα, την τεχνολογία και τα θέματα που σε ενδιαφέρουν σε ενημερώσεις σε στιλ podcast.</string>
     <string name="get_started">Ας ξεκινήσουμε</string>
-    <string name="connect_your_account">Σύνδεσε τον λογαριασμό σου</string>
-    <string name="connect_account_description">Σύνδεσε τον λογαριασμό σου Google για εξατομικευμένες ημερήσιες ενημερώσεις από το email και το ημερολόγιό σου.</string>
-    <string name="gmail">Gmail</string>
-    <string name="calendar">Ημερολόγιο</string>
-    <string name="include_email_highlights">Συμπερίλαβε τα σημαντικότερα email στην ενημέρωσή σου</string>
-    <string name="include_calendar_events">Συμπερίλαβε τα επερχόμενα συμβάντα στην ενημέρωσή σου</string>
     <string name="continue_button">Συνέχεια</string>
     <string name="skip_for_now">Παράλειψη προς το παρόν</string>
-    <string name="connect_later_hint">Μπορείς να συνδεθείς αργότερα από τις Ρυθμίσεις</string>
-    <string name="connect">Σύνδεση</string>
     <string name="choose_your_interests">Διάλεξε τα ενδιαφέροντά σου</string>
     <string name="choose_interests_description">Επίλεξε θέματα που θέλεις να ακούς. Θα δημιουργούμε ημερήσια επεισόδια ειδικά για σένα.</string>
     <string name="topics_selected">Επιλεγμένα θέματα: %d</string>
@@ -164,23 +143,7 @@
     <string name="complete_setup">Ολοκλήρωση ρύθμισης</string>
 
     <!-- Linked Accounts -->
-    <string name="enable_daily_brief">Ενεργοποίηση ημερήσιας ενημέρωσης</string>
-    <string name="enable_daily_brief_description">Σύνδεσε το Gmail σου για εξατομικευμένες ημερήσιες ενημερώσεις βάσει των email σου. Θα συνοψίζουμε τα σημαντικά νέα, ώστε να ξεκινάς τη μέρα σου ενημερωμένος.</string>
-    <string name="google_calendar">Google Calendar</string>
-    <string name="outlook">Outlook</string>
-    <string name="daily_brief_sources">Πηγές ημερήσιας ενημέρωσης</string>
-    <string name="email_summaries">Περιλήψεις email</string>
-    <string name="include_email_in_brief">Συμπερίλαβε περιλήψεις email στην ημερήσια ενημέρωση</string>
-    <string name="calendar_events">Συμβάντα ημερολογίου</string>
-    <string name="include_calendar_in_brief">Συμπερίλαβε επερχόμενα συμβάντα στην ημερήσια ενημέρωση</string>
-    <string name="unlink">Αποσύνδεση</string>
     <string name="soon">Σύντομα</string>
-    <string name="your_privacy">Το απόρρητό σου</string>
-    <string name="privacy_note">Για να δημιουργήσει την ενημέρωσή σου, ο διακομιστής μας διαβάζει τα πρόσφατα μηνύματα Gmail και τα συμβάντα του ημερολογίου σου. Το όνομα του αποστολέα, το θέμα και οι πρώτοι 100 χαρακτήρες των σημαντικότερων email σου, μαζί με τους τίτλους, τις ώρες και τα μέρη των συμβάντων, στέλνονται στην Anthropic, τον πάροχο AI που χρησιμοποιούμε, για να γραφτεί το σενάριο. Δεν διατηρούμε το κείμενο των email σου, αλλά ο ήχος της ολοκληρωμένης ενημέρωσης φυλάσσεται μέχρι να διαγράψεις τον λογαριασμό σου. Η αποσύνδεση δεν αφαιρεί την πρόσβαση Google που είναι αποθηκευμένη στον διακομιστή μας· αυτό το κάνει η Διαγραφή λογαριασμού στο Προφίλ.</string>
-    <string name="microsoft_outlook_coming_soon">Η σύνδεση με το Microsoft Outlook θα είναι διαθέσιμη σε μελλοντική ενημέρωση.</string>
-    <string name="gmail_linking_cancelled">Η σύνδεση του Gmail ακυρώθηκε</string>
-    <string name="calendar_linking_cancelled">Η σύνδεση του ημερολογίου ακυρώθηκε</string>
-    <string name="reconnect">Επανασύνδεση</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">Κανένα κρυφό θέμα</string>
@@ -271,12 +234,6 @@
     <string name="permission">Άδεια</string>
     <string name="enabled">Ενεργό</string>
     <string name="not_enabled">Ανενεργό</string>
-    <string name="daily_brief_schedule">Πρόγραμμα ημερήσιας ενημέρωσης</string>
-    <string name="daily_brief_notifications">Ειδοποιήσεις ημερήσιας ενημέρωσης</string>
-    <string name="daily_brief_notify_hint">Λάβε ειδοποίηση όταν η ενημέρωσή σου είναι έτοιμη</string>
-    <string name="daily_brief_content">Περιεχόμενο ημερήσιας ενημέρωσης</string>
-    <string name="include_topic_updates">Συμπερίληψη νέων θεμάτων</string>
-    <string name="include_topic_updates_hint">Πρόσθεσε επικεφαλίδες από τα θέματά σου στην ημερήσια ενημέρωση</string>
     <string name="notification_info">Η ημερήσια ενημέρωσή σου θα δημιουργείται και θα είναι έτοιμη την προγραμματισμένη ώρα. Θα λάβεις ειδοποίηση όταν είναι έτοιμη για αναπαραγωγή.</string>
     <string name="select_time">Επιλογή ώρας</string>
 
@@ -311,16 +268,12 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Καλημέρα!</string>
-    <string name="notification_daily_brief_text">Ώρα για την ημερήσια ενημέρωσή σου. Πάτα για να μάθεις τα νέα σου από τα email, το ημερολόγιο και τις ειδήσεις.</string>
-    <string name="daily_brief_channel_description">Ειδοποιήσεις υπενθύμισης ημερήσιας ενημέρωσης</string>
     <string name="radio_topic_channel_name">Υπενθυμίσεις θεμάτων ραδιοφώνου</string>
     <string name="radio_topic_channel_description">Λάβε ειδοποίηση όταν ένα θέμα με σελιδοδείκτη παίζει στο Audexa Radio</string>
     <string name="radio_topic_notification_title">Τώρα στο Audexa Radio</string>
     <string name="radio_topic_notification_body">Παίζει ζωντανά: %1$s. Πάτα για να συντονιστείς.</string>
 
     <!-- Daily Brief Playback -->
-    <string name="daily_brief_title_format">Ημερήσια ενημέρωση - %s</string>
-    <string name="daily_brief_description">Η εξατομικευμένη πρωινή ενημέρωσή σου</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">Σήμερα στο Audexa</string>
@@ -377,10 +330,6 @@
     <string name="ask_err_no_coverage">Δεν βρήκαμε αρκετή πρόσφατη κάλυψη ειδήσεων γι\' αυτό το θέμα, οπότε δεν δημιουργήσαμε επεισόδιο.</string>
     <string name="ask_err_failed">Το επεισόδιο δεν μπόρεσε να δημιουργηθεί. Δοκίμασε ξανά.</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
-    <string name="job_error_relink">Η σύνδεση του λογαριασμού email σου πρέπει να ανανεωθεί. Συνδέστε ξανά τον λογαριασμό σου.</string>
-    <string name="job_error_no_content">Δεν υπάρχει αρκετό περιεχόμενο για να δημιουργηθεί podcast αυτή τη στιγμή. Δοκίμασε ξανά αργότερα, όταν έχεις περισσότερα email.</string>
-    <string name="job_error_retry">Αντιμετωπίσαμε πρόβλημα στη δημιουργία του podcast σου. Δοκίμασε ξανά.</string>
-    <string name="job_error_unknown">Κάτι πήγε στραβά. Δοκίμασε ξανά ή επικοινώνησε με την υποστήριξη αν το πρόβλημα συνεχιστεί.</string>
     <string name="category_news">Ειδήσεις</string>
     <string name="category_technology">Τεχνολογία</string>
     <string name="category_business">Επιχειρήσεις</string>

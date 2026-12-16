@@ -188,8 +188,8 @@ export default function LandingPage() {
             />
             <FeatureCard
               icon={<BookOpen className="w-6 h-6" />}
-              title="Daily Briefings"
-              description="Get a personalized morning brief covering your bookmarked topics"
+              title="Fresh Every Day"
+              description="Bookmark topics and find new episodes on them every day"
               color="from-green-500 to-emerald-500"
             />
             <FeatureCard

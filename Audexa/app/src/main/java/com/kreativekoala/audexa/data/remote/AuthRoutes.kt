@@ -21,14 +21,8 @@ object AuthRoutes {
         val rel = all.subList(base.size, all.size)
         val method = request.method.uppercase()
         return when (rel[0]) {
-            // POST /podcast/generate-async, POST /podcast/script, GET /podcast/job/:id, GET /podcast/episodes/:userId
-            "podcast" -> when {
-                rel.size == 2 && method == "POST" && (rel[1] == "generate-async" || rel[1] == "script") -> true
-                rel.size == 3 && method == "GET" && (rel[1] == "job" || rel[1] == "episodes") -> true
-                else -> false
-            }
-            // GET/POST /linked-accounts/:userId, DELETE /linked-accounts/:userId/:accountId
-            "linked-accounts" -> rel.size >= 2
+            // GET /podcast/episodes/:userId
+            "podcast" -> rel.size == 3 && method == "GET" && rel[1] == "episodes"
             // DELETE /user/:userId (the Delete Account call sets its own header; this only covers other callers)
             "user" -> rel.size == 2 && method == "DELETE"
             // POST /topics/suggest: with a token the suggestion is filed under the account, so Delete Account can remove it

@@ -85,7 +85,6 @@ class AuthViewModel @Inject constructor(
 
     /**
      * Continue without signing in - allows users to explore the app
-     * They can link their email later from Home or Profile
      */
     fun continueWithoutSignIn() {
         viewModelScope.launch {
@@ -93,9 +92,8 @@ class AuthViewModel @Inject constructor(
 
             authRepository.continueAsGuest()
                 .onSuccess {
-                    // First-play: skip the 4-page onboarding (it only collects optional
-                    // Gmail link + topics for the Daily Brief). Those are reachable later
-                    // from Home / Profile, and the defaults (the phone's language where episodes are
+                    // First-play: skip the onboarding (it only collects a language and
+                    // topics). Those are reachable later from Home / Profile, and the defaults (the phone's language where episodes are
                     // made daily, else English; no topics) already work.
                     savePhoneLanguage()
                     preferencesManager.setOnboardingCompleted(true)

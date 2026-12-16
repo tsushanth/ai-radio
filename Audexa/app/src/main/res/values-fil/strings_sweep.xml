@@ -1,22 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="auth_err_gmail_not_granted">Hindi naibigay ang access sa Gmail. Pakitap ulit ang Ikonekta at siguraduhing payagan ang access sa Gmail kapag tinanong.</string>
-    <string name="auth_err_calendar_not_granted">Hindi naibigay ang access sa Calendar. Pakitap ulit ang Ikonekta at siguraduhing payagan ang access sa Calendar kapag tinanong.</string>
-    <string name="auth_err_more_permissions">Kailangan ng karagdagang pahintulot. Pakisubukan ulit.</string>
-    <string name="auth_err_gmail_failed">Hindi nakakonekta ang Gmail. Pakisubukan ulit.</string>
-    <string name="auth_err_calendar_failed">Hindi nakakonekta ang Calendar. Pakisubukan ulit.</string>
     <string name="auth_err_sign_in_failed">Nabigo ang pag-sign in</string>
     <string name="auth_err_continue_failed">Nabigong magpatuloy</string>
-    <string name="linked_gmail_connected">Matagumpay na nakakonekta ang Gmail! Isasama na ng iyong Araw-araw na Buod ang mga buod ng email.</string>
-    <string name="linked_gmail_link_failed">Hindi na-link ang Gmail account</string>
-    <string name="linked_gmail_link_error">Nabigo ang pag-link ng Gmail: %1$d - %2$s</string>
-    <string name="linked_gmail_unlinked">Na-unlink ang Gmail account</string>
-    <string name="linked_calendar_connected">Matagumpay na nakakonekta ang Calendar! Isasama na ng iyong Araw-araw na Buod ang mga paparating na event.</string>
-    <string name="linked_calendar_link_failed">Hindi na-link ang Calendar</string>
-    <string name="linked_calendar_link_error">Nabigo ang pag-link ng Calendar: %1$d - %2$s</string>
-    <string name="linked_calendar_disconnected">Nadiskonekta ang Calendar</string>
-    <string name="linked_calendar_disconnect_failed">Hindi nadiskonekta ang calendar: %1$s</string>
-    <string name="linked_unlink_failed">Hindi na-unlink ang account: %1$s</string>
     <string name="onboarding_topics_load_failed">Hindi ma-load ang mga paksa. Maaari kang magpatuloy at piliin ang mga ito mamaya.</string>
     <string name="home_suggest_topic_failed">Hindi nai-suggest ang paksa</string>
     <string name="live_badge">● LIVE</string>

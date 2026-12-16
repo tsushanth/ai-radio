@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">Google로 로그인</string>
     <string name="sign_out">로그아웃</string>
     <string name="delete_account">계정 삭제</string>
-    <string name="auth_description">관심 있는 주제에 대한 AI 생성 팟캐스트를 들어보세요. 설정에서 이메일을 연결하여 맞춤형 일일 브리핑을 받으세요.</string>
+    <string name="auth_description">관심 있는 주제에 대한 AI 생성 팟캐스트를 들어보세요.</string>
     <string name="auth_terms">계속하면 서비스 이용약관 및 개인정보 처리방침에 동의하는 것입니다</string>
     <string name="start">시작</string>
 
@@ -30,8 +30,7 @@
     <string name="good_morning">좋은 아침</string>
     <string name="good_afternoon">좋은 오후</string>
     <string name="good_evening">좋은 저녁</string>
-    <string name="daily_brief">일일 브리핑</string>
-    <string name="daily_brief_subtitle">일일 브리핑 • %s</string>
+    <string name="daily_reminder">매일 알림</string>
     <string name="keep_listening">계속 듣기</string>
     <string name="your_topics">내 주제</string>
     <string name="topic_podcasts">주제 팟캐스트</string>
@@ -40,8 +39,6 @@
     <string name="all_topics">모든 주제</string>
     <string name="matching_topics">일치하는 주제</string>
     <string name="tap_to_explore">탭하여 탐색 및 재생</string>
-    <string name="link_account_prompt">이메일을 연결하여 맞춤형 브리핑 생성</string>
-    <string name="link_account">계정 연결</string>
     <string name="find_new_shows">새 프로그램 찾기</string>
     <string name="search">검색</string>
     <string name="clear">지우기</string>
@@ -52,7 +49,6 @@
     <string name="linked_accounts">연결된 계정</string>
     <string name="preferences">환경 설정</string>
     <string name="podcast_language">팟캐스트 언어</string>
-    <string name="briefing_time">브리핑 시간</string>
     <string name="topics">주제</string>
     <string name="voice_preference">음성 설정</string>
     <string name="hidden_topics">숨겨진 주제</string>
@@ -84,13 +80,11 @@
     <string name="ad_free">광고 없음</string>
     <string name="active_subscription">활성 구독</string>
     <string name="remove_all_ads">모든 광고 제거</string>
-    <string name="email_accounts">이메일 계정</string>
     <string name="app_theme">앱 테마</string>
     <string name="voice_settings">음성 설정</string>
     <string name="choose_podcast_voices">팟캐스트 음성 선택</string>
     <string name="hidden_count">%d개 숨겨짐</string>
     <string name="notifications">알림</string>
-    <string name="daily_brief_reminders">일일 브리핑 알림</string>
     <string name="sign_out_confirm">로그아웃하시겠습니까?</string>
     <string name="delete_account_confirm">계정을 삭제하시겠습니까? 팟캐스트, 환경 설정, 연결된 계정을 포함한 모든 데이터가 영구적으로 삭제됩니다. 이 작업은 취소할 수 없습니다.</string>
     <string name="delete_account_signin_again">로그인이 만료되어 계정이 삭제되지 않았고 아무것도 제거되지 않았습니다. 로그아웃한 후 다시 로그인하고 계정 삭제를 다시 시도해 주세요.</string>
@@ -130,33 +124,18 @@
 
     <!-- Errors -->
     <string name="error_generic">문제가 발생했습니다</string>
-    <string name="error_network">네트워크 오류. 연결을 확인해 주세요.</string>
     <string name="error_auth">인증 실패</string>
-    <string name="error_no_internet">인터넷 연결이 없습니다. 네트워크를 확인하고 다시 시도해 주세요.</string>
-    <string name="generation_failed">생성 실패</string>
 
     <!-- Misc -->
     <string name="min_daily">매일 %d분</string>
-    <string name="connected">연결됨</string>
-    <string name="not_connected">연결 안 됨</string>
-    <string name="not_connected_lower">연결 안 됨</string>
-    <string name="coming_soon">곧 출시</string>
     <string name="microsoft_coming_soon">Microsoft 통합이 곧 출시됩니다. 기대해 주세요!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">Audexa에 오신 것을 환영합니다</string>
     <string name="welcome_description">최신 뉴스, 기술, 다양한 주제를 매력적인 팟캐스트 스타일 브리핑으로 바꿔 주는 나만의 AI 라디오입니다.</string>
     <string name="get_started">시작하기</string>
-    <string name="connect_your_account">계정 연결</string>
-    <string name="connect_account_description">Google 계정을 연결하여 이메일과 캘린더에서 맞춤형 일일 브리핑을 받으세요.</string>
-    <string name="gmail">Gmail</string>
-    <string name="calendar">캘린더</string>
-    <string name="include_email_highlights">브리핑에 이메일 하이라이트 포함</string>
-    <string name="include_calendar_events">브리핑에 예정된 일정 포함</string>
     <string name="continue_button">계속</string>
     <string name="skip_for_now">지금은 건너뛰기</string>
-    <string name="connect_later_hint">나중에 설정에서 언제든지 연결할 수 있습니다</string>
-    <string name="connect">연결</string>
     <string name="choose_your_interests">관심사 선택</string>
     <string name="choose_interests_description">듣고 싶은 주제를 선택하세요. 맞춤형 일일 에피소드를 생성해 드립니다.</string>
     <string name="topics_selected">%d개 주제%s 선택됨</string>
@@ -164,23 +143,7 @@
     <string name="complete_setup">설정 완료</string>
 
     <!-- Linked Accounts -->
-    <string name="enable_daily_brief">일일 브리핑 활성화</string>
-    <string name="enable_daily_brief_description">Gmail을 연결하여 이메일 기반의 맞춤형 일일 브리핑을 받으세요. 중요한 업데이트를 요약해 드려서 정보를 챙기고 하루를 시작할 수 있습니다.</string>
-    <string name="google_calendar">Google 캘린더</string>
-    <string name="outlook">Outlook</string>
-    <string name="daily_brief_sources">일일 브리핑 소스</string>
-    <string name="email_summaries">이메일 요약</string>
-    <string name="include_email_in_brief">일일 브리핑에 이메일 요약 포함</string>
-    <string name="calendar_events">캘린더 일정</string>
-    <string name="include_calendar_in_brief">일일 브리핑에 예정된 일정 포함</string>
-    <string name="unlink">연결 해제</string>
     <string name="soon">곧</string>
-    <string name="your_privacy">개인정보 보호</string>
-    <string name="privacy_note">브리핑을 만들기 위해 서버가 최근 Gmail 메시지와 캘린더 일정을 읽습니다. 주요 이메일의 발신자 이름, 제목, 처음 100자와 일정의 제목, 시간, 장소는 대본을 작성하기 위해 AI 제공업체인 Anthropic에 전송됩니다. 이메일 본문은 저장하지 않지만 완성된 브리핑 오디오는 계정을 삭제할 때까지 보관됩니다. 연결 해제를 해도 서버에 저장된 Google 접근 권한은 삭제되지 않으며, 프로필의 계정 삭제를 해야 삭제됩니다.</string>
-    <string name="microsoft_outlook_coming_soon">Microsoft Outlook 연결은 향후 업데이트에서 사용 가능합니다.</string>
-    <string name="gmail_linking_cancelled">Gmail 연결이 취소되었습니다</string>
-    <string name="calendar_linking_cancelled">캘린더 연결이 취소되었습니다</string>
-    <string name="reconnect">재연결</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">숨겨진 주제 없음</string>
@@ -271,12 +234,6 @@
     <string name="permission">권한</string>
     <string name="enabled">활성화됨</string>
     <string name="not_enabled">비활성화됨</string>
-    <string name="daily_brief_schedule">일일 브리핑 일정</string>
-    <string name="daily_brief_notifications">일일 브리핑 알림</string>
-    <string name="daily_brief_notify_hint">브리핑이 준비되면 알림 받기</string>
-    <string name="daily_brief_content">일일 브리핑 내용</string>
-    <string name="include_topic_updates">주제 업데이트 포함</string>
-    <string name="include_topic_updates_hint">주제 헤드라인을 일일 브리핑에 추가</string>
     <string name="notification_info">일일 브리핑은 예약된 시간에 생성되어 준비됩니다. 재생 준비가 되면 알림을 받습니다.</string>
     <string name="select_time">시간 선택</string>
 
@@ -311,16 +268,12 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">좋은 아침입니다!</string>
-    <string name="notification_daily_brief_text">일일 브리핑 시간입니다. 탭하여 이메일, 캘린더, 뉴스를 확인하세요.</string>
-    <string name="daily_brief_channel_description">일일 브리핑 알림</string>
     <string name="radio_topic_channel_name">라디오 주제 알림</string>
     <string name="radio_topic_channel_description">북마크한 주제가 Audexa 라디오에서 방송될 때 알림을 받습니다</string>
     <string name="radio_topic_notification_title">지금 Audexa 라디오에서</string>
     <string name="radio_topic_notification_body">%1$s 방송이 라이브로 진행 중입니다. 탭하여 들어보세요.</string>
 
     <!-- Daily Brief Playback -->
-    <string name="daily_brief_title_format">일일 브리핑 - %s</string>
-    <string name="daily_brief_description">나만의 아침 브리핑</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">오늘의 Audexa</string>
@@ -376,10 +329,6 @@
     <string name="ask_err_no_coverage">이 주제에 대한 최근 뉴스 보도가 충분하지 않아 에피소드를 만들지 않았습니다.</string>
     <string name="ask_err_failed">에피소드를 만들지 못했습니다. 다시 시도해 주세요.</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
-    <string name="job_error_relink">이메일 계정 연결을 갱신해야 합니다. 계정을 다시 연결해 주세요.</string>
-    <string name="job_error_no_content">지금은 팟캐스트를 만들 콘텐츠가 부족합니다. 이메일이 더 쌓인 뒤에 다시 시도해 주세요.</string>
-    <string name="job_error_retry">팟캐스트를 만드는 데 문제가 있었어요. 다시 시도해 주세요.</string>
-    <string name="job_error_unknown">문제가 발생했습니다. 다시 시도해 주세요. 계속되면 지원팀에 문의해 주세요.</string>
     <string name="category_news">뉴스</string>
     <string name="category_technology">기술</string>
     <string name="category_business">비즈니스</string>

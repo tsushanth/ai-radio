@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">Masuk dengan Google</string>
     <string name="sign_out">Keluar</string>
     <string name="delete_account">Hapus Akun</string>
-    <string name="auth_description">Dengarkan podcast yang dibuat oleh AI tentang topik yang Anda minati. Hubungkan email Anda di pengaturan untuk mendapatkan ringkasan harian yang dipersonalisasi.</string>
+    <string name="auth_description">Dengarkan podcast yang dibuat oleh AI tentang topik yang Anda minati.</string>
     <string name="auth_terms">Dengan melanjutkan, Anda menyetujui Ketentuan Layanan dan Kebijakan Privasi kami</string>
     <string name="start">Mulai</string>
 
@@ -30,8 +30,7 @@
     <string name="good_morning">Selamat Pagi</string>
     <string name="good_afternoon">Selamat Siang</string>
     <string name="good_evening">Selamat Malam</string>
-    <string name="daily_brief">Ringkasan Harian</string>
-    <string name="daily_brief_subtitle">Ringkasan Harian \u2022 %s</string>
+    <string name="daily_reminder">Pengingat harian</string>
     <string name="keep_listening">Lanjutkan mendengarkan</string>
     <string name="your_topics">Topik Anda</string>
     <string name="topic_podcasts">Podcast Topik</string>
@@ -40,8 +39,6 @@
     <string name="all_topics">Semua Topik</string>
     <string name="matching_topics">Topik yang Cocok</string>
     <string name="tap_to_explore">Ketuk untuk menjelajahi dan memutar</string>
-    <string name="link_account_prompt">Hubungkan email Anda untuk membuat ringkasan yang dipersonalisasi</string>
-    <string name="link_account">Hubungkan Akun</string>
     <string name="find_new_shows">Temukan acara baru</string>
     <string name="search">Cari</string>
     <string name="clear">Bersihkan</string>
@@ -52,7 +49,6 @@
     <string name="linked_accounts">Akun Terhubung</string>
     <string name="preferences">Preferensi</string>
     <string name="podcast_language">Bahasa Podcast</string>
-    <string name="briefing_time">Waktu Ringkasan</string>
     <string name="topics">Topik</string>
     <string name="voice_preference">Preferensi Suara</string>
     <string name="hidden_topics">Topik Tersembunyi</string>
@@ -84,13 +80,11 @@
     <string name="ad_free">Bebas Iklan</string>
     <string name="active_subscription">Langganan aktif</string>
     <string name="remove_all_ads">Hapus semua iklan</string>
-    <string name="email_accounts">Akun Email</string>
     <string name="app_theme">Tema Aplikasi</string>
     <string name="voice_settings">Pengaturan Suara</string>
     <string name="choose_podcast_voices">Pilih suara podcast</string>
     <string name="hidden_count">%d tersembunyi</string>
     <string name="notifications">Notifikasi</string>
-    <string name="daily_brief_reminders">Pengingat ringkasan harian</string>
     <string name="sign_out_confirm">Apakah Anda yakin ingin keluar?</string>
     <string name="delete_account_confirm">Apakah Anda yakin ingin menghapus akun Anda? Ini akan menghapus semua data Anda secara permanen termasuk podcast, preferensi, dan akun terhubung. Tindakan ini tidak dapat dibatalkan.</string>
     <string name="delete_account_signin_again">Sesi masuk Anda telah berakhir, sehingga akun Anda tidak dihapus dan tidak ada yang dihapus. Keluar, masuk lagi, lalu coba Hapus Akun sekali lagi.</string>
@@ -130,33 +124,18 @@
 
     <!-- Errors -->
     <string name="error_generic">Terjadi kesalahan</string>
-    <string name="error_network">Kesalahan jaringan. Silakan periksa koneksi Anda.</string>
     <string name="error_auth">Autentikasi gagal</string>
-    <string name="error_no_internet">Tidak ada koneksi internet. Silakan periksa jaringan Anda dan coba lagi.</string>
-    <string name="generation_failed">Pembuatan gagal</string>
 
     <!-- Misc -->
     <string name="min_daily">%d mnt per hari</string>
-    <string name="connected">Terhubung</string>
-    <string name="not_connected">Tidak Terhubung</string>
-    <string name="not_connected_lower">Tidak terhubung</string>
-    <string name="coming_soon">Segera Hadir</string>
     <string name="microsoft_coming_soon">Integrasi akun Microsoft segera hadir. Nantikan!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">Selamat Datang di Audexa</string>
     <string name="welcome_description">Radio AI pribadi Anda yang mengubah berita terbaru, teknologi, dan topik menjadi ringkasan bergaya podcast yang menarik.</string>
     <string name="get_started">Mulai</string>
-    <string name="connect_your_account">Hubungkan Akun Anda</string>
-    <string name="connect_account_description">Hubungkan akun Google Anda untuk mendapatkan ringkasan harian yang dipersonalisasi dari email dan kalender Anda.</string>
-    <string name="gmail">Gmail</string>
-    <string name="calendar">Kalender</string>
-    <string name="include_email_highlights">Sertakan sorotan email dalam ringkasan Anda</string>
-    <string name="include_calendar_events">Sertakan acara mendatang dalam ringkasan Anda</string>
     <string name="continue_button">Lanjutkan</string>
     <string name="skip_for_now">Lewati Dulu</string>
-    <string name="connect_later_hint">Anda selalu bisa menghubungkan nanti di Pengaturan</string>
-    <string name="connect">Hubungkan</string>
     <string name="choose_your_interests">Pilih Minat Anda</string>
     <string name="choose_interests_description">Pilih topik yang ingin Anda dengarkan. Kami akan membuat episode harian khusus untuk Anda.</string>
     <string name="topics_selected">%d topik dipilih</string>
@@ -164,23 +143,7 @@
     <string name="complete_setup">Selesaikan Pengaturan</string>
 
     <!-- Linked Accounts -->
-    <string name="enable_daily_brief">Aktifkan Ringkasan Harian</string>
-    <string name="enable_daily_brief_description">Hubungkan Gmail Anda untuk mendapatkan ringkasan harian yang dipersonalisasi berdasarkan email Anda. Kami akan merangkum pembaruan penting agar Anda memulai hari dengan informasi terkini.</string>
-    <string name="google_calendar">Google Kalender</string>
-    <string name="outlook">Outlook</string>
-    <string name="daily_brief_sources">Sumber Ringkasan Harian</string>
-    <string name="email_summaries">Ringkasan Email</string>
-    <string name="include_email_in_brief">Sertakan ringkasan email dalam Ringkasan Harian</string>
-    <string name="calendar_events">Acara Kalender</string>
-    <string name="include_calendar_in_brief">Sertakan acara mendatang dalam Ringkasan Harian</string>
-    <string name="unlink">Putuskan</string>
     <string name="soon">Segera</string>
-    <string name="your_privacy">Privasi Anda</string>
-    <string name="privacy_note">Untuk membuat ringkasan Anda, server kami membaca email Gmail terbaru dan acara kalender Anda. Nama pengirim, subjek, dan 100 karakter pertama dari email teratas Anda, beserta judul, waktu, dan lokasi acara, dikirim ke Anthropic, penyedia AI kami, untuk menulis naskah. Kami tidak menyimpan teks email Anda, tetapi audio ringkasan yang sudah jadi disimpan sampai Anda menghapus akun. Memutuskan tautan tidak menghapus akses Google yang tersimpan di server kami; Hapus Akun di Profil akan menghapusnya.</string>
-    <string name="microsoft_outlook_coming_soon">Penghubungan Microsoft Outlook akan tersedia dalam pembaruan mendatang.</string>
-    <string name="gmail_linking_cancelled">Penghubungan Gmail dibatalkan</string>
-    <string name="calendar_linking_cancelled">Penghubungan kalender dibatalkan</string>
-    <string name="reconnect">Hubungkan Ulang</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">Tidak Ada Topik Tersembunyi</string>
@@ -271,12 +234,6 @@
     <string name="permission">Izin</string>
     <string name="enabled">Diaktifkan</string>
     <string name="not_enabled">Tidak Diaktifkan</string>
-    <string name="daily_brief_schedule">Jadwal Ringkasan Harian</string>
-    <string name="daily_brief_notifications">Notifikasi Ringkasan Harian</string>
-    <string name="daily_brief_notify_hint">Dapatkan notifikasi saat ringkasan Anda siap</string>
-    <string name="daily_brief_content">Konten Ringkasan Harian</string>
-    <string name="include_topic_updates">Sertakan Pembaruan Topik</string>
-    <string name="include_topic_updates_hint">Tambahkan berita utama dari topik Anda ke Ringkasan Harian</string>
     <string name="notification_info">Ringkasan harian Anda akan dibuat dan siap pada waktu yang dijadwalkan. Anda akan menerima notifikasi saat siap diputar.</string>
     <string name="select_time">Pilih Waktu</string>
 
@@ -311,16 +268,12 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Selamat Pagi!</string>
-    <string name="notification_daily_brief_text">Saatnya Ringkasan Harian Anda. Ketuk untuk menyimak ringkasan email, kalender, dan berita.</string>
-    <string name="daily_brief_channel_description">Notifikasi pengingat ringkasan harian</string>
     <string name="radio_topic_channel_name">Pengingat topik radio</string>
     <string name="radio_topic_channel_description">Dapatkan notifikasi saat topik yang Anda tandai sedang diputar di Audexa Radio</string>
     <string name="radio_topic_notification_title">Sedang di Audexa Radio</string>
     <string name="radio_topic_notification_body">%1$s sedang tayang langsung. Ketuk untuk mendengarkan.</string>
 
     <!-- Daily Brief Playback -->
-    <string name="daily_brief_title_format">Ringkasan Harian - %s</string>
-    <string name="daily_brief_description">Ringkasan pagi yang dipersonalisasi untuk Anda</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">Hari ini di Audexa</string>
@@ -376,10 +329,6 @@
     <string name="ask_err_no_coverage">Kami tidak menemukan cukup liputan berita terbaru tentang ini, jadi kami tidak membuat episode.</string>
     <string name="ask_err_failed">Episode tidak dapat dibuat. Coba lagi.</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
-    <string name="job_error_relink">Koneksi akun email Anda perlu diperbarui. Silakan hubungkan akun Anda kembali.</string>
-    <string name="job_error_no_content">Konten belum cukup untuk membuat podcast saat ini. Coba lagi nanti saat Anda punya lebih banyak email.</string>
-    <string name="job_error_retry">Kami kesulitan membuat podcast Anda. Silakan coba lagi.</string>
-    <string name="job_error_unknown">Terjadi kesalahan. Silakan coba lagi atau hubungi dukungan jika masalah berlanjut.</string>
     <string name="category_news">Berita</string>
     <string name="category_technology">Teknologi</string>
     <string name="category_business">Bisnis</string>

@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">Увійти через Google</string>
     <string name="sign_out">Вийти</string>
     <string name="delete_account">Видалити акаунт</string>
-    <string name="auth_description">Слухай подкасти, створені ШІ, на теми, які тебе цікавлять. Додай свою пошту в налаштуваннях, щоб отримувати персональні щоденні брифінги.</string>
+    <string name="auth_description">Слухай подкасти, створені ШІ, на теми, які тебе цікавлять.</string>
     <string name="auth_terms">Продовжуючи, ти погоджуєшся з нашими Умовами використання та Політикою конфіденційності</string>
     <string name="start">Почати</string>
 
@@ -30,8 +30,7 @@
     <string name="good_morning">Доброго ранку</string>
     <string name="good_afternoon">Добрий день</string>
     <string name="good_evening">Добрий вечір</string>
-    <string name="daily_brief">Щоденний брифінг</string>
-    <string name="daily_brief_subtitle">Щоденний брифінг • %s</string>
+    <string name="daily_reminder">Щоденне нагадування</string>
     <string name="keep_listening">Продовжити слухати</string>
     <string name="your_topics">Твої теми</string>
     <string name="topic_podcasts">Подкасти за темами</string>
@@ -40,8 +39,6 @@
     <string name="all_topics">Усі теми</string>
     <string name="matching_topics">Відповідні теми</string>
     <string name="tap_to_explore">Торкнись, щоб переглянути й увімкнути</string>
-    <string name="link_account_prompt">Прив\'яжи пошту, щоб створювати персональні брифінги</string>
-    <string name="link_account">Прив\'язати акаунт</string>
     <string name="find_new_shows">Знайти нові шоу</string>
     <string name="search">Пошук</string>
     <string name="clear">Очистити</string>
@@ -52,7 +49,6 @@
     <string name="linked_accounts">Прив\'язані акаунти</string>
     <string name="preferences">Налаштування</string>
     <string name="podcast_language">Мова подкастів</string>
-    <string name="briefing_time">Час брифінгу</string>
     <string name="topics">Теми</string>
     <string name="voice_preference">Вибір голосу</string>
     <string name="hidden_topics">Приховані теми</string>
@@ -84,13 +80,11 @@
     <string name="ad_free">Без реклами</string>
     <string name="active_subscription">Активна підписка</string>
     <string name="remove_all_ads">Прибрати всю рекламу</string>
-    <string name="email_accounts">Поштові акаунти</string>
     <string name="app_theme">Тема застосунку</string>
     <string name="voice_settings">Налаштування голосу</string>
     <string name="choose_podcast_voices">Обери голоси для подкастів</string>
     <string name="hidden_count">Приховано: %d</string>
     <string name="notifications">Сповіщення</string>
-    <string name="daily_brief_reminders">Нагадування про щоденний брифінг</string>
     <string name="sign_out_confirm">Точно хочеш вийти?</string>
     <string name="delete_account_confirm">Точно хочеш видалити свій акаунт? Усі твої дані, зокрема подкасти, налаштування та прив\'язані акаунти, буде видалено назавжди. Цю дію не можна скасувати.</string>
     <string name="delete_account_signin_again">Термін дії твого входу минув, тому акаунт не видалено, і нічого не стерто. Вийди, увійди знову, а потім ще раз спробуй «Видалити акаунт».</string>
@@ -130,33 +124,18 @@
 
     <!-- Errors -->
     <string name="error_generic">Щось пішло не так</string>
-    <string name="error_network">Помилка мережі. Перевір підключення.</string>
     <string name="error_auth">Не вдалося пройти автентифікацію</string>
-    <string name="error_no_internet">Немає підключення до інтернету. Перевір мережу й спробуй ще раз.</string>
-    <string name="generation_failed">Не вдалося створити</string>
 
     <!-- Misc -->
     <string name="min_daily">%d хв щодня</string>
-    <string name="connected">Підключено</string>
-    <string name="not_connected">Не підключено</string>
-    <string name="not_connected_lower">Не підключено</string>
-    <string name="coming_soon">Незабаром</string>
     <string name="microsoft_coming_soon">Інтеграція з акаунтом Microsoft з\'явиться незабаром. Слідкуй за оновленнями!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">Ласкаво просимо до Audexa</string>
     <string name="welcome_description">Твоє персональне ШІ-радіо, яке перетворює найсвіжіші новини, технології та теми на цікаві брифінги у форматі подкастів.</string>
     <string name="get_started">Почати</string>
-    <string name="connect_your_account">Підключи свій акаунт</string>
-    <string name="connect_account_description">Прив\'яжи свій акаунт Google, щоб отримувати персональні щоденні брифінги на основі пошти й календаря.</string>
-    <string name="gmail">Gmail</string>
-    <string name="calendar">Календар</string>
-    <string name="include_email_highlights">Додавати до брифінгу головне з пошти</string>
-    <string name="include_calendar_events">Додавати до брифінгу майбутні події</string>
     <string name="continue_button">Далі</string>
     <string name="skip_for_now">Пропустити</string>
-    <string name="connect_later_hint">Підключити можна будь-коли пізніше в налаштуваннях</string>
-    <string name="connect">Підключити</string>
     <string name="choose_your_interests">Обери свої інтереси</string>
     <string name="choose_interests_description">Познач теми, про які хочеш слухати. Ми створюватимемо щоденні епізоди спеціально для тебе.</string>
     <string name="topics_selected">Вибрано тем: %d</string>
@@ -164,23 +143,7 @@
     <string name="complete_setup">Завершити</string>
 
     <!-- Linked Accounts -->
-    <string name="enable_daily_brief">Увімкни щоденний брифінг</string>
-    <string name="enable_daily_brief_description">Підключи Gmail, щоб отримувати персональні щоденні брифінги на основі твоїх листів. Ми коротко перекажемо важливі новини, щоб ти починав день у курсі подій.</string>
-    <string name="google_calendar">Google Calendar</string>
-    <string name="outlook">Outlook</string>
-    <string name="daily_brief_sources">Джерела щоденного брифінгу</string>
-    <string name="email_summaries">Підсумки листів</string>
-    <string name="include_email_in_brief">Додавати підсумки листів до щоденного брифінгу</string>
-    <string name="calendar_events">Події календаря</string>
-    <string name="include_calendar_in_brief">Додавати майбутні події до щоденного брифінгу</string>
-    <string name="unlink">Відв\'язати</string>
     <string name="soon">Скоро</string>
-    <string name="your_privacy">Твоя приватність</string>
-    <string name="privacy_note">Щоб підготувати твій брифінг, наш сервер читає твої нещодавні листи в Gmail і події календаря. Ім\'я відправника, тема та перші 100 символів найважливіших листів, а також назви, час і місця подій надсилаються до Anthropic, нашого постачальника ШІ, щоб написати сценарій. Ми не зберігаємо текст твоїх листів, але готове аудіо брифінгу зберігається, доки ти не видалиш свій акаунт. Відв\'язування не прибирає доступ до Google, збережений на нашому сервері; це робить «Видалити акаунт» у профілі.</string>
-    <string name="microsoft_outlook_coming_soon">Прив\'язування Microsoft Outlook з\'явиться в одному з наступних оновлень.</string>
-    <string name="gmail_linking_cancelled">Прив\'язування Gmail скасовано</string>
-    <string name="calendar_linking_cancelled">Прив\'язування календаря скасовано</string>
-    <string name="reconnect">Підключити знову</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">Немає прихованих тем</string>
@@ -271,12 +234,6 @@
     <string name="permission">Дозвіл</string>
     <string name="enabled">Увімкнено</string>
     <string name="not_enabled">Не ввімкнено</string>
-    <string name="daily_brief_schedule">Розклад щоденного брифінгу</string>
-    <string name="daily_brief_notifications">Сповіщення про щоденний брифінг</string>
-    <string name="daily_brief_notify_hint">Отримуй сповіщення, коли брифінг буде готовий</string>
-    <string name="daily_brief_content">Вміст щоденного брифінгу</string>
-    <string name="include_topic_updates">Додавати новини за темами</string>
-    <string name="include_topic_updates_hint">Додавати до щоденного брифінгу заголовки з твоїх тем</string>
     <string name="notification_info">Твій щоденний брифінг буде створено й підготовлено на заплановану годину. Коли його можна буде слухати, ти отримаєш сповіщення.</string>
     <string name="select_time">Обери час</string>
 
@@ -311,16 +268,12 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Доброго ранку!</string>
-    <string name="notification_daily_brief_text">Час для твого щоденного брифінгу. Торкнись, щоб дізнатися, що нового в листах, календарі й новинах.</string>
-    <string name="daily_brief_channel_description">Нагадування про щоденний брифінг</string>
     <string name="radio_topic_channel_name">Нагадування про теми радіо</string>
     <string name="radio_topic_channel_description">Отримуй сповіщення, коли тема із закладок грає на Audexa Radio</string>
     <string name="radio_topic_notification_title">Зараз на Audexa Radio</string>
     <string name="radio_topic_notification_body">%1$s грає наживо. Торкнись, щоб увімкнути.</string>
 
     <!-- Daily Brief Playback -->
-    <string name="daily_brief_title_format">Щоденний брифінг - %s</string>
-    <string name="daily_brief_description">Твій персональний ранковий брифінг</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">Сьогодні в Audexa</string>
@@ -379,10 +332,6 @@
     <string name="ask_err_no_coverage">Ми не знайшли достатньо свіжих новинних матеріалів на цю тему, тому епізод не створено.</string>
     <string name="ask_err_failed">Не вдалося створити епізод. Спробуй ще раз.</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
-    <string name="job_error_relink">З\'єднання з вашою електронною поштою потрібно оновити. Будь ласка, підключіть обліковий запис знову.</string>
-    <string name="job_error_no_content">Зараз замало матеріалу для подкасту. Спробуйте пізніше, коли листів стане більше.</string>
-    <string name="job_error_retry">Не вдалося створити подкаст. Будь ласка, спробуйте ще раз.</string>
-    <string name="job_error_unknown">Щось пішло не так. Спробуйте ще раз або зверніться до підтримки, якщо проблема не зникне.</string>
     <string name="category_news">Новини</string>
     <string name="category_technology">Технології</string>
     <string name="category_business">Бізнес</string>

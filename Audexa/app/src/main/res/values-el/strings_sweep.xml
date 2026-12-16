@@ -1,22 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="auth_err_gmail_not_granted">Δεν δόθηκε πρόσβαση στο Gmail. Πάτα ξανά Σύνδεση και φρόντισε να επιτρέψεις την πρόσβαση στο Gmail όταν σου ζητηθεί.</string>
-    <string name="auth_err_calendar_not_granted">Δεν δόθηκε πρόσβαση στο Ημερολόγιο. Πάτα ξανά Σύνδεση και φρόντισε να επιτρέψεις την πρόσβαση στο Ημερολόγιο όταν σου ζητηθεί.</string>
-    <string name="auth_err_more_permissions">Απαιτούνται πρόσθετα δικαιώματα. Δοκίμασε ξανά.</string>
-    <string name="auth_err_gmail_failed">Η σύνδεση του Gmail απέτυχε. Δοκίμασε ξανά.</string>
-    <string name="auth_err_calendar_failed">Η σύνδεση του Ημερολογίου απέτυχε. Δοκίμασε ξανά.</string>
     <string name="auth_err_sign_in_failed">Η σύνδεση απέτυχε</string>
     <string name="auth_err_continue_failed">Η συνέχεια απέτυχε</string>
-    <string name="linked_gmail_connected">Το Gmail συνδέθηκε με επιτυχία! Η ημερήσια ενημέρωσή σου θα περιλαμβάνει πλέον περιλήψεις των email σου.</string>
-    <string name="linked_gmail_link_failed">Η σύνδεση του λογαριασμού Gmail απέτυχε</string>
-    <string name="linked_gmail_link_error">Η σύνδεση του Gmail απέτυχε: %1$d - %2$s</string>
-    <string name="linked_gmail_unlinked">Ο λογαριασμός Gmail αποσυνδέθηκε</string>
-    <string name="linked_calendar_connected">Το Ημερολόγιο συνδέθηκε με επιτυχία! Η ημερήσια ενημέρωσή σου θα περιλαμβάνει πλέον τα επερχόμενα συμβάντα.</string>
-    <string name="linked_calendar_link_failed">Η σύνδεση του Ημερολογίου απέτυχε</string>
-    <string name="linked_calendar_link_error">Η σύνδεση του Ημερολογίου απέτυχε: %1$d - %2$s</string>
-    <string name="linked_calendar_disconnected">Το Ημερολόγιο αποσυνδέθηκε</string>
-    <string name="linked_calendar_disconnect_failed">Η αποσύνδεση του Ημερολογίου απέτυχε: %1$s</string>
-    <string name="linked_unlink_failed">Η αποσύνδεση του λογαριασμού απέτυχε: %1$s</string>
     <string name="onboarding_topics_load_failed">Δεν ήταν δυνατή η φόρτωση των θεμάτων. Μπορείς να συνεχίσεις και να τα επιλέξεις αργότερα.</string>
     <string name="home_suggest_topic_failed">Η πρόταση θέματος απέτυχε</string>
     <string name="live_badge">● ΖΩΝΤΑΝΑ</string>

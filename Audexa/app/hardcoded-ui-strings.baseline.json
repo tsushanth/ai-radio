@@ -1,12 +1,11 @@
 {
   "_note": "Per-file count of hard-coded user-visible English literals in src/main. NoHardcodedUiStringsTest fails if a count rises or a new file adds any. Lower counts are fine. Regenerate deliberately with scripts/update-hardcoded-baseline.sh; see docs/hardcoded-ui-strings-guard.md.",
-  "total": 81,
+  "total": 75,
   "files": {
     "src/main/java/com/kreativekoala/audexa/billing/PremiumFeature.kt": {"count": 5, "h": ["0ac5dfe6", "2ece3060", "5b82504d", "c96479f5", "e4dc32bf"]},
     "src/main/java/com/kreativekoala/audexa/data/local/PreferencesManager.kt": {"count": 1, "h": ["b5a9ea94"]},
     "src/main/java/com/kreativekoala/audexa/data/model/Language.kt": {"count": 12, "h": ["1d4f702c", "20ea9ab1", "24f34fc1", "599b5224", "67ace756", "6d677088", "79d06fb0", "7b7b9a5c", "93da3b7f", "e4665eb9", "f41b4384", "fab5da16"]},
     "src/main/java/com/kreativekoala/audexa/data/model/Topic.kt": {"count": 7, "h": ["0024fef3", "12b9612c", "4d6caf68", "664c8c15", "9400b39f", "bf7f23e0", "d58c3244"]},
-    "src/main/java/com/kreativekoala/audexa/data/repository/PodcastRepository.kt": {"count": 2, "h": ["3f746a4a", "f5a9141a"]},
     "src/main/java/com/kreativekoala/audexa/service/AudioManager.kt": {"count": 1, "h": ["f2a3dea2"]},
     "src/main/java/com/kreativekoala/audexa/tts/KokoroTtsEngine.kt": {"count": 9, "h": ["000047f0", "263b0b64", "361f7600", "39e439a5", "5620651f", "69e30826", "6a150897", "7ed6174d", "dd6eed0f"]},
     "src/main/java/com/kreativekoala/audexa/tts/ReadAloudSheet.kt": {"count": 7, "h": ["002097a2", "0026cdb6", "00277c22", "016e13e8", "2e4051fa", "54795d9a", "ff290029"]},
@@ -14,10 +13,8 @@
     "src/main/java/com/kreativekoala/audexa/tts/kokoro/KokoroG2P.kt": {"count": 1, "h": ["6f3ddbb9"]},
     "src/main/java/com/kreativekoala/audexa/ui/home/HomeScreen.kt": {"count": 1, "h": ["fdbcdbb0"]},
     "src/main/java/com/kreativekoala/audexa/ui/kokoro/KokoroTestScreen.kt": {"count": 20, "h": ["001f7907", "0022b3f4", "00277c22", "04710b09", "04b2e983", "04b2e983", "04c60fb2", "04eff112", "0f246b36", "1aeb4b12", "375da547", "3b2d483d", "691461c3", "78486cdf", "7c63327c", "8e11854e", "94e500ed", "94e500ed", "9c8041a1", "cf035ab4"]},
-    "src/main/java/com/kreativekoala/audexa/ui/navigation/LinkedAccountsScreen.kt": {"count": 2, "h": ["8569a6a8", "8569a6a8"]},
     "src/main/java/com/kreativekoala/audexa/ui/navigation/VoiceSettingsViewModel.kt": {"count": 1, "h": ["04456056"]},
     "src/main/java/com/kreativekoala/audexa/ui/onboarding/pages/LanguageSelectionPage.kt": {"count": 1, "h": ["5083746c"]},
-    "src/main/java/com/kreativekoala/audexa/ui/onboarding/pages/LinkAccountPage.kt": {"count": 2, "h": ["3f68b8b7", "e74477a9"]},
     "src/main/java/com/kreativekoala/audexa/ui/profile/ProfileScreen.kt": {"count": 1, "h": ["e1c885d9"]},
     "src/main/java/com/kreativekoala/audexa/ui/profile/ProfileViewModel.kt": {"count": 1, "h": ["03a13250"]}
   }

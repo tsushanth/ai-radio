@@ -365,4 +365,5 @@
     <string name="lifecycle_delete_cancel">Anuluj</string>
     <string name="lifecycle_delete_done">Twoje dane o użytkowaniu zostały usunięte. Udostępnianie jest wyłączone.</string>
     <string name="lifecycle_delete_failed">Nie można teraz usunąć. Nic nie zostało zmienione. Spróbuj ponownie później.</string>
+    <string name="guest_name">Gość</string>
 </resources>

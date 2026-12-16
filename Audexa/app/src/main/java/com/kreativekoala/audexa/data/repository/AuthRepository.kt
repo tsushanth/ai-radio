@@ -29,6 +29,9 @@ class AuthRepository @Inject constructor(
 ) {
     companion object {
         private const val TAG = "AuthRepository"
+
+        /** Stored name of a guest session. Kept in English for existing installs; the UI shows R.string.guest_name instead. */
+        const val GUEST_NAME = "Guest"
     }
 
     // Basic sign-in client - only requests email and profile
@@ -87,13 +90,13 @@ class AuthRepository @Inject constructor(
             isLoggedIn = true,
             userId = guestId,
             email = "", // No email for guest
-            name = "Guest"
+            name = GUEST_NAME
         )
 
         User(
             id = guestId,
             email = "",
-            name = "Guest"
+            name = GUEST_NAME
         )
     }
 

@@ -5,16 +5,21 @@
 import type { NextFunction, Request, Response } from 'express';
 
 export type TokenOwner = { kind: 'ok'; addresses: string[] } | { kind: 'rejected' } | { kind: 'unavailable' };
-export type TokenOwnerLookup = (provider: 'microsoft', accessToken: string) => Promise<TokenOwner>;
+export type TokenOwnerLookup = (provider: 'google' | 'microsoft', accessToken: string) => Promise<TokenOwner>;
 
-/** Answers with the account's address. Google is absent: its links are refused before this check (routes/linked-accounts.ts). */
-const SOURCES: Record<'microsoft', Array<{ url: string; read(body: any): unknown }>> = {
+/** Each answers with the account's address when the token carries a scope it accepts (Gmail, profile or Calendar). */
+const SOURCES: Record<'google' | 'microsoft', Array<{ url: string; read(body: any): unknown }>> = {
+  google: [
+    { url: 'https://gmail.googleapis.com/gmail/v1/users/me/profile', read: (b) => b?.emailAddress },
+    { url: 'https://www.googleapis.com/oauth2/v3/userinfo', read: (b) => (b?.email_verified === false ? null : b?.email) },
+    { url: 'https://www.googleapis.com/calendar/v3/calendars/primary', read: (b) => b?.id },
+  ],
   // userPrincipalName only: its domain is verified by the directory, unlike the free-text mail attribute.
   microsoft: [{ url: 'https://graph.microsoft.com/v1.0/me', read: (b) => b?.userPrincipalName }],
 };
 
 export async function lookupTokenOwner(
-  provider: 'microsoft',
+  provider: 'google' | 'microsoft',
   accessToken: string,
   fetchFn: typeof fetch = fetch,
 ): Promise<TokenOwner> {
@@ -54,7 +59,7 @@ export async function requireAccountProof(req: Request, res: Response, next: Nex
     return;
   }
   const { provider, access_token: accessToken } = (req.body ?? {}) as Record<string, unknown>;
-  if (provider !== 'microsoft' || typeof accessToken !== 'string' || !accessToken) {
+  if ((provider !== 'google' && provider !== 'microsoft') || typeof accessToken !== 'string' || !accessToken) {
     next(); // the handler's validation answers 400 and stores nothing
     return;
   }

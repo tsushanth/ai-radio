@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: 'Audexa - AI Audio Briefings',
-  description: 'AI radio and podcast-style audio on the topics you pick.',
+  description: 'Get personalized audio briefings from your email and calendar.',
   icons: {
     icon: '/favicon.png',
     apple: '/favicon.png',

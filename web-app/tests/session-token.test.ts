@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { bearerTokenFor, setSessionProvider } from '../src/lib/api/session-token.ts';
 import { apiClient } from '../src/lib/api/client.ts';
-import { getEpisodes, generateTopicEpisode } from '../src/lib/api/episodes.ts';
+import { getEpisodes, getJobStatus, generateEpisode, getLinkedAccounts, getAuthStatus, disconnectAccount, generateTopicEpisode } from '../src/lib/api/episodes.ts';
 import { submitSuggestion } from '../src/lib/topic-suggest.ts';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -50,14 +50,20 @@ test('bearerTokenFor: the token only goes out for the account it belongs to', as
 
 test('every per-user call sends the Bearer token when the user has a session', async () => {
   setSessionProvider(session('me@example.com'));
-  const m = mockFetch(() => json(200, { episodes: [] }));
+  const m = mockFetch(() => json(200, { episodes: [], linkedAccounts: [], jobId: 'job_1', status: 'queued' }));
   try {
     await getEpisodes('me@example.com');
+    await getLinkedAccounts('me@example.com');
+    await generateEpisode('me@example.com');
+    await getJobStatus('job_1', 'me@example.com');
     await deleteRemoteAccount('me@example.com');
-    assert.equal(m.calls.length, 2);
-    assert.deepEqual(m.calls.map((c) => c.auth), Array(2).fill('Bearer tok-1'));
+    assert.equal(m.calls.length, 5);
+    assert.deepEqual(m.calls.map((c) => c.auth), Array(5).fill('Bearer tok-1'));
     assert.ok(m.calls[0].url.endsWith('/podcast/episodes/me@example.com'));
-    assert.equal(m.calls[1].method, 'DELETE');
+    assert.ok(m.calls[1].url.endsWith('/linked-accounts/me@example.com'));
+    assert.ok(m.calls[2].url.endsWith('/podcast/generate-async'));
+    assert.ok(m.calls[3].url.endsWith('/podcast/job/job_1'));
+    assert.equal(m.calls[4].method, 'DELETE');
   } finally {
     m.restore();
     setSessionProvider(null);
@@ -71,8 +77,10 @@ test('guest / signed-out / another account: no Authorization header, same calls 
     await getEpisodes('guest@audexa.app');
     setSessionProvider(session('admin@example.com'));
     await getEpisodes('guest@audexa.app');
+    await getLinkedAccounts('me@example.com');
+    await getJobStatus('job_1'); // no user known
     await apiClient('/topics'); // not a per-user call
-    assert.deepEqual(m.calls.map((c) => c.auth), [null, null, null]);
+    assert.deepEqual(m.calls.map((c) => c.auth), [null, null, null, null, null]);
   } finally {
     m.restore();
     setSessionProvider(null);
@@ -91,7 +99,7 @@ test('a token the server refuses (401) is retried once without it; a 403 is not 
   }
   const f = mockFetch(() => json(403, { error: 'Forbidden' }));
   try {
-    await assert.rejects(() => getEpisodes('me@example.com'), (e: Error & { status?: number }) => e.status === 403);
+    await assert.rejects(() => getLinkedAccounts('me@example.com'), (e: Error & { status?: number }) => e.status === 403);
     assert.equal(f.calls.length, 1);
   } finally {
     f.restore();
@@ -115,13 +123,18 @@ test('disconnect, connection status, topic generation and suggestions send the t
   setSessionProvider(session('me@example.com'));
   const m = mockFetch(() => json(200, { success: true, data: { id: 'e1', status: 'completed', audioUrl: 'https://example.invalid/a.mp3' } }));
   try {
+    await getAuthStatus('me@example.com');
+    await disconnectAccount('me@example.com', 'google');
     await generateTopicEpisode('ai-ml', 'en', false, 'me@example.com');
     await submitSuggestion({ topicName: 'Chess', language: 'en' }, 'me@example.com');
-    assert.deepEqual(m.calls.map((c) => c.auth), Array(2).fill('Bearer tok-1'));
+    assert.deepEqual(m.calls.map((c) => c.auth), Array(4).fill('Bearer tok-1'));
+    assert.equal(m.calls[1].method, 'DELETE');
+    assert.ok(m.calls[1].url.endsWith('/auth/revoke/google'));
     m.calls.length = 0;
+    await disconnectAccount('guest@audexa.app', 'google');
     await generateTopicEpisode('ai-ml', 'en', false, 'guest@audexa.app');
     await submitSuggestion({ topicName: 'Chess', language: 'en' });
-    assert.deepEqual(m.calls.map((c) => c.auth), [null, null]);
+    assert.deepEqual(m.calls.map((c) => c.auth), [null, null, null]);
   } finally {
     m.restore();
     setSessionProvider(null);
@@ -140,5 +153,5 @@ test('every backend request to a route that takes a token sets asUser', () => {
       assert.ok(call.includes('asUser'), `${file}: ${match[1]}`);
     }
   }
-  assert.ok(seen >= 3, `found ${seen} calls`);
+  assert.ok(seen >= 8, `found ${seen} calls`);
 });

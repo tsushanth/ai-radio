@@ -35,6 +35,23 @@ interface ApiService {
         @Query("offset") offset: Int = 0
     ): EpisodesResponse
     
+    @POST("podcast/generate")
+    suspend fun generatePodcast(@Body request: GeneratePodcastRequest): GeneratePodcastResponse
+
+    /** Script-only generation for on-device synthesis (Kokoro on iOS / system TTS on Android). */
+    @POST("podcast/script")
+    suspend fun generatePodcastScript(@Body request: GeneratePodcastRequest): GeneratePodcastScriptResponse
+
+    // Async generation endpoints (recommended for production)
+    @POST("podcast/generate-async")
+    suspend fun startAsyncGeneration(@Body request: GeneratePodcastRequest): AsyncGenerateResponse
+
+    @GET("podcast/job/{jobId}")
+    suspend fun getJobStatus(@Path("jobId") jobId: String): JobStatusResponse
+
+    @POST("podcast/estimate")
+    suspend fun estimateCost(@Body request: CostEstimateRequest): CostEstimateResponse
+    
     // Topic endpoints
     @GET("topics")
     suspend fun getTopics(@Query("lang") language: String = "en"): TopicsResponse
@@ -64,6 +81,24 @@ interface ApiService {
         @Query("lang") language: String = "en",
         @Query("limit") limit: Int = 7
     ): TopicEpisodesResponse
+    
+    // Linked accounts
+    /** [authorization] is only set by the guest link flow; for a signed-in user AuthTokenInterceptor adds the header. */
+    @POST("linked-accounts/{userId}")
+    suspend fun linkAccount(
+        @Path("userId") userId: String,
+        @Body request: LinkAccountRequest,
+        @Header("Authorization") authorization: String? = null
+    ): LinkAccountResponse
+    
+    @DELETE("linked-accounts/{userId}/{accountId}")
+    suspend fun unlinkAccount(
+        @Path("userId") userId: String,
+        @Path("accountId") accountId: String
+    ): DeleteResponse
+    
+    @GET("linked-accounts/{userId}")
+    suspend fun getLinkedAccounts(@Path("userId") userId: String): LinkedAccountsResponse
     
     // Discover
     @GET("discover")
@@ -119,6 +154,77 @@ interface ApiService {
     @GET("ask/{id}")
     suspend fun getAsk(@Path("id") id: String): Response<ResponseBody>
 }
+
+// Request/Response models
+@Serializable
+data class GeneratePodcastRequest(
+    @SerialName("user_id")
+    val userId: String,
+    val date: String,
+    val preferences: UserPreferences
+)
+
+@Serializable
+data class GeneratePodcastResponse(
+    val success: Boolean,
+    val episode: EpisodeInfo,
+    @SerialName("cost_estimate")
+    val costEstimate: CostEstimate? = null
+)
+
+@Serializable
+data class EpisodeInfo(
+    val id: String,
+    @SerialName("audio_url")
+    val audioUrl: String,
+    @SerialName("duration_seconds")
+    val durationSeconds: Int,
+    @SerialName("script_segments")
+    val scriptSegments: Int? = null
+)
+
+@Serializable
+data class CostEstimate(
+    @SerialName("script_cost_usd")
+    val scriptCostUsd: Double,
+    @SerialName("tts_cost_usd")
+    val ttsCostUsd: Double,
+    @SerialName("total_cost_usd")
+    val totalCostUsd: Double
+)
+
+@Serializable
+data class CostEstimateRequest(
+    @SerialName("user_id")
+    val userId: String,
+    val preferences: CostPreferences
+)
+
+@Serializable
+data class CostPreferences(
+    @SerialName("include_email")
+    val includeEmail: Boolean,
+    @SerialName("include_calendar")
+    val includeCalendar: Boolean
+)
+
+@Serializable
+data class CostEstimateResponse(
+    val success: Boolean,
+    val estimate: CostEstimateDetail
+)
+
+@Serializable
+data class CostEstimateDetail(
+    @SerialName("script_cost_usd")
+    val scriptCostUsd: Double,
+    @SerialName("tts_cost_usd")
+    val ttsCostUsd: Double,
+    @SerialName("total_cost_usd")
+    val totalCostUsd: Double,
+    @SerialName("estimated_duration_seconds")
+    val estimatedDurationSeconds: Int
+)
 
 @Serializable
 data class EpisodesResponse(
@@ -196,6 +302,34 @@ data class GenerateTopicRequest(
 )
 
 @Serializable
+data class LinkAccountRequest(
+    val provider: String,
+    val email: String,
+    @SerialName("access_token")
+    val accessToken: String,
+    @SerialName("refresh_token")
+    val refreshToken: String = "",
+    @SerialName("email_enabled")
+    val emailEnabled: Boolean = true,
+    @SerialName("calendar_enabled")
+    val calendarEnabled: Boolean = false
+)
+
+@Serializable
+data class LinkAccountResponse(
+    val success: Boolean,
+    val account: LinkedAccount? = null,
+    @SerialName("account_id")
+    val accountId: String? = null
+)
+
+@Serializable
+data class LinkedAccountsResponse(
+    val success: Boolean,
+    val accounts: List<LinkedAccount>
+)
+
+@Serializable
 data class DeleteResponse(
     val success: Boolean,
     val message: String? = null
@@ -211,6 +345,28 @@ data class DiscoverResponse(
 data class ForYouResponse(
     val success: Boolean,
     val episodes: List<Episode>
+)
+
+// Async generation models
+@Serializable
+data class AsyncGenerateResponse(
+    val success: Boolean,
+    val jobId: String,
+    val status: String,
+    val message: String
+)
+
+@Serializable
+data class JobStatusResponse(
+    val success: Boolean,
+    val jobId: String,
+    val status: String,  // "queued", "processing", "completed", "failed"
+    val progress: Int,
+    val message: String,
+    val createdAt: String,
+    val updatedAt: String,
+    val episode: EpisodeInfo? = null,
+    val error: JobError? = null
 )
 
 @Serializable
@@ -260,3 +416,33 @@ data class SuggestTopicResponse(
     val message: String? = null
 )
 
+// On-device script-only generation models
+@Serializable
+data class GeneratePodcastScriptResponse(
+    val success: Boolean,
+    val script: ScriptPayload? = null,
+    val error: ScriptError? = null,
+    val noContent: Boolean? = null
+)
+
+@Serializable
+data class ScriptPayload(
+    val segments: List<ScriptSegment>,
+    val totalSegments: Int = 0,
+    val language: String = "en"
+)
+
+@Serializable
+data class ScriptSegment(
+    val speaker: String,
+    val text: String,
+    val type: String = "news"
+)
+
+@Serializable
+data class ScriptError(
+    val code: String,
+    val message: String,
+    val action: String? = null,
+    val retryable: Boolean = false
+)

@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">Mit Google anmelden</string>
     <string name="sign_out">Abmelden</string>
     <string name="delete_account">Konto löschen</string>
-    <string name="auth_description">Höre KI-generierte Podcasts zu Themen, die dich interessieren.</string>
+    <string name="auth_description">Höre KI-generierte Podcasts zu Themen, die dich interessieren. Verknüpfe deine E-Mail in den Einstellungen für personalisierte Tagesbriefings.</string>
     <string name="auth_terms">Durch Fortfahren akzeptierst du unsere Nutzungsbedingungen und Datenschutzerklärung</string>
     <string name="start">Starten</string>
 
@@ -30,7 +30,8 @@
     <string name="good_morning">Guten Morgen</string>
     <string name="good_afternoon">Guten Tag</string>
     <string name="good_evening">Guten Abend</string>
-    <string name="daily_reminder">Tägliche Erinnerung</string>
+    <string name="daily_brief">Tagesbriefing</string>
+    <string name="daily_brief_subtitle">Tagesbriefing • %s</string>
     <string name="keep_listening">Weiterhören</string>
     <string name="your_topics">Deine Themen</string>
     <string name="topic_podcasts">Themen-Podcasts</string>
@@ -39,6 +40,8 @@
     <string name="all_topics">Alle Themen</string>
     <string name="matching_topics">Passende Themen</string>
     <string name="tap_to_explore">Tippe zum Entdecken und Abspielen</string>
+    <string name="link_account_prompt">Verknüpfe deine E-Mail, um personalisierte Briefings zu erstellen</string>
+    <string name="link_account">Konto verknüpfen</string>
     <string name="find_new_shows">Neue Sendungen finden</string>
     <string name="search">Suchen</string>
     <string name="clear">Leeren</string>
@@ -49,6 +52,7 @@
     <string name="linked_accounts">Verknüpfte Konten</string>
     <string name="preferences">Einstellungen</string>
     <string name="podcast_language">Podcast-Sprache</string>
+    <string name="briefing_time">Briefing-Zeit</string>
     <string name="topics">Themen</string>
     <string name="voice_preference">Stimmeinstellung</string>
     <string name="hidden_topics">Ausgeblendete Themen</string>
@@ -80,11 +84,13 @@
     <string name="ad_free">Werbefrei</string>
     <string name="active_subscription">Aktives Abonnement</string>
     <string name="remove_all_ads">Alle Werbung entfernen</string>
+    <string name="email_accounts">E-Mail-Konten</string>
     <string name="app_theme">App-Design</string>
     <string name="voice_settings">Stimmeinstellungen</string>
     <string name="choose_podcast_voices">Podcast-Stimmen wählen</string>
     <string name="hidden_count">%d ausgeblendet</string>
     <string name="notifications">Benachrichtigungen</string>
+    <string name="daily_brief_reminders">Tagesbriefing-Erinnerungen</string>
     <string name="sign_out_confirm">Möchtest du dich wirklich abmelden?</string>
     <string name="delete_account_confirm">Möchtest du dein Konto wirklich löschen? Dadurch werden alle deine Daten dauerhaft gelöscht, einschließlich Podcasts, Einstellungen und verknüpfter Konten. Diese Aktion kann nicht rückgängig gemacht werden.</string>
     <string name="delete_account_signin_again">Deine Anmeldung ist abgelaufen, daher wurde dein Konto nicht gelöscht und nichts entfernt. Melde dich ab, melde dich erneut an und versuche dann noch einmal, das Konto zu löschen.</string>
@@ -124,18 +130,33 @@
 
     <!-- Errors -->
     <string name="error_generic">Etwas ist schiefgelaufen</string>
+    <string name="error_network">Netzwerkfehler. Bitte überprüfe deine Verbindung.</string>
     <string name="error_auth">Authentifizierung fehlgeschlagen</string>
+    <string name="error_no_internet">Keine Internetverbindung. Bitte überprüfe dein Netzwerk und versuche es erneut.</string>
+    <string name="generation_failed">Generierung fehlgeschlagen</string>
 
     <!-- Misc -->
     <string name="min_daily">%d Min. täglich</string>
+    <string name="connected">Verbunden</string>
+    <string name="not_connected">Nicht verbunden</string>
+    <string name="not_connected_lower">Nicht verbunden</string>
+    <string name="coming_soon">Demnächst</string>
     <string name="microsoft_coming_soon">Die Integration von Microsoft-Konten kommt bald. Bleib dran!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">Willkommen bei Audexa</string>
     <string name="welcome_description">Dein personalisiertes KI-Radio, das aktuelle Nachrichten, Technologie und Themen in fesselnde Podcast-Briefings verwandelt.</string>
     <string name="get_started">Loslegen</string>
+    <string name="connect_your_account">Verbinde dein Konto</string>
+    <string name="connect_account_description">Verknüpfe dein Google-Konto für personalisierte Tagesbriefings aus deinen E-Mails und deinem Kalender.</string>
+    <string name="gmail">Gmail</string>
+    <string name="calendar">Kalender</string>
+    <string name="include_email_highlights">E-Mail-Highlights in dein Briefing einbeziehen</string>
+    <string name="include_calendar_events">Anstehende Termine in dein Briefing einbeziehen</string>
     <string name="continue_button">Weiter</string>
     <string name="skip_for_now">Vorerst überspringen</string>
+    <string name="connect_later_hint">Du kannst dich später jederzeit in den Einstellungen verbinden</string>
+    <string name="connect">Verbinden</string>
     <string name="choose_your_interests">Wähle deine Interessen</string>
     <string name="choose_interests_description">Wähle Themen, über die du gerne hören möchtest. Wir generieren täglich Episoden nur für dich.</string>
     <string name="topics_selected">Ausgewählt: %d</string>
@@ -143,7 +164,23 @@
     <string name="complete_setup">Einrichtung abschließen</string>
 
     <!-- Linked Accounts -->
+    <string name="enable_daily_brief">Tagesbriefing aktivieren</string>
+    <string name="enable_daily_brief_description">Verbinde dein Gmail-Konto für personalisierte Tagesbriefings auf Basis deiner E-Mails. Wir fassen wichtige Neuigkeiten zusammen, damit du informiert in den Tag startest.</string>
+    <string name="google_calendar">Google Kalender</string>
+    <string name="outlook">Outlook</string>
+    <string name="daily_brief_sources">Tagesbriefing-Quellen</string>
+    <string name="email_summaries">E-Mail-Zusammenfassungen</string>
+    <string name="include_email_in_brief">E-Mail-Zusammenfassungen ins Tagesbriefing einbeziehen</string>
+    <string name="calendar_events">Kalendertermine</string>
+    <string name="include_calendar_in_brief">Anstehende Termine ins Tagesbriefing einbeziehen</string>
+    <string name="unlink">Trennen</string>
     <string name="soon">Bald</string>
+    <string name="your_privacy">Deine Privatsphäre</string>
+    <string name="privacy_note">Um dein Briefing zu erstellen, liest unser Server deine aktuellen Gmail-Nachrichten und Kalendertermine. Absendername, Betreff und die ersten 100 Zeichen deiner wichtigsten E-Mails sowie Titel, Zeiten und Orte der Termine werden an Anthropic, unseren KI-Anbieter, gesendet, um das Skript zu schreiben. Wir speichern deinen E-Mail-Text nicht, aber die fertige Briefing-Audiodatei bleibt gespeichert, bis du dein Konto löschst. Trennen entfernt den auf unserem Server gespeicherten Google-Zugriff nicht; Konto löschen im Profil tut das.</string>
+    <string name="microsoft_outlook_coming_soon">Die Verknüpfung mit Microsoft Outlook ist in einem zukünftigen Update verfügbar.</string>
+    <string name="gmail_linking_cancelled">Gmail-Verknüpfung wurde abgebrochen</string>
+    <string name="calendar_linking_cancelled">Kalender-Verknüpfung wurde abgebrochen</string>
+    <string name="reconnect">Neu verbinden</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">Keine ausgeblendeten Themen</string>
@@ -234,6 +271,12 @@
     <string name="permission">Berechtigung</string>
     <string name="enabled">Aktiviert</string>
     <string name="not_enabled">Nicht aktiviert</string>
+    <string name="daily_brief_schedule">Tagesbriefing-Zeitplan</string>
+    <string name="daily_brief_notifications">Tagesbriefing-Benachrichtigungen</string>
+    <string name="daily_brief_notify_hint">Benachrichtigt werden, wenn dein Briefing bereit ist</string>
+    <string name="daily_brief_content">Tagesbriefing-Inhalt</string>
+    <string name="include_topic_updates">Themen-Updates einbeziehen</string>
+    <string name="include_topic_updates_hint">Schlagzeilen deiner Themen zum Tagesbriefing hinzufügen</string>
     <string name="notification_info">Dein Tagesbriefing wird zur geplanten Zeit generiert und bereitgestellt. Du erhältst eine Benachrichtigung, wenn es abspielbereit ist.</string>
     <string name="select_time">Zeit wählen</string>
 
@@ -268,12 +311,16 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Guten Morgen!</string>
+    <string name="notification_daily_brief_text">Zeit für dein Tagesbriefing. Tippe, um bei E-Mails, Kalender und Nachrichten auf dem Laufenden zu sein.</string>
+    <string name="daily_brief_channel_description">Erinnerungsbenachrichtigungen für das Tagesbriefing</string>
     <string name="radio_topic_channel_name">Erinnerungen an Radio-Themen</string>
     <string name="radio_topic_channel_description">Werde benachrichtigt, wenn ein Thema mit Lesezeichen bei Audexa Radio läuft</string>
     <string name="radio_topic_notification_title">Jetzt bei Audexa Radio</string>
     <string name="radio_topic_notification_body">%1$s läuft jetzt live. Tippe zum Einschalten.</string>
 
     <!-- Daily Brief Playback -->
+    <string name="daily_brief_title_format">Tagesbriefing - %s</string>
+    <string name="daily_brief_description">Dein personalisiertes Morgenbriefing</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">Heute bei Audexa</string>
@@ -330,6 +377,10 @@
     <string name="ask_err_no_coverage">Wir haben dazu nicht genug aktuelle Berichterstattung gefunden, deshalb haben wir keine Episode erstellt.</string>
     <string name="ask_err_failed">Die Episode konnte nicht erstellt werden. Bitte versuche es erneut.</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
+    <string name="job_error_relink">Die Verbindung deines E-Mail-Kontos muss erneuert werden. Bitte verbinde dein Konto erneut.</string>
+    <string name="job_error_no_content">Aktuell gibt es nicht genug Inhalt für einen Podcast. Versuche es später erneut, wenn du mehr E-Mails hast.</string>
+    <string name="job_error_retry">Dein Podcast konnte nicht erstellt werden. Bitte versuche es erneut.</string>
+    <string name="job_error_unknown">Etwas ist schiefgelaufen. Bitte versuche es erneut oder wende dich an den Support, falls das Problem bestehen bleibt.</string>
     <string name="category_news">Nachrichten</string>
     <string name="category_technology">Technologie</string>
     <string name="category_business">Wirtschaft</string>

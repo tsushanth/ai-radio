@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="auth_err_gmail_not_granted">No se concedió acceso a Gmail. Toca Conectar de nuevo y asegúrate de permitir el acceso a Gmail cuando se te pida.</string>
+    <string name="auth_err_calendar_not_granted">No se concedió acceso al Calendario. Toca Conectar de nuevo y asegúrate de permitir el acceso al Calendario cuando se te pida.</string>
+    <string name="auth_err_more_permissions">Se necesitan permisos adicionales. Inténtalo de nuevo.</string>
+    <string name="auth_err_gmail_failed">No se pudo conectar Gmail. Inténtalo de nuevo.</string>
+    <string name="auth_err_calendar_failed">No se pudo conectar el Calendario. Inténtalo de nuevo.</string>
     <string name="auth_err_sign_in_failed">Error al iniciar sesión</string>
     <string name="auth_err_continue_failed">No se pudo continuar</string>
+    <string name="linked_gmail_connected">¡Gmail conectado correctamente! Tu resumen diario ahora incluirá resúmenes de tus correos.</string>
+    <string name="linked_gmail_link_failed">No se pudo vincular la cuenta de Gmail</string>
+    <string name="linked_gmail_link_error">Error al vincular Gmail: %1$d - %2$s</string>
+    <string name="linked_gmail_unlinked">Cuenta de Gmail desvinculada</string>
+    <string name="linked_calendar_connected">¡Calendario conectado correctamente! Tu resumen diario ahora incluirá los próximos eventos.</string>
+    <string name="linked_calendar_link_failed">No se pudo vincular el Calendario</string>
+    <string name="linked_calendar_link_error">Error al vincular el Calendario: %1$d - %2$s</string>
+    <string name="linked_calendar_disconnected">Calendario desconectado</string>
+    <string name="linked_calendar_disconnect_failed">No se pudo desconectar el calendario: %1$s</string>
+    <string name="linked_unlink_failed">No se pudo desvincular la cuenta: %1$s</string>
     <string name="onboarding_topics_load_failed">No se pudieron cargar los temas. Puedes continuar y elegirlos más tarde.</string>
     <string name="home_suggest_topic_failed">No se pudo sugerir el tema</string>
     <string name="live_badge">● EN VIVO</string>

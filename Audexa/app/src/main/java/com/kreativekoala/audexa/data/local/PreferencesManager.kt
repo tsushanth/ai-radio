@@ -30,6 +30,9 @@ class PreferencesManager @Inject constructor(
         val USER_EMAIL = stringPreferencesKey("user_email")
         val USER_NAME = stringPreferencesKey("user_name")
         val ACCESS_TOKEN = stringPreferencesKey("access_token")
+        val HAS_LINKED_GOOGLE = booleanPreferencesKey("has_linked_google")
+        val LINKED_EMAIL = stringPreferencesKey("linked_email")
+        val LINKED_PROVIDER = stringPreferencesKey("linked_provider")
         val HAS_COMPLETED_ONBOARDING = booleanPreferencesKey("has_completed_onboarding")
         val BOOKMARKED_TOPICS = stringSetPreferencesKey("bookmarked_topics")
         val HIDDEN_TOPICS = stringSetPreferencesKey("hidden_topics")
@@ -42,10 +45,16 @@ class PreferencesManager @Inject constructor(
         val LANGUAGE_FALLBACK_FROM = stringPreferencesKey("language_fallback_from")
         val SELECTED_TOPICS = stringSetPreferencesKey("selected_topics")
         val APP_THEME = stringPreferencesKey("app_theme")
+        val EMAIL_ENABLED = booleanPreferencesKey("email_enabled")
+        val CALENDAR_ENABLED = booleanPreferencesKey("calendar_enabled")
         val VOICE_HOST1 = stringPreferencesKey("voice_host1")
         val VOICE_HOST2 = stringPreferencesKey("voice_host2")
 
         // Cached episode for today (to avoid regeneration)
+        val CACHED_EPISODE_ID = stringPreferencesKey("cached_episode_id")
+        val CACHED_EPISODE_AUDIO_URL = stringPreferencesKey("cached_episode_audio_url")
+        val CACHED_EPISODE_DURATION = intPreferencesKey("cached_episode_duration")
+        val CACHED_EPISODE_DATE = stringPreferencesKey("cached_episode_date")
 
         // Notification settings
         val NOTIFICATIONS_ENABLED = booleanPreferencesKey("notifications_enabled")
@@ -53,6 +62,7 @@ class PreferencesManager @Inject constructor(
         val BRIEFING_TIME_MINUTE = intPreferencesKey("briefing_time_minute")
         val BRIEFING_TIMEZONE = stringPreferencesKey("briefing_timezone")
         val FCM_TOKEN = stringPreferencesKey("fcm_token")
+        val INCLUDE_TOPIC_UPDATES = booleanPreferencesKey("include_topic_updates")
 
         // Radio languages (comma-separated codes, e.g. "en,es,hi")
         val RADIO_LANGUAGES = stringPreferencesKey("radio_languages")
@@ -83,12 +93,27 @@ class PreferencesManager @Inject constructor(
         val BRIEFING_INSTALL_ID = stringPreferencesKey("briefing_install_id")
     }
 
+    /**
+     * Cached episode data for persistence
+     */
+    data class CachedEpisode(
+        val id: String,
+        val audioUrl: String,
+        val durationSeconds: Int,
+        val date: String  // YYYY-MM-DD format
+    )
+
     // Auth state
     val isLoggedIn: Flow<Boolean> = dataStore.data.map { it[Keys.IS_LOGGED_IN] ?: false }
     val userId: Flow<String?> = dataStore.data.map { it[Keys.USER_ID] }
     val userEmail: Flow<String?> = dataStore.data.map { it[Keys.USER_EMAIL] }
     val userName: Flow<String?> = dataStore.data.map { it[Keys.USER_NAME] }
     val accessToken: Flow<String?> = dataStore.data.map { it[Keys.ACCESS_TOKEN] }
+
+    // Linked accounts
+    val hasLinkedGoogle: Flow<Boolean> = dataStore.data.map { it[Keys.HAS_LINKED_GOOGLE] ?: false }
+    val linkedEmail: Flow<String?> = dataStore.data.map { it[Keys.LINKED_EMAIL] }
+    val linkedProvider: Flow<String?> = dataStore.data.map { it[Keys.LINKED_PROVIDER] }
 
     // Onboarding
     val hasCompletedOnboarding: Flow<Boolean> = dataStore.data.map { 
@@ -164,6 +189,14 @@ class PreferencesManager @Inject constructor(
         it[Keys.APP_THEME] ?: "system"
     }
 
+    // Email/Calendar integration
+    val emailEnabled: Flow<Boolean> = dataStore.data.map {
+        it[Keys.EMAIL_ENABLED] ?: true  // Default to true
+    }
+    val calendarEnabled: Flow<Boolean> = dataStore.data.map {
+        it[Keys.CALENDAR_ENABLED] ?: true  // Default to true
+    }
+
     // Voice preferences
     val voiceHost1: Flow<String?> = dataStore.data.map {
         it[Keys.VOICE_HOST1]
@@ -187,6 +220,9 @@ class PreferencesManager @Inject constructor(
     }
     val fcmToken: Flow<String?> = dataStore.data.map {
         it[Keys.FCM_TOKEN]
+    }
+    val includeTopicUpdates: Flow<Boolean> = dataStore.data.map {
+        it[Keys.INCLUDE_TOPIC_UPDATES] ?: true  // Default to true
     }
 
     // Subscription (cached for offline/instant access)
@@ -255,6 +291,18 @@ class PreferencesManager @Inject constructor(
             if (email != null) prefs[Keys.USER_EMAIL] = email
             if (name != null) prefs[Keys.USER_NAME] = name
             if (token != null) prefs[Keys.ACCESS_TOKEN] = token
+        }
+    }
+
+    suspend fun setLinkedAccount(
+        hasLinked: Boolean,
+        email: String? = null,
+        provider: String? = null
+    ) {
+        dataStore.edit { prefs ->
+            prefs[Keys.HAS_LINKED_GOOGLE] = hasLinked
+            if (email != null) prefs[Keys.LINKED_EMAIL] = email
+            if (provider != null) prefs[Keys.LINKED_PROVIDER] = provider
         }
     }
 
@@ -381,6 +429,18 @@ class PreferencesManager @Inject constructor(
         }
     }
 
+    suspend fun setEmailEnabled(enabled: Boolean) {
+        dataStore.edit { prefs ->
+            prefs[Keys.EMAIL_ENABLED] = enabled
+        }
+    }
+
+    suspend fun setCalendarEnabled(enabled: Boolean) {
+        dataStore.edit { prefs ->
+            prefs[Keys.CALENDAR_ENABLED] = enabled
+        }
+    }
+
     suspend fun setVoiceHost1(voiceId: String) {
         dataStore.edit { prefs ->
             prefs[Keys.VOICE_HOST1] = voiceId
@@ -395,6 +455,45 @@ class PreferencesManager @Inject constructor(
 
     suspend fun clearAll() {
         dataStore.edit { it.clear() }
+    }
+
+    // Episode caching for today (to avoid regeneration)
+    suspend fun getCachedEpisode(): CachedEpisode? {
+        return dataStore.data.map { preferences ->
+            val id = preferences[Keys.CACHED_EPISODE_ID]
+            val audioUrl = preferences[Keys.CACHED_EPISODE_AUDIO_URL]
+            val duration = preferences[Keys.CACHED_EPISODE_DURATION]
+            val date = preferences[Keys.CACHED_EPISODE_DATE]
+
+            if (id != null && audioUrl != null && duration != null && date != null) {
+                CachedEpisode(id, audioUrl, duration, date)
+            } else {
+                null
+            }
+        }.first()
+    }
+
+    suspend fun setCachedEpisode(
+        id: String,
+        audioUrl: String,
+        durationSeconds: Int,
+        date: String
+    ) {
+        dataStore.edit { prefs ->
+            prefs[Keys.CACHED_EPISODE_ID] = id
+            prefs[Keys.CACHED_EPISODE_AUDIO_URL] = audioUrl
+            prefs[Keys.CACHED_EPISODE_DURATION] = durationSeconds
+            prefs[Keys.CACHED_EPISODE_DATE] = date
+        }
+    }
+
+    suspend fun clearCachedEpisode() {
+        dataStore.edit { prefs ->
+            prefs.remove(Keys.CACHED_EPISODE_ID)
+            prefs.remove(Keys.CACHED_EPISODE_AUDIO_URL)
+            prefs.remove(Keys.CACHED_EPISODE_DURATION)
+            prefs.remove(Keys.CACHED_EPISODE_DATE)
+        }
     }
 
     // Notification settings
@@ -423,6 +522,12 @@ class PreferencesManager @Inject constructor(
         }
     }
 
+    suspend fun setIncludeTopicUpdates(enabled: Boolean) {
+        dataStore.edit { prefs ->
+            prefs[Keys.INCLUDE_TOPIC_UPDATES] = enabled
+        }
+    }
+
     suspend fun setSubscribed(subscribed: Boolean) {
         dataStore.edit { prefs ->
             prefs[Keys.IS_SUBSCRIBED] = subscribed
@@ -435,7 +540,8 @@ class PreferencesManager @Inject constructor(
                 enabled = prefs[Keys.NOTIFICATIONS_ENABLED] ?: true,
                 hour = prefs[Keys.BRIEFING_TIME_HOUR] ?: 7,
                 minute = prefs[Keys.BRIEFING_TIME_MINUTE] ?: 0,
-                timezone = prefs[Keys.BRIEFING_TIMEZONE] ?: java.util.TimeZone.getDefault().id
+                timezone = prefs[Keys.BRIEFING_TIMEZONE] ?: java.util.TimeZone.getDefault().id,
+                includeTopicUpdates = prefs[Keys.INCLUDE_TOPIC_UPDATES] ?: true
             )
         }.first()
     }
@@ -444,7 +550,8 @@ class PreferencesManager @Inject constructor(
         val enabled: Boolean,
         val hour: Int,
         val minute: Int,
-        val timezone: String
+        val timezone: String,
+        val includeTopicUpdates: Boolean
     )
 
     // Playback speed

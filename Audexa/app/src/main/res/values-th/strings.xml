@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">ลงชื่อเข้าใช้ด้วย Google</string>
     <string name="sign_out">ออกจากระบบ</string>
     <string name="delete_account">ลบบัญชี</string>
-    <string name="auth_description">ฟังพอดแคสต์ที่สร้างโดย AI ในหัวข้อที่คุณสนใจ</string>
+    <string name="auth_description">ฟังพอดแคสต์ที่สร้างโดย AI ในหัวข้อที่คุณสนใจ เชื่อมต่ออีเมลในการตั้งค่าเพื่อรับสรุปรายวันที่ปรับแต่งเฉพาะคุณ</string>
     <string name="auth_terms">เมื่อดำเนินการต่อ คุณยอมรับข้อกำหนดการให้บริการและนโยบายความเป็นส่วนตัวของเรา</string>
     <string name="start">เริ่มต้น</string>
 
@@ -30,7 +30,8 @@
     <string name="good_morning">สวัสดีตอนเช้า</string>
     <string name="good_afternoon">สวัสดีตอนบ่าย</string>
     <string name="good_evening">สวัสดีตอนเย็น</string>
-    <string name="daily_reminder">การเตือนรายวัน</string>
+    <string name="daily_brief">สรุปรายวัน</string>
+    <string name="daily_brief_subtitle">สรุปรายวัน • %s</string>
     <string name="keep_listening">ฟังต่อ</string>
     <string name="your_topics">หัวข้อของคุณ</string>
     <string name="topic_podcasts">พอดแคสต์หัวข้อ</string>
@@ -39,6 +40,8 @@
     <string name="all_topics">หัวข้อทั้งหมด</string>
     <string name="matching_topics">หัวข้อที่ตรงกัน</string>
     <string name="tap_to_explore">แตะเพื่อสำรวจและเล่น</string>
+    <string name="link_account_prompt">เชื่อมต่ออีเมลเพื่อสร้างสรุปที่ปรับแต่งเฉพาะคุณ</string>
+    <string name="link_account">เชื่อมต่อบัญชี</string>
     <string name="find_new_shows">ค้นหารายการใหม่</string>
     <string name="search">ค้นหา</string>
     <string name="clear">ล้าง</string>
@@ -49,6 +52,7 @@
     <string name="linked_accounts">บัญชีที่เชื่อมต่อ</string>
     <string name="preferences">การตั้งค่า</string>
     <string name="podcast_language">ภาษาพอดแคสต์</string>
+    <string name="briefing_time">เวลาสรุป</string>
     <string name="topics">หัวข้อ</string>
     <string name="voice_preference">การตั้งค่าเสียง</string>
     <string name="hidden_topics">หัวข้อที่ซ่อน</string>
@@ -80,11 +84,13 @@
     <string name="ad_free">ไร้โฆษณา</string>
     <string name="active_subscription">การสมัครสมาชิกที่ใช้งานอยู่</string>
     <string name="remove_all_ads">ลบโฆษณาทั้งหมด</string>
+    <string name="email_accounts">บัญชีอีเมล</string>
     <string name="app_theme">ธีมแอป</string>
     <string name="voice_settings">การตั้งค่าเสียง</string>
     <string name="choose_podcast_voices">เลือกเสียงพอดแคสต์</string>
     <string name="hidden_count">ซ่อน %d รายการ</string>
     <string name="notifications">การแจ้งเตือน</string>
+    <string name="daily_brief_reminders">การเตือนสรุปรายวัน</string>
     <string name="sign_out_confirm">คุณแน่ใจหรือไม่ว่าต้องการออกจากระบบ?</string>
     <string name="delete_account_confirm">คุณแน่ใจหรือไม่ว่าต้องการลบบัญชี? การดำเนินการนี้จะลบข้อมูลทั้งหมดของคุณอย่างถาวร รวมถึงพอดแคสต์ การตั้งค่า และบัญชีที่เชื่อมต่อ การดำเนินการนี้ไม่สามารถเลิกทำได้</string>
     <string name="delete_account_signin_again">การลงชื่อเข้าใช้ของคุณหมดอายุ บัญชีของคุณจึงไม่ถูกลบและไม่มีสิ่งใดถูกนำออก โปรดออกจากระบบ ลงชื่อเข้าใช้อีกครั้ง แล้วลองลบบัญชีอีกครั้ง</string>
@@ -124,18 +130,33 @@
 
     <!-- Errors -->
     <string name="error_generic">เกิดข้อผิดพลาด</string>
+    <string name="error_network">ข้อผิดพลาดของเครือข่าย กรุณาตรวจสอบการเชื่อมต่อของคุณ</string>
     <string name="error_auth">การยืนยันตัวตนล้มเหลว</string>
+    <string name="error_no_internet">ไม่มีการเชื่อมต่ออินเทอร์เน็ต กรุณาตรวจสอบเครือข่ายของคุณแล้วลองอีกครั้ง</string>
+    <string name="generation_failed">การสร้างล้มเหลว</string>
 
     <!-- Misc -->
     <string name="min_daily">%d นาทีต่อวัน</string>
+    <string name="connected">เชื่อมต่อแล้ว</string>
+    <string name="not_connected">ไม่ได้เชื่อมต่อ</string>
+    <string name="not_connected_lower">ไม่ได้เชื่อมต่อ</string>
+    <string name="coming_soon">เร็วๆ นี้</string>
     <string name="microsoft_coming_soon">การเชื่อมต่อบัญชี Microsoft กำลังจะมาเร็วๆ นี้ คอยติดตาม!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">ยินดีต้อนรับสู่ Audexa</string>
     <string name="welcome_description">วิทยุ AI ส่วนตัวที่เปลี่ยนข่าวล่าสุด เทคโนโลยี และหัวข้อต่างๆ ให้เป็นสรุปแบบพอดแคสต์ที่น่าสนใจ</string>
     <string name="get_started">เริ่มต้นใช้งาน</string>
+    <string name="connect_your_account">เชื่อมต่อบัญชีของคุณ</string>
+    <string name="connect_account_description">เชื่อมต่อบัญชี Google เพื่อรับสรุปรายวันที่ปรับแต่งจากอีเมลและปฏิทินของคุณ</string>
+    <string name="gmail">Gmail</string>
+    <string name="calendar">ปฏิทิน</string>
+    <string name="include_email_highlights">รวมไฮไลต์อีเมลในสรุปของคุณ</string>
+    <string name="include_calendar_events">รวมกิจกรรมที่กำลังจะมาถึงในสรุปของคุณ</string>
     <string name="continue_button">ดำเนินการต่อ</string>
     <string name="skip_for_now">ข้ามไปก่อน</string>
+    <string name="connect_later_hint">คุณสามารถเชื่อมต่อภายหลังได้ในการตั้งค่า</string>
+    <string name="connect">เชื่อมต่อ</string>
     <string name="choose_your_interests">เลือกความสนใจของคุณ</string>
     <string name="choose_interests_description">เลือกหัวข้อที่คุณต้องการฟัง เราจะสร้างตอนรายวันเฉพาะสำหรับคุณ</string>
     <string name="topics_selected">เลือก %d หัวข้อ</string>
@@ -143,7 +164,23 @@
     <string name="complete_setup">ตั้งค่าเสร็จสิ้น</string>
 
     <!-- Linked Accounts -->
+    <string name="enable_daily_brief">เปิดใช้สรุปรายวัน</string>
+    <string name="enable_daily_brief_description">เชื่อมต่อ Gmail เพื่อรับสรุปรายวันที่ปรับแต่งจากอีเมลของคุณ เราจะสรุปการอัปเดตสำคัญเพื่อให้คุณเริ่มต้นวันอย่างรอบรู้</string>
+    <string name="google_calendar">Google ปฏิทิน</string>
+    <string name="outlook">Outlook</string>
+    <string name="daily_brief_sources">แหล่งข้อมูลสรุปรายวัน</string>
+    <string name="email_summaries">สรุปอีเมล</string>
+    <string name="include_email_in_brief">รวมสรุปอีเมลในสรุปรายวัน</string>
+    <string name="calendar_events">กิจกรรมปฏิทิน</string>
+    <string name="include_calendar_in_brief">รวมกิจกรรมที่กำลังจะมาถึงในสรุปรายวัน</string>
+    <string name="unlink">ยกเลิกการเชื่อมต่อ</string>
     <string name="soon">เร็วๆ นี้</string>
+    <string name="your_privacy">ความเป็นส่วนตัวของคุณ</string>
+    <string name="privacy_note">เพื่อสร้างสรุปของคุณ เซิร์ฟเวอร์ของเราจะอ่านอีเมล Gmail ล่าสุดและกิจกรรมในปฏิทินของคุณ ชื่อผู้ส่ง หัวเรื่อง และ 100 อักขระแรกของอีเมลสำคัญ รวมถึงชื่อ เวลา และสถานที่ของกิจกรรม จะถูกส่งไปยัง Anthropic ผู้ให้บริการ AI ของเรา เพื่อเขียนสคริปต์ เราไม่เก็บข้อความอีเมลของคุณ แต่ไฟล์เสียงสรุปที่สร้างเสร็จจะถูกเก็บไว้จนกว่าคุณจะลบบัญชี การยกเลิกการเชื่อมต่อไม่ได้ลบสิทธิ์เข้าถึง Google ที่เก็บไว้ในเซิร์ฟเวอร์ของเรา แต่ลบบัญชีในโปรไฟล์จะลบให้</string>
+    <string name="microsoft_outlook_coming_soon">การเชื่อมต่อ Microsoft Outlook จะพร้อมใช้งานในการอัปเดตในอนาคต</string>
+    <string name="gmail_linking_cancelled">การเชื่อมต่อ Gmail ถูกยกเลิก</string>
+    <string name="calendar_linking_cancelled">การเชื่อมต่อปฏิทินถูกยกเลิก</string>
+    <string name="reconnect">เชื่อมต่อใหม่</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">ไม่มีหัวข้อที่ซ่อน</string>
@@ -234,6 +271,12 @@
     <string name="permission">สิทธิ์</string>
     <string name="enabled">เปิดใช้งานแล้ว</string>
     <string name="not_enabled">ไม่ได้เปิดใช้งาน</string>
+    <string name="daily_brief_schedule">กำหนดการสรุปรายวัน</string>
+    <string name="daily_brief_notifications">การแจ้งเตือนสรุปรายวัน</string>
+    <string name="daily_brief_notify_hint">รับการแจ้งเตือนเมื่อสรุปของคุณพร้อมแล้ว</string>
+    <string name="daily_brief_content">เนื้อหาสรุปรายวัน</string>
+    <string name="include_topic_updates">รวมการอัปเดตหัวข้อ</string>
+    <string name="include_topic_updates_hint">เพิ่มหัวข้อข่าวจากหัวข้อของคุณในสรุปรายวัน</string>
     <string name="notification_info">สรุปรายวันของคุณจะถูกสร้างและพร้อมในเวลาที่กำหนด คุณจะได้รับการแจ้งเตือนเมื่อพร้อมเล่น</string>
     <string name="select_time">เลือกเวลา</string>
 
@@ -268,12 +311,16 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">สวัสดีตอนเช้า!</string>
+    <string name="notification_daily_brief_text">ถึงเวลาสรุปรายวันของคุณ แตะเพื่อติดตามอีเมล ปฏิทิน และข่าวสาร</string>
+    <string name="daily_brief_channel_description">การแจ้งเตือนเตือนความจำสรุปรายวัน</string>
     <string name="radio_topic_channel_name">การเตือนหัวข้อวิทยุ</string>
     <string name="radio_topic_channel_description">รับการแจ้งเตือนเมื่อหัวข้อที่บุ๊กมาร์กไว้กำลังเล่นบน Audexa Radio</string>
     <string name="radio_topic_notification_title">ตอนนี้ใน Audexa Radio</string>
     <string name="radio_topic_notification_body">%1$s กำลังออกอากาศสด แตะเพื่อรับฟัง</string>
 
     <!-- Daily Brief Playback -->
+    <string name="daily_brief_title_format">สรุปรายวัน - %s</string>
+    <string name="daily_brief_description">สรุปตอนเช้าที่ปรับแต่งเฉพาะคุณ</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">วันนี้ใน Audexa</string>
@@ -329,6 +376,10 @@
     <string name="ask_err_no_coverage">เราไม่พบข่าวล่าสุดเกี่ยวกับเรื่องนี้มากพอ จึงไม่ได้สร้างตอน</string>
     <string name="ask_err_failed">ไม่สามารถสร้างตอนได้ โปรดลองอีกครั้ง</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
+    <string name="job_error_relink">ต้องต่ออายุการเชื่อมต่อบัญชีอีเมลของคุณ โปรดเชื่อมต่อบัญชีอีกครั้ง</string>
+    <string name="job_error_no_content">ตอนนี้ยังมีเนื้อหาไม่พอที่จะสร้างพอดแคสต์ ลองใหม่ภายหลังเมื่อคุณมีอีเมลมากขึ้น</string>
+    <string name="job_error_retry">เกิดปัญหาในการสร้างพอดแคสต์ของคุณ โปรดลองอีกครั้ง</string>
+    <string name="job_error_unknown">เกิดข้อผิดพลาดบางอย่าง โปรดลองอีกครั้ง หากยังเป็นอยู่โปรดติดต่อฝ่ายสนับสนุน</string>
     <string name="category_news">ข่าว</string>
     <string name="category_technology">เทคโนโลยี</string>
     <string name="category_business">ธุรกิจ</string>

@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="auth_err_gmail_not_granted">Доступ до Gmail не надано. Торкнись «Підключити» ще раз і обов\'язково дозволь доступ до Gmail, коли з\'явиться запит.</string>
+    <string name="auth_err_calendar_not_granted">Доступ до Календаря не надано. Торкнись «Підключити» ще раз і обов\'язково дозволь доступ до Календаря, коли з\'явиться запит.</string>
+    <string name="auth_err_more_permissions">Потрібні додаткові дозволи. Спробуй ще раз.</string>
+    <string name="auth_err_gmail_failed">Не вдалося підключити Gmail. Спробуй ще раз.</string>
+    <string name="auth_err_calendar_failed">Не вдалося підключити Календар. Спробуй ще раз.</string>
     <string name="auth_err_sign_in_failed">Не вдалося увійти</string>
     <string name="auth_err_continue_failed">Не вдалося продовжити</string>
+    <string name="linked_gmail_connected">Gmail успішно підключено! Тепер твій щоденний брифінг включатиме підсумки листів.</string>
+    <string name="linked_gmail_link_failed">Не вдалося прив\'язати акаунт Gmail</string>
+    <string name="linked_gmail_link_error">Не вдалося прив\'язати Gmail: %1$d - %2$s</string>
+    <string name="linked_gmail_unlinked">Акаунт Gmail відв\'язано</string>
+    <string name="linked_calendar_connected">Календар успішно підключено! Тепер твій щоденний брифінг включатиме майбутні події.</string>
+    <string name="linked_calendar_link_failed">Не вдалося прив\'язати Календар</string>
+    <string name="linked_calendar_link_error">Не вдалося прив\'язати Календар: %1$d - %2$s</string>
+    <string name="linked_calendar_disconnected">Календар відключено</string>
+    <string name="linked_calendar_disconnect_failed">Не вдалося відключити календар: %1$s</string>
+    <string name="linked_unlink_failed">Не вдалося відв\'язати акаунт: %1$s</string>
     <string name="onboarding_topics_load_failed">Не вдалося завантажити теми. Можеш продовжити й обрати їх пізніше.</string>
     <string name="home_suggest_topic_failed">Не вдалося запропонувати тему</string>
     <string name="live_badge">● НАЖИВО</string>

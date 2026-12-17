@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="auth_err_gmail_not_granted">Gmail 접근 권한이 허용되지 않았습니다. 연결을 다시 탭하고 안내가 표시되면 Gmail 접근을 허용해 주세요.</string>
+    <string name="auth_err_calendar_not_granted">캘린더 접근 권한이 허용되지 않았습니다. 연결을 다시 탭하고 안내가 표시되면 캘린더 접근을 허용해 주세요.</string>
+    <string name="auth_err_more_permissions">추가 권한이 필요합니다. 다시 시도해 주세요.</string>
+    <string name="auth_err_gmail_failed">Gmail을 연결하지 못했습니다. 다시 시도해 주세요.</string>
+    <string name="auth_err_calendar_failed">캘린더를 연결하지 못했습니다. 다시 시도해 주세요.</string>
     <string name="auth_err_sign_in_failed">로그인에 실패했습니다</string>
     <string name="auth_err_continue_failed">계속하지 못했습니다</string>
+    <string name="linked_gmail_connected">Gmail이 연결되었습니다! 이제 일일 브리핑에 이메일 요약이 포함됩니다.</string>
+    <string name="linked_gmail_link_failed">Gmail 계정을 연결하지 못했습니다</string>
+    <string name="linked_gmail_link_error">Gmail 연결 실패: %1$d - %2$s</string>
+    <string name="linked_gmail_unlinked">Gmail 계정 연결이 해제되었습니다</string>
+    <string name="linked_calendar_connected">캘린더가 연결되었습니다! 이제 일일 브리핑에 다가오는 일정이 포함됩니다.</string>
+    <string name="linked_calendar_link_failed">캘린더를 연결하지 못했습니다</string>
+    <string name="linked_calendar_link_error">캘린더 연결 실패: %1$d - %2$s</string>
+    <string name="linked_calendar_disconnected">캘린더 연결이 해제되었습니다</string>
+    <string name="linked_calendar_disconnect_failed">캘린더 연결을 해제하지 못했습니다: %1$s</string>
+    <string name="linked_unlink_failed">계정 연결을 해제하지 못했습니다: %1$s</string>
     <string name="onboarding_topics_load_failed">주제를 불러오지 못했습니다. 계속 진행한 뒤 나중에 선택할 수 있습니다.</string>
     <string name="home_suggest_topic_failed">주제를 제안하지 못했습니다</string>
     <string name="live_badge">● LIVE</string>

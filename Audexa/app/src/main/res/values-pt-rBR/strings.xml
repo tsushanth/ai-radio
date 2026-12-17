@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">Entrar com Google</string>
     <string name="sign_out">Sair</string>
     <string name="delete_account">Excluir conta</string>
-    <string name="auth_description">Ouça podcasts gerados por IA sobre temas do seu interesse.</string>
+    <string name="auth_description">Ouça podcasts gerados por IA sobre temas do seu interesse. Vincule seu e-mail nas configurações para receber resumos diários personalizados.</string>
     <string name="auth_terms">Ao continuar, você concorda com nossos Termos de Serviço e Política de Privacidade</string>
     <string name="start">Começar</string>
 
@@ -30,7 +30,8 @@
     <string name="good_morning">Bom dia</string>
     <string name="good_afternoon">Boa tarde</string>
     <string name="good_evening">Boa noite</string>
-    <string name="daily_reminder">Lembrete diário</string>
+    <string name="daily_brief">Resumo diário</string>
+    <string name="daily_brief_subtitle">Resumo diário • %s</string>
     <string name="keep_listening">Continue ouvindo</string>
     <string name="your_topics">Seus temas</string>
     <string name="topic_podcasts">Podcasts de temas</string>
@@ -39,6 +40,8 @@
     <string name="all_topics">Todos os temas</string>
     <string name="matching_topics">Temas correspondentes</string>
     <string name="tap_to_explore">Toque para explorar e ouvir</string>
+    <string name="link_account_prompt">Vincule seu e-mail para gerar resumos personalizados</string>
+    <string name="link_account">Vincular conta</string>
     <string name="find_new_shows">Encontrar novos programas</string>
     <string name="search">Pesquisar</string>
     <string name="clear">Limpar</string>
@@ -49,6 +52,7 @@
     <string name="linked_accounts">Contas vinculadas</string>
     <string name="preferences">Preferências</string>
     <string name="podcast_language">Idioma do podcast</string>
+    <string name="briefing_time">Horário do resumo</string>
     <string name="topics">Temas</string>
     <string name="voice_preference">Preferência de voz</string>
     <string name="hidden_topics">Temas ocultos</string>
@@ -80,11 +84,13 @@
     <string name="ad_free">Sem anúncios</string>
     <string name="active_subscription">Assinatura ativa</string>
     <string name="remove_all_ads">Remover todos os anúncios</string>
+    <string name="email_accounts">Contas de e-mail</string>
     <string name="app_theme">Tema do aplicativo</string>
     <string name="voice_settings">Configurações de voz</string>
     <string name="choose_podcast_voices">Escolha as vozes do podcast</string>
     <string name="hidden_count">%d ocultos</string>
     <string name="notifications">Notificações</string>
+    <string name="daily_brief_reminders">Lembretes do resumo diário</string>
     <string name="sign_out_confirm">Tem certeza de que deseja sair?</string>
     <string name="delete_account_confirm">Tem certeza de que deseja excluir sua conta? Isso excluirá permanentemente todos os seus dados, incluindo podcasts, preferências e contas vinculadas. Esta ação não pode ser desfeita.</string>
     <string name="delete_account_signin_again">Seu login expirou, então sua conta não foi excluída e nada foi removido. Saia, entre novamente e tente excluir a conta de novo.</string>
@@ -124,18 +130,33 @@
 
     <!-- Errors -->
     <string name="error_generic">Algo deu errado</string>
+    <string name="error_network">Erro de rede. Verifique sua conexão.</string>
     <string name="error_auth">Falha na autenticação</string>
+    <string name="error_no_internet">Sem conexão com a internet. Verifique sua rede e tente novamente.</string>
+    <string name="generation_failed">Falha na geração</string>
 
     <!-- Misc -->
     <string name="min_daily">%d min por dia</string>
+    <string name="connected">Conectado</string>
+    <string name="not_connected">Não conectado</string>
+    <string name="not_connected_lower">Não conectado</string>
+    <string name="coming_soon">Em breve</string>
     <string name="microsoft_coming_soon">A integração com a Microsoft chega em breve. Fique de olho!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">Boas-vindas ao Audexa</string>
     <string name="welcome_description">Sua rádio personalizada com IA que transforma as últimas notícias, tecnologia e temas em resumos envolventes no estilo podcast.</string>
     <string name="get_started">Começar</string>
+    <string name="connect_your_account">Conecte sua conta</string>
+    <string name="connect_account_description">Vincule sua conta Google para receber resumos diários personalizados com base nos seus e-mails e no seu calendário.</string>
+    <string name="gmail">Gmail</string>
+    <string name="calendar">Calendário</string>
+    <string name="include_email_highlights">Incluir destaques de e-mail no seu resumo</string>
+    <string name="include_calendar_events">Incluir próximos eventos no seu resumo</string>
     <string name="continue_button">Continuar</string>
     <string name="skip_for_now">Pular por enquanto</string>
+    <string name="connect_later_hint">Você sempre pode conectar depois, em Configurações</string>
+    <string name="connect">Conectar</string>
     <string name="choose_your_interests">Escolha seus interesses</string>
     <string name="choose_interests_description">Selecione os temas que você gostaria de ouvir. Vamos gerar episódios diários só para você.</string>
     <string name="topics_selected">Temas selecionados: %d%s</string>
@@ -143,7 +164,23 @@
     <string name="complete_setup">Concluir configuração</string>
 
     <!-- Linked Accounts -->
+    <string name="enable_daily_brief">Ativar resumo diário</string>
+    <string name="enable_daily_brief_description">Conecte seu Gmail para receber resumos diários personalizados com base nos seus e-mails. Vamos resumir as atualizações importantes para você começar o dia bem informado.</string>
+    <string name="google_calendar">Google Calendar</string>
+    <string name="outlook">Outlook</string>
+    <string name="daily_brief_sources">Fontes do resumo diário</string>
+    <string name="email_summaries">Resumos de e-mail</string>
+    <string name="include_email_in_brief">Incluir resumos de e-mail no resumo diário</string>
+    <string name="calendar_events">Eventos do calendário</string>
+    <string name="include_calendar_in_brief">Incluir próximos eventos no resumo diário</string>
+    <string name="unlink">Desvincular</string>
     <string name="soon">Em breve</string>
+    <string name="your_privacy">Sua privacidade</string>
+    <string name="privacy_note">Para criar seu resumo, nosso servidor lê seus e-mails recentes do Gmail e os eventos do seu calendário. O nome do remetente, o assunto e os primeiros 100 caracteres dos seus principais e-mails, além de títulos, horários e locais dos eventos, são enviados à Anthropic, nosso provedor de IA, para escrever o roteiro. Não guardamos o texto dos seus e-mails, mas o áudio do resumo é mantido até você excluir sua conta. Desvincular não remove o acesso ao Google guardado em nosso servidor; Excluir conta, no Perfil, remove.</string>
+    <string name="microsoft_outlook_coming_soon">A vinculação com o Microsoft Outlook estará disponível em uma atualização futura.</string>
+    <string name="gmail_linking_cancelled">A vinculação com o Gmail foi cancelada</string>
+    <string name="calendar_linking_cancelled">A vinculação do calendário foi cancelada</string>
+    <string name="reconnect">Reconectar</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">Sem temas ocultos</string>
@@ -234,6 +271,12 @@
     <string name="permission">Permissão</string>
     <string name="enabled">Ativado</string>
     <string name="not_enabled">Não ativado</string>
+    <string name="daily_brief_schedule">Horário do resumo diário</string>
+    <string name="daily_brief_notifications">Notificações do resumo diário</string>
+    <string name="daily_brief_notify_hint">Receba um aviso quando seu resumo estiver pronto</string>
+    <string name="daily_brief_content">Conteúdo do resumo diário</string>
+    <string name="include_topic_updates">Incluir atualizações de temas</string>
+    <string name="include_topic_updates_hint">Adicionar manchetes dos seus temas ao resumo diário</string>
     <string name="notification_info">Seu resumo diário será gerado e ficará pronto no horário programado. Você receberá uma notificação quando ele estiver pronto para ouvir.</string>
     <string name="select_time">Selecionar horário</string>
 
@@ -268,12 +311,16 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Bom dia!</string>
+    <string name="notification_daily_brief_text">Hora do seu resumo diário. Toque para ficar por dentro de e-mails, calendário e notícias.</string>
+    <string name="daily_brief_channel_description">Notificações de lembrete do resumo diário</string>
     <string name="radio_topic_channel_name">Lembretes de temas da rádio</string>
     <string name="radio_topic_channel_description">Receba um aviso quando um tema favorito estiver tocando na Audexa Rádio</string>
     <string name="radio_topic_notification_title">Na Audexa Rádio agora</string>
     <string name="radio_topic_notification_body">%1$s está no ar agora. Toque para sintonizar.</string>
 
     <!-- Daily Brief Playback -->
+    <string name="daily_brief_title_format">Resumo diário - %s</string>
+    <string name="daily_brief_description">Seu resumo matinal personalizado</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">Hoje na Audexa</string>
@@ -331,6 +378,10 @@
     <string name="ask_err_no_coverage">Não encontramos cobertura recente suficiente sobre isso, então não criamos um episódio.</string>
     <string name="ask_err_failed">Não foi possível criar o episódio. Tente novamente.</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
+    <string name="job_error_relink">A conexão da sua conta de e-mail precisa ser renovada. Reconecte sua conta.</string>
+    <string name="job_error_no_content">Não há conteúdo suficiente para criar um podcast agora. Tente novamente mais tarde, quando tiver mais e-mails.</string>
+    <string name="job_error_retry">Tivemos problemas para criar seu podcast. Tente novamente.</string>
+    <string name="job_error_unknown">Algo deu errado. Tente novamente ou entre em contato com o suporte se o problema continuar.</string>
     <string name="category_news">Notícias</string>
     <string name="category_technology">Tecnologia</string>
     <string name="category_business">Negócios</string>

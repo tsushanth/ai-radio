@@ -4,9 +4,11 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import com.kreativekoala.audexa.R
 import android.content.Context
 import com.kreativekoala.audexa.service.BriefingManager
+import android.content.Intent
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.kreativekoala.audexa.data.local.PreferencesManager
 import com.kreativekoala.audexa.data.model.ContentLanguage
 import com.kreativekoala.audexa.data.model.SupportedLanguage
@@ -14,16 +16,24 @@ import com.kreativekoala.audexa.data.model.Topic
 import com.kreativekoala.audexa.data.model.UiLanguage
 import com.kreativekoala.audexa.util.AppLanguageManager
 import com.kreativekoala.audexa.data.remote.SuggestTopicRequest
+import com.kreativekoala.audexa.data.repository.AuthRepository
 import com.kreativekoala.audexa.data.repository.TopicRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 data class OnboardingUiState(
     val currentPage: Int = 0,
+    val googleLinked: Boolean = false,
+    val isLinkingGoogle: Boolean = false,
+    val emailEnabled: Boolean = true,
+    val calendarEnabled: Boolean = false,
+    val isLinkingCalendar: Boolean = false,
+    val linkedEmail: String? = null,
     val topics: List<Topic> = emptyList(),
     val selectedTopicIds: Set<String> = emptySet(),
     val selectedLanguage: SupportedLanguage = SupportedLanguage.ENGLISH,
@@ -41,6 +51,7 @@ data class OnboardingUiState(
 class OnboardingViewModel @Inject constructor(
     @ApplicationContext private val appContext: Context,
     private val preferencesManager: PreferencesManager,
+    private val authRepository: AuthRepository,
     private val topicRepository: TopicRepository,
     private val briefingManager: BriefingManager,
     private val appLanguageManager: AppLanguageManager
@@ -59,6 +70,10 @@ class OnboardingViewModel @Inject constructor(
 
     private fun loadInitialState() {
         viewModelScope.launch {
+            // Check if Google is already linked (from auth flow)
+            val hasLinked = preferencesManager.hasLinkedGoogle.first()
+            val email = preferencesManager.linkedEmail.first()
+
             // Auto-detect device locale
             // Only a language podcasts can be generated in may be pre-selected (and later saved): a Japanese, Korean, Hindi, Chinese
             // or Tagalog device gets the closest supported language (English by default) plus a one-line explanation.
@@ -67,6 +82,8 @@ class OnboardingViewModel @Inject constructor(
             val resolved = ContentLanguage.resolve(deviceLocale)
 
             _uiState.value = _uiState.value.copy(
+                googleLinked = hasLinked,
+                linkedEmail = email,
                 selectedLanguage = resolved.language,
                 unsupportedDeviceLanguage = if (resolved.substituted) languageDisplayName(resolved.requested) else null
             )
@@ -110,13 +127,13 @@ class OnboardingViewModel @Inject constructor(
     // Page navigation
     fun nextPage() {
         val current = _uiState.value.currentPage
-        if (current < 2) {
+        if (current < 3) {
             _uiState.value = _uiState.value.copy(currentPage = current + 1)
         }
     }
 
     fun goToPage(page: Int) {
-        _uiState.value = _uiState.value.copy(currentPage = page.coerceIn(0, 2))
+        _uiState.value = _uiState.value.copy(currentPage = page.coerceIn(0, 3))
     }
 
     // Language selection
@@ -142,11 +159,74 @@ class OnboardingViewModel @Inject constructor(
         }
     }
 
+    // Page 2: Account linking
+    fun getGmailLinkIntent(): Intent {
+        return authRepository.googleSignInClientWithGmail.signInIntent
+    }
+
+    fun getCalendarLinkIntent(): Intent {
+        return authRepository.googleSignInClientWithCalendar.signInIntent
+    }
+
+    fun handleGmailLinkResult(account: GoogleSignInAccount) {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isLinkingGoogle = true, error = null)
+
+            authRepository.linkGmailAccount(account)
+                .onSuccess {
+                    val email = account.email
+                    _uiState.value = _uiState.value.copy(
+                        isLinkingGoogle = false,
+                        googleLinked = true,
+                        emailEnabled = true,
+                        linkedEmail = email
+                    )
+                    preferencesManager.setEmailEnabled(true)
+                }
+                .onFailure { e ->
+                    Log.e(TAG, "Failed to link Gmail: ${e.message}")
+                    _uiState.value = _uiState.value.copy(
+                        isLinkingGoogle = false,
+                        error = e.message ?: "Failed to link Gmail"
+                    )
+                }
+        }
+    }
+
+    fun handleCalendarLinkResult(account: GoogleSignInAccount) {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isLinkingCalendar = true, error = null)
+
+            authRepository.linkCalendarAccount(account)
+                .onSuccess {
+                    _uiState.value = _uiState.value.copy(
+                        isLinkingCalendar = false,
+                        calendarEnabled = true
+                    )
+                }
+                .onFailure { e ->
+                    Log.e(TAG, "Failed to link Calendar: ${e.message}")
+                    _uiState.value = _uiState.value.copy(
+                        isLinkingCalendar = false,
+                        error = e.message ?: "Failed to link Calendar"
+                    )
+                }
+        }
+    }
+
+    fun handleLinkError(message: String) {
+        _uiState.value = _uiState.value.copy(
+            isLinkingGoogle = false,
+            isLinkingCalendar = false,
+            error = message
+        )
+    }
+
     fun clearError() {
         _uiState.value = _uiState.value.copy(error = null)
     }
 
-    // Page 2: Topic selection
+    // Page 3: Topic selection
     fun toggleTopic(topicId: String) {
         val current = _uiState.value.selectedTopicIds
         val updated = if (current.contains(topicId)) {

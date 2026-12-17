@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">Accedi con Google</string>
     <string name="sign_out">Esci</string>
     <string name="delete_account">Elimina account</string>
-    <string name="auth_description">Ascolta podcast generati dall\'IA su argomenti che ti interessano.</string>
+    <string name="auth_description">Ascolta podcast generati dall\'IA su argomenti che ti interessano. Collega la tua e-mail nelle impostazioni per ricevere riepiloghi quotidiani personalizzati.</string>
     <string name="auth_terms">Continuando, accetti i nostri Termini di servizio e la nostra Informativa sulla privacy</string>
     <string name="start">Inizia</string>
 
@@ -30,7 +30,8 @@
     <string name="good_morning">Buongiorno</string>
     <string name="good_afternoon">Buon pomeriggio</string>
     <string name="good_evening">Buonasera</string>
-    <string name="daily_reminder">Promemoria giornaliero</string>
+    <string name="daily_brief">Riepilogo quotidiano</string>
+    <string name="daily_brief_subtitle">Riepilogo quotidiano • %s</string>
     <string name="keep_listening">Continua ad ascoltare</string>
     <string name="your_topics">I tuoi argomenti</string>
     <string name="topic_podcasts">Podcast per argomento</string>
@@ -39,6 +40,8 @@
     <string name="all_topics">Tutti gli argomenti</string>
     <string name="matching_topics">Argomenti corrispondenti</string>
     <string name="tap_to_explore">Tocca per esplorare e ascoltare</string>
+    <string name="link_account_prompt">Collega la tua e-mail per generare riepiloghi personalizzati</string>
+    <string name="link_account">Collega account</string>
     <string name="find_new_shows">Trova nuovi programmi</string>
     <string name="search">Cerca</string>
     <string name="clear">Cancella</string>
@@ -49,6 +52,7 @@
     <string name="linked_accounts">Account collegati</string>
     <string name="preferences">Preferenze</string>
     <string name="podcast_language">Lingua del podcast</string>
+    <string name="briefing_time">Ora del riepilogo</string>
     <string name="topics">Argomenti</string>
     <string name="voice_preference">Voce preferita</string>
     <string name="hidden_topics">Argomenti nascosti</string>
@@ -80,11 +84,13 @@
     <string name="ad_free">Senza pubblicità</string>
     <string name="active_subscription">Abbonamento attivo</string>
     <string name="remove_all_ads">Rimuovi tutte le pubblicità</string>
+    <string name="email_accounts">Account e-mail</string>
     <string name="app_theme">Tema dell\'app</string>
     <string name="voice_settings">Impostazioni vocali</string>
     <string name="choose_podcast_voices">Scegli le voci del podcast</string>
     <string name="hidden_count">%d nascosti</string>
     <string name="notifications">Notifiche</string>
+    <string name="daily_brief_reminders">Promemoria del riepilogo quotidiano</string>
     <string name="sign_out_confirm">Vuoi davvero uscire?</string>
     <string name="delete_account_confirm">Vuoi davvero eliminare il tuo account? Verranno eliminati definitivamente tutti i tuoi dati, inclusi podcast, preferenze e account collegati. Questa azione non può essere annullata.</string>
     <string name="delete_account_signin_again">Il tuo accesso è scaduto, quindi il tuo account non è stato eliminato e non è stato rimosso nulla. Esci, accedi di nuovo e riprova a eliminare l\'account.</string>
@@ -124,18 +130,33 @@
 
     <!-- Errors -->
     <string name="error_generic">Qualcosa è andato storto</string>
+    <string name="error_network">Errore di rete. Controlla la connessione.</string>
     <string name="error_auth">Autenticazione non riuscita</string>
+    <string name="error_no_internet">Nessuna connessione a Internet. Controlla la rete e riprova.</string>
+    <string name="generation_failed">Generazione non riuscita</string>
 
     <!-- Misc -->
     <string name="min_daily">%d min al giorno</string>
+    <string name="connected">Collegato</string>
+    <string name="not_connected">Non collegato</string>
+    <string name="not_connected_lower">Non collegato</string>
+    <string name="coming_soon">Prossimamente</string>
     <string name="microsoft_coming_soon">L\'integrazione con gli account Microsoft arriverà presto. Resta aggiornato!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">Ti diamo il benvenuto su Audexa</string>
     <string name="welcome_description">La tua radio con IA personalizzata, che trasforma le ultime notizie, la tecnologia e i tuoi argomenti preferiti in coinvolgenti riepiloghi in stile podcast.</string>
     <string name="get_started">Inizia</string>
+    <string name="connect_your_account">Collega il tuo account</string>
+    <string name="connect_account_description">Collega il tuo account Google per ricevere riepiloghi quotidiani personalizzati da e-mail e calendario.</string>
+    <string name="gmail">Gmail</string>
+    <string name="calendar">Calendario</string>
+    <string name="include_email_highlights">Includi i punti salienti delle e-mail nel tuo riepilogo</string>
+    <string name="include_calendar_events">Includi i prossimi eventi nel tuo riepilogo</string>
     <string name="continue_button">Continua</string>
     <string name="skip_for_now">Salta per ora</string>
+    <string name="connect_later_hint">Puoi sempre collegarlo più tardi nelle Impostazioni</string>
+    <string name="connect">Collega</string>
     <string name="choose_your_interests">Scegli i tuoi interessi</string>
     <string name="choose_interests_description">Seleziona gli argomenti che vorresti ascoltare. Genereremo episodi quotidiani solo per te.</string>
     <string name="topics_selected">Argomenti selezionati: %d%s</string>
@@ -143,7 +164,23 @@
     <string name="complete_setup">Termina configurazione</string>
 
     <!-- Linked Accounts -->
+    <string name="enable_daily_brief">Attiva il riepilogo quotidiano</string>
+    <string name="enable_daily_brief_description">Collega Gmail per ricevere riepiloghi quotidiani personalizzati in base alle tue e-mail. Riassumeremo gli aggiornamenti importanti, così inizi la giornata già al corrente di tutto.</string>
+    <string name="google_calendar">Google Calendar</string>
+    <string name="outlook">Outlook</string>
+    <string name="daily_brief_sources">Fonti del riepilogo quotidiano</string>
+    <string name="email_summaries">Riepiloghi e-mail</string>
+    <string name="include_email_in_brief">Includi i riepiloghi delle e-mail nel riepilogo quotidiano</string>
+    <string name="calendar_events">Eventi del calendario</string>
+    <string name="include_calendar_in_brief">Includi i prossimi eventi nel riepilogo quotidiano</string>
+    <string name="unlink">Scollega</string>
     <string name="soon">Presto</string>
+    <string name="your_privacy">La tua privacy</string>
+    <string name="privacy_note">Per creare il tuo riepilogo, il nostro server legge le tue e-mail Gmail recenti e gli eventi del calendario. Il nome del mittente, l\'oggetto e i primi 100 caratteri delle e-mail principali, insieme a titoli, orari e luoghi degli eventi, vengono inviati ad Anthropic, il nostro fornitore di IA, per scrivere il copione. Non conserviamo il testo delle tue e-mail, ma l\'audio del riepilogo viene conservato finché non elimini il tuo account. Scollega non rimuove l\'accesso a Google salvato sul nostro server; Elimina account, nel Profilo, lo fa.</string>
+    <string name="microsoft_outlook_coming_soon">Il collegamento con Microsoft Outlook sarà disponibile in un futuro aggiornamento.</string>
+    <string name="gmail_linking_cancelled">Il collegamento con Gmail è stato annullato</string>
+    <string name="calendar_linking_cancelled">Il collegamento del calendario è stato annullato</string>
+    <string name="reconnect">Ricollega</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">Nessun argomento nascosto</string>
@@ -234,6 +271,12 @@
     <string name="permission">Autorizzazione</string>
     <string name="enabled">Attivate</string>
     <string name="not_enabled">Non attivate</string>
+    <string name="daily_brief_schedule">Orario del riepilogo quotidiano</string>
+    <string name="daily_brief_notifications">Notifiche del riepilogo quotidiano</string>
+    <string name="daily_brief_notify_hint">Ricevi una notifica quando il tuo riepilogo è pronto</string>
+    <string name="daily_brief_content">Contenuto del riepilogo quotidiano</string>
+    <string name="include_topic_updates">Includi aggiornamenti sugli argomenti</string>
+    <string name="include_topic_updates_hint">Aggiungi al riepilogo quotidiano i titoli dei tuoi argomenti</string>
     <string name="notification_info">Il tuo riepilogo quotidiano verrà generato e sarà pronto all\'ora programmata. Riceverai una notifica quando sarà pronto per l\'ascolto.</string>
     <string name="select_time">Seleziona l\'ora</string>
 
@@ -268,12 +311,16 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Buongiorno!</string>
+    <string name="notification_daily_brief_text">È l\'ora del tuo riepilogo quotidiano. Tocca per aggiornarti su e-mail, calendario e notizie.</string>
+    <string name="daily_brief_channel_description">Notifiche promemoria del riepilogo quotidiano</string>
     <string name="radio_topic_channel_name">Promemoria argomenti della radio</string>
     <string name="radio_topic_channel_description">Ricevi una notifica quando un argomento nei segnalibri va in onda su Audexa Radio</string>
     <string name="radio_topic_notification_title">Ora su Audexa Radio</string>
     <string name="radio_topic_notification_body">%1$s è in onda in diretta. Tocca per sintonizzarti.</string>
 
     <!-- Daily Brief Playback -->
+    <string name="daily_brief_title_format">Riepilogo quotidiano - %s</string>
+    <string name="daily_brief_description">Il tuo riepilogo mattutino personalizzato</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">Oggi su Audexa</string>
@@ -331,6 +378,10 @@
     <string name="ask_err_no_coverage">Non abbiamo trovato abbastanza notizie recenti su questo tema, quindi non abbiamo creato un episodio.</string>
     <string name="ask_err_failed">Non è stato possibile creare l\'episodio. Riprova.</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
+    <string name="job_error_relink">La connessione del tuo account email deve essere rinnovata. Ricollega il tuo account.</string>
+    <string name="job_error_no_content">Al momento non c\'è abbastanza contenuto per creare un podcast. Riprova più tardi, quando avrai più email.</string>
+    <string name="job_error_retry">Abbiamo avuto problemi a creare il tuo podcast. Riprova.</string>
+    <string name="job_error_unknown">Qualcosa è andato storto. Riprova o contatta l\'assistenza se il problema persiste.</string>
     <string name="category_news">Notizie</string>
     <string name="category_technology">Tecnologia</string>
     <string name="category_business">Economia</string>

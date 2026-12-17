@@ -36,6 +36,7 @@ sealed class Screen(val route: String) {
         }
     }
     data object Onboarding : Screen("onboarding")
+    data object LinkedAccounts : Screen("linked_accounts")
     data object HiddenTopics : Screen("hidden_topics")
     data object LanguageSettings : Screen("language_settings")
     data object ThemeSettings : Screen("theme_settings")
@@ -103,6 +104,9 @@ fun AudexaNavGraph(
                 onNavigateToProfile = {
                     navController.navigate(Screen.Profile.route)
                 },
+                onNavigateToLinkedAccounts = {
+                    navController.navigate(Screen.LinkedAccounts.route)
+                },
                 onTopicClick = { topic ->
                     onShowTopicDetail(topic)
                 },
@@ -143,6 +147,9 @@ fun AudexaNavGraph(
                 onNavigateBack = {
                     navController.popBackStack()
                 },
+                onNavigateToLinkedAccounts = {
+                    navController.navigate(Screen.LinkedAccounts.route)
+                },
                 onNavigateToHiddenTopics = {
                     navController.navigate(Screen.HiddenTopics.route)
                 },
@@ -174,6 +181,14 @@ fun AudexaNavGraph(
 
         composable(Screen.RadioLanguages.route) {
             RadioLanguagesScreen(
+                onNavigateBack = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable(Screen.LinkedAccounts.route) {
+            LinkedAccountsScreen(
                 onNavigateBack = {
                     navController.popBackStack()
                 }

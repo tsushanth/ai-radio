@@ -98,7 +98,7 @@ object LifecycleIds {
 
     /** Screens of the navigation graph (ui/navigation/NavGraph.kt Screen.route, argument part removed). */
     val SCREENS: Set<String> = setOf(
-        "auth", "home", "profile", "ask", "radio_languages", "topic", "onboarding", "hidden_topics",
+        "auth", "home", "profile", "ask", "radio_languages", "topic", "onboarding", "linked_accounts", "hidden_topics",
         "language_settings", "theme_settings", "voice_settings", "kokoro_test", "notification_settings", "subscription", "live_radio",
     )
 

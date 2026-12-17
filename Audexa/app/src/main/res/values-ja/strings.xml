@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">Googleでサインイン</string>
     <string name="sign_out">サインアウト</string>
     <string name="delete_account">アカウントを削除</string>
-    <string name="auth_description">興味のあるトピックについてAIが生成したポッドキャストを聴きましょう。</string>
+    <string name="auth_description">興味のあるトピックについてAIが生成したポッドキャストを聴きましょう。設定でメールをリンクして、パーソナライズされた毎日のブリーフィングを受け取りましょう。</string>
     <string name="auth_terms">続行することで、利用規約とプライバシーポリシーに同意したことになります</string>
     <string name="start">始める</string>
 
@@ -30,7 +30,8 @@
     <string name="good_morning">おはようございます</string>
     <string name="good_afternoon">こんにちは</string>
     <string name="good_evening">こんばんは</string>
-    <string name="daily_reminder">毎日のリマインダー</string>
+    <string name="daily_brief">デイリーブリーフ</string>
+    <string name="daily_brief_subtitle">デイリーブリーフ • %s</string>
     <string name="keep_listening">続きを聴く</string>
     <string name="your_topics">あなたのトピック</string>
     <string name="topic_podcasts">トピックポッドキャスト</string>
@@ -39,6 +40,8 @@
     <string name="all_topics">すべてのトピック</string>
     <string name="matching_topics">一致するトピック</string>
     <string name="tap_to_explore">タップして探索・再生</string>
+    <string name="link_account_prompt">メールをリンクして、パーソナライズされたブリーフィングを生成</string>
+    <string name="link_account">アカウントをリンク</string>
     <string name="find_new_shows">新しい番組を見つける</string>
     <string name="search">検索</string>
     <string name="clear">クリア</string>
@@ -49,6 +52,7 @@
     <string name="linked_accounts">リンク済みアカウント</string>
     <string name="preferences">設定</string>
     <string name="podcast_language">ポッドキャストの言語</string>
+    <string name="briefing_time">ブリーフィング時刻</string>
     <string name="topics">トピック</string>
     <string name="voice_preference">音声設定</string>
     <string name="hidden_topics">非表示のトピック</string>
@@ -80,11 +84,13 @@
     <string name="ad_free">広告なし</string>
     <string name="active_subscription">有効なサブスクリプション</string>
     <string name="remove_all_ads">すべての広告を削除</string>
+    <string name="email_accounts">メールアカウント</string>
     <string name="app_theme">アプリテーマ</string>
     <string name="voice_settings">音声設定</string>
     <string name="choose_podcast_voices">ポッドキャストの音声を選択</string>
     <string name="hidden_count">%d件非表示</string>
     <string name="notifications">通知</string>
+    <string name="daily_brief_reminders">デイリーブリーフのリマインダー</string>
     <string name="sign_out_confirm">サインアウトしてもよろしいですか？</string>
     <string name="delete_account_confirm">アカウントを削除してもよろしいですか？ポッドキャスト、設定、リンク済みアカウントを含むすべてのデータが完全に削除されます。この操作は取り消せません。</string>
     <string name="delete_account_signin_again">サインインの有効期限が切れたため、アカウントは削除されず、何も消去されていません。サインアウトして、もう一度サインインしてから、アカウントの削除をやり直してください。</string>
@@ -124,18 +130,33 @@
 
     <!-- Errors -->
     <string name="error_generic">問題が発生しました</string>
+    <string name="error_network">ネットワークエラー。接続を確認してください。</string>
     <string name="error_auth">認証に失敗しました</string>
+    <string name="error_no_internet">インターネット接続がありません。ネットワークを確認して再試行してください。</string>
+    <string name="generation_failed">生成に失敗しました</string>
 
     <!-- Misc -->
     <string name="min_daily">毎日%d分</string>
+    <string name="connected">接続済み</string>
+    <string name="not_connected">未接続</string>
+    <string name="not_connected_lower">未接続</string>
+    <string name="coming_soon">近日公開</string>
     <string name="microsoft_coming_soon">Microsoft連携はまもなく登場します。お楽しみに！</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">Audexaへようこそ</string>
     <string name="welcome_description">最新のニュース、テクノロジー、トピックを魅力的なポッドキャスト形式のブリーフィングに変える、あなた専用のAIラジオです。</string>
     <string name="get_started">始める</string>
+    <string name="connect_your_account">アカウントを接続</string>
+    <string name="connect_account_description">Googleアカウントをリンクして、メールとカレンダーからパーソナライズされた毎日のブリーフィングを受け取りましょう。</string>
+    <string name="gmail">Gmail</string>
+    <string name="calendar">カレンダー</string>
+    <string name="include_email_highlights">ブリーフィングにメールのハイライトを含める</string>
+    <string name="include_calendar_events">ブリーフィングに今後の予定を含める</string>
     <string name="continue_button">続行</string>
     <string name="skip_for_now">今はスキップ</string>
+    <string name="connect_later_hint">後で設定からいつでも接続できます</string>
+    <string name="connect">接続</string>
     <string name="choose_your_interests">興味を選択</string>
     <string name="choose_interests_description">聴きたいトピックを選んでください。あなた専用の毎日のエピソードを生成します。</string>
     <string name="topics_selected">%d件のトピック%sを選択</string>
@@ -143,7 +164,23 @@
     <string name="complete_setup">セットアップ完了</string>
 
     <!-- Linked Accounts -->
+    <string name="enable_daily_brief">デイリーブリーフを有効にする</string>
+    <string name="enable_daily_brief_description">Gmailを接続して、メールに基づくパーソナライズされたデイリーブリーフィングを受け取りましょう。重要な更新を要約するので、最新の情報とともに一日を始められます。</string>
+    <string name="google_calendar">Googleカレンダー</string>
+    <string name="outlook">Outlook</string>
+    <string name="daily_brief_sources">デイリーブリーフのソース</string>
+    <string name="email_summaries">メール要約</string>
+    <string name="include_email_in_brief">デイリーブリーフにメール要約を含める</string>
+    <string name="calendar_events">カレンダーの予定</string>
+    <string name="include_calendar_in_brief">デイリーブリーフに今後の予定を含める</string>
+    <string name="unlink">リンク解除</string>
     <string name="soon">近日</string>
+    <string name="your_privacy">プライバシー</string>
+    <string name="privacy_note">ブリーフィングを作成するため、サーバーが最近のGmailメッセージとカレンダーの予定を読み取ります。主要なメールの送信者名、件名、先頭100文字と、予定のタイトル・時間・場所は、台本を作成するためにAIプロバイダーのAnthropicに送信されます。メール本文は保存しませんが、完成したブリーフィング音声はアカウントを削除するまで保持されます。リンク解除しても、サーバーに保存されたGoogleへのアクセスは削除されません。プロフィールの「アカウントを削除」で削除されます。</string>
+    <string name="microsoft_outlook_coming_soon">Microsoft Outlookのリンクは今後のアップデートで利用可能になります。</string>
+    <string name="gmail_linking_cancelled">Gmailのリンクがキャンセルされました</string>
+    <string name="calendar_linking_cancelled">カレンダーのリンクがキャンセルされました</string>
+    <string name="reconnect">再接続</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">非表示のトピックなし</string>
@@ -234,6 +271,12 @@
     <string name="permission">権限</string>
     <string name="enabled">有効</string>
     <string name="not_enabled">無効</string>
+    <string name="daily_brief_schedule">デイリーブリーフのスケジュール</string>
+    <string name="daily_brief_notifications">デイリーブリーフの通知</string>
+    <string name="daily_brief_notify_hint">ブリーフィングが準備できたら通知を受け取る</string>
+    <string name="daily_brief_content">デイリーブリーフの内容</string>
+    <string name="include_topic_updates">トピック更新を含める</string>
+    <string name="include_topic_updates_hint">トピックの見出しをデイリーブリーフに追加</string>
     <string name="notification_info">デイリーブリーフは予定の時刻に生成され、準備が整います。再生できるようになったら通知が届きます。</string>
     <string name="select_time">時刻を選択</string>
 
@@ -268,12 +311,16 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">おはようございます！</string>
+    <string name="notification_daily_brief_text">デイリーブリーフの時間です。タップしてメール、カレンダー、ニュースを確認しましょう。</string>
+    <string name="daily_brief_channel_description">デイリーブリーフのリマインダー通知</string>
     <string name="radio_topic_channel_name">ラジオのトピックリマインダー</string>
     <string name="radio_topic_channel_description">ブックマークしたトピックがAudexaラジオで放送されたときに通知します</string>
     <string name="radio_topic_notification_title">今、Audexaラジオで</string>
     <string name="radio_topic_notification_body">%1$sをライブ放送中です。タップして聴きましょう。</string>
 
     <!-- Daily Brief Playback -->
+    <string name="daily_brief_title_format">デイリーブリーフ - %s</string>
+    <string name="daily_brief_description">あなた専用の朝のブリーフィング</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">今日のAudexa</string>
@@ -329,6 +376,10 @@
     <string name="ask_err_no_coverage">これについて最近のニュース報道が十分に見つからなかったため、エピソードは作成しませんでした。</string>
     <string name="ask_err_failed">エピソードを作成できませんでした。もう一度お試しください。</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
+    <string name="job_error_relink">メールアカウントの接続を更新する必要があります。アカウントを再接続してください。</string>
+    <string name="job_error_no_content">現在、ポッドキャストを作成するには内容が足りません。メールが増えたころにもう一度お試しください。</string>
+    <string name="job_error_retry">ポッドキャストを作成できませんでした。もう一度お試しください。</string>
+    <string name="job_error_unknown">問題が発生しました。もう一度お試しください。解決しない場合はサポートにお問い合わせください。</string>
     <string name="category_news">ニュース</string>
     <string name="category_technology">テクノロジー</string>
     <string name="category_business">ビジネス</string>

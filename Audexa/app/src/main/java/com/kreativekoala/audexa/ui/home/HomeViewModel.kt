@@ -1,18 +1,28 @@
 package com.kreativekoala.audexa.ui.home
 
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kreativekoala.audexa.R
 import com.kreativekoala.audexa.data.local.PreferencesManager
 import com.kreativekoala.audexa.data.model.*
+import com.kreativekoala.audexa.data.remote.JobError
+import com.kreativekoala.audexa.data.repository.AsyncGenerationResult
 import com.kreativekoala.audexa.data.repository.PodcastRepository
 import com.kreativekoala.audexa.data.repository.TopicRepository
 import com.kreativekoala.audexa.service.AudioManager
 import com.kreativekoala.audexa.service.QueueItem
+import com.kreativekoala.audexa.tts.ReadAloudManager
+import com.kreativekoala.audexa.tts.TtsSegment
+import com.kreativekoala.audexa.tts.TtsState
+import com.kreativekoala.audexa.tts.TtsVoice
+import com.kreativekoala.audexa.ui.components.DailyBriefState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
@@ -29,6 +39,7 @@ class HomeViewModel @Inject constructor(
     private val preferencesManager: PreferencesManager,
     private val audioManager: AudioManager,
     private val radioReminderManager: com.kreativekoala.audexa.service.RadioReminderManager,
+    private val authRepository: com.kreativekoala.audexa.data.repository.AuthRepository,
     private val remoteStations: com.kreativekoala.audexa.data.repository.RemoteStationsRepository
 ) : ViewModel() {
 
@@ -47,6 +58,9 @@ class HomeViewModel @Inject constructor(
     private val _userEmail = MutableStateFlow("")
     val userEmail = _userEmail.asStateFlow()
 
+    private val _dailyBriefState = MutableStateFlow<DailyBriefState>(DailyBriefState.NotLinked)
+    val dailyBriefState = _dailyBriefState.asStateFlow()
+
     private val _topics = MutableStateFlow<List<Topic>>(emptyList())
     val topics = _topics.asStateFlow()
 
@@ -62,9 +76,14 @@ class HomeViewModel @Inject constructor(
     private val _error = MutableStateFlow<String?>(null)
     val error = _error.asStateFlow()
 
+    // Whether we have a cached episode for today (enables regenerate button)
+    private val _hasCachedEpisodeForToday = MutableStateFlow(false)
+    val hasCachedEpisodeForToday = _hasCachedEpisodeForToday.asStateFlow()
+
     // Bookmarked and hidden topics from preferences
     val bookmarkedTopicIds = preferencesManager.bookmarkedTopics
     val hiddenTopicIds = preferencesManager.hiddenTopics
+    val hasLinkedGoogle = preferencesManager.hasLinkedGoogle
     val radioLanguages = preferencesManager.radioLanguages
     /** Exposed so HomeScreen can decide whether to show a "Trending in <locale>" row. */
     val preferredLanguage = preferencesManager.preferredLanguage
@@ -141,9 +160,30 @@ class HomeViewModel @Inject constructor(
         if (isPlaying) showId else null
     }
 
-    val todayLabel: String
+    // Store the Daily Brief audio URL when generated
+    private var dailyBriefAudioUrl: String? = null
+    private var dailyBriefEpisodeId: String? = null
+    private var dailyBriefDurationSeconds: Int = 0
+
+    val dailyBriefDate: String
         get() {
             val dateFormat = SimpleDateFormat("EEEE, MMM d", Locale.getDefault())
+            return dateFormat.format(Date())
+        }
+
+    /**
+     * True when [title] is the Daily Brief's player title. The title is built from daily_brief_title_format ("Daily Brief - %s",
+     * "Tagesbriefing - %s", ...), so it is matched on the localized prefix; the old English check never matched in other languages.
+     */
+    private fun isDailyBriefTitle(title: String?): Boolean {
+        if (title == null) return false
+        val prefix = context.getString(R.string.daily_brief_title_format, "").trim().trimEnd('-', ' ')
+        return (prefix.isNotEmpty() && title.startsWith(prefix)) || title.startsWith("Daily Brief")
+    }
+
+    private val todayDateString: String
+        get() {
+            val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
             return dateFormat.format(Date())
         }
 
@@ -155,7 +195,10 @@ class HomeViewModel @Inject constructor(
         // Load cached topics immediately for instant UI display
         loadCachedTopics()
         loadUserInfo()
+        checkLinkedAccounts()
+        loadCachedEpisode()
         loadData()
+        observeAudioState()
         reloadTopicsOnLanguageChange()
     }
 
@@ -216,6 +259,111 @@ class HomeViewModel @Inject constructor(
         }.sortedBy { it.title }
     }
 
+    /**
+     * Load cached episode from preferences if available for today
+     */
+    private fun loadCachedEpisode() {
+        viewModelScope.launch {
+            val cached = preferencesManager.getCachedEpisode()
+            if (cached != null && cached.date == todayDateString) {
+                // We have a cached episode for today
+                dailyBriefAudioUrl = cached.audioUrl
+                dailyBriefEpisodeId = cached.id
+                dailyBriefDurationSeconds = cached.durationSeconds
+                _hasCachedEpisodeForToday.value = true
+
+                // Check if currently linked
+                val hasLinked = preferencesManager.hasLinkedGoogle.first()
+                if (hasLinked) {
+                    _dailyBriefState.value = DailyBriefState.Completed(cached.audioUrl)
+                }
+                Log.d(TAG, "Loaded cached episode for today: ${cached.id}")
+            }
+        }
+    }
+
+    /**
+     * Cache the episode for today to avoid regeneration
+     */
+    private fun cacheEpisode(id: String, audioUrl: String, durationSeconds: Int) {
+        viewModelScope.launch {
+            preferencesManager.setCachedEpisode(
+                id = id,
+                audioUrl = audioUrl,
+                durationSeconds = durationSeconds,
+                date = todayDateString
+            )
+            _hasCachedEpisodeForToday.value = true
+            Log.d(TAG, "Cached episode for $todayDateString")
+        }
+    }
+
+    /**
+     * Clear cached episode (for regeneration)
+     */
+    fun clearCachedEpisode() {
+        viewModelScope.launch {
+            preferencesManager.clearCachedEpisode()
+            _hasCachedEpisodeForToday.value = false
+            dailyBriefAudioUrl = null
+            dailyBriefEpisodeId = null
+            dailyBriefDurationSeconds = 0
+
+            val hasLinked = preferencesManager.hasLinkedGoogle.first()
+            _dailyBriefState.value = if (hasLinked) DailyBriefState.Ready else DailyBriefState.NotLinked
+            Log.d(TAG, "Cleared cached episode")
+        }
+    }
+
+    /**
+     * Force regenerate today's episode
+     */
+    fun regenerateDailyBrief() {
+        clearCachedEpisode()
+        playDailyBrief()
+    }
+
+    /**
+     * Cancel ongoing generation and reset to ready state
+     */
+    fun cancelGeneration() {
+        viewModelScope.launch {
+            Log.d(TAG, "Cancelling generation")
+            val hasLinked = preferencesManager.hasLinkedGoogle.first()
+            _dailyBriefState.value = if (hasLinked) DailyBriefState.Ready else DailyBriefState.NotLinked
+        }
+    }
+
+    /**
+     * Observe audio player state to sync Daily Brief UI with MiniPlayer
+     */
+    private fun observeAudioState() {
+        viewModelScope.launch {
+            // Combine isPlaying and currentEpisodeTitle to determine Daily Brief state
+            combine(
+                audioManager.isPlaying,
+                audioManager.currentEpisodeTitle
+            ) { isPlaying, currentTitle ->
+                Pair(isPlaying, currentTitle)
+            }.collect { (isPlaying, currentTitle) ->
+                val currentState = _dailyBriefState.value
+                val audioUrl = dailyBriefAudioUrl
+
+                // Only update if we have a Daily Brief loaded and it's the current playing item
+                if (audioUrl != null && isDailyBriefTitle(currentTitle)) {
+                    when {
+                        isPlaying && currentState !is DailyBriefState.Playing -> {
+                            _dailyBriefState.value = DailyBriefState.Playing(audioUrl)
+                        }
+                        !isPlaying && currentState is DailyBriefState.Playing -> {
+                            _dailyBriefState.value = DailyBriefState.Completed(audioUrl)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     private fun loadUserInfo() {
         viewModelScope.launch {
             preferencesManager.userName.collect { name ->
@@ -225,6 +373,30 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch {
             preferencesManager.userEmail.collect { email ->
                 _userEmail.value = email ?: ""
+            }
+        }
+    }
+
+    private fun checkLinkedAccounts() {
+        viewModelScope.launch {
+            preferencesManager.hasLinkedGoogle.collect { hasLinked ->
+                // Only update state if not currently in an active state (generating, playing, etc.)
+                // This preserves progress when navigating away and back
+                val currentState = _dailyBriefState.value
+                when (currentState) {
+                    is DailyBriefState.Generating,
+                    is DailyBriefState.Playing,
+                    is DailyBriefState.Completed -> {
+                        // Keep current state - don't reset during active operations
+                    }
+                    else -> {
+                        _dailyBriefState.value = if (hasLinked) {
+                            DailyBriefState.Ready
+                        } else {
+                            DailyBriefState.NotLinked
+                        }
+                    }
+                }
             }
         }
     }
@@ -296,6 +468,182 @@ class HomeViewModel @Inject constructor(
         _selectedTab.value = index
     }
 
+    /**
+     * Check if device has active internet connection
+     */
+    private fun isNetworkAvailable(): Boolean {
+        val connectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val network = connectivityManager.activeNetwork ?: return false
+        val capabilities = connectivityManager.getNetworkCapabilities(network) ?: return false
+        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+               capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+    }
+
+    fun playDailyBrief() {
+        viewModelScope.launch {
+            val email = _userEmail.value
+            if (email.isEmpty()) {
+                _dailyBriefState.value = DailyBriefState.NotLinked
+                return@launch
+            }
+
+            // If we have a cached episode, just play it
+            if (_hasCachedEpisodeForToday.value && dailyBriefAudioUrl != null) {
+                val audioUrl = dailyBriefAudioUrl!!
+                audioManager.play(
+                    id = dailyBriefEpisodeId ?: "daily-brief",
+                    title = context.getString(R.string.daily_brief_title_format, dailyBriefDate),
+                    description = context.getString(R.string.daily_brief_description),
+                    audioUrl = audioUrl
+                )
+                _dailyBriefState.value = DailyBriefState.Playing(audioUrl)
+                return@launch
+            }
+
+            // Try to fetch latest episode from backend before generating
+            try {
+                val episodesResult = podcastRepository.getEpisodes(email, limit = 1, offset = 0)
+                episodesResult.getOrNull()?.episodes?.firstOrNull()?.let { latestEpisode ->
+                    if (latestEpisode.audioUrl != null && latestEpisode.status == "completed") {
+                        dailyBriefAudioUrl = latestEpisode.audioUrl
+                        dailyBriefEpisodeId = latestEpisode.id
+                        dailyBriefDurationSeconds = latestEpisode.durationSeconds ?: 0
+                        cacheEpisode(latestEpisode.id, latestEpisode.audioUrl, latestEpisode.durationSeconds ?: 0)
+                        audioManager.play(
+                            id = latestEpisode.id,
+                            title = context.getString(R.string.daily_brief_title_format, dailyBriefDate),
+                            description = context.getString(R.string.daily_brief_description),
+                            audioUrl = latestEpisode.audioUrl
+                        )
+                        _dailyBriefState.value = DailyBriefState.Playing(latestEpisode.audioUrl)
+                        return@launch
+                    }
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to check backend for existing episode: ${e.message}")
+            }
+
+            // Check network connectivity before attempting generation
+            if (!isNetworkAvailable()) {
+                _dailyBriefState.value = DailyBriefState.Error(context.getString(R.string.error_no_internet))
+                return@launch
+            }
+
+            _dailyBriefState.value = DailyBriefState.Generating(0)
+
+            // The server's copy of the Google access token lasts an hour: send a fresh one first.
+            authRepository.refreshLinkedGoogleToken()
+
+            // Get user's preferred language from settings
+            val language = preferencesManager.preferredLanguage.first()
+            Log.d(TAG, "Playing Daily Brief with language: $language")
+
+            val preferences = UserPreferences(
+                briefingTime = "07:00",
+                topics = listOf("Technology", "News", "Business"),
+                voiceHost1 = "nova",
+                voiceHost2 = "onyx",
+                includeWeather = false,
+                includeCalendar = false,
+                includeEmail = true,
+                language = language
+            )
+
+            // Try on-device synthesis first when eligible (English only on Android
+            // — system TTS handles English best across devices). Falls back to
+            // cloud on any failure so the user always gets audio.
+            if (language.lowercase().startsWith("en")) {
+                if (tryGenerateOnDevice(email, preferences)) return@launch
+            }
+
+            // Use async generation with polling for real-time progress
+            try {
+                podcastRepository.generatePodcastAsync(email, preferences)
+                    .collect { (progress, result) ->
+                        // Update progress
+                        _dailyBriefState.value = DailyBriefState.Generating(progress.progress)
+                        Log.d(TAG, "Progress: ${progress.progress}% - ${progress.message}")
+
+                        // Handle result if available
+                        when (result) {
+                            is AsyncGenerationResult.Success -> {
+                                val episode = result.response.episode
+                                dailyBriefAudioUrl = episode.audioUrl
+                                dailyBriefEpisodeId = episode.id
+                                dailyBriefDurationSeconds = episode.durationSeconds
+
+                                // Cache for today
+                                cacheEpisode(episode.id, episode.audioUrl, episode.durationSeconds)
+
+                                _dailyBriefState.value = DailyBriefState.Completed(episode.audioUrl)
+
+                                // Auto-play
+                                audioManager.play(
+                                    id = episode.id,
+                                    title = context.getString(R.string.daily_brief_title_format, dailyBriefDate),
+                                    description = context.getString(R.string.daily_brief_description),
+                                    audioUrl = episode.audioUrl
+                                )
+                                _dailyBriefState.value = DailyBriefState.Playing(episode.audioUrl)
+                            }
+
+                            is AsyncGenerationResult.Failed -> {
+                                handleJobError(result.error)
+                            }
+
+                            is AsyncGenerationResult.Error -> {
+                                _dailyBriefState.value = DailyBriefState.Error(result.message)
+                            }
+
+                            null -> {
+                                // Just a progress update, no final result yet
+                            }
+                        }
+                    }
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed to generate podcast: ${e.message}")
+                _dailyBriefState.value = DailyBriefState.Error(e.message ?: context.getString(R.string.generation_failed))
+            }
+        }
+    }
+
+    /**
+     * Handle structured error from job failure
+     */
+    private fun handleJobError(error: JobError) {
+        Log.e(TAG, "Job error: ${error.code} - ${error.message}")
+
+        when (error.action) {
+            "RELINK_GMAIL", "RELINK_OUTLOOK" -> {
+                // Token expired - need to relink
+                // Clear local linked status so UI shows account needs reconnection
+                viewModelScope.launch {
+                    preferencesManager.setLinkedAccount(
+                        hasLinked = false,
+                        email = null,
+                        provider = null
+                    )
+                }
+                _dailyBriefState.value = DailyBriefState.NeedsRelink(error.message, error.code)
+            }
+            else -> {
+                _dailyBriefState.value = DailyBriefState.Error(error.message, error.code)
+            }
+        }
+    }
+
+    fun pauseDailyBrief() {
+        // Only pause if Daily Brief is actually the content currently playing
+        val currentTitle = audioManager.currentEpisodeTitle.value
+        if (isDailyBriefTitle(currentTitle)) {
+            audioManager.pause()
+            val currentState = _dailyBriefState.value
+            if (currentState is DailyBriefState.Playing) {
+                _dailyBriefState.value = DailyBriefState.Completed(currentState.audioUrl)
+            }
+        }
+    }
+
     fun toggleBookmark(topicId: String) {
         viewModelScope.launch {
             val current = bookmarkedTopicIds.first()
@@ -357,6 +705,131 @@ class HomeViewModel @Inject constructor(
 
     fun resetSuggestTopicResult() {
         _suggestTopicResult.value = SuggestTopicResult.Idle
+    }
+    // MARK: - On-device synthesis
+
+    /**
+     * Try to generate today's Daily Brief entirely on the device.
+     *
+     * Hits `/podcast/script` for the dialogue text, picks a female + male
+     * voice from the device's installed system voices, then routes Host 1 /
+     * Host 2 segments through [TtsEngine.speakSegments]. Returns true on a
+     * successful start (caller should not fall through to cloud); false on
+     * any failure so caller continues with cloud generation.
+     */
+    private suspend fun tryGenerateOnDevice(email: String, preferences: UserPreferences): Boolean {
+        // Smoothly ticks the on-device progress bar from 5% up to ~95% across
+        // an expected ~90 s window while the script-fetch + TTS-prep blocks run.
+        // The script endpoint doesn't stream progress, so without this the bar
+        // sits at 5% for the entire generation and users assume the app is hung.
+        // The ticker is cancelled as soon as we transition to .Playing.
+        val progressTicker = viewModelScope.launch {
+            try {
+                var p = 5
+                val expectedMs = 90_000L
+                val steps = 90 // 5 → 95
+                val stepMs = expectedMs / steps
+                while (p < 95) {
+                    delay(stepMs)
+                    p += 1
+                    val current = _dailyBriefState.value
+                    if (current is DailyBriefState.Generating && current.progress < p) {
+                        _dailyBriefState.value = DailyBriefState.Generating(p)
+                    }
+                }
+            } catch (_: Exception) { /* cancelled */ }
+        }
+        return try {
+            _dailyBriefState.value = DailyBriefState.Generating(5)
+            val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+            val req = com.kreativekoala.audexa.data.remote.GeneratePodcastRequest(
+                userId = email,
+                date = today,
+                preferences = preferences,
+            )
+            val resp = podcastRepository.fetchPodcastScript(req)
+            val segments = resp.script?.segments.orEmpty()
+            if (segments.isEmpty()) {
+                Log.w(TAG, "On-device: empty script — falling back to cloud")
+                progressTicker.cancel()
+                return false
+            }
+
+            // Jump forward only — the ticker has been climbing during the fetch.
+            val tickedProgress = (_dailyBriefState.value as? DailyBriefState.Generating)?.progress ?: 30
+            if (tickedProgress < 30) {
+                _dailyBriefState.value = DailyBriefState.Generating(30)
+            }
+            val manager = ReadAloudManager.get(context)
+            val engine = manager.engine
+            engine.prepare()
+            val voices = engine.voices.value
+            // If the user has picked a specific Kokoro voice, honor it for host1
+            // and auto-pick a contrasting voice for host2 from the same pool.
+            // Otherwise fall back to the auto-picker's female + male heuristic.
+            val kokoroPrefs = com.kreativekoala.audexa.tts.kokoro.KokoroPreferences
+                .getInstance(context)
+            val userPickedId = kokoroPrefs.selectedVoiceId.value
+                ?.takeIf { picked -> voices.any { it.id == picked } }
+            val (host1Voice, host2Voice) = if (userPickedId != null) {
+                val userVoice = voices.first { it.id == userPickedId }
+                val partner = voices.firstOrNull {
+                    it.id != userPickedId && it.isFemale != userVoice.isFemale
+                }?.id
+                    ?: voices.firstOrNull { it.id != userPickedId }?.id
+                    ?: userPickedId
+                userPickedId to partner
+            } else {
+                pickHostVoices(voices)
+            }
+            val ttsSegments = segments.map { seg ->
+                TtsSegment(
+                    text = seg.text,
+                    voiceId = if (seg.speaker == "host2") host2Voice else host1Voice,
+                )
+            }
+
+            // Surface state as Playing immediately so the UI shows the player
+            // with a stop control. The audio plays through TTS engine, not
+            // audioManager — Phase A loses background/lock-screen controls.
+            progressTicker.cancel()
+            _dailyBriefState.value = DailyBriefState.Playing("ondevice://daily-brief")
+            engine.speakSegments(ttsSegments)
+
+            // Observe engine state to mirror Idle into Completed when done.
+            viewModelScope.launch {
+                engine.state.collect { st ->
+                    if (st is TtsState.Idle && _dailyBriefState.value is DailyBriefState.Playing) {
+                        _dailyBriefState.value = DailyBriefState.Completed("ondevice://daily-brief")
+                    } else if (st is TtsState.Failed) {
+                        _dailyBriefState.value = DailyBriefState.Error(st.message)
+                    }
+                }
+            }
+            true
+        } catch (e: Exception) {
+            Log.w(TAG, "On-device generation failed: ${e.message} — falling back to cloud")
+            progressTicker.cancel()
+            false
+        }
+    }
+
+    /**
+     * Pick a pair of (host1, host2) voice ids from available system voices.
+     * Prefers a female + male in the device's English locale; falls back to
+     * any English voice; returns nulls if nothing matches (engine then uses
+     * its own default for both hosts — single-voice playback, still works).
+     */
+    private fun pickHostVoices(voices: List<TtsVoice>): Pair<String?, String?> {
+        if (voices.isEmpty()) return null to null
+        val englishVoices = voices.filter { it.locale.startsWith("en", ignoreCase = true) }
+            .ifEmpty { voices }
+        val female = englishVoices.firstOrNull { it.isFemale == true }?.id
+            ?: englishVoices.firstOrNull()?.id
+        val male = englishVoices.firstOrNull { it.isFemale == false }?.id
+            ?: englishVoices.firstOrNull { it.id != female }?.id
+            ?: female
+        return female to male
     }
 }
 

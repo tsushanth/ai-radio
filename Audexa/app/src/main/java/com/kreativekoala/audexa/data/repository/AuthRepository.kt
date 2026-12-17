@@ -1,22 +1,31 @@
 package com.kreativekoala.audexa.data.repository
 
+import com.kreativekoala.audexa.R
+import android.accounts.Account
 import android.content.Context
 import android.util.Log
+import com.google.android.gms.auth.GoogleAuthUtil
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
+import com.google.android.gms.common.api.Scope
 import com.kreativekoala.audexa.BuildConfig
 import com.kreativekoala.audexa.data.local.PreferencesManager
 import com.kreativekoala.audexa.data.model.User
 import com.kreativekoala.audexa.data.remote.ApiService
+import com.kreativekoala.audexa.data.remote.LinkedAccountOwner
+import com.kreativekoala.audexa.data.remote.LinkedGoogleToken
+import com.kreativekoala.audexa.data.remote.SessionTokenRules
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.providers.Google
 import io.github.jan.supabase.auth.providers.builtin.IDToken
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -32,6 +41,10 @@ class AuthRepository @Inject constructor(
 
         /** Stored name of a guest session. Kept in English for existing installs; the UI shows R.string.guest_name instead. */
         const val GUEST_NAME = "Guest"
+        // Using gmail.modify because that's what the app is verified for in Google Cloud Console
+        private const val GMAIL_MODIFY_SCOPE = LinkedGoogleToken.GMAIL_MODIFY_SCOPE
+        // Calendar read-only scope for Daily Brief
+        private const val CALENDAR_READONLY_SCOPE = LinkedGoogleToken.CALENDAR_READONLY_SCOPE
     }
 
     // Basic sign-in client - only requests email and profile
@@ -44,8 +57,31 @@ class AuthRepository @Inject constructor(
         GoogleSignIn.getClient(context, gso)
     }
 
+    // Gmail-only sign-in client - requests only email scope for Daily Brief
+    // Uses separate OAuth client ID for linking (different from sign-in client)
+    val googleSignInClientWithGmail: GoogleSignInClient by lazy {
+        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+            .requestIdToken(BuildConfig.GOOGLE_OAUTH_CLIENT_ID)
+            .requestEmail()
+            .requestProfile()
+            .requestScopes(Scope(GMAIL_MODIFY_SCOPE))
+            .build()
+        GoogleSignIn.getClient(context, gso)
+    }
+
+    // Calendar-only sign-in client - requests only calendar scope
+    val googleSignInClientWithCalendar: GoogleSignInClient by lazy {
+        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+            .requestIdToken(BuildConfig.GOOGLE_OAUTH_CLIENT_ID)
+            .requestEmail()
+            .requestProfile()
+            .requestScopes(Scope(CALENDAR_READONLY_SCOPE))
+            .build()
+        GoogleSignIn.getClient(context, gso)
+    }
+
     /**
-     * Basic sign-in - just authenticates the user
+     * Basic sign-in - just authenticates the user without Gmail access
      */
     suspend fun signInWithGoogle(account: GoogleSignInAccount): Result<User> = runCatching {
         val idToken = account.idToken
@@ -62,7 +98,7 @@ class AuthRepository @Inject constructor(
         val email = account.email ?: throw Exception("No email from Google")
         val name = account.displayName ?: email.substringBefore("@")
 
-        // Save to preferences
+        // Save to preferences - no Gmail linked yet
         preferencesManager.setLoggedIn(
             isLoggedIn = true,
             userId = email,
@@ -78,7 +114,200 @@ class AuthRepository @Inject constructor(
     }
 
     /**
+     * Link Gmail account for Daily Brief feature (email only, no calendar)
+     * This is called separately after user explicitly opts in
+     *
+     * Uses GoogleAuthUtil.getToken() to get an actual OAuth access token,
+     * similar to how iOS gets user.accessToken.tokenString directly
+     */
+    suspend fun linkGmailAccount(account: GoogleSignInAccount): Result<Unit> = runCatching {
+        val email = account.email ?: throw Exception("No email from Google")
+        val googleAccount = account.account ?: throw Exception("No Google account available")
+
+        Log.d(TAG, "Linking Gmail account: $email")
+
+        // Get actual OAuth access token using GoogleAuthUtil - Gmail only
+        val scope = "oauth2:$GMAIL_MODIFY_SCOPE"
+
+        val accessToken = withContext(Dispatchers.IO) {
+            try {
+                GoogleAuthUtil.getToken(context, googleAccount, scope)
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed to get access token: ${e.message}")
+                val userMessage = when {
+                    e.message?.contains("NeedRemoteConsent", ignoreCase = true) == true ||
+                    e.message?.contains("remote consent", ignoreCase = true) == true ->
+                        context.getString(R.string.auth_err_gmail_not_granted)
+                    e.message?.contains("UserRecoverableAuthException", ignoreCase = true) == true ->
+                        context.getString(R.string.auth_err_more_permissions)
+                    e.message?.contains("network", ignoreCase = true) == true ->
+                        context.getString(R.string.error_network)
+                    else -> context.getString(R.string.auth_err_gmail_failed)
+                }
+                throw Exception(userMessage)
+            }
+        }
+
+        Log.d(TAG, "Got access token for Gmail (length: ${accessToken.length})")
+
+        // Get current calendar status (preserve if already linked)
+        val calendarAlreadyEnabled = preferencesManager.calendarEnabled.first()
+
+        // The server checks the session token's email against the user id in the URL, so the linked account is filed under the
+        // signed-in account (which can differ from the Gmail being linked), not under the Gmail address. A guest has no session
+        // yet: try to sign in with the Google account just picked, so this call (and the Daily Brief after it) carries a token.
+        val signedInEmail = preferencesManager.userEmail.first()
+        val owner = LinkedAccountOwner.userIdFor(signedInEmail, email)
+
+        apiService.linkAccount(
+            userId = owner,
+            authorization = guestLinkAuthorization(signedInEmail, owner, account),
+            request = com.kreativekoala.audexa.data.remote.LinkAccountRequest(
+                provider = "google",
+                email = email,
+                accessToken = accessToken,
+                refreshToken = "",
+                emailEnabled = true,
+                calendarEnabled = calendarAlreadyEnabled
+            )
+        )
+
+        // Save linked status
+        preferencesManager.setLinkedAccount(
+            hasLinked = true,
+            email = email,
+            provider = "google"
+        )
+
+        // Also update main user email if it was empty (guest user linking Gmail)
+        val currentEmail = preferencesManager.userEmail.first()
+        if (currentEmail.isNullOrEmpty()) {
+            preferencesManager.setLoggedIn(
+                isLoggedIn = true,
+                userId = email,
+                email = email,
+                name = null
+            )
+            Log.d(TAG, "Updated guest user email to: $email")
+        }
+
+        Log.d(TAG, "Successfully linked Gmail account")
+    }
+
+    /**
+     * The server only holds the one-hour access token this app sends (no refresh token), so the Daily Brief worked for an hour
+     * after linking and then asked to link again. Call this before generating: access is already granted, so Play services issues
+     * a fresh token without any screen. Never throws: on failure the generation goes ahead as before and the server answers with
+     * its "link again" message.
+     */
+    suspend fun refreshLinkedGoogleToken() {
+        try {
+            if (!preferencesManager.hasLinkedGoogle.first()) return
+            val linked = preferencesManager.linkedEmail.first()?.takeIf { it.isNotBlank() } ?: return
+            val emailOn = preferencesManager.emailEnabled.first()
+            val calendarOn = preferencesManager.calendarEnabled.first()
+            val account = Account(linked, "com.google")
+            val token = withContext(Dispatchers.IO) {
+                LinkedGoogleToken.candidates(emailOn, calendarOn).firstNotNullOfOrNull { scope ->
+                    runCatching {
+                        // A cached token may be minutes from expiry and the server assumes a full hour: drop it first.
+                        GoogleAuthUtil.clearToken(context, GoogleAuthUtil.getToken(context, account, scope))
+                        GoogleAuthUtil.getToken(context, account, scope)
+                    }.onFailure { Log.w(TAG, "No fresh Google token: ${it.javaClass.simpleName}") }.getOrNull()
+                }
+            } ?: return
+            apiService.linkAccount(
+                userId = LinkedAccountOwner.userIdFor(preferencesManager.userEmail.first(), linked),
+                request = com.kreativekoala.audexa.data.remote.LinkAccountRequest(
+                    provider = "google",
+                    email = linked,
+                    accessToken = token,
+                    refreshToken = "",
+                    emailEnabled = emailOn,
+                    calendarEnabled = calendarOn
+                )
+            )
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not send a fresh Google token: ${e.javaClass.simpleName}")
+        }
+    }
+
+    /**
+     * Link Google Calendar for Daily Brief feature (calendar only)
+     * This is called separately after user explicitly opts in for calendar access
+     */
+    suspend fun linkCalendarAccount(account: GoogleSignInAccount): Result<Unit> = runCatching {
+        val email = account.email ?: throw Exception("No email from Google")
+        val googleAccount = account.account ?: throw Exception("No Google account available")
+
+        Log.d(TAG, "Linking Calendar account: $email")
+
+        // Get actual OAuth access token using GoogleAuthUtil - Calendar only
+        val scope = "oauth2:$CALENDAR_READONLY_SCOPE"
+
+        val accessToken = withContext(Dispatchers.IO) {
+            try {
+                GoogleAuthUtil.getToken(context, googleAccount, scope)
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed to get calendar access token: ${e.message}")
+                val userMessage = when {
+                    e.message?.contains("NeedRemoteConsent", ignoreCase = true) == true ||
+                    e.message?.contains("remote consent", ignoreCase = true) == true ->
+                        context.getString(R.string.auth_err_calendar_not_granted)
+                    e.message?.contains("UserRecoverableAuthException", ignoreCase = true) == true ->
+                        context.getString(R.string.auth_err_more_permissions)
+                    e.message?.contains("network", ignoreCase = true) == true ->
+                        context.getString(R.string.error_network)
+                    else -> context.getString(R.string.auth_err_calendar_failed)
+                }
+                throw Exception(userMessage)
+            }
+        }
+
+        Log.d(TAG, "Got access token for Calendar (length: ${accessToken.length})")
+
+        // Get current email status (preserve if already linked)
+        val emailAlreadyEnabled = preferencesManager.emailEnabled.first()
+        val linkedEmail = preferencesManager.linkedEmail.first() ?: email
+
+        // Same rule as the Gmail link: the owner is the signed-in account; a guest falls back to the linked email.
+        val signedInEmail = preferencesManager.userEmail.first()
+        val owner = LinkedAccountOwner.userIdFor(signedInEmail, linkedEmail)
+
+        apiService.linkAccount(
+            userId = owner,
+            authorization = guestLinkAuthorization(signedInEmail, owner, account),
+            request = com.kreativekoala.audexa.data.remote.LinkAccountRequest(
+                provider = "google",
+                email = linkedEmail,
+                accessToken = accessToken,
+                refreshToken = "",
+                emailEnabled = emailAlreadyEnabled,
+                calendarEnabled = true
+            )
+        )
+
+        // Update calendar enabled preference
+        preferencesManager.setCalendarEnabled(true)
+
+        // If no email linked yet, set up the linked account
+        val hasLinked = preferencesManager.hasLinkedGoogle.first()
+        if (!hasLinked) {
+            preferencesManager.setLinkedAccount(
+                hasLinked = true,
+                email = linkedEmail,
+                provider = "google"
+            )
+        }
+
+        Log.d(TAG, "Successfully linked Calendar account")
+    }
+
+    /**
      * Continue without signing in - creates a guest session
+     * User can explore topic podcasts but won't have Daily Brief until they link email
      */
     suspend fun continueAsGuest(): Result<User> = runCatching {
         val guestId = "guest_${System.currentTimeMillis()}"
@@ -108,6 +337,33 @@ class AuthRepository @Inject constructor(
             Log.e(TAG, "Error during sign out: ${e.message}")
         }
         preferencesManager.clearAll()
+    }
+
+    /**
+     * Authorization header for the link call of a guest (a signed-in user's calls get the token from AuthTokenInterceptor).
+     * A guest has no session yet and no saved email, so sign in to Supabase with the Google ID token the picker returned and
+     * send that session's token explicitly. Best effort, never throws: if Supabase refuses (for example it does not accept this
+     * sign-in client id) the call goes out without a token, as before, which the server still allows while its legacy window is open.
+     */
+    private suspend fun guestLinkAuthorization(signedInEmail: String?, owner: String, account: GoogleSignInAccount): String? {
+        if (!signedInEmail.isNullOrBlank()) return null
+        try {
+            val idToken = account.idToken
+            if (supabaseClient.auth.currentSessionOrNull() == null && idToken != null) {
+                supabaseClient.auth.signInWith(IDToken) {
+                    this.idToken = idToken
+                    this.provider = Google
+                }
+            }
+            val session = supabaseClient.auth.currentSessionOrNull() ?: return null
+            val sessionEmail = session.user?.email ?: SessionTokenRules.emailClaim(session.accessToken)
+            return SessionTokenRules.tokenIfFor(owner, sessionEmail, session.accessToken)?.let { "Bearer $it" }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not start a session for the linked account: ${e.message}")
+            return null
+        }
     }
 
     /** The Supabase session token created when the user signed in with Google (refreshed first so it is not expired). */

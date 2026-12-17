@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">Conectează-te cu Google</string>
     <string name="sign_out">Deconectează-te</string>
     <string name="delete_account">Șterge contul</string>
-    <string name="auth_description">Ascultă podcasturi generate de AI despre subiectele care te interesează.</string>
+    <string name="auth_description">Ascultă podcasturi generate de AI despre subiectele care te interesează. Conectează-ți e-mailul în setări ca să primești briefinguri zilnice personalizate.</string>
     <string name="auth_terms">Dacă continui, ești de acord cu Termenii și condițiile și cu Politica de confidențialitate</string>
     <string name="start">Start</string>
 
@@ -30,7 +30,8 @@
     <string name="good_morning">Bună dimineața</string>
     <string name="good_afternoon">Bună ziua</string>
     <string name="good_evening">Bună seara</string>
-    <string name="daily_reminder">Memento zilnic</string>
+    <string name="daily_brief">Briefing zilnic</string>
+    <string name="daily_brief_subtitle">Briefing zilnic • %s</string>
     <string name="keep_listening">Continuă să asculți</string>
     <string name="your_topics">Subiectele tale</string>
     <string name="topic_podcasts">Podcasturi pe subiecte</string>
@@ -39,6 +40,8 @@
     <string name="all_topics">Toate subiectele</string>
     <string name="matching_topics">Subiecte potrivite</string>
     <string name="tap_to_explore">Atinge ca să explorezi și să asculți</string>
+    <string name="link_account_prompt">Conectează-ți e-mailul ca să generezi briefinguri personalizate</string>
+    <string name="link_account">Conectează contul</string>
     <string name="find_new_shows">Găsește emisiuni noi</string>
     <string name="search">Caută</string>
     <string name="clear">Șterge</string>
@@ -49,6 +52,7 @@
     <string name="linked_accounts">Conturi conectate</string>
     <string name="preferences">Preferințe</string>
     <string name="podcast_language">Limba podcasturilor</string>
+    <string name="briefing_time">Ora briefingului</string>
     <string name="topics">Subiecte</string>
     <string name="voice_preference">Preferință de voce</string>
     <string name="hidden_topics">Subiecte ascunse</string>
@@ -80,11 +84,13 @@
     <string name="ad_free">Fără reclame</string>
     <string name="active_subscription">Abonament activ</string>
     <string name="remove_all_ads">Elimină toate reclamele</string>
+    <string name="email_accounts">Conturi de e-mail</string>
     <string name="app_theme">Tema aplicației</string>
     <string name="voice_settings">Setări de voce</string>
     <string name="choose_podcast_voices">Alege vocile podcasturilor</string>
     <string name="hidden_count">%d ascunse</string>
     <string name="notifications">Notificări</string>
+    <string name="daily_brief_reminders">Mementouri pentru briefingul zilnic</string>
     <string name="sign_out_confirm">Sigur vrei să te deconectezi?</string>
     <string name="delete_account_confirm">Sigur vrei să îți ștergi contul? Se vor șterge definitiv toate datele tale, inclusiv podcasturile, preferințele și conturile conectate. Această acțiune nu poate fi anulată.</string>
     <string name="delete_account_signin_again">Sesiunea ta a expirat, așa că nu ți-am șters contul și nu s-a eliminat nimic. Deconectează-te, conectează-te din nou, apoi încearcă din nou să ștergi contul.</string>
@@ -124,18 +130,33 @@
 
     <!-- Errors -->
     <string name="error_generic">Ceva nu a mers bine</string>
+    <string name="error_network">Eroare de rețea. Verifică conexiunea.</string>
     <string name="error_auth">Autentificarea a eșuat</string>
+    <string name="error_no_internet">Nu ai conexiune la internet. Verifică rețeaua și încearcă din nou.</string>
+    <string name="generation_failed">Generarea a eșuat</string>
 
     <!-- Misc -->
     <string name="min_daily">%d min zilnic</string>
+    <string name="connected">Conectat</string>
+    <string name="not_connected">Neconectat</string>
+    <string name="not_connected_lower">Neconectat</string>
+    <string name="coming_soon">În curând</string>
     <string name="microsoft_coming_soon">Integrarea cu contul Microsoft vine în curând. Rămâi aproape!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">Bine ai venit în Audexa</string>
     <string name="welcome_description">Radioul tău personalizat cu AI, care transformă cele mai noi știri, tehnologii și subiecte în briefinguri captivante, în stil de podcast.</string>
     <string name="get_started">Începe</string>
+    <string name="connect_your_account">Conectează-ți contul</string>
+    <string name="connect_account_description">Conectează-ți contul Google ca să primești briefinguri zilnice personalizate, pe baza e-mailului și a calendarului tău.</string>
+    <string name="gmail">Gmail</string>
+    <string name="calendar">Calendar</string>
+    <string name="include_email_highlights">Include în briefing ce e important din e-mail</string>
+    <string name="include_calendar_events">Include în briefing evenimentele viitoare</string>
     <string name="continue_button">Continuă</string>
     <string name="skip_for_now">Mai târziu</string>
+    <string name="connect_later_hint">Poți conecta oricând mai târziu, din Setări</string>
+    <string name="connect">Conectează</string>
     <string name="choose_your_interests">Alege-ți interesele</string>
     <string name="choose_interests_description">Selectează subiectele despre care vrei să auzi. Vom genera episoade zilnice special pentru tine.</string>
     <string name="topics_selected">Subiecte selectate: %d</string>
@@ -143,7 +164,23 @@
     <string name="complete_setup">Finalizează</string>
 
     <!-- Linked Accounts -->
+    <string name="enable_daily_brief">Activează briefingul zilnic</string>
+    <string name="enable_daily_brief_description">Conectează-ți Gmail ca să primești briefinguri zilnice personalizate, pe baza e-mailurilor tale. Rezumăm noutățile importante, ca să îți începi ziua informat.</string>
+    <string name="google_calendar">Google Calendar</string>
+    <string name="outlook">Outlook</string>
+    <string name="daily_brief_sources">Sursele briefingului zilnic</string>
+    <string name="email_summaries">Rezumate de e-mail</string>
+    <string name="include_email_in_brief">Include rezumatele e-mailurilor în briefingul zilnic</string>
+    <string name="calendar_events">Evenimente din calendar</string>
+    <string name="include_calendar_in_brief">Include evenimentele viitoare în briefingul zilnic</string>
+    <string name="unlink">Deconectează</string>
     <string name="soon">În curând</string>
+    <string name="your_privacy">Confidențialitatea ta</string>
+    <string name="privacy_note">Ca să îți construiască briefingul, serverul nostru citește mesajele tale recente din Gmail și evenimentele din calendar. Numele expeditorului, subiectul și primele 100 de caractere ale e-mailurilor tale principale, plus titlurile, orele și locurile evenimentelor, sunt trimise către Anthropic, furnizorul nostru de AI, pentru a scrie scenariul. Nu păstrăm textul e-mailurilor tale, dar sunetul briefingului finalizat este păstrat până când îți ștergi contul. Opțiunea Deconectează nu elimină accesul Google stocat pe serverul nostru; Șterge contul din Profil îl elimină.</string>
+    <string name="microsoft_outlook_coming_soon">Conectarea cu Microsoft Outlook va fi disponibilă într-o actualizare viitoare.</string>
+    <string name="gmail_linking_cancelled">Conectarea Gmail a fost anulată</string>
+    <string name="calendar_linking_cancelled">Conectarea calendarului a fost anulată</string>
+    <string name="reconnect">Reconectează</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">Niciun subiect ascuns</string>
@@ -234,6 +271,12 @@
     <string name="permission">Permisiune</string>
     <string name="enabled">Activat</string>
     <string name="not_enabled">Dezactivat</string>
+    <string name="daily_brief_schedule">Programul briefingului zilnic</string>
+    <string name="daily_brief_notifications">Notificări pentru briefingul zilnic</string>
+    <string name="daily_brief_notify_hint">Primești o notificare când briefingul este gata</string>
+    <string name="daily_brief_content">Conținutul briefingului zilnic</string>
+    <string name="include_topic_updates">Include noutăți din subiecte</string>
+    <string name="include_topic_updates_hint">Adaugă în briefingul zilnic titluri din subiectele tale</string>
     <string name="notification_info">Briefingul tău zilnic va fi generat și va fi gata la ora programată. Vei primi o notificare când poate fi ascultat.</string>
     <string name="select_time">Alege ora</string>
 
@@ -268,12 +311,16 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Bună dimineața!</string>
+    <string name="notification_daily_brief_text">E timpul pentru briefingul tău zilnic. Atinge ca să fii la curent cu e-mailurile, calendarul și știrile.</string>
+    <string name="daily_brief_channel_description">Notificări cu mementouri pentru briefingul zilnic</string>
     <string name="radio_topic_channel_name">Mementouri pentru subiectele radioului</string>
     <string name="radio_topic_channel_description">Primești o notificare când un subiect marcat rulează la Audexa Radio</string>
     <string name="radio_topic_notification_title">Acum la Audexa Radio</string>
     <string name="radio_topic_notification_body">%1$s rulează live. Atinge ca să asculți.</string>
 
     <!-- Daily Brief Playback -->
+    <string name="daily_brief_title_format">Briefing zilnic - %s</string>
+    <string name="daily_brief_description">Briefingul tău personalizat de dimineață</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">Azi la Audexa</string>
@@ -331,6 +378,10 @@
     <string name="ask_err_no_coverage">Nu am găsit suficientă acoperire recentă în știri despre acest subiect, așa că nu am făcut un episod.</string>
     <string name="ask_err_failed">Episodul nu a putut fi creat. Încearcă din nou.</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
+    <string name="job_error_relink">Conexiunea contului tău de e-mail trebuie reînnoită. Te rugăm să-ți reconectezi contul.</string>
+    <string name="job_error_no_content">Momentan nu există destul conținut pentru a crea un podcast. Încearcă din nou mai târziu, când ai mai multe e-mailuri.</string>
+    <string name="job_error_retry">Am întâmpinat probleme la crearea podcastului tău. Încearcă din nou.</string>
+    <string name="job_error_unknown">Ceva nu a mers bine. Încearcă din nou sau contactează asistența dacă problema persistă.</string>
     <string name="category_news">Știri</string>
     <string name="category_technology">Tehnologie</string>
     <string name="category_business">Afaceri</string>

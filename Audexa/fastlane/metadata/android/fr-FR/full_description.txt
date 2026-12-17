@@ -2,6 +2,9 @@ Audexa est votre radio IA personnelle qui transforme les dernières nouvelles, l
 
 FONCTIONNALITÉS PRINCIPALES :
 
+Résumés Quotidiens
+Connectez votre Gmail pour recevoir un résumé matinal personnalisé de vos e-mails importants, événements de calendrier et actualités. Commencez chaque journée informé et préparé.
+
 Podcasts Générés par IA
 Choisissez parmi des dizaines de sujets : Technologie, Finance, Sports, Science, Divertissement et plus. Audexa génère quotidiennement des épisodes de podcast de haute qualité avec des voix IA avancées.
 
@@ -20,8 +23,9 @@ Configurez une minuterie de sommeil, avancez ou reculez, et profitez d'une lectu
 COMMENT ÇA MARCHE :
 1. Ouvrez Audexa et appuyez sur Commencer (aucune connexion requise)
 2. Choisissez vos sujets d'intérêt
-3. Écoutez des épisodes générés par IA à la demande
+3. Liez optionnellement votre e-mail pour des résumés personnalisés
+4. Écoutez des épisodes générés par IA à la demande
 
-Détails : kreativekoala.llc/privacy
+Votre vie privée : Gmail et Agenda sont facultatifs. Si vous les liez, notre serveur lit vos messages récents et les événements du jour pour rédiger votre briefing. De courts extraits (nom de l'expéditeur, objet, début de l'aperçu, titres, horaires et lieux des événements) sont traités par le service d'IA que nous utilisons pour écrire le script. L'audio du briefing terminé est conservé jusqu'à ce que vous supprimiez votre compte dans le profil de l'app. Détails : kreativekoala.llc/privacy
 
 Téléchargez Audexa aujourd'hui et découvrez le futur de l'audio personnalisé.

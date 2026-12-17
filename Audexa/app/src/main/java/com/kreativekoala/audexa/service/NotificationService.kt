@@ -63,10 +63,10 @@ class NotificationService @Inject constructor(
 
             val brief = NotificationChannel(
                 CHANNEL_ID_DAILY_BRIEF,
-                context.getString(R.string.daily_reminder),
+                context.getString(R.string.daily_brief),
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = context.getString(R.string.daily_reminder)
+                description = context.getString(R.string.daily_brief_channel_description)
                 enableVibration(true)
                 setShowBadge(true)
             }

@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">Přihlásit se přes Google</string>
     <string name="sign_out">Odhlásit se</string>
     <string name="delete_account">Smazat účet</string>
-    <string name="auth_description">Poslouchej podcasty vytvořené AI na témata, která tě zajímají.</string>
+    <string name="auth_description">Poslouchej podcasty vytvořené AI na témata, která tě zajímají. V nastavení si propoj e-mail a získej osobní denní přehledy.</string>
     <string name="auth_terms">Pokračováním souhlasíš s našimi Podmínkami služby a Zásadami ochrany osobních údajů</string>
     <string name="start">Začít</string>
 
@@ -30,7 +30,8 @@
     <string name="good_morning">Dobré ráno</string>
     <string name="good_afternoon">Dobré odpoledne</string>
     <string name="good_evening">Dobrý večer</string>
-    <string name="daily_reminder">Denní připomínka</string>
+    <string name="daily_brief">Denní přehled</string>
+    <string name="daily_brief_subtitle">Denní přehled • %s</string>
     <string name="keep_listening">Poslouchej dál</string>
     <string name="your_topics">Tvoje témata</string>
     <string name="topic_podcasts">Podcasty k tématům</string>
@@ -39,6 +40,8 @@
     <string name="all_topics">Všechna témata</string>
     <string name="matching_topics">Odpovídající témata</string>
     <string name="tap_to_explore">Klepni a objevuj nebo přehrávej</string>
+    <string name="link_account_prompt">Propoj e-mail a získej osobní přehledy</string>
+    <string name="link_account">Propojit účet</string>
     <string name="find_new_shows">Najdi nové pořady</string>
     <string name="search">Hledat</string>
     <string name="clear">Vymazat</string>
@@ -49,6 +52,7 @@
     <string name="linked_accounts">Propojené účty</string>
     <string name="preferences">Předvolby</string>
     <string name="podcast_language">Jazyk podcastů</string>
+    <string name="briefing_time">Čas přehledu</string>
     <string name="topics">Témata</string>
     <string name="voice_preference">Preferovaný hlas</string>
     <string name="hidden_topics">Skrytá témata</string>
@@ -80,11 +84,13 @@
     <string name="ad_free">Bez reklam</string>
     <string name="active_subscription">Aktivní předplatné</string>
     <string name="remove_all_ads">Odstranit všechny reklamy</string>
+    <string name="email_accounts">E-mailové účty</string>
     <string name="app_theme">Motiv aplikace</string>
     <string name="voice_settings">Nastavení hlasu</string>
     <string name="choose_podcast_voices">Vyber hlasy podcastů</string>
     <string name="hidden_count">Skrytých: %d</string>
     <string name="notifications">Oznámení</string>
+    <string name="daily_brief_reminders">Připomínky denního přehledu</string>
     <string name="sign_out_confirm">Opravdu se chceš odhlásit?</string>
     <string name="delete_account_confirm">Opravdu chceš smazat svůj účet? Tím se trvale smažou všechna tvoje data včetně podcastů, předvoleb a propojených účtů. Tuto akci nelze vrátit zpět.</string>
     <string name="delete_account_signin_again">Platnost tvého přihlášení vypršela, takže tvůj účet nebyl smazán a nic se neodstranilo. Odhlas se, přihlas se znovu a zkus Smazat účet ještě jednou.</string>
@@ -124,18 +130,33 @@
 
     <!-- Errors -->
     <string name="error_generic">Něco se pokazilo</string>
+    <string name="error_network">Chyba sítě. Zkontroluj připojení.</string>
     <string name="error_auth">Ověření se nezdařilo</string>
+    <string name="error_no_internet">Žádné připojení k internetu. Zkontroluj síť a zkus to znovu.</string>
+    <string name="generation_failed">Vytvoření se nezdařilo</string>
 
     <!-- Misc -->
     <string name="min_daily">%d min denně</string>
+    <string name="connected">Připojeno</string>
+    <string name="not_connected">Nepřipojeno</string>
+    <string name="not_connected_lower">Nepřipojeno</string>
+    <string name="coming_soon">Již brzy</string>
     <string name="microsoft_coming_soon">Integrace účtu Microsoft již brzy. Zůstaň naladěn!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">Vítej v Audexa</string>
     <string name="welcome_description">Tvoje osobní AI rádio, které mění nejnovější zprávy, technologie a témata v poutavé přehledy ve stylu podcastu.</string>
     <string name="get_started">Začínáme</string>
+    <string name="connect_your_account">Připoj svůj účet</string>
+    <string name="connect_account_description">Propoj svůj účet Google a získej osobní denní přehledy ze svého e-mailu a kalendáře.</string>
+    <string name="gmail">Gmail</string>
+    <string name="calendar">Kalendář</string>
+    <string name="include_email_highlights">Zahrnout nejdůležitější e-maily do přehledu</string>
+    <string name="include_calendar_events">Zahrnout nadcházející události do přehledu</string>
     <string name="continue_button">Pokračovat</string>
     <string name="skip_for_now">Zatím přeskočit</string>
+    <string name="connect_later_hint">Připojit se můžeš kdykoli později v Nastavení</string>
+    <string name="connect">Připojit</string>
     <string name="choose_your_interests">Vyber své zájmy</string>
     <string name="choose_interests_description">Vyber témata, o kterých chceš slyšet. Budeme pro tebe vytvářet denní epizody.</string>
     <string name="topics_selected">Vybráno témat: %d</string>
@@ -143,7 +164,23 @@
     <string name="complete_setup">Dokončit nastavení</string>
 
     <!-- Linked Accounts -->
+    <string name="enable_daily_brief">Zapnout denní přehled</string>
+    <string name="enable_daily_brief_description">Připoj svůj Gmail a získej osobní denní přehledy podle svých e-mailů. Shrneme důležité novinky, abys mohl začít den informovaný.</string>
+    <string name="google_calendar">Google Calendar</string>
+    <string name="outlook">Outlook</string>
+    <string name="daily_brief_sources">Zdroje denního přehledu</string>
+    <string name="email_summaries">Shrnutí e-mailů</string>
+    <string name="include_email_in_brief">Zahrnout shrnutí e-mailů do denního přehledu</string>
+    <string name="calendar_events">Události v kalendáři</string>
+    <string name="include_calendar_in_brief">Zahrnout nadcházející události do denního přehledu</string>
+    <string name="unlink">Odpojit</string>
     <string name="soon">Brzy</string>
+    <string name="your_privacy">Tvoje soukromí</string>
+    <string name="privacy_note">Abychom vytvořili tvůj přehled, náš server čte tvé nedávné zprávy v Gmailu a události v kalendáři. Jméno odesílatele, předmět a prvních 100 znaků tvých nejdůležitějších e-mailů, spolu s názvy, časy a místy událostí, se odesílají společnosti Anthropic, naší poskytovatelce AI, aby napsala scénář. Text tvých e-mailů neukládáme, ale hotový zvuk přehledu zůstává uložený, dokud nesmažeš svůj účet. Odpojení neodstraní přístup ke Googlu uložený na našem serveru; to udělá až Smazat účet v Profilu.</string>
+    <string name="microsoft_outlook_coming_soon">Propojení s Microsoft Outlook bude k dispozici v budoucí aktualizaci.</string>
+    <string name="gmail_linking_cancelled">Propojení s Gmailem bylo zrušeno</string>
+    <string name="calendar_linking_cancelled">Propojení s kalendářem bylo zrušeno</string>
+    <string name="reconnect">Připojit znovu</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">Žádná skrytá témata</string>
@@ -234,6 +271,12 @@
     <string name="permission">Oprávnění</string>
     <string name="enabled">Zapnuto</string>
     <string name="not_enabled">Vypnuto</string>
+    <string name="daily_brief_schedule">Plán denního přehledu</string>
+    <string name="daily_brief_notifications">Oznámení denního přehledu</string>
+    <string name="daily_brief_notify_hint">Upozorni mě, až bude přehled připravený</string>
+    <string name="daily_brief_content">Obsah denního přehledu</string>
+    <string name="include_topic_updates">Zahrnout novinky z témat</string>
+    <string name="include_topic_updates_hint">Přidat do denního přehledu titulky z tvých témat</string>
     <string name="notification_info">Tvůj denní přehled se vytvoří a bude připravený v naplánovaný čas. Až bude připravený k přehrání, dostaneš oznámení.</string>
     <string name="select_time">Vyber čas</string>
 
@@ -268,12 +311,16 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Dobré ráno!</string>
+    <string name="notification_daily_brief_text">Čas na tvůj denní přehled. Klepni a buď v obraze s e-maily, kalendářem a zprávami.</string>
+    <string name="daily_brief_channel_description">Oznámení s připomínkou denního přehledu</string>
     <string name="radio_topic_channel_name">Připomínky témat v rádiu</string>
     <string name="radio_topic_channel_description">Upozorníme tě, když v Audexa Rádiu hraje téma s tvou záložkou</string>
     <string name="radio_topic_notification_title">Právě v Audexa Rádiu</string>
     <string name="radio_topic_notification_body">%1$s právě hraje živě. Klepni a naladíš se.</string>
 
     <!-- Daily Brief Playback -->
+    <string name="daily_brief_title_format">Denní přehled - %s</string>
+    <string name="daily_brief_description">Tvůj osobní ranní přehled</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">Dnes v Audexa</string>
@@ -332,6 +379,10 @@
     <string name="ask_err_no_coverage">K tomuto tématu jsme nenašli dost nedávného zpravodajství, a proto jsme epizodu nevytvořili.</string>
     <string name="ask_err_failed">Epizodu se nepodařilo vytvořit. Zkus to prosím znovu.</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
+    <string name="job_error_relink">Připojení vašeho e-mailového účtu je potřeba obnovit. Připojte účet prosím znovu.</string>
+    <string name="job_error_no_content">Teď není dost obsahu na vytvoření podcastu. Zkuste to později, až budete mít víc e-mailů.</string>
+    <string name="job_error_retry">Při vytváření podcastu nastal problém. Zkuste to prosím znovu.</string>
+    <string name="job_error_unknown">Něco se pokazilo. Zkuste to prosím znovu, nebo kontaktujte podporu, pokud problém přetrvává.</string>
     <string name="category_news">Zprávy</string>
     <string name="category_technology">Technologie</string>
     <string name="category_business">Byznys</string>

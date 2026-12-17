@@ -14,7 +14,7 @@ class LifecycleIdsTest {
             "Audexa/app/src/main/java/com/kreativekoala/audexa/ui/navigation/NavGraph.kt",
         ).map(::File).first { it.exists() }
         val routes = Regex(":\\s*Screen\\(\"([^\"]+)\"\\)").findAll(file.readText()).map { it.groupValues[1] }.toList()
-        assertTrue("found ${routes.size} routes", routes.size >= 15)
+        assertTrue("found ${routes.size} routes", routes.size >= 16)
         val missing = routes.filter { LifecycleIds.screenOf(it) == null }
         assertTrue("screens without a lifecycle id: $missing", missing.isEmpty())
         assertEquals(LifecycleIds.SCREENS, routes.map { it.substringBefore('/') }.toSet())

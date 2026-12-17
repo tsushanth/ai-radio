@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">تسجيل الدخول بحساب Google</string>
     <string name="sign_out">تسجيل الخروج</string>
     <string name="delete_account">حذف الحساب</string>
-    <string name="auth_description">استمع إلى بودكاست مُنشأ بالذكاء الاصطناعي حول المواضيع التي تهمك.</string>
+    <string name="auth_description">استمع إلى بودكاست مُنشأ بالذكاء الاصطناعي حول المواضيع التي تهمك. اربط بريدك الإلكتروني في الإعدادات للحصول على ملخصات يومية مخصصة.</string>
     <string name="auth_terms">بالمتابعة، فإنك توافق على شروط الخدمة وسياسة الخصوصية</string>
     <string name="start">ابدأ</string>
 
@@ -30,7 +30,8 @@
     <string name="good_morning">صباح الخير</string>
     <string name="good_afternoon">مساء الخير</string>
     <string name="good_evening">مساء الخير</string>
-    <string name="daily_reminder">تذكير يومي</string>
+    <string name="daily_brief">الملخص اليومي</string>
+    <string name="daily_brief_subtitle">الملخص اليومي • %s</string>
     <string name="keep_listening">تابع الاستماع</string>
     <string name="your_topics">مواضيعك</string>
     <string name="topic_podcasts">بودكاست المواضيع</string>
@@ -39,6 +40,8 @@
     <string name="all_topics">جميع المواضيع</string>
     <string name="matching_topics">المواضيع المطابقة</string>
     <string name="tap_to_explore">اضغط للاستكشاف والتشغيل</string>
+    <string name="link_account_prompt">اربط بريدك الإلكتروني لإنشاء ملخصات مخصصة</string>
+    <string name="link_account">ربط الحساب</string>
     <string name="find_new_shows">ابحث عن برامج جديدة</string>
     <string name="search">بحث</string>
     <string name="clear">مسح</string>
@@ -49,6 +52,7 @@
     <string name="linked_accounts">الحسابات المرتبطة</string>
     <string name="preferences">التفضيلات</string>
     <string name="podcast_language">لغة البودكاست</string>
+    <string name="briefing_time">وقت الملخص</string>
     <string name="topics">المواضيع</string>
     <string name="voice_preference">تفضيل الصوت</string>
     <string name="hidden_topics">المواضيع المخفية</string>
@@ -80,11 +84,13 @@
     <string name="ad_free">بدون إعلانات</string>
     <string name="active_subscription">اشتراك نشط</string>
     <string name="remove_all_ads">إزالة جميع الإعلانات</string>
+    <string name="email_accounts">حسابات البريد الإلكتروني</string>
     <string name="app_theme">سمة التطبيق</string>
     <string name="voice_settings">إعدادات الصوت</string>
     <string name="choose_podcast_voices">اختر أصوات البودكاست</string>
     <string name="hidden_count">%d مخفية</string>
     <string name="notifications">الإشعارات</string>
+    <string name="daily_brief_reminders">تذكيرات الملخص اليومي</string>
     <string name="sign_out_confirm">هل أنت متأكد أنك تريد تسجيل الخروج؟</string>
     <string name="delete_account_confirm">هل أنت متأكد أنك تريد حذف حسابك؟ سيؤدي ذلك إلى حذف جميع بياناتك نهائياً بما في ذلك البودكاست والتفضيلات والحسابات المرتبطة. لا يمكن التراجع عن هذا الإجراء.</string>
     <string name="delete_account_signin_again">انتهت صلاحية تسجيل دخولك، لذلك لم يتم حذف حسابك ولم تتم إزالة أي شيء. سجّل الخروج ثم سجّل الدخول مجدداً وحاول حذف الحساب مرة أخرى.</string>
@@ -124,18 +130,33 @@
 
     <!-- Errors -->
     <string name="error_generic">حدث خطأ ما</string>
+    <string name="error_network">خطأ في الشبكة. يرجى التحقق من اتصالك.</string>
     <string name="error_auth">فشلت المصادقة</string>
+    <string name="error_no_internet">لا يوجد اتصال بالإنترنت. يرجى التحقق من شبكتك والمحاولة مرة أخرى.</string>
+    <string name="generation_failed">فشل الإنشاء</string>
 
     <!-- Misc -->
     <string name="min_daily">%d دقيقة يومياً</string>
+    <string name="connected">مرتبط</string>
+    <string name="not_connected">غير مرتبط</string>
+    <string name="not_connected_lower">غير مرتبط</string>
+    <string name="coming_soon">قريباً</string>
     <string name="microsoft_coming_soon">تكامل حساب Microsoft قادم قريباً. ترقّب المزيد!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">مرحباً بك في Audexa</string>
     <string name="welcome_description">راديو الذكاء الاصطناعي المخصص الذي يحول آخر الأخبار والتقنية والمواضيع إلى ملخصات صوتية جذابة بأسلوب البودكاست.</string>
     <string name="get_started">ابدأ الآن</string>
+    <string name="connect_your_account">اربط حسابك</string>
+    <string name="connect_account_description">اربط حساب Google الخاص بك للحصول على ملخصات يومية مخصصة من بريدك الإلكتروني والتقويم.</string>
+    <string name="gmail">Gmail</string>
+    <string name="calendar">التقويم</string>
+    <string name="include_email_highlights">تضمين أبرز رسائل البريد الإلكتروني في ملخصك</string>
+    <string name="include_calendar_events">تضمين الأحداث القادمة في ملخصك</string>
     <string name="continue_button">متابعة</string>
     <string name="skip_for_now">تخطي الآن</string>
+    <string name="connect_later_hint">يمكنك الربط لاحقاً في الإعدادات</string>
+    <string name="connect">ربط</string>
     <string name="choose_your_interests">اختر اهتماماتك</string>
     <string name="choose_interests_description">اختر المواضيع التي تود سماعها. سننشئ حلقات يومية مخصصة لك.</string>
     <string name="topics_selected">المواضيع المحددة: %d</string>
@@ -143,7 +164,23 @@
     <string name="complete_setup">إكمال الإعداد</string>
 
     <!-- Linked Accounts -->
+    <string name="enable_daily_brief">تفعيل الملخص اليومي</string>
+    <string name="enable_daily_brief_description">اربط حساب Gmail للحصول على ملخصات يومية مخصصة بناءً على رسائلك الإلكترونية. سنلخص التحديثات المهمة لتبدأ يومك على اطلاع.</string>
+    <string name="google_calendar">تقويم Google</string>
+    <string name="outlook">Outlook</string>
+    <string name="daily_brief_sources">مصادر الملخص اليومي</string>
+    <string name="email_summaries">ملخصات البريد الإلكتروني</string>
+    <string name="include_email_in_brief">تضمين ملخصات البريد الإلكتروني في الملخص اليومي</string>
+    <string name="calendar_events">أحداث التقويم</string>
+    <string name="include_calendar_in_brief">تضمين الأحداث القادمة في الملخص اليومي</string>
+    <string name="unlink">إلغاء الربط</string>
     <string name="soon">قريباً</string>
+    <string name="your_privacy">خصوصيتك</string>
+    <string name="privacy_note">لإنشاء ملخصك، يقرأ خادمنا رسائل Gmail الأخيرة وأحداث التقويم لديك. يُرسَل اسم المرسل والموضوع وأول 100 حرف من أهم رسائلك، إضافةً إلى عناوين الأحداث وأوقاتها وأماكنها، إلى Anthropic، مزوّد الذكاء الاصطناعي لدينا، لكتابة النص. لا نحتفظ بنص رسائلك، لكن الملف الصوتي النهائي للملخص يُحفَظ حتى تحذف حسابك. إلغاء الربط لا يزيل وصول Google المخزَّن على خادمنا؛ أما حذف الحساب في الملف الشخصي فيزيله.</string>
+    <string name="microsoft_outlook_coming_soon">سيكون ربط Microsoft Outlook متاحاً في تحديث مستقبلي.</string>
+    <string name="gmail_linking_cancelled">تم إلغاء ربط Gmail</string>
+    <string name="calendar_linking_cancelled">تم إلغاء ربط التقويم</string>
+    <string name="reconnect">إعادة الربط</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">لا توجد مواضيع مخفية</string>
@@ -234,6 +271,12 @@
     <string name="permission">الإذن</string>
     <string name="enabled">مُفعّل</string>
     <string name="not_enabled">غير مُفعّل</string>
+    <string name="daily_brief_schedule">جدول الملخص اليومي</string>
+    <string name="daily_brief_notifications">إشعارات الملخص اليومي</string>
+    <string name="daily_brief_notify_hint">تلقي إشعار عندما يكون ملخصك جاهزاً</string>
+    <string name="daily_brief_content">محتوى الملخص اليومي</string>
+    <string name="include_topic_updates">تضمين تحديثات المواضيع</string>
+    <string name="include_topic_updates_hint">إضافة عناوين من مواضيعك إلى الملخص اليومي</string>
     <string name="notification_info">سيتم إنشاء ملخصك اليومي وسيكون جاهزاً في الوقت المحدد. ستتلقى إشعاراً عندما يكون جاهزاً للتشغيل.</string>
     <string name="select_time">اختر الوقت</string>
 
@@ -268,12 +311,16 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">صباح الخير!</string>
+    <string name="notification_daily_brief_text">حان وقت ملخصك اليومي. اضغط لمتابعة آخر رسائل البريد والتقويم والأخبار.</string>
+    <string name="daily_brief_channel_description">إشعارات تذكير الملخص اليومي</string>
     <string name="radio_topic_channel_name">تذكيرات مواضيع الراديو</string>
     <string name="radio_topic_channel_description">تلقَّ إشعاراً عند تشغيل موضوع محفوظ في راديو Audexa</string>
     <string name="radio_topic_notification_title">الآن في راديو Audexa</string>
     <string name="radio_topic_notification_body">%1$s يُبثّ مباشرة. اضغط للاستماع.</string>
 
     <!-- Daily Brief Playback -->
+    <string name="daily_brief_title_format">الملخص اليومي - %s</string>
+    <string name="daily_brief_description">ملخصك الصباحي المخصص</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">اليوم على Audexa</string>
@@ -334,6 +381,10 @@
     <string name="ask_err_no_coverage">لم نجد تغطية إخبارية حديثة كافية حول هذا الموضوع، لذلك لم ننشئ حلقة.</string>
     <string name="ask_err_failed">تعذّر إنشاء الحلقة. يرجى المحاولة مرة أخرى.</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
+    <string name="job_error_relink">يجب تجديد اتصال حساب بريدك الإلكتروني. يُرجى إعادة ربط حسابك.</string>
+    <string name="job_error_no_content">لا يوجد محتوى كافٍ لإنشاء بودكاست الآن. حاول لاحقًا عندما يكون لديك المزيد من الرسائل.</string>
+    <string name="job_error_retry">واجهنا مشكلة في إنشاء البودكاست الخاص بك. يُرجى المحاولة مرة أخرى.</string>
+    <string name="job_error_unknown">حدث خطأ ما. يُرجى المحاولة مرة أخرى أو التواصل مع الدعم إذا استمرت المشكلة.</string>
     <string name="category_news">الأخبار</string>
     <string name="category_technology">التقنية</string>
     <string name="category_business">الأعمال</string>

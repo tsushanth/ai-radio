@@ -25,6 +25,7 @@ data class NotificationSettingsUiState(
     val briefingHour: Int = 7,
     val briefingMinute: Int = 0,
     val briefingTimezone: String = TimeZone.getDefault().id,
+    val includeTopicUpdates: Boolean = true,
     val hasNotificationPermission: Boolean = false,
     val isSaving: Boolean = false
 )
@@ -49,13 +50,15 @@ class NotificationSettingsViewModel @Inject constructor(
                 preferencesManager.notificationsEnabled,
                 preferencesManager.briefingTimeHour,
                 preferencesManager.briefingTimeMinute,
-                preferencesManager.briefingTimezone
-            ) { enabled, hour, minute, timezone ->
+                preferencesManager.briefingTimezone,
+                preferencesManager.includeTopicUpdates
+            ) { enabled, hour, minute, timezone, includeTopics ->
                 NotificationSettingsUiState(
                     notificationsEnabled = enabled,
                     briefingHour = hour,
                     briefingMinute = minute,
                     briefingTimezone = timezone,
+                    includeTopicUpdates = includeTopics,
                     hasNotificationPermission = checkNotificationPermission()
                 )
             }.collect { state ->
@@ -127,6 +130,13 @@ class NotificationSettingsViewModel @Inject constructor(
                 briefingMinute = minute,
                 isSaving = false
             )
+        }
+    }
+
+    fun setIncludeTopicUpdates(enabled: Boolean) {
+        viewModelScope.launch {
+            preferencesManager.setIncludeTopicUpdates(enabled)
+            _uiState.value = _uiState.value.copy(includeTopicUpdates = enabled)
         }
     }
 

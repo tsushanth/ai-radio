@@ -47,6 +47,7 @@ import java.util.*
 @Composable
 fun HomeScreen(
     onNavigateToProfile: () -> Unit,
+    onNavigateToLinkedAccounts: () -> Unit,
     onTopicClick: (Topic) -> Unit,
     onNavigateToLiveRadio: (streamUrl: String, stationName: String) -> Unit = { _, _ -> },
     onNavigateToAsk: () -> Unit = {},
@@ -57,6 +58,8 @@ fun HomeScreen(
     val askAvailable by askEntryViewModel.available.collectAsState()
     val selectedTab by viewModel.selectedTab.collectAsState()
     val userName by viewModel.userName.collectAsState()
+    val dailyBriefState by viewModel.dailyBriefState.collectAsState()
+    val hasCachedEpisode by viewModel.hasCachedEpisodeForToday.collectAsState()
     val keepListening by viewModel.keepListening.collectAsState()
     val bookmarkedTopics by viewModel.bookmarkedTopics.collectAsState(initial = emptyList())
     val visibleTopics by viewModel.visibleTopics.collectAsState(initial = emptyList())
@@ -149,8 +152,16 @@ fun HomeScreen(
                 modifier = Modifier.onSizeChanged { headerHeightPx = it.height },
                 greeting = getGreeting(),
                 userName = displayUserName(userName),
-                subtitle = viewModel.todayLabel,
-                onProfileTapped = onNavigateToProfile
+                subtitle = stringResource(R.string.daily_brief_subtitle, viewModel.dailyBriefDate),
+                briefState = dailyBriefState,
+                hasCachedEpisode = hasCachedEpisode,
+                onPlayTapped = { viewModel.playDailyBrief() },
+                onPauseTapped = { viewModel.pauseDailyBrief() },
+                onProfileTapped = onNavigateToProfile,
+                onRetryTapped = { viewModel.playDailyBrief() },
+                onRegenerateTapped = { viewModel.regenerateDailyBrief() },
+                onRelinkTapped = onNavigateToLinkedAccounts,  // Navigate directly to linked accounts
+                onCancelTapped = { viewModel.cancelGeneration() }
             )
 
             // Everything below the header stays clear of a side navigation bar / display cutout in landscape

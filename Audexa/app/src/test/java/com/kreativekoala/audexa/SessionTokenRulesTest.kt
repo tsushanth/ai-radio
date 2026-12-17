@@ -1,5 +1,6 @@
 package com.kreativekoala.audexa
 
+import com.kreativekoala.audexa.data.remote.LinkedAccountOwner
 import com.kreativekoala.audexa.data.remote.SessionTokenRules
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -34,5 +35,17 @@ class SessionTokenRulesTest {
         assertNull(SessionTokenRules.emailClaim(jwt("""{"sub":"1"}""")))
         assertNull(SessionTokenRules.emailClaim("not-a-jwt"))
         assertNull(SessionTokenRules.emailClaim(jwt("not json")))
+    }
+
+    @Test fun linkedAccountsAreFiledUnderTheSignedInAccount() {
+        // Signed in as A, linking Gmail B: the server compares the token (A) with the URL user, and the brief is generated for A.
+        assertEquals("a@example.com", LinkedAccountOwner.userIdFor("a@example.com", "b@gmail.com"))
+        assertEquals("a@example.com", LinkedAccountOwner.userIdFor(" a@example.com ", "a@example.com"))
+    }
+
+    @Test fun aGuestFilesTheLinkUnderTheAccountBeingLinked() {
+        assertEquals("b@gmail.com", LinkedAccountOwner.userIdFor(null, "b@gmail.com"))
+        assertEquals("b@gmail.com", LinkedAccountOwner.userIdFor("", "b@gmail.com"))
+        assertEquals("b@gmail.com", LinkedAccountOwner.userIdFor("  ", "b@gmail.com"))
     }
 }

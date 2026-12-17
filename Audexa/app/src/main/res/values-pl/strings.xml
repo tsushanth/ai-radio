@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">Zaloguj się przez Google</string>
     <string name="sign_out">Wyloguj się</string>
     <string name="delete_account">Usuń konto</string>
-    <string name="auth_description">Słuchaj podcastów tworzonych przez AI na tematy, które Cię interesują.</string>
+    <string name="auth_description">Słuchaj podcastów tworzonych przez AI na tematy, które Cię interesują. Połącz swój e-mail w ustawieniach, aby otrzymywać spersonalizowane codzienne podsumowania.</string>
     <string name="auth_terms">Kontynuując, akceptujesz nasze Warunki korzystania z usługi i Politykę prywatności</string>
     <string name="start">Rozpocznij</string>
 
@@ -30,7 +30,8 @@
     <string name="good_morning">Dzień dobry</string>
     <string name="good_afternoon">Dzień dobry</string>
     <string name="good_evening">Dobry wieczór</string>
-    <string name="daily_reminder">Codzienne przypomnienie</string>
+    <string name="daily_brief">Codzienny skrót</string>
+    <string name="daily_brief_subtitle">Codzienny skrót • %s</string>
     <string name="keep_listening">Kontynuuj słuchanie</string>
     <string name="your_topics">Twoje tematy</string>
     <string name="topic_podcasts">Podcasty tematyczne</string>
@@ -39,6 +40,8 @@
     <string name="all_topics">Wszystkie tematy</string>
     <string name="matching_topics">Pasujące tematy</string>
     <string name="tap_to_explore">Dotknij, aby przeglądać i odtwarzać</string>
+    <string name="link_account_prompt">Połącz swój e-mail, aby generować spersonalizowane podsumowania</string>
+    <string name="link_account">Połącz konto</string>
     <string name="find_new_shows">Znajdź nowe programy</string>
     <string name="search">Szukaj</string>
     <string name="clear">Wyczyść</string>
@@ -49,6 +52,7 @@
     <string name="linked_accounts">Połączone konta</string>
     <string name="preferences">Preferencje</string>
     <string name="podcast_language">Język podcastu</string>
+    <string name="briefing_time">Godzina podsumowania</string>
     <string name="topics">Tematy</string>
     <string name="voice_preference">Preferencje głosu</string>
     <string name="hidden_topics">Ukryte tematy</string>
@@ -80,11 +84,13 @@
     <string name="ad_free">Bez reklam</string>
     <string name="active_subscription">Aktywna subskrypcja</string>
     <string name="remove_all_ads">Usuń wszystkie reklamy</string>
+    <string name="email_accounts">Konta e-mail</string>
     <string name="app_theme">Motyw aplikacji</string>
     <string name="voice_settings">Ustawienia głosu</string>
     <string name="choose_podcast_voices">Wybierz głosy podcastu</string>
     <string name="hidden_count">Ukrytych: %d</string>
     <string name="notifications">Powiadomienia</string>
+    <string name="daily_brief_reminders">Przypomnienia o codziennym skrócie</string>
     <string name="sign_out_confirm">Czy na pewno chcesz się wylogować?</string>
     <string name="delete_account_confirm">Czy na pewno chcesz usunąć swoje konto? Spowoduje to trwałe usunięcie wszystkich danych, w tym podcastów, preferencji i połączonych kont. Tej czynności nie można cofnąć.</string>
     <string name="delete_account_signin_again">Twoje logowanie wygasło, więc konto nie zostało usunięte i nic nie zostało skasowane. Wyloguj się, zaloguj ponownie i spróbuj usunąć konto jeszcze raz.</string>
@@ -124,18 +130,33 @@
 
     <!-- Errors -->
     <string name="error_generic">Coś poszło nie tak</string>
+    <string name="error_network">Błąd sieci. Sprawdź połączenie.</string>
     <string name="error_auth">Uwierzytelnianie nie powiodło się</string>
+    <string name="error_no_internet">Brak połączenia z internetem. Sprawdź sieć i spróbuj ponownie.</string>
+    <string name="generation_failed">Generowanie nie powiodło się</string>
 
     <!-- Misc -->
     <string name="min_daily">%d min dziennie</string>
+    <string name="connected">Połączono</string>
+    <string name="not_connected">Nie połączono</string>
+    <string name="not_connected_lower">Nie połączono</string>
+    <string name="coming_soon">Wkrótce</string>
     <string name="microsoft_coming_soon">Integracja z kontem Microsoft wkrótce. Bądź na bieżąco!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">Witaj w Audexa</string>
     <string name="welcome_description">Twoje spersonalizowane radio AI, które zamienia najnowsze wiadomości, technologie i tematy w angażujące podsumowania w stylu podcastu.</string>
     <string name="get_started">Zacznij</string>
+    <string name="connect_your_account">Połącz swoje konto</string>
+    <string name="connect_account_description">Połącz konto Google, aby otrzymywać spersonalizowane codzienne podsumowania z e-maila i kalendarza.</string>
+    <string name="gmail">Gmail</string>
+    <string name="calendar">Kalendarz</string>
+    <string name="include_email_highlights">Uwzględnij najważniejsze wiadomości e-mail w podsumowaniu</string>
+    <string name="include_calendar_events">Uwzględnij nadchodzące wydarzenia w podsumowaniu</string>
     <string name="continue_button">Kontynuuj</string>
     <string name="skip_for_now">Pomiń na razie</string>
+    <string name="connect_later_hint">Zawsze możesz połączyć później w Ustawieniach</string>
+    <string name="connect">Połącz</string>
     <string name="choose_your_interests">Wybierz swoje zainteresowania</string>
     <string name="choose_interests_description">Wybierz tematy, o których chcesz słuchać. Będziemy generować codzienne odcinki specjalnie dla Ciebie.</string>
     <string name="topics_selected">Wybrano tematów: %d</string>
@@ -143,7 +164,23 @@
     <string name="complete_setup">Zakończ konfigurację</string>
 
     <!-- Linked Accounts -->
+    <string name="enable_daily_brief">Włącz codzienny skrót</string>
+    <string name="enable_daily_brief_description">Połącz Gmail, aby otrzymywać spersonalizowane codzienne podsumowania na podstawie e-maili. Podsumujemy ważne aktualizacje, aby Twój dzień zaczynał się od najważniejszych informacji.</string>
+    <string name="google_calendar">Google Calendar</string>
+    <string name="outlook">Outlook</string>
+    <string name="daily_brief_sources">Źródła codziennego skrótu</string>
+    <string name="email_summaries">Podsumowania e-maili</string>
+    <string name="include_email_in_brief">Uwzględnij podsumowania e-maili w codziennym skrócie</string>
+    <string name="calendar_events">Wydarzenia z kalendarza</string>
+    <string name="include_calendar_in_brief">Uwzględnij nadchodzące wydarzenia w codziennym skrócie</string>
+    <string name="unlink">Odłącz</string>
     <string name="soon">Wkrótce</string>
+    <string name="your_privacy">Twoja prywatność</string>
+    <string name="privacy_note">Aby przygotować Twoje podsumowanie, nasz serwer odczytuje Twoje ostatnie wiadomości z Gmaila i wydarzenia z kalendarza. Nazwa nadawcy, temat i pierwsze 100 znaków najważniejszych e-maili oraz tytuły, godziny i miejsca wydarzeń są wysyłane do Anthropic, naszego dostawcy AI, aby napisać scenariusz. Nie przechowujemy treści Twoich e-maili, ale gotowe nagranie podsumowania jest przechowywane, dopóki nie usuniesz konta. Odłączenie nie usuwa dostępu do Google zapisanego na naszym serwerze; robi to opcja Usuń konto w Profilu.</string>
+    <string name="microsoft_outlook_coming_soon">Łączenie z Microsoft Outlook będzie dostępne w przyszłej aktualizacji.</string>
+    <string name="gmail_linking_cancelled">Łączenie z Gmail zostało anulowane</string>
+    <string name="calendar_linking_cancelled">Łączenie z kalendarzem zostało anulowane</string>
+    <string name="reconnect">Połącz ponownie</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">Brak ukrytych tematów</string>
@@ -234,6 +271,12 @@
     <string name="permission">Uprawnienie</string>
     <string name="enabled">Włączono</string>
     <string name="not_enabled">Nie włączono</string>
+    <string name="daily_brief_schedule">Harmonogram codziennego skrótu</string>
+    <string name="daily_brief_notifications">Powiadomienia o codziennym skrócie</string>
+    <string name="daily_brief_notify_hint">Otrzymuj powiadomienie, gdy skrót jest gotowy</string>
+    <string name="daily_brief_content">Treść codziennego skrótu</string>
+    <string name="include_topic_updates">Uwzględnij aktualizacje tematów</string>
+    <string name="include_topic_updates_hint">Dodaj nagłówki z Twoich tematów do codziennego skrótu</string>
     <string name="notification_info">Twój codzienny skrót zostanie wygenerowany i będzie gotowy o zaplanowanej godzinie. Otrzymasz powiadomienie, gdy będzie gotowy do odtworzenia.</string>
     <string name="select_time">Wybierz godzinę</string>
 
@@ -268,12 +311,16 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Dzień dobry!</string>
+    <string name="notification_daily_brief_text">Czas na Twój codzienny skrót. Dotknij, aby dowiedzieć się o e-mailach, kalendarzu i aktualnościach.</string>
+    <string name="daily_brief_channel_description">Powiadomienia przypominające o codziennym skrócie</string>
     <string name="radio_topic_channel_name">Przypomnienia o tematach w radiu</string>
     <string name="radio_topic_channel_description">Powiadomimy Cię, gdy temat z zakładek będzie grany w Audexa Radio</string>
     <string name="radio_topic_notification_title">Teraz w Audexa Radio</string>
     <string name="radio_topic_notification_body">%1$s leci teraz na żywo. Dotknij, aby posłuchać.</string>
 
     <!-- Daily Brief Playback -->
+    <string name="daily_brief_title_format">Codzienny skrót - %s</string>
+    <string name="daily_brief_description">Twoje spersonalizowane poranne podsumowanie</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">Dziś w Audexa</string>
@@ -332,6 +379,10 @@
     <string name="ask_err_no_coverage">Nie znaleźliśmy wystarczającej liczby aktualnych wiadomości na ten temat, więc nie przygotowaliśmy odcinka.</string>
     <string name="ask_err_failed">Nie udało się przygotować odcinka. Spróbuj ponownie.</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
+    <string name="job_error_relink">Połączenie z Twoim kontem e-mail trzeba odnowić. Połącz konto ponownie.</string>
+    <string name="job_error_no_content">Obecnie za mało treści, aby utworzyć podcast. Spróbuj później, gdy będziesz mieć więcej e-maili.</string>
+    <string name="job_error_retry">Nie udało się utworzyć podcastu. Spróbuj ponownie.</string>
+    <string name="job_error_unknown">Coś poszło nie tak. Spróbuj ponownie lub skontaktuj się z pomocą, jeśli problem nie ustąpi.</string>
     <string name="category_news">Wiadomości</string>
     <string name="category_technology">Technologia</string>
     <string name="category_business">Biznes</string>

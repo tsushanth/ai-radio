@@ -146,9 +146,9 @@ class StringResourcesTest {
 
     /** Languages whose default-English leftovers are legitimate (brands, units, loanwords every speaker uses). Reviewed in docs/i18n-review.md. */
     private val sameAsEnglishOk = setOf(
-        "app_name", "premium",
+        "app_name", "gmail", "outlook", "premium", "google_calendar",
         "sleep_timer_5_min", "sleep_timer_10_min", "sleep_timer_15_min", "sleep_timer_30_min", "min_format", "per_week",
-        "radio_chat", "timer", "version", "nav_home", "pause", "ask_pause", "theme_system", "start", "notifications",
+        "radio_chat", "timer", "version", "nav_home", "pause", "ask_pause", "theme_system", "calendar", "start", "notifications",
         "buffering", "language_beta", "profile", "nav_profile", "sleep_timer", "bookmark", "host_1", "host_2", "sponsored"
     )
 

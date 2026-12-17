@@ -7,7 +7,7 @@
     <string name="sign_in_with_google">Đăng nhập bằng Google</string>
     <string name="sign_out">Đăng xuất</string>
     <string name="delete_account">Xóa tài khoản</string>
-    <string name="auth_description">Nghe podcast do AI tạo về các chủ đề bạn quan tâm.</string>
+    <string name="auth_description">Nghe podcast do AI tạo về các chủ đề bạn quan tâm. Liên kết email trong cài đặt để nhận bản tóm tắt hàng ngày được cá nhân hóa.</string>
     <string name="auth_terms">Bằng cách tiếp tục, bạn đồng ý với Điều khoản dịch vụ và Chính sách bảo mật của chúng tôi</string>
     <string name="start">Bắt đầu</string>
 
@@ -30,7 +30,8 @@
     <string name="good_morning">Chào buổi sáng</string>
     <string name="good_afternoon">Chào buổi chiều</string>
     <string name="good_evening">Chào buổi tối</string>
-    <string name="daily_reminder">Lời nhắc hằng ngày</string>
+    <string name="daily_brief">Tóm tắt hàng ngày</string>
+    <string name="daily_brief_subtitle">Tóm tắt hàng ngày • %s</string>
     <string name="keep_listening">Tiếp tục nghe</string>
     <string name="your_topics">Chủ đề của bạn</string>
     <string name="topic_podcasts">Podcast theo chủ đề</string>
@@ -39,6 +40,8 @@
     <string name="all_topics">Tất cả chủ đề</string>
     <string name="matching_topics">Chủ đề phù hợp</string>
     <string name="tap_to_explore">Nhấn để khám phá và phát</string>
+    <string name="link_account_prompt">Liên kết email để tạo bản tóm tắt được cá nhân hóa</string>
+    <string name="link_account">Liên kết tài khoản</string>
     <string name="find_new_shows">Tìm chương trình mới</string>
     <string name="search">Tìm kiếm</string>
     <string name="clear">Xóa</string>
@@ -49,6 +52,7 @@
     <string name="linked_accounts">Tài khoản đã liên kết</string>
     <string name="preferences">Tùy chọn</string>
     <string name="podcast_language">Ngôn ngữ podcast</string>
+    <string name="briefing_time">Thời gian tóm tắt</string>
     <string name="topics">Chủ đề</string>
     <string name="voice_preference">Tùy chọn giọng nói</string>
     <string name="hidden_topics">Chủ đề đã ẩn</string>
@@ -80,11 +84,13 @@
     <string name="ad_free">Không quảng cáo</string>
     <string name="active_subscription">Đăng ký đang hoạt động</string>
     <string name="remove_all_ads">Xóa tất cả quảng cáo</string>
+    <string name="email_accounts">Tài khoản email</string>
     <string name="app_theme">Giao diện ứng dụng</string>
     <string name="voice_settings">Cài đặt giọng nói</string>
     <string name="choose_podcast_voices">Chọn giọng nói podcast</string>
     <string name="hidden_count">%d đã ẩn</string>
     <string name="notifications">Thông báo</string>
+    <string name="daily_brief_reminders">Nhắc nhở tóm tắt hàng ngày</string>
     <string name="sign_out_confirm">Bạn có chắc chắn muốn đăng xuất không?</string>
     <string name="delete_account_confirm">Bạn có chắc chắn muốn xóa tài khoản không? Thao tác này sẽ xóa vĩnh viễn tất cả dữ liệu của bạn bao gồm podcast, tùy chọn và tài khoản đã liên kết. Hành động này không thể hoàn tác.</string>
     <string name="delete_account_signin_again">Phiên đăng nhập của bạn đã hết hạn nên tài khoản chưa bị xóa và không có gì bị gỡ bỏ. Hãy đăng xuất, đăng nhập lại rồi thử Xóa tài khoản một lần nữa.</string>
@@ -124,18 +130,33 @@
 
     <!-- Errors -->
     <string name="error_generic">Đã xảy ra lỗi</string>
+    <string name="error_network">Lỗi mạng. Vui lòng kiểm tra kết nối của bạn.</string>
     <string name="error_auth">Xác thực thất bại</string>
+    <string name="error_no_internet">Không có kết nối internet. Vui lòng kiểm tra mạng và thử lại.</string>
+    <string name="generation_failed">Tạo thất bại</string>
 
     <!-- Misc -->
     <string name="min_daily">%d phút mỗi ngày</string>
+    <string name="connected">Đã kết nối</string>
+    <string name="not_connected">Chưa kết nối</string>
+    <string name="not_connected_lower">Chưa kết nối</string>
+    <string name="coming_soon">Sắp ra mắt</string>
     <string name="microsoft_coming_soon">Tích hợp tài khoản Microsoft sắp ra mắt. Hãy theo dõi!</string>
 
     <!-- Onboarding -->
     <string name="welcome_to_audexa">Chào mừng đến với Audexa</string>
     <string name="welcome_description">Đài phát thanh AI cá nhân hóa biến tin tức, công nghệ và chủ đề mới nhất thành các bản tóm tắt hấp dẫn theo phong cách podcast.</string>
     <string name="get_started">Bắt đầu</string>
+    <string name="connect_your_account">Kết nối tài khoản của bạn</string>
+    <string name="connect_account_description">Liên kết tài khoản Google để nhận bản tóm tắt hàng ngày được cá nhân hóa từ email và lịch của bạn.</string>
+    <string name="gmail">Gmail</string>
+    <string name="calendar">Lịch</string>
+    <string name="include_email_highlights">Bao gồm điểm nổi bật email trong bản tóm tắt</string>
+    <string name="include_calendar_events">Bao gồm sự kiện sắp tới trong bản tóm tắt</string>
     <string name="continue_button">Tiếp tục</string>
     <string name="skip_for_now">Bỏ qua</string>
+    <string name="connect_later_hint">Bạn luôn có thể kết nối sau trong Cài đặt</string>
+    <string name="connect">Kết nối</string>
     <string name="choose_your_interests">Chọn sở thích của bạn</string>
     <string name="choose_interests_description">Chọn chủ đề bạn muốn nghe. Chúng tôi sẽ tạo các tập hàng ngày dành riêng cho bạn.</string>
     <string name="topics_selected">Đã chọn %d chủ đề</string>
@@ -143,7 +164,23 @@
     <string name="complete_setup">Hoàn tất cài đặt</string>
 
     <!-- Linked Accounts -->
+    <string name="enable_daily_brief">Bật tóm tắt hàng ngày</string>
+    <string name="enable_daily_brief_description">Kết nối Gmail để nhận bản tóm tắt hàng ngày được cá nhân hóa dựa trên email của bạn. Chúng tôi sẽ tóm tắt các cập nhật quan trọng để bạn bắt đầu ngày mới với đầy đủ thông tin.</string>
+    <string name="google_calendar">Google Lịch</string>
+    <string name="outlook">Outlook</string>
+    <string name="daily_brief_sources">Nguồn tóm tắt hàng ngày</string>
+    <string name="email_summaries">Tóm tắt email</string>
+    <string name="include_email_in_brief">Bao gồm tóm tắt email trong Tóm tắt hàng ngày</string>
+    <string name="calendar_events">Sự kiện lịch</string>
+    <string name="include_calendar_in_brief">Bao gồm sự kiện sắp tới trong Tóm tắt hàng ngày</string>
+    <string name="unlink">Hủy liên kết</string>
     <string name="soon">Sắp có</string>
+    <string name="your_privacy">Quyền riêng tư của bạn</string>
+    <string name="privacy_note">Để tạo bản tóm tắt của bạn, máy chủ của chúng tôi đọc các email Gmail gần đây và sự kiện lịch của bạn. Tên người gửi, tiêu đề và 100 ký tự đầu của các email quan trọng nhất, cùng tiêu đề, thời gian và địa điểm của sự kiện, được gửi đến Anthropic, nhà cung cấp AI của chúng tôi, để viết kịch bản. Chúng tôi không lưu nội dung email của bạn, nhưng âm thanh bản tóm tắt hoàn chỉnh được giữ cho đến khi bạn xóa tài khoản. Hủy liên kết không xóa quyền truy cập Google được lưu trên máy chủ của chúng tôi; Xóa tài khoản trong Hồ sơ thì có.</string>
+    <string name="microsoft_outlook_coming_soon">Liên kết Microsoft Outlook sẽ có trong bản cập nhật tương lai.</string>
+    <string name="gmail_linking_cancelled">Liên kết Gmail đã bị hủy</string>
+    <string name="calendar_linking_cancelled">Liên kết lịch đã bị hủy</string>
+    <string name="reconnect">Kết nối lại</string>
 
     <!-- Hidden Topics -->
     <string name="no_hidden_topics">Không có chủ đề ẩn</string>
@@ -234,6 +271,12 @@
     <string name="permission">Quyền</string>
     <string name="enabled">Đã bật</string>
     <string name="not_enabled">Chưa bật</string>
+    <string name="daily_brief_schedule">Lịch tóm tắt hàng ngày</string>
+    <string name="daily_brief_notifications">Thông báo tóm tắt hàng ngày</string>
+    <string name="daily_brief_notify_hint">Nhận thông báo khi bản tóm tắt sẵn sàng</string>
+    <string name="daily_brief_content">Nội dung tóm tắt hàng ngày</string>
+    <string name="include_topic_updates">Bao gồm cập nhật chủ đề</string>
+    <string name="include_topic_updates_hint">Thêm tiêu đề từ chủ đề của bạn vào Tóm tắt hàng ngày</string>
     <string name="notification_info">Bản tóm tắt hàng ngày sẽ được tạo và sẵn sàng vào thời gian đã lên lịch. Bạn sẽ nhận được thông báo khi sẵn sàng phát.</string>
     <string name="select_time">Chọn thời gian</string>
 
@@ -268,12 +311,16 @@
 
     <!-- Notifications (non-composable) -->
     <string name="notification_good_morning">Chào buổi sáng!</string>
+    <string name="notification_daily_brief_text">Đã đến giờ Tóm tắt hàng ngày. Nhấn để cập nhật email, lịch và tin tức.</string>
+    <string name="daily_brief_channel_description">Thông báo nhắc nhở tóm tắt hàng ngày</string>
     <string name="radio_topic_channel_name">Nhắc nhở chủ đề Radio</string>
     <string name="radio_topic_channel_description">Nhận thông báo khi chủ đề đã đánh dấu đang phát trên Audexa Radio</string>
     <string name="radio_topic_notification_title">Đang phát trên Audexa Radio</string>
     <string name="radio_topic_notification_body">%1$s đang phát trực tiếp. Nhấn để nghe.</string>
 
     <!-- Daily Brief Playback -->
+    <string name="daily_brief_title_format">Tóm tắt hàng ngày - %s</string>
+    <string name="daily_brief_description">Bản tóm tắt buổi sáng được cá nhân hóa</string>
 
     <!-- Morning briefing: one local notification per day, opt-in after first play -->
     <string name="briefing_notification_title">Hôm nay trên Audexa</string>
@@ -329,6 +376,10 @@
     <string name="ask_err_no_coverage">Chúng tôi không tìm thấy đủ tin tức gần đây về chủ đề này nên chưa tạo tập.</string>
     <string name="ask_err_failed">Không thể tạo tập. Vui lòng thử lại.</string>
     <!-- Localized server errors, category names, radio chat and on-device voice messages (code-to-text mapping for job error codes) -->
+    <string name="job_error_relink">Cần làm mới kết nối tài khoản email của bạn. Vui lòng kết nối lại tài khoản.</string>
+    <string name="job_error_no_content">Hiện chưa đủ nội dung để tạo podcast. Hãy thử lại sau khi bạn có thêm email.</string>
+    <string name="job_error_retry">Chúng tôi gặp sự cố khi tạo podcast của bạn. Vui lòng thử lại.</string>
+    <string name="job_error_unknown">Đã xảy ra lỗi. Vui lòng thử lại hoặc liên hệ bộ phận hỗ trợ nếu sự cố vẫn tiếp diễn.</string>
     <string name="category_news">Tin tức</string>
     <string name="category_technology">Công nghệ</string>
     <string name="category_business">Kinh doanh</string>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useEffect, useMemo } from 'react';
+import { useState, useCallback, useEffect, useRef, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { useTopics } from '@/hooks/useTopics';
@@ -8,12 +8,15 @@ import { GradientHeader } from '@/components/home/GradientHeader';
 import { CategoryRow } from '@/components/home/CategoryRow';
 import { TopicCard } from '@/components/home/TopicCard';
 import { LiveStationCard } from '@/components/home/LiveStationCard';
+import { ScriptViewer } from '@/components/episodes/ScriptViewer';
 import { LiveReactions } from '@/components/live/LiveReactions';
 import { LiveChat } from '@/components/live/LiveChat';
 import { SuggestTopic } from '@/components/home/SuggestTopic';
 import { AskTheHosts } from '@/components/home/AskTheHosts';
 import { ShareButton } from '@/components/live/ShareButton';
 import { topicFromStatus } from '@/lib/share';
+import { generateEpisode, getJobStatus } from '@/lib/api/episodes';
+import { pollJob } from '@/lib/job-poll';
 import { groupTopicsByCategory } from '@/lib/discover';
 import { useActiveStations } from '@/hooks/useActiveStations';
 import { RADIO_STATUS_URL } from '@/lib/radio';
@@ -22,7 +25,7 @@ import { playbackUrl } from '@/lib/api/stations';
 import { LIVE_STATIONS, type LiveStation } from '@/lib/api/episodes';
 import { usePlayback } from '@/components/player/PlaybackProvider';
 import type { Track } from '@/lib/playback-controller';
-import { Topic } from '@/types';
+import { DailyBriefStatus, Topic, Episode } from '@/types';
 import { Loader2, Search, Radio, Bookmark, X, Play, Pause, Phone } from 'lucide-react';
 
 type TabType = 'forYou' | 'discover';
@@ -35,13 +38,19 @@ interface NowPlayingInfo {
 
 export default function HomePage() {
   const router = useRouter();
-  const { user, preferences, toggleBookmark, hideTopic } = useAuth();
+  const { user, isLinked, preferences, toggleBookmark, hideTopic } = useAuth();
   const { topics, categories, isLoading: topicsLoading } = useTopics();
   const stations = useActiveStations();
 
   // Tab state
   const [activeTab, setActiveTab] = useState<TabType>('forYou');
   const [searchQuery, setSearchQuery] = useState('');
+
+  // Daily Brief state
+  const [dailyBriefStatus, setDailyBriefStatus] = useState<DailyBriefStatus>('not_linked');
+  const [generationProgress, setGenerationProgress] = useState(0);
+  const [dailyBriefEpisode, setDailyBriefEpisode] = useState<Episode | null>(null);
+  const [showScriptViewer, setShowScriptViewer] = useState(false);
 
   // Playback lives in the dashboard layout (PlaybackProvider) so it survives leaving this page
   const playback = usePlayback();
@@ -59,11 +68,40 @@ export default function HomePage() {
   const [queueSegments, setQueueSegments] = useState<Array<{ segmentType: string; topicName: string }>>([]);
   const [pendingRequests, setPendingRequests] = useState<Array<{ topic: string; requestedAt: string }>>([]);
 
+  // The brief is "playing" while the shared player is playing it; when it pauses or ends the header goes back to "ready to play"
+  const isBriefTrack = playback.track?.kind === 'brief';
+  const briefStatus: DailyBriefStatus =
+    dailyBriefStatus === 'completed' && isBriefTrack && playback.playing ? 'playing' : dailyBriefStatus;
+
   // Keep the OS now-playing line in step with what the station says is on air
   const { updateTrack } = playback;
   useEffect(() => {
     if (playingStation && nowPlaying) updateTrack({ subtitle: nowPlaying.title || nowPlaying.topic });
   }, [playingStation, nowPlaying, updateTrack]);
+
+  // Update status based on linked accounts
+  useEffect(() => {
+    if (isLinked) {
+      const cachedEpisode = localStorage.getItem('audexa-daily-brief');
+      if (cachedEpisode) {
+        try {
+          const parsed = JSON.parse(cachedEpisode);
+          const episodeDate = new Date(parsed.createdAt).toDateString();
+          const today = new Date().toDateString();
+          if (episodeDate === today && parsed.audioUrl) {
+            setDailyBriefEpisode(parsed);
+            setDailyBriefStatus('completed');
+            return;
+          }
+        } catch {
+          localStorage.removeItem('audexa-daily-brief');
+        }
+      }
+      setDailyBriefStatus('ready');
+    } else {
+      setDailyBriefStatus('not_linked');
+    }
+  }, [isLinked]);
 
   // Fetch now playing info periodically when a station is playing
   useEffect(() => {
@@ -128,6 +166,85 @@ export default function HomePage() {
   // Group topics by category: one row each on Discover
   const topicGroups = useMemo(() => groupTopicsByCategory(filteredTopics, categories), [filteredTopics, categories]);
 
+  // Generate daily brief. `abortRef` is how Cancel (and leaving the page) stops the polling loop.
+  const abortRef = useRef<{ aborted: boolean } | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (abortRef.current) abortRef.current.aborted = true;
+    };
+  }, []);
+
+  const handleGenerate = useCallback(async () => {
+    if (!user?.email) return;
+
+    if (abortRef.current) abortRef.current.aborted = true; // a regenerate replaces any run still in flight
+    const run = { aborted: false };
+    abortRef.current = run;
+
+    setDailyBriefStatus('generating');
+    setGenerationProgress(0);
+
+    try {
+      const { jobId } = await generateEpisode(user.email, {
+        voiceHost1: preferences.voiceHost1,
+        voiceHost2: preferences.voiceHost2,
+        language: preferences.language,
+        includeEmail: preferences.includeEmail,
+        includeCalendar: preferences.includeCalendar,
+        includeTopics: preferences.includeTopicUpdates,
+        topics: preferences.bookmarkedTopicIds,
+      });
+      if (run.aborted) return;
+
+      const episode = await pollJob<Episode>(() => getJobStatus(jobId, user?.email), {
+        signal: run,
+        onProgress: (p) => setGenerationProgress(p),
+      });
+      if (!episode || run.aborted) return;
+
+      // The job result has no createdAt; stamp it so today's cached brief is recognised after a reload
+      const finished: Episode = { ...episode, createdAt: episode.createdAt || new Date().toISOString() };
+      setDailyBriefEpisode(finished);
+      setDailyBriefStatus('completed');
+      localStorage.setItem('audexa-daily-brief', JSON.stringify(finished));
+    } catch (err) {
+      if (run.aborted) return;
+      console.error('Failed to generate:', err);
+      setDailyBriefStatus('error');
+    }
+  }, [user?.email, preferences]);
+
+  // Cancel: stop waiting and go back to the start state (the server job is not cancelled; there is no such route)
+  const handleCancel = useCallback(() => {
+    if (abortRef.current) abortRef.current.aborted = true;
+    setGenerationProgress(0);
+    setDailyBriefStatus(isLinked ? 'ready' : 'not_linked');
+  }, [isLinked]);
+
+  // Play/Pause daily brief
+  const handlePlay = useCallback(() => {
+    if (!dailyBriefEpisode?.audioUrl) return;
+    playback.play({
+      kind: 'brief',
+      id: dailyBriefEpisode.id,
+      title: 'Your Daily Brief',
+      subtitle: 'Audexa',
+      url: dailyBriefEpisode.audioUrl,
+      live: false,
+      icon: '\u{1F3A7}',
+      language: preferences.language,
+    });
+  }, [dailyBriefEpisode, playback, preferences.language]);
+
+  const handlePause = useCallback(() => {
+    playback.pause();
+  }, [playback]);
+
+  const handleConnectAccount = useCallback(() => {
+    router.push('/settings');
+  }, [router]);
+
   const handleTopicTap = useCallback((topic: Topic) => {
     router.push(`/topics/${topic.id}`);
   }, [router]);
@@ -168,8 +285,20 @@ export default function HomePage() {
 
   return (
     <div className={`pb-8 ${playingStation ? (showChat || showQueue ? 'pb-96' : 'pb-48') : ''}`}>
+      {/* Daily Brief Header */}
       <div className="p-4">
-        <GradientHeader userName={user?.name} />
+        <GradientHeader
+          status={briefStatus}
+          progress={generationProgress}
+          userName={user?.name}
+          hasScript={!!dailyBriefEpisode?.script}
+          onGenerate={handleGenerate}
+          onPlay={handlePlay}
+          onPause={handlePause}
+          onConnectAccount={handleConnectAccount}
+          onViewScript={() => setShowScriptViewer(true)}
+          onCancel={handleCancel}
+        />
       </div>
 
       {/* Tab Selector */}
@@ -383,6 +512,14 @@ export default function HomePage() {
           </section>
         </div>
       )}
+
+      {/* Script Viewer Modal */}
+      <ScriptViewer
+        isOpen={showScriptViewer}
+        onClose={() => setShowScriptViewer(false)}
+        script={dailyBriefEpisode?.script || null}
+        title="Daily Brief Script"
+      />
 
       {/* Enhanced Live Station Mini Player */}
       {playingStation && (

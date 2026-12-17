@@ -1,7 +1,7 @@
 import { apiClient } from './client.ts';
 import { unwrapTopicEpisode } from '../topic-generation.ts';
 import { apiLang, topicsForLanguage } from '../topic-language.ts';
-import type { Episode, Topic } from '../../types/index.ts';
+import type { Episode, GenerationJob, Topic, LinkedAccount } from '../../types/index.ts';
 
 interface TopicsResponse {
   success: boolean;
@@ -22,12 +22,58 @@ export async function getTopics(language: string = 'en'): Promise<{ topics: Topi
   };
 }
 
+/** Raw GET /voices answer; see lib/voices.ts for which of these the TTS path accepts. */
+export async function getVoices(): Promise<unknown> {
+  return apiClient('/voices');
+}
+
 export async function getEpisodes(userId: string): Promise<{ episodes: Episode[] }> {
   return apiClient(`/podcast/episodes/${userId}`, { asUser: userId });
 }
 
 export async function getEpisode(episodeId: string): Promise<Episode> {
   return apiClient(`/podcast/episode/${episodeId}`);
+}
+
+export async function generateEpisode(
+  email: string,
+  options?: {
+    voiceHost1?: string;
+    voiceHost2?: string;
+    language?: string;
+    includeEmail?: boolean;
+    includeCalendar?: boolean;
+    includeTopics?: boolean;
+    topics?: string[];
+  }
+): Promise<{ jobId: string }> {
+  // Format request to match backend schema
+  const now = new Date();
+  const briefingTime = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+
+  return apiClient('/podcast/generate-async', {
+    method: 'POST',
+    asUser: email,
+    body: JSON.stringify({
+      user_id: email,
+      date: now.toISOString().split('T')[0],
+      preferences: {
+        briefing_time: briefingTime,
+        voice_host1: options?.voiceHost1 || 'nova',
+        voice_host2: options?.voiceHost2 || 'onyx',
+        language: options?.language || 'en',
+        include_email: options?.includeEmail ?? true,
+        include_calendar: options?.includeCalendar ?? true,
+        include_topics: options?.includeTopics ?? true,
+        topics: options?.topics || [],
+      },
+    }),
+  });
+}
+
+/** `userEmail` is the user the job was started for: the server only lets a signed-in caller read their own job. */
+export async function getJobStatus(jobId: string, userEmail?: string | null): Promise<GenerationJob> {
+  return apiClient(`/podcast/job/${jobId}`, { asUser: userEmail });
 }
 
 export async function deleteEpisode(episodeId: string): Promise<void> {
@@ -88,6 +134,23 @@ export async function getTopicEpisodes(topicId: string, limit: number = 7, langu
     params: { limit: String(limit), lang: apiLang(language) },
   });
   return response.data.episodes;
+}
+
+// Linked accounts
+export async function getLinkedAccounts(userId: string): Promise<{ linkedAccounts: LinkedAccount[] }> {
+  return apiClient(`/linked-accounts/${userId}`, { asUser: userId });
+}
+
+export async function getAuthStatus(userId: string): Promise<{ google: { connected: boolean }; microsoft: { connected: boolean } }> {
+  return apiClient(`/auth/status?userId=${encodeURIComponent(userId)}`, { asUser: userId });
+}
+
+export async function disconnectAccount(userId: string, provider: string): Promise<void> {
+  return apiClient(`/auth/revoke/${provider}`, {
+    method: 'DELETE',
+    asUser: userId,
+    body: JSON.stringify({ userId }),
+  });
 }
 
 // Live Stations

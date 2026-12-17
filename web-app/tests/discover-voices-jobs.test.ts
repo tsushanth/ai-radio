@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { groupTopicsByCategory } from '../src/lib/discover.ts';
+import { voiceOptionsFromApi, voiceLabel, FALLBACK_VOICES, ACCEPTED_VOICE_IDS } from '../src/lib/voices.ts';
 import { pollJob, JobFailed } from '../src/lib/job-poll.ts';
 
 const t = (id: string, category: string) => ({ id, category });
@@ -21,6 +22,39 @@ test('groupTopicsByCategory never drops a topic: unknown categories are appended
 
 test('groupTopicsByCategory with no topics is empty', () => {
   assert.deepEqual(groupTopicsByCategory([], ['News']), []);
+});
+
+// Shaped like the live GET /api/voices answer (trimmed)
+const apiVoices = {
+  success: true, total: 9,
+  voices: [
+    { id: 'openai:alloy', name: 'Alloy', provider: 'openai', gender: 'male', description: 'Neutral, balanced voice' },
+    { id: 'openai:echo', name: 'Echo', provider: 'openai', gender: 'male', description: 'Male voice, warm and engaging' },
+    { id: 'openai:fable', name: 'Fable', provider: 'openai', gender: 'male', description: 'Male voice, articulate' },
+    { id: 'openai:onyx', name: 'Onyx', provider: 'openai', gender: 'male', description: 'Deep male voice, authoritative' },
+    { id: 'openai:nova', name: 'Nova', provider: 'openai', gender: 'female', description: 'Female voice, upbeat and energetic' },
+    { id: 'openai:shimmer', name: 'Shimmer', provider: 'openai', gender: 'female', description: 'Female voice, soft and gentle' },
+    { id: 'elevenlabs:pNInz6obpgDQGcFmaJgB', name: 'Adam', provider: 'elevenlabs', gender: 'male' },
+    { id: 'openai:ballad', name: 'Ballad', provider: 'openai' },
+  ],
+};
+
+test('voices: only ids the TTS path accepts, bare (no "openai:" prefix), elevenlabs and unknown names dropped', () => {
+  const v = voiceOptionsFromApi(apiVoices);
+  assert.deepEqual(v.map((x) => x.id), [...ACCEPTED_VOICE_IDS]);
+  assert.equal(v.every((x) => !x.id.includes(':')), true);
+  assert.equal(v.find((x) => x.id === 'nova')?.description, 'Female voice, upbeat and energetic');
+  assert.equal(voiceLabel(v[0]), 'Alloy - Neutral, balanced voice');
+});
+
+test('voices: a partial answer is topped up from the built-in six; junk or empty answers fall back to them', () => {
+  const partial = voiceOptionsFromApi({ voices: [apiVoices.voices[4]] });
+  assert.deepEqual(partial.map((x) => x.id), [...ACCEPTED_VOICE_IDS]);
+  assert.equal(partial.find((x) => x.id === 'nova')?.gender, 'female');
+  for (const bad of [null, undefined, 'x', {}, { voices: 'no' }, { voices: [] }, { voices: [{ id: 'elevenlabs:1', provider: 'elevenlabs' }] }]) {
+    assert.deepEqual(voiceOptionsFromApi(bad), FALLBACK_VOICES, JSON.stringify(bad));
+  }
+  assert.equal(voiceLabel({ id: 'nova', name: 'Nova' }), 'Nova');
 });
 
 function clock() {
@@ -51,7 +85,7 @@ test('pollJob stops quietly when cancelled, before and during a status call', as
 
 test('pollJob throws JobFailed with the server message on a failed job', async () => {
   const c = clock();
-  await assert.rejects(() => pollJob(async () => ({ status: 'failed', error: { message: 'Ask failed' } }), c), (e: unknown) => e instanceof JobFailed && /Ask failed/.test(e.message));
+  await assert.rejects(() => pollJob(async () => ({ status: 'failed', error: { message: 'Gmail token expired' } }), c), (e: unknown) => e instanceof JobFailed && /Gmail token expired/.test(e.message));
   await assert.rejects(() => pollJob(async () => ({ status: 'failed' }), c), /Generation failed/);
 });
 

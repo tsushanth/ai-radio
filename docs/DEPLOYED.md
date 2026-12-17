@@ -2,6 +2,15 @@
 
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
+## Web v29 2026-12-16: Gmail and Google Calendar linking is back on the web app (#191 reverts the web half of #183)
+- Owner decision 2026-12-16 about 19:00 PT: Audexa keeps Gmail, Calendar and the Daily Brief. v28 (entry below, without linking) was live for about 8 minutes.
+- Fly `audexa-web` v29, image `registry.fly.io/audexa-web:deployment-01MA0WFV1EWEGDZPMQD0NQMS3A`, `flyctl deploy --remote-only` from `web-app/` of a clean clone at origin/main `cb387fa` (#191; `web-app/` tree `d2fe5d363dbd5fc65bd5c174631d380230adb957`, equal to origin/main and to `web-app/` before #183, i.e. the v27 code). No secret, `fly.toml` or build-arg change.
+- Tests: web 163 of 163.
+- Verified live: `/settings` 200 and its JS chunk calls `/auth/oauth/google` again. The server (v72, unchanged) answers `GET /api/auth/oauth/google?scope=gmail.modify` and `?scope=calendar` with 302 to `accounts.google.com/o/oauth2/v2/auth` asking for `gmail.modify` and `calendar.readonly`. No OAuth was completed.
+- **Problem found, not caused by this deploy and not fixed:** that Google URL sends the user back to `redirect_uri=https://ai-radio-backend-917362189743.us-central1.run.app/api/auth/oauth/google/callback` (Fly secret `GOOGLE_REDIRECT_URI`), and that Cloud Run host answers 503. So linking from the web app most likely fails after the consent screen (not tested, and not known since when). The fix (owner decision, secrets are not overwritten without one) is to set `GOOGLE_REDIRECT_URI=https://ai-radio-backend.fly.dev/api/auth/oauth/google/callback` and make sure that URI is an authorised redirect URI of the OAuth client. The Android app links with Google Sign-In on the phone and does not use this redirect.
+- Server: #190 (removal) was merged but never deployed and is reverted by #192; `ai-radio-backend/` on main equals `371b4c2`, the source of the running image.
+- Rollback image: v28 `registry.fly.io/audexa-web:deployment-01MA0W1NR7V41H00G3BWYFYBBT` (without linking).
+
 ## Web v28 2026-12-16: the web app no longer offers Gmail or Google Calendar linking (web half of #183)
 - Fly `audexa-web` v28, image `registry.fly.io/audexa-web:deployment-01MA0W1NR7V41H00G3BWYFYBBT`, `flyctl deploy --remote-only` from `web-app/` of a clean clone at origin/main `94434d1` (`web-app/` tree `24197f036a4f9725502a21c04c1403ee920e8a0b`, equal to origin/main). Since v27 (`e1c0dee`) only #183 changed `web-app/`. No secret, `fly.toml` or build-arg change. Deployed after Audexa 63 reached 100% (entry below).
 - Tests: web 161 of 161, `tsc` clean.

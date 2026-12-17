@@ -1,5 +1,11 @@
 # Gmail and Google Calendar removal
 
+**CANCELLED 2026-12-16 (owner): Audexa keeps Gmail, Calendar and the Daily Brief** (as ReadAloud does). Owner, about 19:00 PT:
+"if the server hasnt been deployed.. lets keep it for audexa as well". State when cancelled: the server removal (#182, then #190) was
+never deployed (ai-radio-backend stayed on v72) and #190 is reverted on main (#192); no Google token was revoked; the Play listing and
+Data safety were not changed; the web half of #183 was live for minutes as audexa-web v28 and is reverted (#191, v29); Android 63 (at
+100%) has no Gmail, and 12.16.0 (64) brings it back. Do not run anything below. The plan is kept as history.
+
 Linking, reading and the Daily Brief made from them are gone from the Android app, the web app and the server. Nothing below has been
 run. Counts are from 2026-12-15 (`linked_accounts`, project `lxtuvvsrtpoqgikbpasm`).
 

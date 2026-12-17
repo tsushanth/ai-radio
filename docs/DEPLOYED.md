@@ -2,6 +2,13 @@
 
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
+## Web v28 2026-12-16: the web app no longer offers Gmail or Google Calendar linking (web half of #183)
+- Fly `audexa-web` v28, image `registry.fly.io/audexa-web:deployment-01MA0W1NR7V41H00G3BWYFYBBT`, `flyctl deploy --remote-only` from `web-app/` of a clean clone at origin/main `94434d1` (`web-app/` tree `24197f036a4f9725502a21c04c1403ee920e8a0b`, equal to origin/main). Since v27 (`e1c0dee`) only #183 changed `web-app/`. No secret, `fly.toml` or build-arg change. Deployed after Audexa 63 reached 100% (entry below).
+- Tests: web 161 of 161, `tsc` clean.
+- Verified live: `/`, `/settings`, `/episodes`, `/auth`, `/about`, `/es`, `/pt`, `/de`, `/live`, `/sitemap.xml` 200. No page HTML and none of the 20 JS chunks those pages load contains "gmail", "calendar" or a Google link route; the only "daily brief" left is the account-deletion confirmation ("deletes your linked accounts, daily briefs and profile"), which still describes data older versions stored.
+- The server half (#182) is not part of this entry.
+- Rollback image: v27 `registry.fly.io/audexa-web:deployment-01M9XE6BDGN23F2T79XPCRQS2J`.
+
 ## Android 12.15.1 (63) 2026-12-16: PRODUCTION completed 100% (replaces 62 at 20% and 61)
 - On the owner's instruction of 2026-12-16 about 18:00 PT ("go to 100 for vox key and all low volume releases. make sure they are on the latest version immediately"), by hand through the Play edit API from the Mac mini (`~/release-approvals/go100_1216.py --commit`): production held 62 `inProgress` 0.2 and 61 completed; it now holds only 63 `completed`, taken from the internal release (name and en-US release note carried over). Outside the release engine's 08:00-17:00 window; the engine's queue entry for 63 (release-approvals #75) now reads `done, on production: completed`. The marker [ra-completed play/12.15.1-63] is written by hand so the engine does not record this completion again; the engine did not stage or raise 63.
 - Read back after the commit and again for this entry: production = 63 completed, the only release. Internal still shows 63 inProgress 0.99 beside 62 completed (not changed).

@@ -31,6 +31,7 @@ type Mods = {
   linkedRouter: express.Router;
   user: typeof import('../lib/user-auth');
   runtime: typeof import('../lib/user-auth-runtime');
+  generator: any;
   tokenManager: any;
 };
 let mods: Mods;
@@ -39,7 +40,16 @@ const stored: Array<{ userId: string; provider: string }> = [];
 async function load(): Promise<Mods> {
   const runtime = await import('../lib/user-auth-runtime');
   runtime.setTokenVerifierForTests(async (t) => USERS[t] ?? null);
+  const { podcastGenerator } = await import('../services/podcast/podcast.generator');
   const { tokenManager } = await import('../services/auth/token.manager');
+  podcastGenerator.validatePrerequisites = async () => ({ valid: true, issues: [] }) as any;
+  podcastGenerator.generateScriptOnly = (async () => ({ segments: [{ speaker: 'host1', text: 'hi', type: 'news' }] })) as any;
+  podcastGenerator.generateEpisode = (async () => ({
+    script: { segments: [{ speaker: 'host1', text: 'secret briefing', type: 'news' }] },
+    episode_id: 'e1',
+    audio_url: 'https://example.invalid/a.mp3',
+    duration_seconds: 60,
+  })) as any;
   tokenManager.getUserTokens = async (userId: string) => [{ provider: 'google', email: userId }];
   tokenManager.storeTokenFromLinkedAccount = async (userId: string, provider: string) => {
     stored.push({ userId, provider });
@@ -51,6 +61,7 @@ async function load(): Promise<Mods> {
     linkedRouter: (await import('./linked-accounts')).default,
     user: await import('../lib/user-auth'),
     runtime,
+    generator: podcastGenerator,
     tokenManager,
   };
 }
@@ -100,7 +111,7 @@ const CASES: Case[] = [
   { name: 'POST /podcast/script', key: 'podcast.script', legacy: true, okStatus: 200, run: (b, t, u = ME) => call(b, 'POST', '/podcast/script', t, genBody(u)) },
   { name: 'GET /podcast/episodes/:userId', key: 'podcast.episodes', legacy: true, okStatus: 200, run: (b, t, u = ME) => call(b, 'GET', `/podcast/episodes/${encodeURIComponent(u)}`, t) },
   { name: 'POST /linked-accounts/:userId', key: 'linked-accounts.create', legacy: true, okStatus: 201, run: (b, t, u = ME) =>
-      call(b, 'POST', `/linked-accounts/${encodeURIComponent(u)}`, t, { provider: 'microsoft', email: u, access_token: 'g-token' }) },
+      call(b, 'POST', `/linked-accounts/${encodeURIComponent(u)}`, t, { provider: 'google', email: u, access_token: 'g-token' }) },
   { name: 'GET /linked-accounts/:userId', key: 'linked-accounts.list', legacy: false, okStatus: 200, run: (b, t, u = ME) => call(b, 'GET', `/linked-accounts/${encodeURIComponent(u)}`, t) },
   { name: 'DELETE /linked-accounts/:userId/:accountId', key: 'linked-accounts.delete', legacy: false, okStatus: 200, run: (b, t, u = ME) => call(b, 'DELETE', `/linked-accounts/${encodeURIComponent(u)}/acc_1`, t) },
 ];
@@ -139,16 +150,33 @@ for (const c of CASES) {
   });
 }
 
-test('GET /podcast/job/:jobId: no token 401 (strict) / served and counted (legacy)', async () => {
+test('GET /podcast/job/:jobId: owner 200, another user 403, no token 401 (strict) / served and counted (legacy), unknown id 404', async () => {
   strict();
   await withServer(async (base) => {
-    assert.equal((await call(base, 'GET', '/podcast/job/job_x')).status, 401);
-    assert.equal((await call(base, 'GET', '/podcast/job/job_x', 'Bearer nonsense')).status, 401);
-    assert.equal((await call(base, 'GET', '/podcast/job/job_x', 'Bearer tok-me')).status, 200);
+    const started = await call(base, 'POST', '/podcast/generate-async', 'Bearer tok-me', genBody(ME));
+    assert.equal(started.status, 202);
+    const { jobId } = (await started.json()) as { jobId: string };
+    assert.match(jobId, /^job_[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/, 'unguessable id');
+    await new Promise((r) => setTimeout(r, 50)); // let the stubbed generation finish
+
+    const path = `/podcast/job/${jobId}`;
+    assert.equal((await call(base, 'GET', path)).status, 401);
+    assert.equal((await call(base, 'GET', path, 'Bearer nonsense')).status, 401);
+    const other = await call(base, 'GET', path, 'Bearer tok-other');
+    assert.equal(other.status, 403);
+    assert.ok(!JSON.stringify(await other.json()).includes('secret briefing'), 'no script leaks to another user');
+    const own = await call(base, 'GET', path, 'Bearer tok-me');
+    assert.equal(own.status, 200);
+    const body = (await own.json()) as any;
+    assert.equal(body.status, 'completed');
+    assert.equal(body.episode.script.segments[0].text, 'secret briefing');
+    assert.equal((await call(base, 'GET', '/podcast/job/job_nope', 'Bearer tok-me')).status, 404);
+
     compat();
     mods.user.resetLegacyAnonCounts();
-    assert.equal((await call(base, 'GET', '/podcast/job/job_x')).status, 200);
+    assert.equal((await call(base, 'GET', path)).status, 200, 'legacy token-less client polling its own job');
     assert.equal(mods.user.legacyAnonCounts()['podcast.job'], 1);
+    assert.equal((await call(base, 'GET', path, 'Bearer tok-other')).status, 403, 'a token is enforced even in the legacy window');
   });
 });
 
@@ -158,7 +186,7 @@ test('linked accounts: the owner reads only their own list, and a rejected POST 
   await withServer(async (base) => {
     const mine = (await (await call(base, 'GET', `/linked-accounts/${ME}`, 'Bearer tok-me')).json()) as any;
     assert.deepEqual(mine.linkedAccounts.map((a: any) => a.email), [ME]);
-    const post = (u: string, t?: string) => call(base, 'POST', `/linked-accounts/${u}`, t, { provider: 'microsoft', email: u, access_token: 'g' });
+    const post = (u: string, t?: string) => call(base, 'POST', `/linked-accounts/${u}`, t, { provider: 'google', email: u, access_token: 'g' });
     assert.equal((await post(ME)).status, 401);
     assert.equal((await post(ME, 'Bearer tok-other')).status, 403);
     assert.equal(stored.length, 0);

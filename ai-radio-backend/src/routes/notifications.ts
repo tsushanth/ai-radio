@@ -6,7 +6,7 @@
 import express from 'express';
 import { createClient } from '@supabase/supabase-js';
 import { env } from '../config/environment';
-import { gmailRemoved } from '../lib/gmail-removed';
+import { dailyBriefScheduler } from '../services/scheduler/daily-brief.scheduler';
 import { languageFromBody, withLanguage } from '../services/languages/localized';
 import { userRef } from '../lib/log-privacy';
 import { notificationAnonKeys, requireSelf, requireUser } from '../lib/user-auth';
@@ -283,8 +283,40 @@ router.get('/settings/:userId', requireSelf(() => tokenVerifier()), async (req, 
   }
 });
 
-/** POST /notifications/trigger/:userId: the Daily Brief it generated was removed with Gmail. Operator only. */
-router.post('/trigger/:userId', requireOperatorSecret(), gmailRemoved);
+/**
+ * POST /notifications/trigger/:userId
+ * Manually trigger daily brief generation for a user. Operator only (Bearer BATCH_SECRET).
+ */
+router.post('/trigger/:userId', requireOperatorSecret(), async (req, res) => {
+  try {
+    const userId = req.params.userId;
+
+    console.log(`[Notifications] Manual trigger for user: ${userRef(userId)}`);
+
+    const result = await dailyBriefScheduler.triggerForUser(userId);
+
+    if (result.success) {
+      res.json({
+        success: true,
+        message: 'Daily brief generated successfully',
+        episode_id: result.episodeId,
+        audio_url: result.audioUrl,
+      });
+    } else {
+      res.status(500).json({
+        success: false,
+        error: result.error || 'Generation failed',
+      });
+    }
+
+  } catch (error) {
+    console.error('Manual trigger error:', error);
+    res.status(500).json({
+      success: false,
+      error: error instanceof Error ? error.message : 'Trigger failed',
+    });
+  }
+});
 
 /**
  * POST /notifications/event

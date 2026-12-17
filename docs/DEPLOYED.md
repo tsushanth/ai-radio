@@ -2,6 +2,13 @@
 
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
+## Backend v73 (secret only), 2026-12-17 04:20 UTC: Google OAuth redirect for web linking
+- Owner approved 2026-12-16 ("yes fix the redirect uri"). `GOOGLE_REDIRECT_URI` on ai-radio-backend pointed at the old Cloud Run host (`ai-radio-backend-917362189743.us-central1.run.app/...`), which answers 503, so web Gmail/Calendar linking failed after Google's consent screen. Android links on the device and was not affected.
+- Google Cloud project gmail-inbox-cleaner-448722, OAuth client "Audexa web": added Authorized redirect URI `https://ai-radio-backend.fly.dev/api/auth/oauth/google/callback` (the Cloud Run one kept), done by Claude in Cloud Console on the owner's Pixel 9 Pro at the owner's request. Google accepted the new redirect at 04:17 UTC (no `redirect_uri_mismatch` on the auth URL).
+- `flyctl secrets set GOOGLE_REDIRECT_URI=https://ai-radio-backend.fly.dev/api/auth/oauth/google/callback` -> release v73 (same image as v72; no code change). Read back in the machine; /health 200; `/api/auth/oauth/google/callback` answers 400 without a code (route present).
+- Not verified: a full web link with a real Google account (needs a human consent).
+- Rollback: set the old value back (it is in this entry's first line, host only; path `/api/auth/oauth/google/callback`).
+
 ## Android 12.16.0 (64) 2026-12-16: PRODUCTION completed 100% (replaces 63): Gmail, Google Calendar and the Daily Brief are back
 - Owner decision 2026-12-16 about 19:00 PT: Audexa keeps Gmail, Calendar and the Daily Brief. 64 reverts the app side of #183 (#194). Low-volume app (about 32 active devices): straight to 100%, by hand through the Play edit API from the Mac mini (`~/agent-work/audexa-64/upload64.py`: guarded starting state production [63 completed], internal [63 inProgress 0.99, 62 completed]; dry run first; one edit: bundle upload, internal and production both set to [64 completed], validate, commit). [ra-completed play/12.16.0-64] is written by hand so the release engine does not record this completion again; there is no queue entry for 64.
 - Read back after the commit: production = [12.16.0 (64) completed], the only release; internal = [12.16.0 (64) completed]. Play returned the same sha256 as the local file.

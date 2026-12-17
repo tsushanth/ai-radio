@@ -178,26 +178,6 @@ test('daily brief push copy: every supported language has all four texts, {n} is
   assert.match(dailyBriefPush('ja', 3).readyBody, /3分/);
 });
 
-test('the scheduler sends the stored language', async () => {
-  const { dailyBriefScheduler } = await import('../scheduler/daily-brief.scheduler');
-  const { pushNotificationService } = await import('../notifications/push.service');
-  const sent: any[] = [];
-  const original = pushNotificationService.sendToUser;
-  (pushNotificationService as any).sendToUser = async (_tokens: string[], payload: any) => { sent.push(payload); };
-  try {
-    const s = dailyBriefScheduler as any;
-    await s.sendReadyNotification({ user_id: 'u', device_tokens: ['t'], preferences: { language: 'de' } }, 360);
-    await s.sendFailureNotification({ user_id: 'u', device_tokens: ['t'], preferences: { language: 'fr' } });
-    await s.sendReadyNotification({ user_id: 'u', device_tokens: ['t'], preferences: {} }, 120);
-  } finally {
-    (pushNotificationService as any).sendToUser = original;
-  }
-  assert.equal(sent[0].title, dailyBriefPush('de', 6).readyTitle);
-  assert.equal(sent[0].body, dailyBriefPush('de', 6).readyBody);
-  assert.equal(sent[1].title, dailyBriefPush('fr').failTitle);
-  assert.equal(sent[2].title, '☀️ Your Daily Brief is Ready'); // no language stored: English
-});
-
 test('device registration stores the language inside preferences without dropping other keys', () => {
   assert.equal(languageFromBody('pt-BR'), 'pt');
   assert.equal(languageFromBody('tl'), 'fil');

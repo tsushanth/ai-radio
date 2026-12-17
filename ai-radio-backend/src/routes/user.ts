@@ -9,7 +9,6 @@ import type { UserPreferences } from '../types/database';
 import { requireSelf } from '../lib/user-auth';
 import { serviceClient, tokenVerifier } from '../lib/user-auth-runtime';
 import { deleteUserData, RETAINED_NOTES } from '../services/user/account-deletion';
-import { purgeJobsForUser } from './podcast';
 
 const router = express.Router();
 
@@ -246,7 +245,7 @@ router.delete('/:userId', requireSelf(() => tokenVerifier()), async (req: Reques
           await tokenManager.revokeToken(email, 'google');
           await tokenManager.revokeToken(email, 'microsoft');
         },
-        purgeMemory: (email) => purgeJobsForUser(email),
+        purgeMemory: () => undefined, // cached tokens are dropped by revokeToken above
         deleteAuthUser: async (id) => {
           const { error } = await supabase.auth.admin.deleteUser(id);
           if (error) throw error;

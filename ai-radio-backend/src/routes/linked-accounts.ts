@@ -10,12 +10,23 @@ import { requireUser } from '../lib/user-auth';
 import { tokenVerifier } from '../lib/user-auth-runtime';
 import { userRef } from '../lib/log-privacy';
 import { requireAccountProof } from '../services/auth/account-proof';
+import { GMAIL_REMOVED } from '../lib/gmail-removed';
 
 const router = express.Router();
 
 // Caller checks (lib/user-auth.ts). Android 12.10.1 and iOS still POST without a token, so 'create' has a legacy window (such a
 // request must pass services/auth/account-proof.ts). Every other route here needs the owner's session.
 const authUserParam = (key: string) => requireUser(() => tokenVerifier(), { key, target: (req) => req.params.userId });
+
+/**
+ * Google links are no longer accepted and the token is dropped unread. Answered with 200 because Android up to 12.14.5 shows any
+ * error status as a bare "HTTP 410"; with 200 the user reads GMAIL_REMOVED.message when they tap the Daily Brief (routes/podcast.ts).
+ */
+const refuseGoogle = (req: Request, res: Response, next: NextFunction) =>
+  req.body?.provider === 'google'
+    ? void res.json({ success: false, error: GMAIL_REMOVED.code, message: GMAIL_REMOVED.message })
+    : next();
+
 // ================================================
 // VALIDATION SCHEMAS
 // ================================================
@@ -79,7 +90,7 @@ router.get('/:userId', authUserParam('linked-accounts.list'), async (req: Reques
  * POST /linked-accounts/:userId
  * Create new linked account (store OAuth tokens)
  */
-router.post('/:userId', authUserParam('linked-accounts.create'), requireAccountProof, async (req: Request, res: Response, next: NextFunction) => {
+router.post('/:userId', authUserParam('linked-accounts.create'), refuseGoogle, requireAccountProof, async (req: Request, res: Response, next: NextFunction) => {
   try {
     const userId = req.params.userId;
     const validated = createLinkedAccountSchema.parse(req.body);

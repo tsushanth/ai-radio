@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
+import { GaugemintTag } from '@/components/analytics/GaugemintTag';
 import { notFound } from 'next/navigation';
 import { EpisodeAudio } from '@/components/lang/EpisodeAudio';
 import { ALTERNATES, COPY, HTML_LANG, LANG_PAGES, episodesFrom, isLangPage, langPlayUrl, type LangPage, type PageEpisode } from '@/lib/lang-pages';
@@ -50,8 +50,8 @@ export default async function LanguagePage({ params }: { params: Params }) {
 
   return (
     <div lang={HTML_LANG[lang]} className="min-h-screen bg-gray-900 text-white">
-      {/* Same cookieless visit counter as the home page (see app/LandingPage.tsx) */}
-      <Script id="gaugemint" defer data-domain="audexa.app" src="https://guagemint.com/js/script.js" strategy="afterInteractive" />
+      {/* Same cookieless visit counter as the home page (see app/LandingPage.tsx); these paths are on its allowlist (lib/gaugemint.ts) */}
+      <GaugemintTag />
       <header className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4 px-4 py-5">
         <Link href={`/${lang}`} className="text-xl font-bold">Audexa</Link>
         <nav className="flex gap-4 text-sm text-gray-300">

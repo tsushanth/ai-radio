@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, u
 import { IDLE, PlaybackController, type AudioLike, type PlaybackState, type Track } from '@/lib/playback-controller';
 import { bindMediaSession } from '@/lib/media-session';
 import { listenStart, listenStop, track as trackEvent } from '@/lib/analytics';
+import { trackFailure } from '@/lib/posthog';
 
 interface PlaybackApi extends PlaybackState {
   play: (track: Track) => void;
@@ -38,7 +39,10 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
   }, [playing, trackKind, trackLanguage, track?.id]);
   useEffect(() => () => listenStop(), []);
   useEffect(() => {
-    if (state.error) trackEvent('error_shown', { code: 'playback_error' });
+    if (state.error) {
+      trackEvent('error_shown', { code: 'playback_error' });
+      trackFailure('playback', 'playback_error');
+    }
   }, [state.error]);
 
   useEffect(() => {

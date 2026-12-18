@@ -6,6 +6,7 @@ import { useAuth } from '@/components/auth/AuthProvider';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { PlaybackProvider } from '@/components/player/PlaybackProvider';
 import { PlaybackMiniBar, PlaybackBarSpacer } from '@/components/player/PlaybackMiniBar';
+import { PostHogTracker } from '@/components/analytics/PostHogTracker';
 import { Loader2, Menu, Radio } from 'lucide-react';
 
 export default function DashboardLayout({
@@ -45,6 +46,8 @@ export default function DashboardLayout({
 
   return (
     <PlaybackProvider>
+    {/* Signed-in screens only; does nothing unless NEXT_PUBLIC_POSTHOG_KEY was set at build time (lib/posthog.ts). */}
+    <PostHogTracker />
     <div className="flex h-screen bg-gray-50">
       {/* Desktop sidebar — always present on md+ */}
       <div className="hidden md:flex">

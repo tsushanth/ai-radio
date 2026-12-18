@@ -2,6 +2,14 @@
 
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
+## Backend v75, 2026-12-18 17:42 UTC: episodes whose audio upload fails or hangs are marked failed (#203)
+- Fly `ai-radio-backend` v75, image `registry.fly.io/ai-radio-backend:deployment-01MA53WFMPEA214S7WQSKYJYD2`, `flyctl deploy --remote-only` from a clean checkout of origin/main `6ae9854` (#203; also carries #202 Fly HTTP health checks, which was already live as v74). `ai-radio-backend/` tree `76ae8dd60bcc95f94792b5b59a8e4fc20fd38c6d` = origin/main. No secret change. claudevin deploy-notes: nothing waiting.
+- Change: 120 s timeout on topic and deep dive storage uploads (a hung upload now throws, and the existing catch marks the row `failed` with the error); the `failed` write is best effort and reports `topic_episode_mark_failed` / `deep_dive_episode_mark_failed` if it throws; a `generating` topic episode older than 30 min is failed on read and regenerated (it used to answer "check back in 30-60 seconds" until the next batch reaper run); a stale deep dive is returned as failed; the stuck-row reaper also fails `deep_dive_episodes` left pending/researching/generating more than 2 h. Upload errors (non-hang) were already caught before this change.
+- DB before deploy (AIRadio, read-only): 0 rows in pending/processing/generating/researching across topic_episodes, deep_dive_episodes, ask_episodes, podcast_episodes, podcast_generation_jobs. No rows changed.
+- Tests: `npm test` 666/666, `tsc --noEmit` clean.
+- Verified live: /health 200; compiled `episode-failure.js` present in the image and run inside the machine: a never-ending upload rejects with `UploadTimeoutError: Upload failed: timed out`, a 31-min-old `generating` row is stale, a fresh one is not; reaper JS has the deep_dive_episodes pass. Not verified: a real failed upload in production (none can be forced without breaking storage).
+- Rollback image: v74 `registry.fly.io/ai-radio-backend:deployment-01MA53MFH1NGZTX1WG0MH1KJFY`.
+
 ## Backend v73 (secret only), 2026-12-17 04:20 UTC: Google OAuth redirect for web linking
 - Owner approved 2026-12-16 ("yes fix the redirect uri"). `GOOGLE_REDIRECT_URI` on ai-radio-backend pointed at the old Cloud Run host (`ai-radio-backend-917362189743.us-central1.run.app/...`), which answers 503, so web Gmail/Calendar linking failed after Google's consent screen. Android links on the device and was not affected.
 - Google Cloud project gmail-inbox-cleaner-448722, OAuth client "Audexa web": added Authorized redirect URI `https://ai-radio-backend.fly.dev/api/auth/oauth/google/callback` (the Cloud Run one kept), done by Claude in Cloud Console on the owner's Pixel 9 Pro at the owner's request. Google accepted the new redirect at 04:17 UTC (no `redirect_uri_mismatch` on the auth URL).

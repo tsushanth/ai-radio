@@ -1,0 +1,20 @@
+-- Rollback for the search_path pin of 2026-12-18: back to the caller's search_path.
+BEGIN;
+ALTER FUNCTION public.cleanup_expired_linked_accounts() RESET search_path;
+ALTER FUNCTION public.cleanup_expired_tokens() RESET search_path;
+ALTER FUNCTION public.get_user_linked_accounts(p_user_email text) RESET search_path;
+ALTER FUNCTION public.get_user_stats(user_uuid uuid) RESET search_path;
+ALTER FUNCTION public.increment_listener_count(station_id text) RESET search_path;
+ALTER FUNCTION public.increment_play_count(episode_id text) RESET search_path;
+ALTER FUNCTION public.is_token_expiring(p_user_email text, p_provider text) RESET search_path;
+ALTER FUNCTION public.update_ask_episodes_updated_at() RESET search_path;
+ALTER FUNCTION public.update_custom_source_timestamp() RESET search_path;
+ALTER FUNCTION public.update_deep_dive_episodes_updated_at() RESET search_path;
+ALTER FUNCTION public.update_live_station_timestamp() RESET search_path;
+ALTER FUNCTION public.update_qa_session_timestamp() RESET search_path;
+ALTER FUNCTION public.update_source_item_count() RESET search_path;
+ALTER FUNCTION public.update_topic_episodes_updated_at() RESET search_path;
+ALTER FUNCTION public.update_topic_requests_updated_at() RESET search_path;
+ALTER FUNCTION public.update_topics_updated_at() RESET search_path;
+ALTER FUNCTION public.update_updated_at_column() RESET search_path;
+COMMIT;

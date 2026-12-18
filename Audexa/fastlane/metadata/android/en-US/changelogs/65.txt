@@ -1,0 +1,1 @@
+Help us improve Audexa: an anonymous daily app-health check-in and, when you come back after a long break, one optional question. You can skip it, and the Profile switch turns it all off.

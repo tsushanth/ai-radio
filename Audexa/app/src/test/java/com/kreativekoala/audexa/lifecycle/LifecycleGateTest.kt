@@ -9,11 +9,13 @@ import org.junit.Test
 class LifecycleGateTest {
     private val url = "https://x.supabase.co/functions/v1/lifecycle"
 
-    @Test fun theDefaultBuildHasNoEndpointNoKeyAndTheFlagOff() {
-        // Guards the shipped defaults. A test build passes -PlifecycleDefault/-PlifecycleBaseUrl/-PlifecycleAppKey and fails this on purpose.
-        assertEquals("", BuildConfig.LIFECYCLE_BASE_URL)
-        assertEquals("", BuildConfig.LIFECYCLE_APP_KEY)
+    @Test fun theDefaultDebugBuildKeepsTheFlagOff() {
+        // Guards the debug defaults (owner 2026-12-18: release builds are ON, see build.gradle.kts). Unit tests run the debug build
+        // type: the public endpoint is compiled in, the key may be (it comes from ~/.gradle/gradle.properties), and the flag is off,
+        // so nothing runs. A test build passes -PlifecycleDefault=true and fails this on purpose.
+        assertEquals("https://shufmkocfnjnlwshqrue.supabase.co/functions/v1/lifecycle", BuildConfig.LIFECYCLE_BASE_URL)
         assertFalse(BuildConfig.LIFECYCLE_DEFAULT)
+        assertTrue(BuildConfig.LIFECYCLE_VERSION.endsWith("-debug"))
         assertFalse(LifecycleGate.featureOn(BuildConfig.LIFECYCLE_BASE_URL, BuildConfig.LIFECYCLE_APP_KEY, null, BuildConfig.LIFECYCLE_DEFAULT))
     }
 

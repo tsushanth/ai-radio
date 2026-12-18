@@ -265,7 +265,7 @@ object LifecycleReporter {
         val r = recorder() ?: return
         val snap = r.snapshot()
         val body = FeedbackPayload.answer(
-            p.form, optionId, note, r.installId(), BuildConfig.VERSION_NAME, Build.VERSION.SDK_INT,
+            p.form, optionId, note, r.installId(), BuildConfig.LIFECYCLE_VERSION, Build.VERSION.SDK_INT,
             systemLocale().language, snap.lastScreen, snap.lastError,
         ) ?: return
         send(body, queueIfFailed = true)
@@ -359,7 +359,7 @@ object LifecycleReporter {
         val info = try { c.packageManager.getPackageInfo(c.packageName, 0) } catch (e: PackageManager.NameNotFoundException) { null }
         val locale = systemLocale()
         return DeviceFacts(
-            appVersion = BuildConfig.VERSION_NAME, versionCode = BuildConfig.VERSION_CODE, osSdk = Build.VERSION.SDK_INT,
+            appVersion = BuildConfig.LIFECYCLE_VERSION, versionCode = BuildConfig.VERSION_CODE, osSdk = Build.VERSION.SDK_INT,
             model = Build.MODEL ?: "", country = locale.country.takeIf { it.length == 2 }, lang = locale.language.takeIf { it.length in 2..3 },
             installedDay = info?.firstInstallTime?.takeIf { it > 0 }?.let { epochDay(it) },
         )

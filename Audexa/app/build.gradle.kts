@@ -7,6 +7,17 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+// Install lifecycle endpoint and per-app ingest key (see defaultConfig). The key never goes in the repo.
+val lifecycleBaseUrl = (project.findProperty("lifecycleBaseUrl") as String?)
+    ?: "https://shufmkocfnjnlwshqrue.supabase.co/functions/v1/lifecycle"
+val lifecycleAppKey = ((project.findProperty("lifecycleAppKey") ?: project.findProperty("audexaLifecycleKey")) as String?).orEmpty()
+if (lifecycleAppKey.isBlank() && gradle.startParameter.taskNames.any { it.endsWith("Release") }) {
+    throw GradleException(
+        "Release builds ship the install lifecycle ON and need its ingest key: add audexaLifecycleKey to " +
+            "~/.gradle/gradle.properties (Keychain item LIFECYCLE_KEY_AUDEXA) or pass -PlifecycleAppKey."
+    )
+}
+
 android {
     namespace = "com.kreativekoala.audexa"
     compileSdk = 36
@@ -35,8 +46,8 @@ android {
         applicationId = "com.kreativekoala.audexa"
         minSdk = 26
         targetSdk = 36
-        versionCode = 64
-        versionName = "12.16.0"
+        versionCode = 65
+        versionName = "12.16.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -52,16 +63,18 @@ android {
         // OAuth client for Gmail/Calendar linking - use same project as sign-in (517355381306)
         // This project has Android OAuth clients with SHA-1 fingerprints configured
         buildConfigField("String", "GOOGLE_OAUTH_CLIENT_ID", "\"517355381306-o9vf858ti99540b6s21l15gj5dk3d8e2.apps.googleusercontent.com\"")
-        // Install lifecycle record (daily heartbeat) and "is something not working?" prompts. OFF unless ALL hold: this flag,
-        // a non-empty https base URL and app key, the Profile usage-statistics switch is on, and the user accepted the notice.
-        // Empty and false in git. Test build: -PlifecycleDefault=true -PlifecycleBaseUrl=https://<ref>.supabase.co/functions/v1/lifecycle -PlifecycleAppKey=<key>
-        buildConfigField("boolean", "LIFECYCLE_DEFAULT", (project.findProperty("lifecycleDefault") as String?) ?: "false")
-        buildConfigField("String", "LIFECYCLE_BASE_URL", "\"${(project.findProperty("lifecycleBaseUrl") as String?) ?: ""}\"")
-        buildConfigField("String", "LIFECYCLE_APP_KEY", "\"${(project.findProperty("lifecycleAppKey") as String?) ?: ""}\"")
+        // Install lifecycle (daily check-in) and feedback questions. Owner 2026-12-18: ON in release builds (LIFECYCLE_DEFAULT is set
+        // per build type below); debug builds stay OFF unless built with -PlifecycleDefault=true, and then send "<version>-debug".
+        // The endpoint is public. The per-app key is a write-only ingest key kept out of the repo: `audexaLifecycleKey` in
+        // ~/.gradle/gradle.properties (Keychain item LIFECYCLE_KEY_AUDEXA) or -PlifecycleAppKey. A release build without it fails.
+        buildConfigField("String", "LIFECYCLE_BASE_URL", "\"$lifecycleBaseUrl\"")
+        buildConfigField("String", "LIFECYCLE_APP_KEY", "\"$lifecycleAppKey\"")
     }
 
     buildTypes {
         release {
+            buildConfigField("boolean", "LIFECYCLE_DEFAULT", (project.findProperty("lifecycleDefault") as String?) ?: "true")
+            buildConfigField("String", "LIFECYCLE_VERSION", "\"${defaultConfig.versionName}\"")
             // R8 minify silently strips reflection-loaded classes — Retrofit
             // DTOs (TopicsResponse etc.) come back empty in release builds,
             // soft-locking onboarding on the topic-selection step (Play
@@ -74,6 +87,10 @@ android {
                 "proguard-rules.pro"
             )
             signingConfigs.findByName("release")?.let { signingConfig = it }
+        }
+        debug {
+            buildConfigField("boolean", "LIFECYCLE_DEFAULT", (project.findProperty("lifecycleDefault") as String?) ?: "false")
+            buildConfigField("String", "LIFECYCLE_VERSION", "\"${defaultConfig.versionName}-debug\"")
         }
     }
     lint {

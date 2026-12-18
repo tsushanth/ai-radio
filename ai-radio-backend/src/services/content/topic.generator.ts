@@ -26,6 +26,7 @@ import { langSpend } from '../../lib/langSpend';
 import { emitServerEvent } from '../../lib/serverEvents';
 import { classifyReason } from '../scheduler/batch-health';
 import { PiperBusyError } from '../tts/piper.client';
+import { isStaleGenerating, saveFailedEpisode, withUploadTimeout } from './episode-failure';
 import type {
   TopicDefinition,
   TopicEpisode,
@@ -97,6 +98,12 @@ export class TopicPodcastGenerator {
     const existing = await this.getEpisode(topicId, today, language);
 
     if (existing && !forceRegenerate) {
+      // A 'generating' row whose run died (deploy / machine stop / hung upload) is failed here and retried below
+      if (existing.status === 'generating' && isStaleGenerating(existing.status, existing.updatedAt)) {
+        console.warn(`[TopicGenerator] Stale generating episode ${existing.id} (updated ${existing.updatedAt?.toISOString?.() ?? existing.updatedAt}): marking failed and retrying`);
+        existing.status = 'failed';
+      }
+
       // If generating, tell user to wait
       if (existing.status === 'generating') {
         return {
@@ -175,7 +182,7 @@ export class TopicPodcastGenerator {
       episode.status = 'failed';
       episode.error = error instanceof Error ? error.message : 'Unknown error';
       episode.updatedAt = new Date();
-      await this.saveEpisode(episode);
+      await saveFailedEpisode(() => this.saveEpisode(episode), 'topic_episode', episode.id);
       if (language !== 'en') {
         const code = error instanceof PiperBusyError ? 'piper_busy' : classifyReason(episode.error);
         if (nativePiperSpec(language)) langSpend.recordFailure(language);
@@ -542,13 +549,13 @@ Create an engaging ${topic.targetDurationMinutes}-minute podcast covering the mo
     // If the encoder is unavailable the WAV is stored as before, so an episode is never lost to it.
     const { buffer, contentType } = await finalizeEpisodeAudio(wavOrMp3);
 
-    const { error } = await this.supabase.storage
+    const { error } = await withUploadTimeout(this.supabase.storage
       .from(this.BUCKET)
       .upload(path, buffer, {
         contentType,
         cacheControl: '86400', // 24 hour cache
         upsert: true,
-      });
+      }));
 
     if (error) {
       throw new Error(`Upload failed: ${error.message}`);

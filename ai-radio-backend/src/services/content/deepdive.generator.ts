@@ -20,6 +20,7 @@ import type {
 } from '../../types/deepdive';
 import type { PodcastScript, ScriptSegment } from '../../types/database';
 import { randomUUID } from 'node:crypto';
+import { isStaleGenerating, saveFailedEpisode, withUploadTimeout } from './episode-failure';
 
 export class DeepDiveGenerator {
   private supabase: SupabaseClient | null = null;
@@ -189,7 +190,7 @@ export class DeepDiveGenerator {
       episode.status = 'failed';
       episode.error = error instanceof Error ? error.message : 'Unknown error';
       episode.updatedAt = new Date();
-      await this.saveEpisode(episode);
+      await saveFailedEpisode(() => this.saveEpisode(episode), 'deep_dive_episode', episode.id);
 
       console.error('[DeepDive] Generation failed:', error);
       throw error;
@@ -367,13 +368,13 @@ Create an engaging ${targetDurationMinutes}-minute research podcast. Return ONLY
       throw new Error('Supabase not configured');
     }
 
-    const { error } = await this.supabase.storage
+    const { error } = await withUploadTimeout(this.supabase.storage
       .from(this.BUCKET)
       .upload(path, buffer, {
         contentType: 'audio/mpeg',
         cacheControl: '86400',
         upsert: true,
-      });
+      }));
 
     if (error) {
       throw new Error(`Upload failed: ${error.message}`);
@@ -437,7 +438,13 @@ Create an engaging ${targetDurationMinutes}-minute research podcast. Return ONLY
 
     if (error || !data) return null;
 
-    return this.mapDbToEpisode(data);
+    const episode = this.mapDbToEpisode(data);
+    // The run died mid-generation (deploy / machine stop / hung upload): report it failed so the client stops polling; the reaper persists it
+    if (isStaleGenerating(episode.status, episode.updatedAt)) {
+      episode.status = 'failed';
+      episode.error = episode.error || 'Interrupted: generation did not finish';
+    }
+    return episode;
   }
 
   /**

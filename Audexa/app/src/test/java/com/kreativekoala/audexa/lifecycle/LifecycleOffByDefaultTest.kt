@@ -5,6 +5,7 @@ import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -37,7 +38,8 @@ class LifecycleOffByDefaultTest {
         LifecycleReporter.onAnalyticsChanged(true)
         assertNull("no prompt may be queued", LifecycleReporter.ui.value)
         assertEquals("no state file", emptyList<String>(), ctx.noBackupFilesDir.list().orEmpty().filter { it.startsWith("lifecycle") })
-        assertFalse("no preferences file", java.io.File(ctx.applicationInfo.dataDir, "shared_prefs/lifecycle_flags.xml").exists())
+        // With the endpoint and key compiled in, turning statistics off still clears (possibly creating an empty prefs file); nothing is stored.
+        assertTrue("nothing stored in preferences", ctx.getSharedPreferences("lifecycle_flags", Context.MODE_PRIVATE).all.isEmpty())
     }
 
     @Test fun noticeCallsCannotSwitchItOnWhileTheFeatureIsOff() {

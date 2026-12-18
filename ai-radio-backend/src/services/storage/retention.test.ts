@@ -4,9 +4,10 @@ import {
   runRetention, readRetentionConfig, keepFromDate, retentionDaysFor, formatReport, type EpisodeRow, type RetentionStore,
 } from './retention.ts';
 import { parseArgs } from '../../scripts/audio-retention.ts';
+import { runDailyRetention } from './retention.daily.ts';
 
 const NOW = new Date('2026-11-15T10:00:00Z');
-const CFG = { daysEn: 30, daysOther: 14, maxDeletes: 500 };
+const CFG = { daysEn: 30, daysOther: 14, maxDeletes: 500, keepNewest: 0 };
 const MB = 1024 * 1024;
 
 const row = (topic: string, date: string, lang: string, over: Partial<EpisodeRow> = {}): EpisodeRow => ({
@@ -30,8 +31,8 @@ function fakeStore(rows: EpisodeRow[], sizes: Record<string, number> = {}, failD
 }
 
 test('policy: 30 days English, 14 days other, never under 7 days whatever the env says', () => {
-  assert.deepEqual(readRetentionConfig({}), { daysEn: 30, daysOther: 14, maxDeletes: 500 });
-  assert.deepEqual(readRetentionConfig({ AUDIO_RETENTION_DAYS_EN: '1', AUDIO_RETENTION_DAYS_OTHER: '0', AUDIO_RETENTION_MAX_DELETES: '10' }), { daysEn: 7, daysOther: 7, maxDeletes: 10 });
+  assert.deepEqual(readRetentionConfig({}), { daysEn: 30, daysOther: 14, maxDeletes: 500, keepNewest: 7 });
+  assert.deepEqual(readRetentionConfig({ AUDIO_RETENTION_DAYS_EN: '1', AUDIO_RETENTION_DAYS_OTHER: '0', AUDIO_RETENTION_MAX_DELETES: '10', AUDIO_RETENTION_KEEP_NEWEST: '3' }), { daysEn: 7, daysOther: 7, maxDeletes: 10, keepNewest: 3 });
   assert.equal(retentionDaysFor('en', CFG), 30); assert.equal(retentionDaysFor('cs', CFG), 14); assert.equal(retentionDaysFor('', CFG), 30);
   assert.equal(keepFromDate('en', CFG, NOW), '2026-10-16'); assert.equal(keepFromDate('cs', CFG, NOW), '2026-11-01');
 });
@@ -107,4 +108,34 @@ test('CLI: dry run is the default; --apply is refused unless AUDIO_RETENTION_APP
   assert.equal(parseArgs(['--apply'], {}).apply, false);
   assert.deepEqual(parseArgs(['--apply'], { AUDIO_RETENTION_APPLY: 'yes' }), { apply: true, json: false });
   assert.ok(parseArgs(['--apply'], { AUDIO_RETENTION_APPLY: 'true' }).refused);
+});
+
+test('the newest episodes of each topic and language are kept whatever their age, so no topic goes silent', async () => {
+  const days = ['01', '02', '03', '04'];
+  const rows = [
+    ...days.map((d) => row('world-update', `2026-03-${d}`, 'ko')),       // no Korean made since March
+    ...days.map((d) => row('world-update', `2026-03-${d}`, 'en')), row('world-update', '2026-11-14', 'en'), row('world-update', '2026-11-15', 'en'),
+    row('eli5', '2026-03-01', 'hi'),                                      // the only Hindi one
+  ];
+  const f = fakeStore(rows);
+  const r = await runRetention(f.store, { now: NOW, config: { ...CFG, keepNewest: 2 }, apply: true, pageSize: 3 });
+  assert.equal(r.keptAsNewest, 3);
+  assert.deepEqual(f.deleted.sort(), ['01', '02'].map((d) => `world-update/2026-03-${d}-ko.mp3`)
+    .concat(days.map((d) => `world-update/2026-03-${d}-en.mp3`)).sort());
+});
+
+test('the daily run does nothing unless AUDIO_RETENTION_DAILY is exactly on, and reports a failure instead of throwing', async () => {
+  const old = Array.from({ length: 9 }, (_, i) => row('t', `2025-09-0${i + 1}`, 'en'));
+  const reports: string[] = []; const rep = (flow: string) => { reports.push(flow); };
+  for (const v of [undefined, '', 'off', 'yes', 'true']) {
+    const f = fakeStore(old);
+    assert.equal(await runDailyRetention(() => f.store, rep, { AUDIO_RETENTION_DAILY: v }), null);
+    assert.deepEqual(f.calls, []);
+  }
+  const f = fakeStore(old);
+  const r = await runDailyRetention(() => f.store, rep, { AUDIO_RETENTION_DAILY: 'on' });
+  assert.equal(r?.applied?.deleted, 2); assert.equal(r?.keptAsNewest, 7);
+  assert.deepEqual(reports, []);
+  assert.equal(await runDailyRetention(() => { throw new Error('no database'); }, rep, { AUDIO_RETENTION_DAILY: 'on' }), null);
+  assert.deepEqual(reports, ['audio_retention']);
 });

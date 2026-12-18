@@ -16,6 +16,6 @@ export const POSTHOG_PRIVACY_TEXT =
 
 /** The text to show, or null when PostHog is not switched on in this build. */
 export function posthogPrivacy(key: string | undefined): string | null {
-  if (!key || !key.trim()) return null;
+  if (typeof key !== 'string' || !/^phc_[A-Za-z0-9]{20,80}$/.test(key.trim())) return null; // same test as isProjectKey in lib/posthog.ts
   return POSTHOG_PRIVACY_TEXT;
 }

@@ -14,7 +14,7 @@ export const GAUGEMINT_DOMAIN = 'audexa.app';
 /** The variant of the script that understands `data-include`. */
 export const GAUGEMINT_SCRIPT_URL = 'https://guagemint.com/js/script.exclusions.js';
 /** The public pages that are counted (Gaugemint pattern syntax: `*` is one path segment). Everything else is not. */
-export const COUNTED_PATHS = ['/', '/about', '/auth', '/live'] as const;
+export const COUNTED_PATHS = ['/', '/about', '/auth', '/live', '/es', '/pt', '/de'] as const;
 
 export const IGNORE_KEY = 'plausible_ignore';
 export const IGNORE_PARAM = 'audexa_ignore';

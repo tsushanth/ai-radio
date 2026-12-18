@@ -7,10 +7,11 @@
  * Template: ~/Documents/GitHub/app-failure-reporter/node/failureReporter.ts.tmpl (env is read per call so tests can toggle it).
  */
 import { redact } from './log-privacy';
+import type { UserFailureReport } from './userFailures';
 
 const DEFAULT_ENDPOINT = 'https://app-failure-reporter.t-sushanth.workers.dev/v1/report';
 
-type Kind = 'crash' | 'failure' | 'backend_error';
+type Kind = 'crash' | 'failure' | 'backend_error' | 'refusal' | 'recovered';
 
 /** True when a report would actually be sent. */
 export function failureReporterEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
@@ -20,7 +21,7 @@ export function failureReporterEnabled(env: NodeJS.ProcessEnv = process.env): bo
   return !(env.NODE_TEST_CONTEXT && env.FAILURE_REPORTER_FORCE !== '1');
 }
 
-async function post(kind: Kind, flow: string, err: unknown, context: Record<string, string>, timeoutMs: number): Promise<void> {
+async function post(kind: Kind, flow: string, err: unknown, context: Record<string, string>, timeoutMs: number, userRef?: string): Promise<void> {
   if (!failureReporterEnabled()) return;
   try {
     const e = err instanceof Error ? err : new Error(String(err));
@@ -35,6 +36,7 @@ async function post(kind: Kind, flow: string, err: unknown, context: Record<stri
         message: redact(e.message || e.name),
         stack: redact(e.stack ?? ''),
         context,
+        ...(userRef ? { user: { ref: userRef } } : {}),
       }),
       signal: AbortSignal.timeout(timeoutMs),
     });
@@ -45,6 +47,11 @@ async function post(kind: Kind, flow: string, err: unknown, context: Record<stri
 export function reportBackendError(req: { method: string; path?: string }, err: unknown, statusCode: number): void {
   if (statusCode < 500) return;
   void post('backend_error', `${req.method} ${req.path ?? ''}`, err, { status: String(statusCode) }, 5000);
+}
+
+/** A person's action we refused, or one that worked after failing (userFailures.ts). The reporter stores these and never mails them one by one. */
+export function reportUserFailure(r: UserFailureReport): void {
+  void post(r.kind, r.flow, Object.assign(new Error(r.message), { stack: '' }), r.context, 5000, r.userRef);
 }
 
 /** Process is about to die: await this before process.exit so the email actually goes out. */

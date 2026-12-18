@@ -45,12 +45,18 @@ test('marks old running runs and old generating episodes failed, leaves younger 
       { id: 'young-ep', status: 'generating', updated_at: ago(EPISODE_STUCK_HOURS - 1), error: null },
       { id: 'ok-ep', status: 'completed', updated_at: ago(100), error: null },
     ],
+    deep_dive_episodes: [
+      { id: 'old-dd', status: 'researching', updated_at: ago(EPISODE_STUCK_HOURS + 1), error: null },
+      { id: 'old-dd-gen', status: 'generating', updated_at: ago(EPISODE_STUCK_HOURS + 3), error: null },
+      { id: 'young-dd', status: 'generating', updated_at: ago(EPISODE_STUCK_HOURS - 1), error: null },
+      { id: 'done-dd', status: 'completed', updated_at: ago(100), error: null },
+    ],
   };
   const { client } = fakeSupabase(tables);
   const reports: Array<{ flow: string; msg: string; ctx: Record<string, string> }> = [];
   const res = await reapStuckRows(client, (flow, err, ctx) => { reports.push({ flow, msg: (err as Error).message, ctx: ctx ?? {} }); }, NOW);
 
-  assert.deepEqual(res, { runs: 1, episodes: 1 });
+  assert.deepEqual(res, { runs: 1, episodes: 1, deepDives: 2 });
   assert.equal(tables.batch_generation_runs[0].status, 'failed');
   assert.deepEqual(tables.batch_generation_runs[0].results, { error: REAP_NOTE });
   assert.equal(tables.batch_generation_runs[1].status, 'running');
@@ -60,33 +66,35 @@ test('marks old running runs and old generating episodes failed, leaves younger 
   assert.equal(tables.topic_episodes[0].error, REAP_NOTE);
   assert.equal(tables.topic_episodes[1].status, 'generating');
   assert.equal(tables.topic_episodes[2].status, 'completed');
+  assert.deepEqual(tables.deep_dive_episodes.map(r => r.status), ['failed', 'failed', 'generating', 'completed']);
+  assert.equal(tables.deep_dive_episodes[0].error, REAP_NOTE);
   assert.equal(reports.length, 1);
   assert.equal(reports[0].flow, 'stuck_rows_reaped');
-  assert.deepEqual(reports[0].ctx, { runs: '1', episodes: '1' });
+  assert.deepEqual(reports[0].ctx, { runs: '1', episodes: '1', deep_dives: '2' });
 });
 
 test('caps each pass at 200 rows', async () => {
   const eps = Array.from({ length: 250 }, (_, i) => ({ id: `e${i}`, status: 'generating', updated_at: ago(50), error: null }));
-  const { client } = fakeSupabase({ batch_generation_runs: [], topic_episodes: eps });
+  const { client } = fakeSupabase({ batch_generation_runs: [], topic_episodes: eps, deep_dive_episodes: [] });
   const res = await reapStuckRows(client, () => {}, NOW);
   assert.equal(res.episodes, REAP_MAX_ROWS);
   assert.equal(eps.filter(e => e.status === 'failed').length, 200);
 });
 
 test('nothing stuck: no change and no report', async () => {
-  const { client, log } = fakeSupabase({ batch_generation_runs: [], topic_episodes: [] });
+  const { client, log } = fakeSupabase({ batch_generation_runs: [], topic_episodes: [], deep_dive_episodes: [] });
   let n = 0;
   const res = await reapStuckRows(client, () => { n++; }, NOW);
-  assert.deepEqual(res, { runs: 0, episodes: 0 });
+  assert.deepEqual(res, { runs: 0, episodes: 0, deepDives: 0 });
   assert.equal(n, 0);
   assert.equal(log.length, 0);
 });
 
 test('no database client: does nothing and does not throw', async () => {
-  assert.deepEqual(await reapStuckRows(null, () => { throw new Error('should not report'); }, NOW), { runs: 0, episodes: 0 });
+  assert.deepEqual(await reapStuckRows(null, () => { throw new Error('should not report'); }, NOW), { runs: 0, episodes: 0, deepDives: 0 });
 });
 
 test('a database error is swallowed (the batch must still run)', async () => {
-  const boom = { from: () => { const q: any = { select: () => q, eq: () => q, lt: () => q, limit: () => q, then: (r: any) => r({ data: null, error: { message: 'db down' } }) }; return q; } } as unknown as SupabaseClient;
-  assert.deepEqual(await reapStuckRows(boom, () => {}, NOW), { runs: 0, episodes: 0 });
+  const boom = { from: () => { const q: any = { select: () => q, eq: () => q, in: () => q, lt: () => q, limit: () => q, then: (r: any) => r({ data: null, error: { message: 'db down' } }) }; return q; } } as unknown as SupabaseClient;
+  assert.deepEqual(await reapStuckRows(boom, () => {}, NOW), { runs: 0, episodes: 0, deepDives: 0 });
 });

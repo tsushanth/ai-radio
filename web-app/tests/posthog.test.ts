@@ -54,8 +54,9 @@ test('public allowlist: every public page is counted, and the signed-in, share-l
   const all = [{ path: '/', group: '' }, ...routes(APP)];
   // /ask/<id>: the id in the address is the only thing protecting that episode, so it is a private-token link, not a public page.
   const NOT_PUBLIC = (r: { path: string; group: string }) => r.group === 'dashboard' || r.path === '/admin' || r.path.startsWith('/ask/');
-  const publicRoutes = all.filter((r) => !NOT_PUBLIC(r)).map((r) => r.path);
-  assert.deepEqual([...publicRoutes].sort(), ['/', '/about', '/auth', '/live']);
+  // app/[lang] serves only the language landing pages (/es, /pt, /de; anything else is a 404).
+  const publicRoutes = all.filter((r) => !NOT_PUBLIC(r)).flatMap((r) => (r.path === '/*' ? ['/es', '/pt', '/de'] : [r.path]));
+  assert.deepEqual([...publicRoutes].sort(), ['/', '/about', '/auth', '/de', '/es', '/live', '/pt']);
   for (const p of publicRoutes) assert.ok(COUNTED_PATHS.some((c) => matchesPattern(p, c)), `public page ${p} is missing from COUNTED_PATHS`);
   for (const c of COUNTED_PATHS) assert.ok(publicRoutes.some((p) => matchesPattern(p, c)), `COUNTED_PATHS entry ${c} matches no public page`);
   for (const p of ['/episodes', '/episodes/abc', '/topics/ai-ml', '/settings', '/ask/3f2b8c1e-aaaa-bbbb-cccc-1234567890ab', '/admin', '/api/stream/en']) {
@@ -66,9 +67,9 @@ test('public allowlist: every public page is counted, and the signed-in, share-l
 test('the tag carries the allowlist, uses the variant that understands it, and sits only on the public pages', () => {
   const attrs = gaugemintAttributes();
   assert.equal(attrs['data-domain'], 'audexa.app');
-  assert.equal(attrs['data-include'], '/,/about,/auth,/live');
+  assert.equal(attrs['data-include'], '/,/about,/auth,/live,/es,/pt,/de');
   assert.match(GAUGEMINT_SCRIPT_URL, /script\.exclusions\.js$/);
-  for (const f of ['app/page.tsx', 'app/about/page.tsx', 'app/auth/page.tsx', 'app/live/page.tsx']) assert.ok(src(f).includes('<GaugemintTag />'), f);
+  for (const f of ['app/LandingPage.tsx', 'app/[lang]/page.tsx', 'app/about/page.tsx', 'app/auth/page.tsx', 'app/live/page.tsx']) assert.ok(src(f).includes('<GaugemintTag />'), f);
   for (const f of ['app/layout.tsx', 'app/(dashboard)/layout.tsx', 'app/ask/[id]/page.tsx', 'app/admin/page.tsx', 'app/admin/layout.tsx', 'components/analytics/PostHogTracker.tsx']) {
     assert.ok(!/GaugemintTag|guagemint/i.test(src(f)), `${f} must not load Gaugemint`);
   }
@@ -111,14 +112,14 @@ test('no key: nothing starts and nothing is loaded', async () => {
 test('public pages, share links, admin: PostHog does not load even with a key', async () => {
   for (const pathname of ['/', '/about', '/auth', '/live', '/ask/3f2b8c1e-aaaa-bbbb-cccc-1234567890ab', '/admin', '/api/stream/en', null, undefined]) {
     const f = fake();
-    assert.equal(await startPostHog({ key: 'phc_test', pathname, internal: false, load: f.load }), false, String(pathname));
+    assert.equal(await startPostHog({ key: 'phc_testProjectKey0123456789abcdef', pathname, internal: false, load: f.load }), false, String(pathname));
     assert.equal(f.loads(), 0, String(pathname));
   }
   _resetPostHogForTests();
 });
 
 test('Do Not Track, Global Privacy Control and the Settings switch keep it off', () => {
-  const base = { key: 'k', pathname: '/episodes' };
+  const base = { key: 'phc_testProjectKey0123456789abcdef', pathname: '/episodes' };
   assert.equal(shouldStartPostHog({ ...base, nav: { doNotTrack: '1' } }), false);
   assert.equal(shouldStartPostHog({ ...base, nav: { globalPrivacyControl: true } }), false);
   const off = new Mem(); off.setItem(OPT_OUT_KEY, '1');
@@ -130,7 +131,7 @@ test('Do Not Track, Global Privacy Control and the Settings switch keep it off',
 test('signed-in route with a key: loads and initialises once, with the standard options and super properties', async () => {
   _resetPostHogForTests();
   const f = fake();
-  const input = { key: 'phc_test', pathname: '/topics/ai-ml', internal: true, load: f.load };
+  const input = { key: 'phc_testProjectKey0123456789abcdef', pathname: '/topics/ai-ml', internal: true, load: f.load };
   assert.equal(await startPostHog(input), true);
   assert.equal(await startPostHog(input), true);
   assert.equal(f.loads(), 1);
@@ -176,7 +177,7 @@ test('failure events: audexa_<feature>_failed with a fixed reason, anything else
   _resetPostHogForTests();
   trackFailure('playback', 'playback_error'); // not running: no-op, no throw
   const f = fake();
-  await startPostHog({ key: 'k', pathname: '/episodes', internal: false, load: f.load });
+  await startPostHog({ key: 'phc_testProjectKey0123456789abcdef', pathname: '/episodes', internal: false, load: f.load });
   trackFailure('topic_generate', 'generate_failed');
   capturePageview('https://audexa.app/episodes');
   assert.deepEqual(f.calls.at(-2), { fn: 'capture', args: ['audexa_topic_generate_failed', { reason: 'generate_failed' }] });
@@ -204,8 +205,23 @@ test('privacy wording only exists when the key is set, and has no em dash', () =
   assert.equal(posthogPrivacy(undefined), null);
   assert.equal(posthogPrivacy(''), null);
   assert.equal(posthogPrivacy(' '), null);
-  assert.equal(posthogPrivacy('phc_test'), POSTHOG_PRIVACY_TEXT);
+  assert.equal(posthogPrivacy('phc_testProjectKey0123456789abcdef'), POSTHOG_PRIVACY_TEXT);
   assert.match(POSTHOG_PRIVACY_TEXT, /PostHog/);
   assert.doesNotMatch(POSTHOG_PRIVACY_TEXT, /—|–| -- /);
   assert.ok(src('app/(dashboard)/settings/page.tsx').includes('posthogPrivacy(process.env.NEXT_PUBLIC_POSTHOG_KEY)'));
+});
+
+test('only a public project key (phc_) starts PostHog or shows the privacy text', () => {
+  for (const bad of ['k', 'phc_short', 'phx_personalKey0123456789abcdef']) {
+    assert.equal(shouldStartPostHog({ key: bad, pathname: '/episodes' }), false, bad);
+    assert.equal(posthogPrivacy(bad), null, bad);
+  }
+  assert.equal(shouldStartPostHog({ key: 'phc_testProjectKey0123456789abcdef', pathname: '/episodes' }), true);
+});
+
+test('the page title is dropped and emails are replaced anywhere in an event, exception stacks included', () => {
+  const cp = scrubEvent({ properties: { title: 'My topic', $exception_list: [{ value: 'no user a.b@example.com', stacktrace: { frames: [{ filename: 'https://audexa.app/ask/abc?code=1' }] } }] } }) as any;
+  assert.equal('title' in cp.properties, false);
+  assert.equal(cp.properties.$exception_list[0].value, 'no user <email>');
+  assert.equal(cp.properties.$exception_list[0].stacktrace.frames[0].filename, 'https://audexa.app/ask/<private>?code=<private>');
 });

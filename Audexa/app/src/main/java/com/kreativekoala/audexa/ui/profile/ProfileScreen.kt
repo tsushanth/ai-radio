@@ -25,8 +25,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.ui.graphics.Color
+import com.kreativekoala.audexa.BuildConfig
 import com.kreativekoala.audexa.R
 import com.kreativekoala.audexa.ui.theme.*
+import com.kreativekoala.audexa.ui.components.displayUserName
 import com.kreativekoala.crosspromokit.models.AppId
 import com.kreativekoala.crosspromokit.view.CrossPromoSection
 import com.kreativekoala.paywallkit.models.PaywallFeature
@@ -61,7 +63,8 @@ fun ProfileScreen(
         }
     }
 
-    if (showPaywallPreview) {
+    // Developer tool: the paywall preview exists only in debug builds.
+    if (BuildConfig.DEBUG && showPaywallPreview) {
         PaywallPreview(
             appId = "audexa",
             appName = "Audexa",
@@ -113,7 +116,7 @@ fun ProfileScreen(
         ) {
             // Profile Header
             ProfileHeader(
-                name = uiState.userName.ifBlank { stringResource(R.string.profile_default_user_name) },
+                name = displayUserName(uiState.userName.ifBlank { stringResource(R.string.profile_default_user_name) }),
                 email = uiState.userEmail
             )
 
@@ -186,11 +189,12 @@ fun ProfileScreen(
                 SettingsRow(
                     icon = Icons.Default.Info,
                     title = stringResource(R.string.version),
-                    subtitle = "1.0.0",
+                    subtitle = versionLabel(),
                     showChevron = false,
                     onClick = { tapCount++ }
                 )
-                if (tapCount >= 5) {
+                // Developer tool (five taps on Version): hidden from release builds so users never see it.
+                if (BuildConfig.DEBUG && tapCount >= 5) {
                     Button(
                         onClick = { showPaywallPreview = true },
                         modifier = Modifier
@@ -215,7 +219,9 @@ fun ProfileScreen(
                 SettingsRow(
                     icon = Icons.Default.Info,
                     title = stringResource(R.string.analytics_title),
-                    subtitle = stringResource(R.string.analytics_subtitle),
+                    subtitle = stringResource(
+                        if (com.kreativekoala.audexa.lifecycle.LifecycleReporter.featureOn) R.string.analytics_subtitle_lifecycle else R.string.analytics_subtitle
+                    ),
                     showChevron = false,
                     onClick = {
                         shareStats = !shareStats
@@ -231,6 +237,8 @@ fun ProfileScreen(
                         )
                     }
                 )
+                // Delete the usage record we hold for this install id (only while the lifecycle record is on): see ui/profile/LifecycleDeleteSection.kt
+                LifecycleDeleteSection(statsOn = shareStats, onDeleted = { shareStats = false })
                 HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
                 SettingsRow(
                     icon = Icons.Default.Security,

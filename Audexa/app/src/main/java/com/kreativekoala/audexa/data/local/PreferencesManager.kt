@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import com.kreativekoala.audexa.data.model.ContentLanguage
+import com.kreativekoala.audexa.data.model.FirstStart
 import com.kreativekoala.audexa.data.model.RemoteLanguages
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
@@ -388,6 +389,19 @@ class PreferencesManager @Inject constructor(
         dataStore.edit { prefs ->
             prefs[Keys.SELECTED_TOPICS] = topics
         }
+    }
+
+    /**
+     * First start only: saves the phone's language as the podcast language when nothing is saved yet (see [FirstStart]). Not a choice the
+     * listener made, so no "language_change" event is sent; a language they picked is never overwritten.
+     */
+    suspend fun savePhoneLanguageIfNoneChosen(phoneTag: String) {
+        var saved: String? = null
+        dataStore.edit { prefs ->
+            saved = FirstStart.languageToSave(prefs[Keys.PREFERRED_LANGUAGE], phoneTag)
+            saved?.let { prefs[Keys.PREFERRED_LANGUAGE] = it }
+        }
+        saved?.let { com.kreativekoala.audexa.analytics.Analytics.preferredLanguage = it }
     }
 
     suspend fun setPreferredLanguage(requested: String) {

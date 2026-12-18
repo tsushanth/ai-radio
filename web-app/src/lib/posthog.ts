@@ -46,6 +46,11 @@ export function usageStatsOff(store: Pick<StorageLike, 'getItem'> | null | undef
   try { return store?.getItem(OPT_OUT_KEY) === '1'; } catch { return false; }
 }
 
+/** Only a PostHog PROJECT key (public, write-only, "phc_...") may ship in the browser bundle; a personal "phx_" key or any other value keeps it off. */
+export function isProjectKey(key: string | undefined | null): boolean {
+  return typeof key === 'string' && /^phc_[A-Za-z0-9]{20,80}$/.test(key.trim());
+}
+
 /** Whether PostHog may start on this page: a key, a signed-in route, not a public one, no privacy signal, statistics not switched off. */
 export function shouldStartPostHog(input: {
   key: string | undefined;
@@ -54,7 +59,7 @@ export function shouldStartPostHog(input: {
   win?: PrivacyWin;
   store?: Pick<StorageLike, 'getItem'> | null;
 }): boolean {
-  if (!input.key || !input.key.trim()) return false;
+  if (!isProjectKey(input.key)) return false;
   if (!isSignedInPath(input.pathname)) return false;
   if (privacySignalSent(input.nav, input.win)) return false;
   return !usageStatsOff(input.store);
@@ -72,6 +77,8 @@ interface CapturedEvent { properties?: Record<string, unknown>; $set?: Record<st
 /** before_send step: removes secrets in addresses from every string of the event. */
 export function scrubEvent<T extends CapturedEvent | null>(cp: T): T {
   if (!cp) return cp;
+  // posthog-js puts document.title on $pageview; never send it.
+  if (cp.properties && 'title' in cp.properties) delete cp.properties.title;
   cp.properties = scrubProps(cp.properties);
   cp.$set = scrubProps(cp.$set);
   cp.$set_once = scrubProps(cp.$set_once);

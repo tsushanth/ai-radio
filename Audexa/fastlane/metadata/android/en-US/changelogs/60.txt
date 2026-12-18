@@ -1,0 +1,1 @@
+Fixed the mini player skip buttons jumping to the wrong spot, and the app version shown in Profile.

@@ -151,7 +151,7 @@ fun HomeScreen(
             GradientHeader(
                 modifier = Modifier.onSizeChanged { headerHeightPx = it.height },
                 greeting = getGreeting(),
-                userName = userName,
+                userName = displayUserName(userName),
                 subtitle = stringResource(R.string.daily_brief_subtitle, viewModel.dailyBriefDate),
                 briefState = dailyBriefState,
                 hasCachedEpisode = hasCachedEpisode,

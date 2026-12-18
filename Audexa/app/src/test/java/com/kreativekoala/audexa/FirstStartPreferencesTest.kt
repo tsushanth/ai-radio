@@ -1,0 +1,39 @@
+package com.kreativekoala.audexa
+
+import android.app.Application
+import androidx.test.core.app.ApplicationProvider
+import com.kreativekoala.audexa.analytics.Analytics
+import com.kreativekoala.audexa.data.local.PreferencesManager
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** One test on purpose: the preferences file is a process-wide singleton, so the steps run in order on the same file. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class)
+class FirstStartPreferencesTest {
+    private val before = Analytics.preferredLanguage
+    @After fun restore() { Analytics.preferredLanguage = before }
+
+    @Test fun thePhoneLanguageIsSavedOnceAndAChoiceIsNeverOverwritten() = runBlocking {
+        val prefs = PreferencesManager(ApplicationProvider.getApplicationContext())
+        assertEquals("en", prefs.preferredLanguage.first())
+
+        prefs.savePhoneLanguageIfNoneChosen("fr-FR")
+        assertEquals("en", prefs.preferredLanguage.first())
+
+        prefs.savePhoneLanguageIfNoneChosen("es-MX")
+        assertEquals("es", prefs.preferredLanguage.first())
+        assertEquals("es", Analytics.preferredLanguage)
+
+        // signing in again on a phone that is now German, after the listener picked English
+        prefs.setPreferredLanguage("en")
+        prefs.savePhoneLanguageIfNoneChosen("de-DE")
+        assertEquals("en", prefs.preferredLanguage.first())
+    }
+}

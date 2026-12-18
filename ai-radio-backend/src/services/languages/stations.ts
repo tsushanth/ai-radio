@@ -42,7 +42,7 @@ export interface StationDeps {
   controls?: LanguageControls;
   /** Number of playable episodes (today or yesterday UTC) per language. Throws when the database cannot be read. */
   countPlayable?: (languages: string[]) => Promise<Record<string, number>>;
-  /** Playable episodes for one language, newest first, one per topic. */
+  /** Playable episodes for one language, the newest one per topic, in the station's order (STATION_ORDER). */
   listPlayable?: (language: string) => Promise<PlaylistItem[]>;
   /** Languages the daily extra batch makes (es, pt, de on Piper); default: BATCH_EXTRA_LANGUAGES. They are stations without a database flag. */
   extraLanguages?: string[];
@@ -57,6 +57,35 @@ export const stationOverrides: Partial<StationDeps> = {};
 const dayStr = (d: Date) => d.toISOString().slice(0, 10);
 const LAUNCH_IDS = LAUNCH_TOPICS.map((t) => t.id);
 
+/**
+ * What a listener of these stations hears, in order. Two problems this fixes: the playlist held only the twelve launch topics, so the
+ * shows made FOR the market (Nachrichten Deutschland, Noticias do Brasil, La Liga) were never on its station; and it was ordered by the
+ * time an episode was made, so the station opened with whatever was made last ("simulate this", a recap of Reddit threads), not with the news.
+ * Topics of the station that are not named here follow in their old order. Spanish opens with the general news, not the Latin America
+ * show: the app has one Spanish station for Spain and Latin America. Left out on
+ * purpose: musica-urbana, whose only working music feeds are general English Billboard charts and a rock magazine.
+ */
+export const STATION_ORDER: Readonly<Record<string, readonly string[]>> = {
+  es: ['daily-news', 'noticias-latinoamerica', 'futbol-mundial', 'tech-espanol', 'economia-mercados', 'politica-espana', 'liga-espanola', 'entretenimiento-es',
+    'science-discoveries', 'health-wellness', 'space-nasa', 'ai-ml', 'markets-finance', 'tech-news', 'world-update', 'gaming', 'eli5', 'simulate-this'],
+  pt: ['noticias-brasil', 'daily-news', 'futbol-mundial', 'tech-news', 'markets-finance', 'science-discoveries', 'health-wellness', 'space-nasa', 'ai-ml', 'world-update', 'gaming', 'eli5', 'simulate-this'],
+  de: ['nachrichten-deutschland', 'daily-news', 'world-update', 'tech-news', 'markets-finance', 'science-discoveries', 'health-wellness', 'space-nasa', 'ai-ml', 'gaming', 'eli5', 'simulate-this'],
+};
+
+const ownOrder = (language: string): readonly string[] => (Object.prototype.hasOwnProperty.call(STATION_ORDER, language) ? STATION_ORDER[language] : []);
+
+/** The topics a station of this language may play: the launch topics plus the ones named in its order. */
+export function stationTopicIds(language: string): string[] {
+  return [...new Set([...LAUNCH_IDS, ...ownOrder(language)])];
+}
+
+/** Puts a playlist in the station's order. Stable: unnamed topics, and languages without an order, keep the order they came in. */
+export function orderPlaylist(language: string, items: readonly PlaylistItem[]): PlaylistItem[] {
+  const order = ownOrder(language);
+  const rank = (i: PlaylistItem) => { const r = order.indexOf(i.topicId); return r < 0 ? order.length : r; };
+  return [...items].sort((a, b) => rank(a) - rank(b));
+}
+
 let db: SupabaseClient | null | undefined;
 function client(): SupabaseClient | null {
   if (db === undefined) db = process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY ? createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY) : null;
@@ -69,7 +98,7 @@ async function queryPlayable(languages: string[], now: Date): Promise<Array<Reco
   const since = dayStr(new Date(now.getTime() - 86_400_000));
   const { data, error } = await c.from('topic_episodes')
     .select('id, topic_id, language, title, audio_url, duration_seconds, date, generated_at')
-    .eq('status', 'completed').not('audio_url', 'is', null).in('language', languages).in('topic_id', LAUNCH_IDS).gte('date', since)
+    .eq('status', 'completed').not('audio_url', 'is', null).in('language', languages).in('topic_id', [...new Set(languages.flatMap(stationTopicIds))]).gte('date', since)
     .order('date', { ascending: false }).order('generated_at', { ascending: false }).limit(500);
   if (error) throw new Error(error.message);
   return (data ?? []) as Array<Record<string, unknown>>;
@@ -90,7 +119,7 @@ const defaultList = async (language: string, now = new Date()): Promise<Playlist
     seen.add(topicId);
     items.push({ episodeId: String(r.id), topicId, title: String(r.title ?? ''), audioUrl: String(r.audio_url), durationSeconds: typeof r.duration_seconds === 'number' ? r.duration_seconds : null, date: String(r.date) });
   }
-  return items;
+  return orderPlaylist(language, items);
 };
 
 export function englishStation(radioBase: string): Station {

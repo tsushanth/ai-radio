@@ -9,10 +9,13 @@ const PRIVATE_PARAM = /([?&#])(code|token|token_hash|access_token|refresh_token|
 
 /** "https://audexa.app/ask/3f2b...?x=1" -> "https://audexa.app/ask/<private>?x=1". Strings with no private part pass through unchanged. */
 export function scrubPrivateUrls(s: string): string {
-  return s.replace(PRIVATE_PATH, '$1<private>').replace(PRIVATE_PARAM, '$1$2=<private>');
+  return s.replace(PRIVATE_PATH, '$1<private>').replace(PRIVATE_PARAM, '$1$2=<private>').replace(EMAIL, '<email>');
 }
 
-const MAX_DEPTH = 6;
+// An email address anywhere in a string (an exception message, say) is replaced too.
+const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+
+const MAX_DEPTH = 8;
 
 function scrubValue(v: unknown, depth: number): unknown {
   if (typeof v === 'string') return scrubPrivateUrls(v);

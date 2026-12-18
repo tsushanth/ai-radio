@@ -277,13 +277,16 @@ export class ContentAggregatorService {
     return this.sortByRelevance(this.deduplicateStories(stories)).slice(0, 15);
   }
 
-  /** Catalog sources that are dead or wrong for the topic (source-policy.ts), dropped or repointed at aggregation time. */
+  /** Catalog sources that are dead or wrong for the topic (source-policy.ts), dropped, repointed or replaced at aggregation time. */
   private applySourceFixes(sources: ContentSource[], policy: ReturnType<typeof getSourcePolicy>): ContentSource[] {
-    if (!policy?.removeSources && !policy?.replaceUrls) return sources;
+    if (!policy?.removeSources && !policy?.replaceUrls && !policy?.addSources) return sources;
     const removed = new Set((policy.removeSources ?? []).map(r => r.name));
-    return sources
+    const kept = sources
       .filter(s => !removed.has(s.name))
       .map(s => (policy.replaceUrls?.[s.name] ? { ...s, url: policy.replaceUrls[s.name] } : s));
+    // A catalog row that already has an added feed (somebody fixed the row) does not read it twice.
+    const have = new Set(kept.map(s => s.url));
+    return [...kept, ...(policy.addSources ?? []).filter(s => !have.has(s.url))];
   }
 
   /** Reddit archive options from the policy: replace the catalog's Reddit sources for topics with a real-subreddit override. */

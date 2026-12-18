@@ -209,6 +209,13 @@ class NotificationService @Inject constructor(
         }
     }
 
+    /** Whether a posted daily reminder is really visible: the app's notifications or just this channel can be switched off in Android. */
+    fun isDailyReminderVisible(): Boolean {
+        val manager = NotificationManagerCompat.from(context)
+        return manager.areNotificationsEnabled() &&
+            manager.getNotificationChannelCompat(CHANNEL_ID_DAILY_BRIEF)?.importance != NotificationManagerCompat.IMPORTANCE_NONE
+    }
+
     /**
      * Fires when a bookmarked topic is about to play on the radio. Tapping
      * the notification opens MainActivity with an action that the navigation

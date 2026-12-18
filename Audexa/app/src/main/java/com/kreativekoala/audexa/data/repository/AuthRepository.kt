@@ -38,6 +38,9 @@ class AuthRepository @Inject constructor(
 ) {
     companion object {
         private const val TAG = "AuthRepository"
+
+        /** Stored name of a guest session. Kept in English for existing installs; the UI shows R.string.guest_name instead. */
+        const val GUEST_NAME = "Guest"
         // Using gmail.modify because that's what the app is verified for in Google Cloud Console
         private const val GMAIL_MODIFY_SCOPE = LinkedGoogleToken.GMAIL_MODIFY_SCOPE
         // Calendar read-only scope for Daily Brief
@@ -316,13 +319,13 @@ class AuthRepository @Inject constructor(
             isLoggedIn = true,
             userId = guestId,
             email = "", // No email for guest
-            name = "Guest"
+            name = GUEST_NAME
         )
 
         User(
             id = guestId,
             email = "",
-            name = "Guest"
+            name = GUEST_NAME
         )
     }
 

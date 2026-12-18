@@ -1,0 +1,1 @@
+New installs on a phone set to Spanish, Portuguese or German now start in that language. The anonymous usage statistics, which you can turn off in Profile, now also count whether the daily reminder was allowed, shown and tapped.

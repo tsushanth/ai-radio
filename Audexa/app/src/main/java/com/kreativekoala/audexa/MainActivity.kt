@@ -24,6 +24,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.kreativekoala.audexa.analytics.Analytics
+import com.kreativekoala.audexa.analytics.ReminderEvents
 import com.kreativekoala.audexa.billing.BillingManager
 import com.kreativekoala.audexa.data.local.PreferencesManager
 import com.kreativekoala.audexa.data.model.SupportedLanguage
@@ -86,6 +88,9 @@ class MainActivity : AppCompatActivity() {
     private val notificationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { isGranted ->
+        ReminderEvents.permission(
+            isGranted, if (briefingPermissionPending) ReminderEvents.Asker.REMINDER else ReminderEvents.Asker.TOPIC_ALERTS
+        )
         if (isGranted) {
             // Permission granted, restore notification schedule if needed
             lifecycleScope.launch {
@@ -138,6 +143,7 @@ class MainActivity : AppCompatActivity() {
 
         // Shared live link: only on a fresh start, so rotation does not replay it
         if (savedInstanceState == null) {
+            Analytics.markTestDevice(this, intent?.dataString)
             pendingLiveLang = LiveShare.parseLiveLink(intent?.dataString)
         }
 
@@ -146,15 +152,22 @@ class MainActivity : AppCompatActivity() {
             lifecycleScope.launch {
                 preferencesManager.incrementAppOpenCount()
             }
+            // Install lifecycle record (off unless switched on, see lifecycle/): counts this cold start, may ask the "welcome back" question.
+            lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                runCatching { com.kreativekoala.audexa.lifecycle.LifecycleReporter.onSessionStart() }
+            }
         }
 
         // Morning briefing: ask for the daily reminder once, right after the
         // first successful play (not at cold start), and record notification opens.
         observeFirstPlayForBriefingOptIn()
         if (savedInstanceState == null &&
-            intent?.getStringExtra("notification_type") == BriefingManager.NOTIFICATION_TYPE
+            intent?.getStringExtra("notification_type") == BriefingManager.NOTIFICATION_TYPE &&
+            // Reopening the app from Recents delivers the same intent again; that is not a tap on the reminder.
+            (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0
         ) {
             logBriefingEvent(BriefingManager.EVENT_OPENED)
+            ReminderEvents.tapped()
         }
 
         // Pull predicted radio-topic plays and arm local-notification alarms
@@ -187,6 +200,7 @@ class MainActivity : AppCompatActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         PromoCodeManager.handleIntent(intent)
+        Analytics.markTestDevice(this, intent.dataString)
         pendingLiveLang = LiveShare.parseLiveLink(intent.dataString)
     }
 
@@ -416,6 +430,16 @@ fun AudexaApp(
         ) {
             SplashScreen()
         }
+
+        // Install lifecycle notice (a small card) and question (a dialog, never over audio). Off by default; never over the splash or the paywall.
+        com.kreativekoala.audexa.lifecycle.LifecycleHost(
+            canShow = !showSplash && startDestinationDetermined && !shouldShowPaywall && !audioState && !isBuffering,
+            canShowNotice = !showSplash && startDestinationDetermined && !shouldShowPaywall,
+            isPlaying = audioState,
+            isBuffering = isBuffering,
+            playbackError = playbackError,
+            currentRoute = ratingRoute,
+        )
 
         // Soft paywall gate - shown after FREE_OPEN_LIMIT opens for non-subscribers
         if (shouldShowPaywall && !showSplash && startDestinationDetermined) {

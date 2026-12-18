@@ -74,14 +74,17 @@ fun AudexaNavGraph(
         composable(Screen.Auth.route) {
             AuthScreen(
                 onAuthSuccess = {
-                    // First-play: Home underneath, live radio on top (auto-starts the stream).
+                    // First play: Home underneath, then audio in the listener's language: today's episodes for es, pt and de,
+                    // otherwise the English live radio on top (auto-starts the stream).
                     navController.navigate(Screen.Home.route) {
                         popUpTo(Screen.Auth.route) { inclusive = true }
                     }
-                    val station = SupportedLanguage.ENGLISH
-                    navController.navigate(
-                        Screen.LiveRadio.createRoute(station.radioStreamURL, station.radioStationName)
-                    )
+                    homeViewModel.startFirstAudio {
+                        val station = SupportedLanguage.ENGLISH
+                        navController.navigate(
+                            Screen.LiveRadio.createRoute(station.radioStreamURL, station.radioStationName)
+                        )
+                    }
                 }
             )
         }

@@ -23,6 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.kreativekoala.audexa.R
+import com.kreativekoala.audexa.analytics.ReminderEvents
 import com.kreativekoala.audexa.ui.theme.AccentOrange
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -39,6 +40,7 @@ fun NotificationSettingsScreen(
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { isGranted ->
+        ReminderEvents.permission(isGranted, ReminderEvents.Asker.SETTINGS)
         viewModel.updatePermissionStatus()
         if (isGranted && !uiState.notificationsEnabled) {
             viewModel.setNotificationsEnabled(true)

@@ -8,7 +8,7 @@ unchanged.
 ## In one paragraph
 
 The Android app and the web app record a small set of usage events (app opened, first play, how long audio was listened to and in
-which topic and language, topic opened, episode generated, topic suggested, language changed, share tapped, an error code, how far a store review request got). They
+which topic and language, topic opened, episode generated, topic suggested, language changed, share tapped, an error code, how far a store review request got, whether the daily reminder was allowed, shown and tapped). They
 are sent, in batches, to our own backend and stored in our own Supabase database. The only identifier is a random id generated on
 the device or in the browser. It is not linked to an account, email address, name, advertising id or device identifier, and the IP
 address is not stored. Users can switch it off (Android: Profile; web: Settings; the web app also respects Do Not Track and Global
@@ -21,7 +21,7 @@ has a name, a small property object, and `ago_s` (how many seconds earlier it ha
 
 | Event | When | Properties |
 |---|---|---|
-| `app_open` | App process start, or return after 30+ minutes away (web: once per tab session) | `locale` (for example `en-US`) |
+| `app_open` | The app is opened, or returned to after 30+ minutes away (web: once per tab session) | `locale` (for example `en-US`) |
 | `first_play_start` | The first time audio actually plays on this install | `source`, `language` |
 | `listen_progress` | Audio played for 30 seconds or more; reported when playback stops, and every 5 minutes during long listening | `source` (`radio`, `topic`, `deepdive`, `brief`), `language`, `seconds` (multiple of 30, 30 to 3600), `topic_id` (topics only, a catalogue slug such as `ai-ml`) |
 | `topic_open` | A topic page is opened | `topic_id` |
@@ -33,6 +33,9 @@ has a name, a small property object, and `ago_s` (how many seconds earlier it ha
 | `first_audio` | Android only: audio was asked for, and it started, failed or was given up | `source`, `language`, `outcome` (`ok`, `error`, `abandoned`), `ms` (wait in tenths of a second, at most 600000), `origin` (`user`, or `fallback` for an episode the app started because the stream was slow), `topic_id` (topics only) |
 | `stream_fallback` | Android only: the live stream gave no sound for 8 seconds, or failed before any | `outcome` (`episode_started`, `none_ready`, `user_back` when the listener returned to the stream), `reason` (`slow`, `error`), `language`, `topic_id` |
 | `rating_prompt` | Android only: the app reaches (or is stopped from reaching) the Google Play in-app review request. Google does not tell the app whether anything was shown or rated | `step` (`moment`, `eligible`, `blocked`, `ask`, `request_failed`, `flow`), `reason` (a fixed code such as `too_early`), `attempt` (1 to 10), `likely_shown` (`true`, `false`) |
+| `reminder_permission` | Android 13 and newer only: the user answered Android's notification permission question | `result` (`allowed`, `denied`), `asked_by` (`reminder` for the daily reminder offer, `topic_alerts` for saved radio topics, `settings`) |
+| `reminder_shown` | Android only: the daily reminder notification was posted while notifications are allowed | none |
+| `reminder_tapped` | Android only: the app was opened by tapping the daily reminder | none |
 | `error_shown` | An error is shown to the user | `code`: a short constant such as a player error code name, never a message; player errors (Android) also carry `source`: `stream` (live radio) or `episode` (episode audio) |
 
 `deepdive` is on the server allowlist for the iOS-only Deep Dive feature; neither the Android nor the web client sends it today.
@@ -41,8 +44,11 @@ The server stores `received_at`, `install_id`, `platform`, `app_version`, `name`
 table `analytics_events`, plus `is_test` (true when the request said `test_device: true`). Nothing else.
 
 **Test devices.** A client marks itself as a test device so that summaries leave it out: the web app does so in an automated browser
-(`navigator.webdriver`) or after the page was opened once with `?test_device=1` (`?test_device=0` clears it). No Android release
-sends the flag yet. Summaries and checks read the view `analytics_events_real`, which drops every row of an install that ever sent it.
+(`navigator.webdriver`) or after the page was opened once with `?test_device=1` (`?test_device=0` clears it). Android (from
+12.14.5 (62)) does so in debug builds, on the Android SDK's emulators, in Firebase Test Lab, on two robot device identities
+that run the app after each Play upload (`analytics/TestDevice.kt`), and on a phone where `https://audexa.app/live?test_device=1` was
+opened in the app (`?test_device=0` clears it; switching usage statistics off does not). The check happens on the device; only true or
+false is sent, never the model or Android version. Summaries and checks read the view `analytics_events_real`, which drops every row of an install that ever sent it.
 
 ## Exactly what is NOT collected
 

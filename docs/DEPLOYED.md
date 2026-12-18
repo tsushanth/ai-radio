@@ -10,6 +10,12 @@ Newest first. Parity rule: whatever runs in production is on `main` (tree compar
 - Verified live: /health 200; compiled `episode-failure.js` present in the image and run inside the machine: a never-ending upload rejects with `UploadTimeoutError: Upload failed: timed out`, a 31-min-old `generating` row is stale, a fresh one is not; reaper JS has the deep_dive_episodes pass. Not verified: a real failed upload in production (none can be forced without breaking storage).
 - Rollback image: v74 `registry.fly.io/ai-radio-backend:deployment-01MA53MFH1NGZTX1WG0MH1KJFY`.
 
+## Backend v74 and web v30, 2026-12-18 17:37 UTC: Fly HTTP health checks (#202)
+- What: `[[http_service.checks]]` GET, interval 30s, timeout 5s. Backend `/health` (grace 60s; static JSON in `src/index.ts`, no dependency calls). Web `/` (grace 30s; no health route exists).
+- `flyctl deploy --remote-only` for each from a clean detached worktree of origin/main `a726acb` (#202). Backend images: v74 `registry.fly.io/ai-radio-backend:deployment-01MA53MFH1NGZTX1WG0MH1KJFY`; `ai-radio-backend/` code equal to v72/v73 (#190 and its revert #192 net to no change). Web v30 `registry.fly.io/audexa-web:deployment-01MA53MFJP89HZC9M2MGPPCG5N`, `web-app/` tree `ab416524` = origin/main at the time (only `fly.toml` changed since v29). No secret change. claudevin deploy-notes: nothing waiting.
+- Verified: `flyctl checks list` passing on the started machine of each app; the auto-stopped machine shows "the machine hasn't started" (expected). `curl` /health and / 200. Backend v75 (entry above) was deployed 5 min later by another session and keeps the check.
+- Rollback: web v29 `deployment-01MA0WFV1EWEGDZPMQD0NQMS3A`.
+
 ## Backend v73 (secret only), 2026-12-17 04:20 UTC: Google OAuth redirect for web linking
 - Owner approved 2026-12-16 ("yes fix the redirect uri"). `GOOGLE_REDIRECT_URI` on ai-radio-backend pointed at the old Cloud Run host (`ai-radio-backend-917362189743.us-central1.run.app/...`), which answers 503, so web Gmail/Calendar linking failed after Google's consent screen. Android links on the device and was not affected.
 - Google Cloud project gmail-inbox-cleaner-448722, OAuth client "Audexa web": added Authorized redirect URI `https://ai-radio-backend.fly.dev/api/auth/oauth/google/callback` (the Cloud Run one kept), done by Claude in Cloud Console on the owner's Pixel 9 Pro at the owner's request. Google accepted the new redirect at 04:17 UTC (no `redirect_uri_mismatch` on the auth URL).

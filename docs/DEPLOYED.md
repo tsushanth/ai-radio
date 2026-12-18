@@ -2,6 +2,12 @@
 
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
+## Android 12.16.1 (65), 2026-12-18 ~20:30 UTC: in-app lifecycle check-in switched on in release builds (#210)
+- What: release builds now default `LIFECYCLE_DEFAULT=true` with the public Supabase lifecycle endpoint; the per-app report key is read from the gradle property `audexaLifecycleKey` (or `lifecycleAppKey`) and a release build fails without it. Debug builds stay off and report `-debug` as their version.
+- Built on the Mac mini from main `d1d5a91` (`clean :app:testDebugUnitTest :app:bundleRelease`: 323 tests, 0 failures, 7 skipped). AAB sha256 `c0e8dc58e7701cc880263e3f0b4d64eb22c42e7b3b97498a578f43a7b20db6be`.
+- Play: production, 100%, edit `01937067657740853884`. Read-back: `production [completed, versionCodes [65], 12.16.1 (65)]`. Tag `play/12.16.1-65`.
+- Checked: the universal release APK on an emulator showed the notice with no override (feature on).
+
 ## Web v31, 2026-12-18 18:04 UTC: analytics standard, PostHog on signed-in pages switched on (#153)
 - What: Gaugemint (script.exclusions variant, `data-include` allowlist `/,/about,/auth,/live,/es,/pt,/de`) on the public pages, including the language pages; PostHog only on `/episodes`, `/settings`, `/topics` with a `phc_` project key at build time. No identify (guest sign-in has no internal id). `before_send` drops the page title, replaces emails, strips Ask ids and tokens.
 - Fly `audexa-web` v31, image `registry.fly.io/audexa-web:deployment-01MA553P6KDM23TVRN00GQKT15`, `flyctl deploy --remote-only --build-arg NEXT_PUBLIC_POSTHOG_KEY=<public phc_ key, PostHog project 619676>` from a clean detached worktree of origin/main `cf6d798` (`web-app/` tree `8623dcf8` = origin/main).

@@ -2,6 +2,11 @@
 
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
+## 2026-12-18 Play store listing: en-US full description (committed)
+- Play store listing, en-US full description updated (committed). Prior text of every locale and the exact change: docs/play-listing-history/2026-12-18-before.json and 2026-12-18-change.md. No build or track change.
+- committed through the Android Publisher API on 2026-12-18 (edit 00556798913917637136, commit with changesInReviewBehavior=ERROR_IF_IN_REVIEW); en-US read back from Play equal to the new text, every other locale unchanged. Google reviews listing changes before the store shows them.
+- Only the main store listing's en-US fullDescription was written (one short-lived edit, nothing else in it). Custom store listings were not touched.
+
 ## Android 12.16.1 (65), 2026-12-18 ~20:30 UTC: in-app lifecycle check-in switched on in release builds (#210)
 - What: release builds now default `LIFECYCLE_DEFAULT=true` with the public Supabase lifecycle endpoint; the per-app report key is read from the gradle property `audexaLifecycleKey` (or `lifecycleAppKey`) and a release build fails without it. Debug builds stay off and report `-debug` as their version.
 - Built on the Mac mini from main `d1d5a91` (`clean :app:testDebugUnitTest :app:bundleRelease`: 323 tests, 0 failures, 7 skipped). AAB sha256 `c0e8dc58e7701cc880263e3f0b4d64eb22c42e7b3b97498a578f43a7b20db6be`.

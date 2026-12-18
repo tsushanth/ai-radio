@@ -2,6 +2,13 @@
 
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
+## Web v31, 2026-12-18 18:04 UTC: analytics standard, PostHog on signed-in pages switched on (#153)
+- What: Gaugemint (script.exclusions variant, `data-include` allowlist `/,/about,/auth,/live,/es,/pt,/de`) on the public pages, including the language pages; PostHog only on `/episodes`, `/settings`, `/topics` with a `phc_` project key at build time. No identify (guest sign-in has no internal id). `before_send` drops the page title, replaces emails, strips Ask ids and tokens.
+- Fly `audexa-web` v31, image `registry.fly.io/audexa-web:deployment-01MA553P6KDM23TVRN00GQKT15`, `flyctl deploy --remote-only --build-arg NEXT_PUBLIC_POSTHOG_KEY=<public phc_ key, PostHog project 619676>` from a clean detached worktree of origin/main `cf6d798` (`web-app/` tree `8623dcf8` = origin/main).
+- **The key is a build arg, not in fly.toml** (gitleaks flags it). A plain deploy from main ships PostHog OFF.
+- Verified live 18:05 UTC (guest session, headless Chrome, `?audexa_ignore=1`): PostHog received 2 `$pageview` (`/episodes`, `/settings`), `app=audexa`, `internal=true`, no `title`. Tests 179/179, `tsc` clean. claudevin deploy-notes: nothing waiting.
+- Rollback image: v30 `registry.fly.io/audexa-web:deployment-01MA53MFJP89HZC9M2MGPPCG5N`.
+
 ## Backend v75, 2026-12-18 17:42 UTC: episodes whose audio upload fails or hangs are marked failed (#203)
 - Fly `ai-radio-backend` v75, image `registry.fly.io/ai-radio-backend:deployment-01MA53WFMPEA214S7WQSKYJYD2`, `flyctl deploy --remote-only` from a clean checkout of origin/main `6ae9854` (#203; also carries #202 Fly HTTP health checks, which was already live as v74). `ai-radio-backend/` tree `76ae8dd60bcc95f94792b5b59a8e4fc20fd38c6d` = origin/main. No secret change. claudevin deploy-notes: nothing waiting.
 - Change: 120 s timeout on topic and deep dive storage uploads (a hung upload now throws, and the existing catch marks the row `failed` with the error); the `failed` write is best effort and reports `topic_episode_mark_failed` / `deep_dive_episode_mark_failed` if it throws; a `generating` topic episode older than 30 min is failed on read and regenerated (it used to answer "check back in 30-60 seconds" until the next batch reaper run); a stale deep dive is returned as failed; the stuck-row reaper also fails `deep_dive_episodes` left pending/researching/generating more than 2 h. Upload errors (non-hang) were already caught before this change.

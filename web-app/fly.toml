@@ -6,6 +6,8 @@ primary_region = "iad"
 
   [build.args]
     NEXT_PUBLIC_FAILURE_REPORTER_KEY = "0ddf06363a221d55732df23e7dab05af"
+    # PostHog public project key (write-only, ships in the browser bundle anyway), signed-in pages only. Off: remove the next line.
+    NEXT_PUBLIC_POSTHOG_KEY = "phc_rusZvdY7jczUGJWzQh2dZneuHN3uEiueYTimkNvNQGLR" # gitleaks:allow
 
 [http_service]
   internal_port = 8080

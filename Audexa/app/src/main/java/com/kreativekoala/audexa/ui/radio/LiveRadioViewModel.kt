@@ -253,6 +253,7 @@ class LiveRadioViewModel @Inject constructor(
                 // Listen for chat broadcasts
                 chatListenerJob = launch {
                     channel.broadcastFlow<JsonObject>(event = "chat")
+                        .endQuietlyOnError { Log.w(TAG, "Chat feed stopped: ${it.message}") }
                         .collect { payload ->
                             val text = payload["text"]?.jsonPrimitive?.content ?: return@collect
                             // "Listener" is the name every client sends for an anonymous listener (wire value); each device shows it in its own language.

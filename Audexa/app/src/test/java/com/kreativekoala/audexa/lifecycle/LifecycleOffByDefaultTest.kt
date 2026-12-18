@@ -11,7 +11,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * The shipped build (no endpoint, no key, flag off): the reporter must do nothing at all. No file, no preferences, no
+ * The default debug build (flag off; release builds are ON since 12.16.1): the reporter must do nothing at all. No file, no preferences, no
  * scheduled work, no UI, and every hook returns at once.
  */
 @RunWith(RobolectricTestRunner::class)

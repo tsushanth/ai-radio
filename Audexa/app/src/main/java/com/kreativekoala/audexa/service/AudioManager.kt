@@ -52,7 +52,11 @@ class AudioManager @Inject constructor(
     // Playback state
     // Rating "moments" are recorded here, where playback happens: audio usually ends with the screen off.
     private val listeningMoments = ListeningMoments(
-        record = { com.kreativekoala.ratingkit.RatingKit.recordSuccess(context) },
+        record = {
+            com.kreativekoala.ratingkit.RatingKit.recordSuccess(context)
+            // Same finished-listen moment counts towards "Enjoying Audexa?" (3 on 3 days, or 5 in total).
+            com.kreativekoala.enjoy.Enjoy.recordSuccess(context)
+        },
         schedule = { task, millis -> handler.postDelayed(task, millis) },
         cancel = { task -> handler.removeCallbacks(task) },
     )

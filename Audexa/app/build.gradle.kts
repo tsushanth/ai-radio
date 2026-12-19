@@ -46,8 +46,8 @@ android {
         applicationId = "com.kreativekoala.audexa"
         minSdk = 26
         targetSdk = 36
-        versionCode = 65
-        versionName = "12.16.1"
+        versionCode = 66
+        versionName = "12.16.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -215,6 +215,7 @@ dependencies {
     implementation(project(":paywallkit"))
     implementation(project(":ratingkit"))
     implementation(project(":whatsnew"))
+    implementation(project(":enjoy"))
     implementation(project(":crosspromokit"))
 
     // Testing

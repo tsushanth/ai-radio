@@ -396,7 +396,8 @@ fun AudexaApp(
         idle = !showSplash && !shouldShowPaywall &&
             (ratingRoute == Screen.Home.route || ratingRoute == Screen.TopicDetail.route) &&
             !audioState && !isBuffering && playbackError == null &&
-            startAttempt.status != com.kreativekoala.audexa.service.StartStatus.WAITING
+            startAttempt.status != com.kreativekoala.audexa.service.StartStatus.WAITING,
+        enjoyPlacement = com.kreativekoala.audexa.EnjoyPrompt.placementFor(ratingRoute)
     )
 
     // Show splash screen overlay during loading or minimum splash time

@@ -2,6 +2,14 @@
 
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
+## Android 12.16.2 (66), 2026-12-19 ~22:00 UTC: "Enjoying Audexa?" question (#216), production 100%
+- What: RatingKit-Android `:enjoy` card ("Enjoying Audexa?" Yes / No; No opens an optional "What could be better?" box). Once per install after 3 finished listens on 3 days or 5 in total; offered only at the idle Home / topic-page moment after `RatingKit.askIfPending` (placements `home`, `topic_detail`); never in the same session as the review ask or WhatsNew; the answer never decides whether Play's review card shows. Answers go to kreativekoala.llc/api/feedback (HttpSink); analytics `enjoy_*` events documented in docs/DATA-COLLECTION.md.
+- Built on the Mac mini from `e8b18ac` (branch head, `Audexa/` tree identical to main squash `63fcd5a`; tag `play/12.16.2-66`) with `--no-build-cache :app:testDebugUnitTest :app:assembleDebug :app:bundleRelease`: 326 tests, 0 failures. AAB sha256 `7e4613dbe916c340f346e1eedd0925deb2a4d0c42a25fccd1f199d842280650b` (Play reports the same), upload-key signed (cert SHA-256 ED:D1:37:83:...:52:F7). Copy on the mini: ~/builds/audexa/audexa-12.16.2-66.aab.
+- Play: production `completed` (100%), committed with changesInReviewBehavior=ERROR_IF_IN_REVIEW (edit 06354288318971404371); read back: production 66 completed. Release note en-US: "Small improvements and a quick way to tell us what to fix." Changelog feed entry pending (kreative-koala-legal #107, `bbfcf90`).
+- Phone check (S22): release-signed universal APK from this AAB installed over 63, launched to Home, no crash. Debug build of the same commit with Enjoy prefs made due: card shown on Home, No -> typed text -> Send; a row arrived in app_feedback (12.16.2, 66, answer no, placement home) and was deleted.
+- NOT verified: the natural trigger (real finished listens over days), the topic_detail placement on a device, the Yes path on a device.
+- Rollback: halt in Play Console; fix forward with 67.
+
 ## 2026-12-18 Play store listing: en-US full description (committed)
 - Play store listing, en-US full description updated (committed). Prior text of every locale and the exact change: docs/play-listing-history/2026-12-18-before.json and 2026-12-18-change.md. No build or track change.
 - committed through the Android Publisher API on 2026-12-18 (edit 00556798913917637136, commit with changesInReviewBehavior=ERROR_IF_IN_REVIEW); en-US read back from Play equal to the new text, every other locale unchanged. Google reviews listing changes before the store shows them.

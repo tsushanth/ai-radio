@@ -24,6 +24,8 @@ fun AskForRatingWhenIdle(idle: Boolean) {
         activity.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             delay(RATING_ASK_DELAY_MS)
             RatingKit.askIfPending(activity)
+            // Same idle content-screen rule as the rating ask; at most one card per process, never with a rating ask.
+            com.kreativekoala.whatsnew.WhatsNew.maybeShow(activity)
         }
     }
 }

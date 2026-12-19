@@ -214,6 +214,7 @@ dependencies {
     // PaywallKit
     implementation(project(":paywallkit"))
     implementation(project(":ratingkit"))
+    implementation(project(":whatsnew"))
     implementation(project(":crosspromokit"))
 
     // Testing

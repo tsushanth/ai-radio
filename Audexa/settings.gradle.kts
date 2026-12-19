@@ -22,6 +22,8 @@ project(":paywallkit").projectDir = file("/Users/sushanthtiruvaipati/Documents/G
 
 include(":ratingkit")
 project(":ratingkit").projectDir = file("/Users/sushanthtiruvaipati/Documents/GitHub/RatingKit-Android/ratingkit")
+include(":whatsnew")
+project(":whatsnew").projectDir = file("/Users/sushanthtiruvaipati/Documents/GitHub/RatingKit-Android/whatsnew")
 
 include(":crosspromokit")
 project(":crosspromokit").projectDir = file("/Users/sushanthtiruvaipati/Documents/GitHub/CrossPromoKit-Android/crosspromokit")

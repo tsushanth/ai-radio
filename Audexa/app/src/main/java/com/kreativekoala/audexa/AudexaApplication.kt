@@ -56,6 +56,12 @@ class AudexaApplication : Application() {
         com.kreativekoala.ratingkit.RatingKit.setEventListener {
             Analytics.track("rating_prompt", ratingPromptProps(it.analyticsName, it.analyticsParams))
         }
+        // "Update available / What's new" card from the per-app changelog feed (RatingKit-Android :whatsnew).
+        com.kreativekoala.whatsnew.WhatsNew.init(
+            this,
+            com.kreativekoala.whatsnew.WhatsNew.Config(notificationSmallIcon = R.drawable.ic_launcher_foreground)
+        )
+        com.kreativekoala.whatsnew.WhatsNew.setEventListener { name, params -> Analytics.track(name, params) }
     }
 
     private fun configureRevenueCat() {

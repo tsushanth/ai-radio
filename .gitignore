@@ -36,3 +36,6 @@ __pycache__/
 .fly-secrets*
 serviceAccountKey*.json
 .next/
+# env files in any subfolder, YAML variants included (ai-radio-backend/.env.yaml held a key in old history)
+**/.env.yaml
+**/.env.yml

@@ -75,13 +75,12 @@ android {
         release {
             buildConfigField("boolean", "LIFECYCLE_DEFAULT", (project.findProperty("lifecycleDefault") as String?) ?: "true")
             buildConfigField("String", "LIFECYCLE_VERSION", "\"${defaultConfig.versionName}\"")
-            // R8 minify silently strips reflection-loaded classes — Retrofit
-            // DTOs (TopicsResponse etc.) come back empty in release builds,
-            // soft-locking onboarding on the topic-selection step (Play
-            // review report 2026-05-28). Same R8-stripping failure pattern
-            // broke MeetingMind 1.5.7 on 2026-05-24. Keep disabled.
-            isMinifyEnabled = false
-            isShrinkResources = false
+            // R8 on (Play flags unobfuscated DEX). History: an earlier attempt shipped
+            // empty Retrofit DTOs (TopicsResponse, Play review 2026-05-28). The rules in
+            // proguard-rules.pro keep the DTO packages and Retrofit's generic signatures;
+            // smoke-test onboarding topics on every minified build. mapping.txt rides in the AAB.
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

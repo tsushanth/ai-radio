@@ -1,5 +1,12 @@
 # What is deployed (Audexa)
 
+## 2026-12-20 Android 12.16.3 (67) submitted to Play production
+
+- Full rollout requested with ERROR_IF_IN_REVIEW. The production track returned completed for build 67. Google review and storefront availability are separate.
+- Calendar connection status fix from #218, version bump in #219, commit `bf20085079`, tag `play/12.16.3-67`.
+- Bundle SHA-256 `51237ca275e1f3497342af33c6cba44af10354bcb8f190a6324301b9f6948da1`.
+- 319 tests passed, 7 skipped. Signed release reached onboarding on a fresh emulator. Calendar state covered by regression tests. Public availability unconfirmed.
+
 Newest first. Parity rule: whatever runs in production is on `main` (tree compared for the deployed paths).
 
 ## Android 12.16.2 (66), 2026-12-19 ~22:00 UTC: "Enjoying Audexa?" question (#216), production 100%

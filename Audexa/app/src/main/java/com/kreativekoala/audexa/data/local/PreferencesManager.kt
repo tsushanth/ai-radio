@@ -194,7 +194,7 @@ class PreferencesManager @Inject constructor(
         it[Keys.EMAIL_ENABLED] ?: true  // Default to true
     }
     val calendarEnabled: Flow<Boolean> = dataStore.data.map {
-        it[Keys.CALENDAR_ENABLED] ?: true  // Default to true
+        it[Keys.CALENDAR_ENABLED] ?: false  // Enabled only after calendar consent succeeds.
     }
 
     // Voice preferences

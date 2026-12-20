@@ -20,9 +20,16 @@ class FirstStartPreferencesTest {
     private val before = Analytics.preferredLanguage
     @After fun restore() { Analytics.preferredLanguage = before }
 
-    @Test fun thePhoneLanguageIsSavedOnceAndAChoiceIsNeverOverwritten() = runBlocking {
+    @Test fun freshInstallDefaultsAndSavedChoices() = runBlocking {
         val prefs = PreferencesManager(ApplicationProvider.getApplicationContext())
         assertEquals("en", prefs.preferredLanguage.first())
+
+        // The linked-accounts screen and the Gmail link request both read this flag.
+        assertEquals(false, prefs.calendarEnabled.first())
+        prefs.setCalendarEnabled(true)
+        assertEquals(true, prefs.calendarEnabled.first())
+        prefs.setCalendarEnabled(false)
+        assertEquals(false, prefs.calendarEnabled.first())
 
         prefs.savePhoneLanguageIfNoneChosen("fr-FR")
         assertEquals("en", prefs.preferredLanguage.first())

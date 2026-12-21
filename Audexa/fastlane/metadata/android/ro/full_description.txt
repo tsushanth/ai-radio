@@ -1,0 +1,31 @@
+Audexa este radioul tău personal cu AI, care transformă cele mai noi știri, tehnologie, afaceri și multe altele în rezumate audio captivante, în stil podcast, create special pentru tine.
+
+FUNCȚII PRINCIPALE:
+
+Rezumate zilnice
+Conectează-ți Gmail pentru a primi un rezumat personalizat de dimineață, cu e-mailurile importante, evenimentele din calendar și principalele știri. Începe fiecare zi informat și pregătit.
+
+Podcasturi generate de AI
+Alege dintre zeci de subiecte, printre care tehnologie, finanțe, sport, știință, divertisment și altele. Audexa generează zilnic episoade de podcast noi, de înaltă calitate, cu voci AI avansate.
+
+Conversații între două gazde
+Bucură-te de discuții cu sunet natural între două gazde AI. Alege dintre mai multe perechi de voci pentru a găsi sunetul potrivit.
+
+Personalizat pentru tine
+Selectează-ți interesele, iar Audexa alege conținut special pentru tine. Salvează subiectele preferate, ascunde ce nu vrei și descoperă emisiuni noi în fila Descoperă.
+
+Suport pentru mai multe limbi
+Ascultă podcasturi în limba preferată. Podcasturile Audexa sunt disponibile în engleză, spaniolă, franceză, germană, portugheză și italiană, iar alte limbi sunt în versiune beta. Interfața aplicației este disponibilă în engleză și în alte 26 de limbi.
+
+Temporizator de somn și comenzi de redare
+Setează un temporizator de somn, sari înainte sau înapoi și bucură-te de o redare fluentă, cu audio în fundal și comenzi pe ecranul de blocare.
+
+CUM FUNCȚIONEAZĂ:
+1. Deschide Audexa și atinge Start (nu e nevoie de autentificare)
+2. Alege subiectele care te interesează
+3. Opțional, leagă-ți e-mailul pentru rezumate personalizate
+4. Ascultă episoade generate de AI la cerere
+
+Confidențialitatea ta: Gmail și Calendar sunt opționale. Dacă le conectezi, serverul nostru citește mesajele tale recente și evenimentele de azi pentru a-ți scrie rezumatul. Fragmente scurte (numele expeditorului, subiectul, începutul previzualizării, titlurile, orele și locurile evenimentelor) sunt procesate de serviciul AI pe care îl folosim pentru a scrie scenariul. Audio-ul rezumatului finalizat este păstrat până când îți ștergi contul din Profil > Șterge contul. Detalii complete: kreativekoala.llc/privacy
+
+Descarcă Audexa astăzi și descoperă viitorul audio personalizat.

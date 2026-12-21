@@ -1,0 +1,31 @@
+Audexa är din personliga AI-radio som förvandlar de senaste nyheterna, teknik, affärer och mer till engagerande ljudsammanfattningar i poddstil, skräddarsydda för dig.
+
+HUVUDFUNKTIONER:
+
+Dagliga sammanfattningar
+Anslut Gmail för att få en personlig morgonsammanfattning av dina viktiga mejl, kalenderhändelser och de största nyheterna. Börja varje dag påläst och redo.
+
+Poddar skapade av AI
+Välj bland dussintals ämnen, bland annat teknik, ekonomi, sport, vetenskap, underhållning och mer. Audexa skapar färska poddavsnitt av hög kvalitet varje dag med avancerade AI-röster.
+
+Samtal mellan två programledare
+Njut av naturligt klingande samtal mellan två AI-programledare. Välj bland flera röstpar för att hitta det som passar dig bäst.
+
+Anpassat för dig
+Välj dina intressen så sammanställer Audexa innehåll just för dig. Bokmärk dina favoritämnen, dölj det du inte vill ha och upptäck nya program i fliken Upptäck.
+
+Stöd för flera språk
+Lyssna på poddar på ditt föredragna språk. Audexas poddar finns på engelska, spanska, franska, tyska, portugisiska och italienska, med fler språk i beta. Appens gränssnitt finns på engelska och 26 andra språk.
+
+Insomningstimer och uppspelningskontroller
+Ställ in en insomningstimer, hoppa framåt eller bakåt och njut av smidig uppspelning med ljud i bakgrunden och kontroller på låsskärmen.
+
+SÅ FUNGERAR DET:
+1. Öppna Audexa och tryck på Start (ingen inloggning behövs)
+2. Välj dina intresseämnen
+3. Koppla valfritt din e-post för personliga sammanfattningar
+4. Lyssna på AI-skapade avsnitt när du vill
+
+Din integritet: Gmail och Kalender är valfria. Om du kopplar dem läser vår server dina senaste meddelanden och dagens händelser för att skriva din sammanfattning. Korta utdrag (avsändarens namn, ämne, början av förhandsvisningen, händelsernas titlar, tider och platser) behandlas av den AI-tjänst vi använder för att skriva manuset. Det färdiga sammanfattningsljudet sparas tills du raderar ditt konto i Profil > Radera konto. Fullständig information: kreativekoala.llc/privacy
+
+Ladda ner Audexa i dag och upplev framtidens personliga ljud.

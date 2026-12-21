@@ -1,0 +1,31 @@
+Audexa to Twoje osobiste radio z AI, które zamienia najnowsze wiadomości, technologię, biznes i nie tylko w wciągające audiobriefingi w stylu podcastów, przygotowane specjalnie dla Ciebie.
+
+NAJWAŻNIEJSZE FUNKCJE:
+
+Codzienne przeglądy
+Połącz Gmaila, aby otrzymywać spersonalizowany poranny przegląd z podsumowaniem ważnych e-maili, wydarzeń z kalendarza i najważniejszych wiadomości. Zaczynaj każdy dzień poinformowany i gotowy.
+
+Podcasty tworzone przez AI
+Wybieraj spośród dziesiątek tematów, w tym technologii, finansów, sportu, nauki, rozrywki i nie tylko. Audexa codziennie tworzy świeże, wysokiej jakości odcinki podcastów z użyciem zaawansowanych głosów AI.
+
+Rozmowy dwóch prowadzących
+Słuchaj naturalnie brzmiących rozmów dwóch prowadzących AI. Wybierz jedną z kilku par głosów, aby znaleźć brzmienie, które najbardziej Ci odpowiada.
+
+Dopasowane do Ciebie
+Wybierz swoje zainteresowania, a Audexa dobierze treści specjalnie dla Ciebie. Dodawaj ulubione tematy do zakładek, ukrywaj te, których nie chcesz, i odkrywaj nowe audycje w zakładce Odkrywaj.
+
+Obsługa wielu języków
+Słuchaj podcastów w wybranym języku. Podcasty Audexa są dostępne po angielsku, hiszpańsku, francusku, niemiecku, portugalsku i włosku, a kolejne języki są w wersji beta. Interfejs aplikacji jest dostępny po angielsku i w 26 innych językach.
+
+Wyłącznik czasowy i sterowanie odtwarzaniem
+Ustaw wyłącznik czasowy, przewijaj do przodu lub do tyłu i ciesz się płynnym odtwarzaniem z dźwiękiem w tle i sterowaniem na ekranie blokady.
+
+JAK TO DZIAŁA:
+1. Otwórz Audexa i dotknij Start (logowanie nie jest potrzebne)
+2. Wybierz interesujące Cię tematy
+3. Opcjonalnie połącz pocztę, aby otrzymywać spersonalizowane przeglądy
+4. Słuchaj odcinków tworzonych przez AI na żądanie
+
+Twoja prywatność: Gmail i Kalendarz są opcjonalne. Jeśli je połączysz, nasz serwer odczytuje Twoje ostatnie wiadomości i dzisiejsze wydarzenia, aby napisać przegląd. Krótkie fragmenty (nazwa nadawcy, temat, początek podglądu, tytuły, godziny i miejsca wydarzeń) są przetwarzane przez usługę AI, której używamy do napisania scenariusza. Gotowy dźwięk przeglądu jest przechowywany, dopóki nie usuniesz konta w Profil > Usuń konto. Szczegóły: kreativekoala.llc/privacy
+
+Pobierz Audexa już dziś i poznaj przyszłość spersonalizowanego audio.

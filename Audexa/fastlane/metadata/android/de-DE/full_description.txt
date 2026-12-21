@@ -1,4 +1,4 @@
-Audexa ist dein persönliches KI-Radio, das die neuesten Nachrichten, Technologie, Wirtschaft und mehr in fesselnde Audio-Briefings im Podcast-Stil verwandelt - maßgeschneidert für dich.
+Audexa ist dein KI-Podcast-Generator und persönliches KI-Radio: Es macht aus den neuesten Nachrichten, Technologie, Wirtschaft und mehr einen Nachrichten-Podcast - maßgeschneidert für dich.
 
 HAUPTFUNKTIONEN:
 

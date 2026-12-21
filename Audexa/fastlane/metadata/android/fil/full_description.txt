@@ -1,0 +1,31 @@
+Ang Audexa ay ang personal mong AI radio na ginagawang nakakaengganyong audio briefing na istilong podcast ang pinakabagong balita, teknolohiya, negosyo at iba pa, na iniangkop para sa iyo.
+
+MGA PANGUNAHING FEATURE:
+
+Mga Araw-araw na Briefing
+Ikonekta ang Gmail mo para makatanggap ng personalized na briefing sa umaga na bumubuod sa mahahalagang email, event sa kalendaryo at pangunahing balita mo. Simulan ang bawat araw nang may alam at handa.
+
+Mga Podcast na Gawa ng AI
+Pumili mula sa dose-dosenang paksa kabilang ang Teknolohiya, Pananalapi, Palakasan, Agham, Libangan at iba pa. Gumagawa ang Audexa ng sariwang, de-kalidad na podcast episode araw-araw gamit ang mga advanced na boses ng AI.
+
+Usapan ng Dalawang Host
+Masiyahan sa natural na pag-uusap ng dalawang AI host. Pumili mula sa iba't ibang pares ng boses para mahanap ang pinakaangkop sa pakikinig mo.
+
+Personalized Para sa Iyo
+Piliin ang mga interes mo at pipili ang Audexa ng content para sa iyo. I-bookmark ang mga paboritong paksa, itago ang ayaw mo, at tumuklas ng mga bagong palabas sa tab na Discover.
+
+Suporta sa Maraming Wika
+Makinig sa mga podcast sa gusto mong wika. Available ang mga podcast ng Audexa sa English, Spanish, French, German, Portuguese at Italian, at may iba pang wikang nasa beta. Available ang interface ng app sa English at 26 pang wika.
+
+Sleep Timer at mga Kontrol sa Playback
+Magtakda ng sleep timer, mag-skip pasulong o paatras, at mag-enjoy ng tuluy-tuloy na playback na may background audio at mga kontrol sa lock screen.
+
+PAANO ITO GUMAGANA:
+1. Buksan ang Audexa at i-tap ang Start (hindi kailangang mag-sign in)
+2. Piliin ang mga paksang interesado ka
+3. Opsyonal na i-link ang email mo para sa personalized na briefing
+4. Makinig sa mga episode na gawa ng AI kapag gusto mo
+
+Ang privacy mo: Opsyonal ang Gmail at Calendar. Kapag ni-link mo ang mga ito, binabasa ng server namin ang mga kamakailang mensahe mo at ang mga event ngayong araw para isulat ang briefing mo. Ang maiikling sipi (pangalan ng nagpadala, paksa, simula ng preview, pamagat ng event, oras at lugar) ay pinoproseso ng AI service na ginagamit namin sa pagsulat ng script. Itinatago ang tapos na audio ng briefing hanggang burahin mo ang account mo sa Profile > Delete Account. Buong detalye: kreativekoala.llc/privacy
+
+I-download ang Audexa ngayon at maranasan ang kinabukasan ng personalized na audio.

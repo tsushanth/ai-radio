@@ -1,0 +1,31 @@
+Az Audexa a személyes MI-rádiód, amely a legfrissebb híreket, technológiát, üzleti témákat és sok mást izgalmas, podcast-stílusú hangos összefoglalóvá alakít, kifejezetten neked.
+
+FŐ FUNKCIÓK:
+
+Napi összefoglalók
+Kapcsold össze a Gmailt, és személyre szabott reggeli összefoglalót kapsz a fontos e-mailjeidről, naptáresemények és a legfontosabb hírekről. Kezdd minden napot tájékozottan és felkészülten.
+
+MI által készített podcastok
+Válassz több tucat téma közül, például technológia, pénzügyek, sport, tudomány, szórakozás és még sok más. Az Audexa naponta friss, kiváló minőségű podcast-epizódokat készít fejlett MI-hangokkal.
+
+Két műsorvezetős beszélgetések
+Élvezd a két MI-műsorvezető természetesen hangzó beszélgetéseit. Több hangpár közül választhatod ki a számodra legjobbat.
+
+Neked szabva
+Válaszd ki az érdeklődési köreidet, és az Audexa kifejezetten neked válogat tartalmat. Jelöld könyvjelzővel a kedvenc témáidat, rejtsd el, amit nem kérsz, és fedezz fel új műsorokat a Felfedezés lapon.
+
+Több nyelv támogatása
+Hallgass podcastokat a kívánt nyelven. Az Audexa podcastjai angolul, spanyolul, franciául, németül, portugálul és olaszul érhetők el, további nyelvek béta változatban. Az alkalmazás kezelőfelülete angolul és 26 további nyelven érhető el.
+
+Elalvásidőzítő és lejátszásvezérlők
+Állíts be elalvásidőzítőt, ugorj előre vagy hátra, és élvezd a zökkenőmentes lejátszást háttérhanggal és zárolási képernyőn elérhető vezérlőkkel.
+
+ÍGY MŰKÖDIK:
+1. Nyisd meg az Audexát, és koppints a Start gombra (bejelentkezés nem kell)
+2. Válaszd ki az érdeklődési témáidat
+3. Szükség esetén kapcsold össze az e-mail-fiókodat a személyre szabott összefoglalókhoz
+4. Hallgasd az MI által készített epizódokat, amikor csak szeretnéd
+
+Adatvédelem: a Gmail és a Naptár használata nem kötelező. Ha összekapcsolod őket, a szerverünk beolvassa a legutóbbi üzeneteidet és a mai eseményeidet, hogy megírja az összefoglalót. Rövid részleteket (feladó neve, tárgy, az előnézet eleje, események címe, időpontja és helye) az a MI-szolgáltatás dolgoz fel, amelyet a forgatókönyv megírásához használunk. Az elkészült összefoglaló hangja addig marad meg, amíg nem törlöd a fiókodat a Profil > Fiók törlése menüben. Részletek: kreativekoala.llc/privacy
+
+Töltsd le az Audexát még ma, és tapasztald meg a személyre szabott hang jövőjét.

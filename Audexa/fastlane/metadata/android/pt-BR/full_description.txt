@@ -1,4 +1,4 @@
-Audexa é sua rádio pessoal com IA que transforma as últimas notícias, tecnologia, negócios e muito mais em resumos de áudio envolventes no estilo podcast, personalizados só para você.
+Audexa é um gerador de podcast com IA e sua rádio IA pessoal: transforma as últimas notícias, tecnologia, negócios e muito mais em podcasts de notícias, personalizados só para você.
 
 FUNCIONALIDADES PRINCIPAIS:
 

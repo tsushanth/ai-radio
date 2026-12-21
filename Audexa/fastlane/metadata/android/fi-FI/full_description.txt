@@ -1,0 +1,31 @@
+Audexa on henkilökohtainen tekoälyradiosi, joka muuttaa tuoreimmat uutiset, teknologian, liike-elämän ja paljon muuta kiinnostaviksi podcast-tyylisiksi äänikatsauksiksi, jotka on tehty juuri sinulle.
+
+PÄÄOMINAISUUDET:
+
+Päivittäiset katsaukset
+Yhdistä Gmail ja saat henkilökohtaisen aamukatsauksen, joka tiivistää tärkeät sähköpostisi, kalenteritapahtumasi ja päivän tärkeimmät uutiset. Aloita jokainen päivä ajan tasalla ja valmiina.
+
+Tekoälyn tekemät podcastit
+Valitse kymmenistä aiheista, kuten teknologia, talous, urheilu, tiede, viihde ja muut. Audexa luo joka päivä tuoreita, laadukkaita podcast-jaksoja kehittyneillä tekoälyäänillä.
+
+Kahden juontajan keskustelut
+Nauti luontevalta kuulostavista keskusteluista kahden tekoälyjuontajan välillä. Valitse useista ääniparista kuunteluun parhaiten sopiva.
+
+Räätälöity sinulle
+Valitse kiinnostuksen kohteesi, ja Audexa kokoaa sisältöä juuri sinulle. Lisää suosikkiaiheet kirjanmerkeiksi, piilota se, mitä et halua, ja löydä uusia ohjelmia Löydä-välilehdeltä.
+
+Monikielinen tuki
+Kuuntele podcasteja haluamallasi kielellä. Audexan podcastit ovat saatavilla englanniksi, espanjaksi, ranskaksi, saksaksi, portugaliksi ja italiaksi, ja lisää kieliä on beta-vaiheessa. Sovelluksen käyttöliittymä on saatavilla englanniksi ja 26 muulla kielellä.
+
+Uniajastin ja toiston hallinta
+Aseta uniajastin, hyppää eteen- tai taaksepäin ja nauti sujuvasta toistosta taustaäänen ja lukitusnäytön säätimien kera.
+
+NÄIN SE TOIMII:
+1. Avaa Audexa ja paina Aloita (kirjautumista ei tarvita)
+2. Valitse kiinnostavat aiheet
+3. Halutessasi yhdistä sähköpostisi henkilökohtaisia katsauksia varten
+4. Kuuntele tekoälyn tekemiä jaksoja milloin haluat
+
+Yksityisyytesi: Gmail ja Kalenteri ovat valinnaisia. Jos yhdistät ne, palvelimemme lukee viimeisimmät viestisi ja päivän tapahtumat kirjoittaakseen katsauksesi. Lyhyet otteet (lähettäjän nimi, otsikko, esikatselun alku, tapahtumien nimet, ajat ja paikat) käsittelee skriptin kirjoittamiseen käyttämämme tekoälypalvelu. Valmis katsausääni säilytetään, kunnes poistat tilisi kohdassa Profiili > Poista tili. Lisätiedot: kreativekoala.llc/privacy
+
+Lataa Audexa tänään ja koe personoidun äänen tulevaisuus.

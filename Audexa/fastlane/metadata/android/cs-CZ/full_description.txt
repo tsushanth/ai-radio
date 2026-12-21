@@ -1,0 +1,31 @@
+Audexa je vaše osobní rádio s umělou inteligencí, které mění nejnovější zprávy, technologie, byznys a další témata v poutavé zvukové přehledy ve stylu podcastů, vytvořené přímo pro vás.
+
+HLAVNÍ FUNKCE:
+
+Denní přehledy
+Připojte svůj Gmail a každé ráno dostanete osobní přehled, který shrnuje vaše důležité e-maily, události v kalendáři a hlavní zprávy. Začněte každý den informovaní a připravení.
+
+Podcasty vytvořené umělou inteligencí
+Vybírejte z desítek témat včetně technologií, financí, sportu, vědy, zábavy a dalších. Audexa každý den vytváří nové kvalitní epizody podcastů pomocí pokročilých hlasů umělé inteligence.
+
+Rozhovory dvou moderátorů
+Poslouchejte přirozeně znějící diskuse mezi dvěma moderátory s umělou inteligencí. Vyberte si z několika dvojic hlasů a najděte ten pravý zvuk.
+
+Přizpůsobeno vám
+Vyberte své zájmy a Audexa pro vás připraví obsah na míru. Přidávejte oblíbená témata do záložek, skrývejte, co nechcete, a objevujte nové pořady na kartě Objevit.
+
+Podpora více jazyků
+Poslouchejte podcasty ve svém jazyce. Podcasty Audexa jsou dostupné v angličtině, španělštině, francouzštině, němčině, portugalštině a italštině, další jazyky jsou v beta verzi. Rozhraní aplikace je dostupné v angličtině a 26 dalších jazycích.
+
+Časovač spánku a ovládání přehrávání
+Nastavte časovač spánku, přeskakujte vpřed nebo vzad a užívejte si plynulé přehrávání s podporou zvuku na pozadí a ovládáním na zamčené obrazovce.
+
+JAK TO FUNGUJE:
+1. Otevřete Audexa a klepněte na Začít (přihlášení není potřeba)
+2. Vyberte témata, která vás zajímají
+3. Volitelně propojte e-mail pro osobní přehledy
+4. Poslouchejte epizody vytvořené umělou inteligencí na požádání
+
+Vaše soukromí: Gmail a Kalendář jsou volitelné. Pokud je propojíte, náš server přečte vaše nedávné zprávy a dnešní události, aby napsal váš přehled. Krátké úryvky (jméno odesílatele, předmět, začátek náhledu, názvy událostí, časy a místa) zpracovává služba umělé inteligence, kterou používáme k napsání scénáře. Hotový zvukový přehled se uchovává, dokud neodstraníte účet v části Profil > Smazat účet. Podrobnosti: kreativekoala.llc/privacy
+
+Stáhněte si Audexa ještě dnes a vyzkoušejte budoucnost osobního zvuku.

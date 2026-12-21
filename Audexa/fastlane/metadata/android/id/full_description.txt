@@ -1,0 +1,31 @@
+Audexa adalah radio pribadi AI Anda yang mengubah berita terbaru, teknologi, bisnis, dan lainnya menjadi ringkasan audio ala podcast yang menarik dan disesuaikan khusus untuk Anda.
+
+FITUR UTAMA:
+
+Ringkasan Harian
+Hubungkan Gmail Anda untuk menerima ringkasan pagi yang dipersonalisasi yang merangkum email penting, acara kalender, dan berita utama. Mulai setiap hari dengan informasi lengkap dan siap.
+
+Podcast Buatan AI
+Pilih dari lusinan topik, termasuk Teknologi, Keuangan, Olahraga, Sains, Hiburan, dan lainnya. Audexa membuat episode podcast baru berkualitas tinggi setiap hari menggunakan suara AI canggih.
+
+Percakapan Dua Pembawa Acara
+Nikmati diskusi bernuansa alami antara dua pembawa acara AI. Pilih dari beberapa pasangan suara untuk menemukan suara yang paling cocok bagi Anda.
+
+Dipersonalisasi untuk Anda
+Pilih minat Anda dan Audexa menyusun konten khusus untuk Anda. Tandai topik favorit, sembunyikan yang tidak diinginkan, dan temukan acara baru di tab Temukan.
+
+Dukungan Multi-Bahasa
+Dengarkan podcast dalam bahasa pilihan Anda. Podcast Audexa tersedia dalam bahasa Inggris, Spanyol, Prancis, Jerman, Portugis, dan Italia, dengan bahasa lain dalam versi beta. Antarmuka aplikasi tersedia dalam bahasa Inggris dan 26 bahasa lainnya.
+
+Timer Tidur & Kontrol Pemutaran
+Atur timer tidur, lompat maju atau mundur, dan nikmati pemutaran mulus dengan dukungan audio latar belakang dan kontrol layar kunci.
+
+CARA KERJANYA:
+1. Buka Audexa dan ketuk Mulai (tanpa perlu masuk)
+2. Pilih topik yang Anda minati
+3. Hubungkan email Anda secara opsional untuk ringkasan yang dipersonalisasi
+4. Dengarkan episode buatan AI sesuai permintaan
+
+Privasi Anda: Gmail dan Kalender bersifat opsional. Jika Anda menautkannya, server kami membaca pesan terbaru dan acara hari ini untuk menulis ringkasan Anda. Kutipan singkat (nama pengirim, subjek, awal pratinjau, judul acara, waktu, dan tempat) diproses oleh layanan AI yang kami gunakan untuk menulis naskah. Audio ringkasan yang sudah jadi disimpan sampai Anda menghapus akun di Profil > Hapus Akun. Detail lengkap: kreativekoala.llc/privacy
+
+Unduh Audexa hari ini dan rasakan masa depan audio yang dipersonalisasi.

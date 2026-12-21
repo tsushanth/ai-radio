@@ -1,0 +1,31 @@
+A Audexa é a sua rádio pessoal com IA, que transforma as últimas notícias, tecnologia, negócios e muito mais em resumos de áudio cativantes, ao estilo de podcast, pensados só para si.
+
+FUNCIONALIDADES PRINCIPAIS:
+
+Resumos diários
+Ligue o seu Gmail para receber um resumo matinal personalizado com os seus e-mails importantes, os eventos do calendário e as principais notícias. Comece cada dia informado e preparado.
+
+Podcasts gerados por IA
+Escolha entre dezenas de temas, incluindo Tecnologia, Finanças, Desporto, Ciência, Entretenimento e muito mais. A Audexa gera todos os dias novos episódios de podcast, de alta qualidade, com vozes de IA avançadas.
+
+Conversas com dois apresentadores
+Desfrute de conversas naturais entre dois apresentadores de IA. Escolha entre vários pares de vozes para encontrar o som ideal.
+
+Personalizado para si
+Selecione os seus interesses e a Audexa escolhe conteúdos à sua medida. Marque os seus temas favoritos, oculte o que não quer e descubra novos programas no separador Explorar.
+
+Suporte multilingue
+Ouça podcasts no idioma que preferir. Os podcasts da Audexa estão disponíveis em inglês, espanhol, francês, alemão, português e italiano, com mais idiomas em beta. A interface da aplicação está disponível em inglês e noutros 26 idiomas.
+
+Temporizador de sono e controlos de reprodução
+Defina um temporizador de sono, avance ou recue e desfrute de uma reprodução contínua, com suporte para áudio em segundo plano e controlos no ecrã de bloqueio.
+
+COMO FUNCIONA:
+1. Abra a Audexa e toque em Começar (não é preciso iniciar sessão)
+2. Escolha os temas do seu interesse
+3. Se quiser, associe o seu e-mail para receber resumos personalizados
+4. Ouça episódios gerados por IA quando quiser
+
+A sua privacidade: o Gmail e o Calendário são opcionais. Se os ligar, o nosso servidor lê as suas mensagens recentes e os eventos de hoje para escrever o seu resumo. Excertos curtos (nome do remetente, assunto, o início da pré-visualização, títulos, horas e locais dos eventos) são processados pelo serviço de IA que utilizamos para escrever o guião. O áudio do resumo final é mantido até eliminar a sua conta em Perfil > Excluir conta. Mais informações: kreativekoala.llc/privacy
+
+Transfira a Audexa hoje e experimente o futuro do áudio personalizado.

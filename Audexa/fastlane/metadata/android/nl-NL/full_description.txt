@@ -1,0 +1,31 @@
+Audexa is jouw persoonlijke AI-radio die het laatste nieuws, technologie, zakelijk nieuws en meer omzet in boeiende audiobriefings in podcaststijl, speciaal voor jou samengesteld.
+
+BELANGRIJKSTE FUNCTIES:
+
+Dagelijkse briefings
+Koppel je Gmail en ontvang een persoonlijke ochtendbriefing die je belangrijke e-mails, agenda-afspraken en het belangrijkste nieuws samenvat. Begin elke dag geïnformeerd en klaar.
+
+Podcasts gemaakt door AI
+Kies uit tientallen onderwerpen, waaronder technologie, financiën, sport, wetenschap, entertainment en meer. Audexa maakt elke dag verse, hoogwaardige podcastafleveringen met geavanceerde AI-stemmen.
+
+Gesprekken met twee hosts
+Geniet van natuurlijk klinkende gesprekken tussen twee AI-hosts. Kies uit meerdere stemparen om het geluid te vinden dat het best bij jou past.
+
+Persoonlijk voor jou
+Kies je interesses en Audexa stelt content speciaal voor jou samen. Zet je favoriete onderwerpen in je bladwijzers, verberg wat je niet wilt en ontdek nieuwe shows op het tabblad Ontdekken.
+
+Ondersteuning voor meerdere talen
+Luister naar podcasts in je eigen taal. Audexa-podcasts zijn beschikbaar in het Engels, Spaans, Frans, Duits, Portugees en Italiaans, met meer talen in bèta. De app-interface is beschikbaar in het Engels en 26 andere talen.
+
+Slaaptimer en afspeelbediening
+Stel een slaaptimer in, ga vooruit of terug en geniet van soepel afspelen met audio op de achtergrond en bediening op het vergrendelscherm.
+
+ZO WERKT HET:
+1. Open Audexa en tik op Start (inloggen is niet nodig)
+2. Kies je onderwerpen
+3. Koppel eventueel je e-mail voor persoonlijke briefings
+4. Luister op elk moment naar afleveringen gemaakt door AI
+
+Je privacy: Gmail en Agenda zijn optioneel. Als je ze koppelt, leest onze server je recente berichten en de afspraken van vandaag om je briefing te schrijven. Korte fragmenten (naam van de afzender, onderwerp, het begin van het voorbeeld, titels, tijden en plaatsen van afspraken) worden verwerkt door de AI-dienst die we gebruiken om het script te schrijven. De klare briefing-audio wordt bewaard tot je je account verwijdert via Profiel > Account verwijderen. Alle details: kreativekoala.llc/privacy
+
+Download Audexa vandaag nog en ervaar de toekomst van persoonlijke audio.

@@ -1,0 +1,31 @@
+Audexa là đài radio AI cá nhân của bạn, biến tin tức mới nhất, công nghệ, kinh doanh và nhiều lĩnh vực khác thành các bản tin âm thanh phong cách podcast hấp dẫn, được tạo riêng cho bạn.
+
+TÍNH NĂNG CHÍNH:
+
+Bản tin hằng ngày
+Kết nối Gmail để nhận bản tin buổi sáng được cá nhân hóa, tóm tắt các email quan trọng, sự kiện lịch và tin nổi bật. Bắt đầu mỗi ngày với đầy đủ thông tin và sẵn sàng.
+
+Podcast do AI tạo
+Chọn từ hàng chục chủ đề như Công nghệ, Tài chính, Thể thao, Khoa học, Giải trí và nhiều hơn nữa. Audexa tạo các tập podcast mới, chất lượng cao mỗi ngày bằng giọng AI tiên tiến.
+
+Đối thoại hai người dẫn
+Thưởng thức những cuộc trò chuyện nghe tự nhiên giữa hai người dẫn AI. Chọn từ nhiều cặp giọng để tìm âm thanh phù hợp nhất với bạn.
+
+Cá nhân hóa cho bạn
+Chọn mối quan tâm của bạn và Audexa tuyển chọn nội dung dành riêng cho bạn. Đánh dấu chủ đề yêu thích, ẩn những gì bạn không muốn và khám phá chương trình mới trong tab Khám phá.
+
+Hỗ trợ nhiều ngôn ngữ
+Nghe podcast bằng ngôn ngữ bạn ưa thích. Podcast của Audexa có bằng tiếng Anh, Tây Ban Nha, Pháp, Đức, Bồ Đào Nha và Ý, cùng nhiều ngôn ngữ khác ở bản beta. Giao diện ứng dụng có sẵn bằng tiếng Anh và 26 ngôn ngữ khác.
+
+Hẹn giờ ngủ và điều khiển phát
+Đặt hẹn giờ ngủ, tua tới hoặc lui và tận hưởng phát liền mạch với âm thanh nền và điều khiển trên màn hình khóa.
+
+CÁCH HOẠT ĐỘNG:
+1. Mở Audexa và chạm Bắt đầu (không cần đăng nhập)
+2. Chọn các chủ đề bạn quan tâm
+3. Tùy chọn liên kết email để nhận bản tin cá nhân hóa
+4. Nghe các tập do AI tạo bất cứ lúc nào
+
+Quyền riêng tư của bạn: Gmail và Lịch là tùy chọn. Nếu bạn liên kết, máy chủ của chúng tôi đọc các thư gần đây và sự kiện hôm nay của bạn để viết bản tin. Các đoạn trích ngắn (tên người gửi, chủ đề, phần đầu bản xem trước, tiêu đề, thời gian và địa điểm sự kiện) được xử lý bởi dịch vụ AI mà chúng tôi dùng để viết kịch bản. Âm thanh bản tin hoàn chỉnh được lưu cho đến khi bạn xóa tài khoản tại Hồ sơ > Xóa tài khoản. Chi tiết đầy đủ: kreativekoala.llc/privacy
+
+Tải Audexa ngay hôm nay và trải nghiệm tương lai của âm thanh cá nhân hóa.

@@ -1,5 +1,12 @@
 # What is deployed (Audexa)
 
+## 2026-12-20 Android 12.16.4 (68) submitted to Play production
+
+- Full rollout requested with ERROR_IF_IN_REVIEW. The production track returned completed for build 68. Google review and storefront availability are separate.
+- Calendar-only and Gmail link separation from #222, version bump in #223, commit `72767b17f9`, tag `play/12.16.4-68`.
+- Bundle SHA-256 `393e548dd6137bcb37b4855dcfa30d6e97fbbb9bd0fc452a040d27a6cf35c1d6`.
+- Clean build, 319 tests passed and 7 skipped. Android 14 emulator upgraded from 67. Gmail and Calendar opened Google sign-in separately and both remained disconnected after cancellation. No live account consent tested.
+
 ## 2026-12-20 Android 12.16.3 (67) submitted to Play production
 
 - Full rollout requested with ERROR_IF_IN_REVIEW. The production track returned completed for build 67. Google review and storefront availability are separate.

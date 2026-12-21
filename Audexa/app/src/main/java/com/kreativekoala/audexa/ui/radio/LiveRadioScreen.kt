@@ -124,6 +124,7 @@ fun LiveRadioScreen(
     // Collect incoming emoji reactions from other listeners
     LaunchedEffect(viewModel.channel) {
         viewModel.channel.broadcastFlow<JsonObject>(event = "reaction")
+            .endQuietlyOnError()
             .collect { payload ->
                 val emoji = payload["emoji"]?.jsonPrimitive?.content ?: return@collect
                 val id = java.util.UUID.randomUUID().toString()

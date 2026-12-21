@@ -45,4 +45,5 @@
     <string name="paywall_loading_plans">Loading plans...</string>
     <string name="paywall_offer_code">Have an offer code?</string>
     <string name="profile_default_user_name">User</string>
+    <string name="link_same_google_account">Choose the same Google account for Gmail and Calendar, or disconnect the other service first.</string>
 </resources>

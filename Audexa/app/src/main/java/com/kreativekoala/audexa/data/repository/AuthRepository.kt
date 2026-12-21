@@ -152,6 +152,9 @@ class AuthRepository @Inject constructor(
 
         // Get current calendar status (preserve if already linked)
         val calendarAlreadyEnabled = preferencesManager.calendarEnabled.first()
+        if (!preferencesManager.checkLinkIdentity(calendarAlreadyEnabled, email)) {
+            throw IllegalArgumentException(context.getString(R.string.link_same_google_account))
+        }
 
         // The server checks the session token's email against the user id in the URL, so the linked account is filed under the
         // signed-in account (which can differ from the Gmail being linked), not under the Gmail address. A guest has no session
@@ -202,9 +205,9 @@ class AuthRepository @Inject constructor(
      */
     suspend fun refreshLinkedGoogleToken() {
         try {
-            if (!preferencesManager.hasLinkedGoogle.first()) return
+            val gmailLinked = preferencesManager.hasLinkedGoogle.first()
             val linked = preferencesManager.linkedEmail.first()?.takeIf { it.isNotBlank() } ?: return
-            val emailOn = preferencesManager.emailEnabled.first()
+            val emailOn = gmailLinked && preferencesManager.emailEnabled.first()
             val calendarOn = preferencesManager.calendarEnabled.first()
             val account = Account(linked, "com.google")
             val token = withContext(Dispatchers.IO) {
@@ -268,9 +271,12 @@ class AuthRepository @Inject constructor(
 
         Log.d(TAG, "Got access token for Calendar (length: ${accessToken.length})")
 
-        // Get current email status (preserve if already linked)
-        val emailAlreadyEnabled = preferencesManager.emailEnabled.first()
-        val linkedEmail = preferencesManager.linkedEmail.first() ?: email
+        val gmailLinked = preferencesManager.hasLinkedGoogle.first()
+        if (!preferencesManager.checkLinkIdentity(gmailLinked, email)) {
+            throw IllegalArgumentException(context.getString(R.string.link_same_google_account))
+        }
+        val emailAlreadyEnabled = gmailLinked && preferencesManager.emailEnabled.first()
+        val linkedEmail = email
 
         // Same rule as the Gmail link: the owner is the signed-in account; a guest falls back to the linked email.
         val signedInEmail = preferencesManager.userEmail.first()
@@ -289,18 +295,7 @@ class AuthRepository @Inject constructor(
             )
         )
 
-        // Update calendar enabled preference
-        preferencesManager.setCalendarEnabled(true)
-
-        // If no email linked yet, set up the linked account
-        val hasLinked = preferencesManager.hasLinkedGoogle.first()
-        if (!hasLinked) {
-            preferencesManager.setLinkedAccount(
-                hasLinked = true,
-                email = linkedEmail,
-                provider = "google"
-            )
-        }
+        preferencesManager.saveCalendarLink(linkedEmail)
 
         Log.d(TAG, "Successfully linked Calendar account")
     }

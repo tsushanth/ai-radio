@@ -31,6 +31,26 @@ class FirstStartPreferencesTest {
         prefs.setCalendarEnabled(false)
         assertEquals(false, prefs.calendarEnabled.first())
 
+        val account = "reader@example.test"
+        assertEquals(true, prefs.checkLinkIdentity(false, account))
+        prefs.saveCalendarLink(account)
+        assertEquals(true, prefs.checkLinkIdentity(true, account.uppercase()))
+        assertEquals(false, prefs.checkLinkIdentity(true, "other@example.test"))
+        assertEquals(false, prefs.hasLinkedGoogle.first())
+        assertEquals(true, prefs.calendarEnabled.first())
+        assertEquals(account, prefs.linkedEmail.first())
+        prefs.setLinkedAccount(true, account, "google")
+        assertEquals(true, prefs.hasLinkedGoogle.first())
+        assertEquals(true, prefs.calendarEnabled.first())
+        prefs.setCalendarEnabled(false)
+        assertEquals(true, prefs.hasLinkedGoogle.first())
+        prefs.saveCalendarLink(account)
+        assertEquals(true, prefs.hasLinkedGoogle.first())
+        assertEquals(true, prefs.calendarEnabled.first())
+        prefs.setLinkedAccount(false)
+        assertEquals(false, prefs.hasLinkedGoogle.first())
+        assertEquals(true, prefs.calendarEnabled.first())
+
         prefs.savePhoneLanguageIfNoneChosen("fr-FR")
         assertEquals("en", prefs.preferredLanguage.first())
 

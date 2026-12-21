@@ -294,6 +294,18 @@ class PreferencesManager @Inject constructor(
         }
     }
 
+    suspend fun checkLinkIdentity(otherServiceLinked: Boolean, email: String): Boolean =
+        !otherServiceLinked || linkedEmail.first().equals(email, ignoreCase = true)
+
+    // Calendar needs a refresh identity even when Gmail has never been linked.
+    suspend fun saveCalendarLink(email: String) {
+        dataStore.edit { prefs ->
+            prefs[Keys.CALENDAR_ENABLED] = true
+            prefs[Keys.LINKED_EMAIL] = email
+            prefs[Keys.LINKED_PROVIDER] = "google"
+        }
+    }
+
     suspend fun setLinkedAccount(
         hasLinked: Boolean,
         email: String? = null,

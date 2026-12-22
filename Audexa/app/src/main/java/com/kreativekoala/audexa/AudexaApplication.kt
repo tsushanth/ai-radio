@@ -50,8 +50,8 @@ class AudexaApplication : Application() {
         PromoCodeManager.init(this)
         configureRevenueCat()
         createNotificationChannels()
-        // Ratings: asked rarely, only after a finished episode or 10 minutes of radio, never at launch (see RatingKit v2).
-        com.kreativekoala.ratingkit.RatingKit.init(this, appId = "audexa")
+        // Ratings: after one finished episode or 10 minutes of radio, never at launch, at most 3 times (RatingAsk.POLICY).
+        com.kreativekoala.ratingkit.RatingKit.init(this, appId = "audexa", config = RatingAsk.POLICY)
         // Whether the review ask is ever reached: fixed step and reason codes only (see docs/DATA-COLLECTION.md).
         com.kreativekoala.ratingkit.RatingKit.setEventListener {
             Analytics.track("rating_prompt", ratingPromptProps(it.analyticsName, it.analyticsParams))

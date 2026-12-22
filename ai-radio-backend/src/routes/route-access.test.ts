@@ -184,6 +184,7 @@ const OWNER: Call[] = [
   { method: 'GET', path: `/notifications/settings/${ME}` },
   { method: 'POST', path: '/auth/refresh', body: { provider: 'google', userId: ME } },
   { method: 'GET', path: `/auth/status?userId=${encodeURIComponent(ME)}` },
+  { method: 'DELETE', path: '/auth/revoke/google', body: { userId: ME } },
   { method: 'GET', path: `/user/${ME}` },
   { method: 'PUT', path: `/user/${ME}`, body: {} },
   { method: 'GET', path: `/user/${ME}/preferences` },
@@ -204,7 +205,6 @@ for (const c of OWNER) {
 }
 
 const WINDOW: Array<Call & { flag: string }> = [
-  { method: 'DELETE', path: '/auth/revoke/google', body: { userId: ME }, flag: 'USER_AUTH_STRICT' },
   { method: 'POST', path: '/notifications/register', body: { user_id: ME, device_token: 'd', platform: 'android' }, flag: 'USER_AUTH_STRICT_NOTIFICATIONS' },
   { method: 'DELETE', path: '/notifications/unregister', body: { user_id: ME, device_token: 'd' }, flag: 'USER_AUTH_STRICT_NOTIFICATIONS' },
   { method: 'POST', path: '/notifications/settings', body: { user_id: ME }, flag: 'USER_AUTH_STRICT_NOTIFICATIONS' },
@@ -229,7 +229,7 @@ for (const c of WINDOW) {
 test('window: USER_AUTH_STRICT leaves the notification writes as they are (they have their own switch)', async () => {
   process.env.USER_AUTH_STRICT = 'on';
   try {
-    await served(WINDOW[3]);
+    await served(WINDOW[2]);
   } finally {
     delete process.env.USER_AUTH_STRICT;
   }

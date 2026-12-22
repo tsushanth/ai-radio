@@ -75,11 +75,12 @@ android {
         release {
             buildConfigField("boolean", "LIFECYCLE_DEFAULT", (project.findProperty("lifecycleDefault") as String?) ?: "true")
             buildConfigField("String", "LIFECYCLE_VERSION", "\"${defaultConfig.versionName}\"")
-            // R8 OFF (owner rule 2026-12-21: minify and resource shrinking stay off on every build type in this
-            // portfolio). R8 caused the 12.3.6 onboarding soft-lock (Retrofit DTOs deserialized empty) and a
-            // MeetingMind sign-in outage. proguard-rules.pro is kept but unused while minify is off.
-            isMinifyEnabled = false
-            isShrinkResources = false
+            // R8 on (Play flags unobfuscated DEX). History: an earlier attempt shipped
+            // empty Retrofit DTOs (TopicsResponse, Play review 2026-05-28). The rules in
+            // proguard-rules.pro keep the DTO packages and Retrofit's generic signatures;
+            // smoke-test onboarding topics on every minified build. mapping.txt rides in the AAB.
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

@@ -109,7 +109,7 @@ interface Case {
 const CASES: Case[] = [
   { name: 'POST /podcast/generate-async', key: 'podcast.generate-async', legacy: true, okStatus: 202, run: (b, t, u = ME) => call(b, 'POST', '/podcast/generate-async', t, genBody(u)) },
   { name: 'POST /podcast/script', key: 'podcast.script', legacy: true, okStatus: 200, run: (b, t, u = ME) => call(b, 'POST', '/podcast/script', t, genBody(u)) },
-  { name: 'GET /podcast/episodes/:userId', key: 'podcast.episodes', legacy: true, okStatus: 200, run: (b, t, u = ME) => call(b, 'GET', `/podcast/episodes/${encodeURIComponent(u)}`, t) },
+  { name: 'GET /podcast/episodes/:userId', key: 'podcast.episodes', legacy: false, okStatus: 200, run: (b, t, u = ME) => call(b, 'GET', `/podcast/episodes/${encodeURIComponent(u)}`, t) },
   { name: 'POST /linked-accounts/:userId', key: 'linked-accounts.create', legacy: true, okStatus: 201, run: (b, t, u = ME) =>
       call(b, 'POST', `/linked-accounts/${encodeURIComponent(u)}`, t, { provider: 'google', email: u, access_token: 'g-token' }) },
   { name: 'GET /linked-accounts/:userId', key: 'linked-accounts.list', legacy: false, okStatus: 200, run: (b, t, u = ME) => call(b, 'GET', `/linked-accounts/${encodeURIComponent(u)}`, t) },

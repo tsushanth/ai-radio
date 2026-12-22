@@ -98,10 +98,12 @@ export const DEFAULT_LEGACY_ANON_KEYS: readonly string[] = [
   'podcast.generate-async',
   'podcast.script',
   'podcast.job',
-  'podcast.episodes',
   'linked-accounts.create',
-  'auth.revoke',
 ];
+// Removed 2026-12-21 (strict now, every shipped client keeps working):
+//   podcast.episodes: a stub that always lists nothing; Android (all builds) and the web catch a refusal and carry on.
+//   auth.revoke: no Android build calls it; the web sends the session token (and its disconnect screen already needs one, because
+//   GET /auth/status is strict), so a token-less caller could only disconnect someone else's Google or Microsoft link.
 
 const switchedOn = (v: string | undefined) => ['on', 'true', '1'].includes((v ?? '').trim().toLowerCase());
 

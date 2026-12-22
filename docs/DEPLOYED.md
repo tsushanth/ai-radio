@@ -1,5 +1,11 @@
 # What is deployed (Audexa)
 
+## Backend v76, 2026-12-22 01:05 UTC: sign-in token required on auth.revoke and podcast.episodes (#228)
+- Fly `ai-radio-backend` v76, image `registry.fly.io/ai-radio-backend:deployment-01MADM4RHC90NDTQ29NR0XEFSP`, `flyctl deploy --remote-only` from a clean checkout of origin/main `d3a996f` (run on the Mac mini with a 1 h deploy-only token; the laptop disk was full). `ai-radio-backend/` tree `d5c9d4f` = origin/main. Also carries 022/023 migration files (#205, 956f295): SQL files only, nothing runs them at boot. No secret change (no `USER_AUTH_LEGACY_ANON` set, so the code default applies).
+- Why: `ax_open_routes` (open since 11-27) and a real hole: `DELETE /api/auth/revoke/:provider` without a token let anyone who knows an email disconnect that person's Google or Microsoft link. Generation routes, `podcast.job`, `linked-accounts.create` and the notification writes stay open: Play build 69 (12.16.5) guests send no token.
+- Verified: without a token `GET /api/podcast/episodes/<x>` 401 and `DELETE /api/auth/revoke/google` 401 (both answered before); `/health` 200. tsc clean, `npm test` 664 pass 0 fail.
+- Rollback: `flyctl deploy -a ai-radio-backend --image registry.fly.io/ai-radio-backend:deployment-01MA53WFMPEA214S7WQSKYJYD2` (v75), or set `USER_AUTH_LEGACY_ANON` to the old list.
+
 ## 2026-12-20 Android 12.16.4 (68) submitted to Play production
 
 - Full rollout requested with ERROR_IF_IN_REVIEW. The production track returned completed for build 68. Google review and storefront availability are separate.

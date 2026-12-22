@@ -72,6 +72,7 @@ test('every allowlisted event name is exactly the agreed list', () => {
     'home_play_shown', 'home_play_tap', 'home_play_started',
     'first_audio', 'stream_fallback', 'rating_prompt',
     'reminder_permission', 'reminder_shown', 'reminder_tapped',
+    'enjoy_prompt_shown', 'enjoy_yes', 'enjoy_no', 'enjoy_dismissed', 'enjoy_feedback_sent', 'enjoy_email_opened',
   ].sort());
 });
 
@@ -151,6 +152,27 @@ test('rating_prompt: only fixed steps and codes', () => {
     { name: 'rating_prompt', props: { step: 'ask', attempt: '1' } },
     { name: 'rating_prompt', props: { step: 'flow', likely_shown: true } },
     { name: 'rating_prompt', props: { step: 'flow', stars: 5 } },
+  ];
+  for (const e of bad) assert.equal(validateEvent(e).ok, false, JSON.stringify(e));
+});
+
+test('enjoy_*: placement and has_text only, never the typed text', () => {
+  const ok: unknown[] = [
+    { name: 'enjoy_prompt_shown', props: { placement: 'home' } },
+    { name: 'enjoy_yes', props: { placement: 'topic_detail' } },
+    { name: 'enjoy_no', props: { placement: 'home' } },
+    { name: 'enjoy_dismissed', props: { placement: 'home' } },
+    { name: 'enjoy_feedback_sent', props: { placement: 'home', has_text: true } },
+    { name: 'enjoy_email_opened', props: { placement: 'topic_detail', has_text: false } },
+  ];
+  for (const e of ok) assert.equal(validateEvent(e).ok, true, JSON.stringify(e));
+  const bad: unknown[] = [
+    { name: 'enjoy_yes' },
+    { name: 'enjoy_yes', props: { placement: 'paywall' } },
+    { name: 'enjoy_feedback_sent', props: { placement: 'home', has_text: 'true' } },
+    { name: 'enjoy_feedback_sent', props: { placement: 'home' } },
+    { name: 'enjoy_feedback_sent', props: { placement: 'home', has_text: true, text: 'it crashes' } },
+    { name: 'enjoy_no', props: { placement: 'home', email: 'a@b.c' } },
   ];
   for (const e of bad) assert.equal(validateEvent(e).ok, false, JSON.stringify(e));
 });

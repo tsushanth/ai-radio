@@ -69,6 +69,8 @@ export const RATING_STEPS = ['moment', 'eligible', 'blocked', 'ask', 'request_fa
 /** Answer to Android's notification permission question, and which part of the app asked it. */
 export const PERMISSION_RESULTS = ['allowed', 'denied'] as const;
 export const PERMISSION_ASKERS = ['reminder', 'topic_alerts', 'settings'] as const;
+/** Where Android's "Enjoying Audexa?" question was offered (RatingKit-Android :enjoy placements). */
+export const ENJOY_PLACEMENTS = ['home', 'topic_detail'] as const;
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const VERSION_RE = /^[0-9A-Za-z._-]{1,20}$/;
@@ -94,6 +96,8 @@ const seconds = (v: unknown) =>
 /** Time to first audio in milliseconds, in tenths of a second, at most 10 minutes. */
 export const START_MAX_MS = 600_000;
 const startMs = (v: unknown) => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= START_MAX_MS && v % 100 === 0;
+
+const bool = (v: unknown) => typeof v === 'boolean';
 
 const attemptNo = (v: unknown) => typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 10;
 
@@ -144,6 +148,14 @@ export const EVENT_SCHEMAS: Record<string, Record<string, PropSpec>> = {
   reminder_permission: { result: req(oneOf(PERMISSION_RESULTS)), asked_by: req(oneOf(PERMISSION_ASKERS)) },
   reminder_shown: {},
   reminder_tapped: {},
+  // "Enjoying Audexa?" (Android). Only the placement and whether text was typed; the text itself never comes here
+  // (it goes, with the answer, to kreativekoala.llc/api/feedback).
+  enjoy_prompt_shown: { placement: req(oneOf(ENJOY_PLACEMENTS)) },
+  enjoy_yes: { placement: req(oneOf(ENJOY_PLACEMENTS)) },
+  enjoy_no: { placement: req(oneOf(ENJOY_PLACEMENTS)) },
+  enjoy_dismissed: { placement: req(oneOf(ENJOY_PLACEMENTS)) },
+  enjoy_feedback_sent: { placement: req(oneOf(ENJOY_PLACEMENTS)), has_text: req(bool) },
+  enjoy_email_opened: { placement: req(oneOf(ENJOY_PLACEMENTS)), has_text: req(bool) },
 };
 
 export const EVENT_NAMES = Object.keys(EVENT_SCHEMAS);

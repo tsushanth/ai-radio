@@ -65,6 +65,9 @@ class AuthRepository @Inject constructor(
             .requestEmail()
             .requestProfile()
             .requestScopes(Scope(GMAIL_MODIFY_SCOPE))
+            // Offline access: a code the server trades for a refresh token (GoogleAuthUtil tokens last one hour and cannot be renewed
+            // server-side). Forced, so a refresh token comes back even for an account that granted access before.
+            .requestServerAuthCode(BuildConfig.GOOGLE_OAUTH_CLIENT_ID, true)
             .build()
         GoogleSignIn.getClient(context, gso)
     }
@@ -76,6 +79,9 @@ class AuthRepository @Inject constructor(
             .requestEmail()
             .requestProfile()
             .requestScopes(Scope(CALENDAR_READONLY_SCOPE))
+            // Offline access: a code the server trades for a refresh token (GoogleAuthUtil tokens last one hour and cannot be renewed
+            // server-side). Forced, so a refresh token comes back even for an account that granted access before.
+            .requestServerAuthCode(BuildConfig.GOOGLE_OAUTH_CLIENT_ID, true)
             .build()
         GoogleSignIn.getClient(context, gso)
     }
@@ -170,6 +176,7 @@ class AuthRepository @Inject constructor(
                 email = email,
                 accessToken = accessToken,
                 refreshToken = "",
+                serverAuthCode = account.serverAuthCode,
                 emailEnabled = true,
                 calendarEnabled = calendarAlreadyEnabled
             )
@@ -198,8 +205,9 @@ class AuthRepository @Inject constructor(
     }
 
     /**
-     * The server only holds the one-hour access token this app sends (no refresh token), so the Daily Brief worked for an hour
-     * after linking and then asked to link again. Call this before generating: access is already granted, so Play services issues
+     * Links made before 12.16.7 gave the server only the one-hour access token (no refresh token), so the Daily Brief worked for an hour
+     * after linking and then asked to link again. Links from 12.16.7 also send a server auth code, so the server holds a refresh token and
+     * this call is only a belt-and-braces top-up (the server keeps its refresh token when this sends none). Call this before generating: access is already granted, so Play services issues
      * a fresh token without any screen. Never throws: on failure the generation goes ahead as before and the server answers with
      * its "link again" message.
      */
@@ -290,6 +298,7 @@ class AuthRepository @Inject constructor(
                 email = linkedEmail,
                 accessToken = accessToken,
                 refreshToken = "",
+                serverAuthCode = account.serverAuthCode,
                 emailEnabled = emailAlreadyEnabled,
                 calendarEnabled = true
             )

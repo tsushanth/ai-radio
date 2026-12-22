@@ -1,5 +1,11 @@
 # What is deployed (Audexa)
 
+## Backend v78, 2026-12-22: store the enjoy_* events (#236)
+- Fly `ai-radio-backend` v78, image `registry.fly.io/ai-radio-backend:deployment-01MAFY2FJB0N1Y1ES7P3QXPFTD`, `flyctl deploy --remote-only` from a clean worktree of origin/main `a2a630a`; `ai-radio-backend/` tree `dc101f1` = origin/main. No secret change.
+- Why: 12-22 rating audit. Android has sent `enjoy_prompt_shown/yes/no/dismissed/feedback_sent/email_opened` since 12.16.2 (66) but the allowlist rejected them, so "Enjoying Audexa?" answers were never measured. Now stored with `placement` (`home`, `topic_detail`) and `has_text` (boolean) only.
+- Verified on v78: `/health` 200; one test batch (`test_device: true`, app_version `test-1222`, a fresh random install id) with `enjoy_yes` + `enjoy_feedback_sent` answered `accepted 2, rejected 0`. `tsx --test src/lib/analytics.test.ts` 28 pass.
+- Rollback: `flyctl deploy -a ai-radio-backend --image registry.fly.io/ai-radio-backend:deployment-01MAFA0FNBZ9JBR05XMRS1S2Y0` (v77).
+
 ## Backend v77, 2026-12-22 16:40 UTC: Reddit API fallback when the archive is down; Google refresh tokens for the Daily Brief (#233)
 - Fly `ai-radio-backend` v77, image `registry.fly.io/ai-radio-backend:deployment-01MAFA0FNBZ9JBR05XMRS1S2Y0`, `flyctl deploy --remote-only` from a clean worktree of origin/main `3c49a88`; `ai-radio-backend/` tree `7d82307` = origin/main. No secret change.
 - Why (content): harness canary `audexa-api-content` failed ("today's batch is partial: 33"). Arctic Shift answers 500 / "Technical difficulties"; Reddit OAuth was opt-in and unset, so r/tifu and r/climate fell through to the dead .rss feed, lived on the Dec 18 last-good cache, and `tifu-radio` / `climate-watch` failed when it passed 72 h. OAuth is now on whenever `REDDIT_CLIENT_ID/SECRET` are set (`REDDIT_USE_OAUTH=0` turns it off), keeps the score floor, drops usernames.

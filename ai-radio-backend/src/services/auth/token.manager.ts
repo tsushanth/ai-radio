@@ -54,16 +54,20 @@ export class TokenManager {
     provider: string,
     email: string,
     accessToken: string,
-    refreshToken: string | null
+    refreshToken: string | null,
+    extra: { expiresAt?: Date; scopes?: string[] } = {}
   ): Promise<void> {
-    const expiresAt = new Date(Date.now() + 3600 * 1000); // 1 hour from now
+    const expiresAt = extra.expiresAt ?? new Date(Date.now() + 3600 * 1000); // an access token from the app: 1 hour from now
     // Only gmail.modify is required; calendar is optional
-    const scopes = provider === 'google'
+    const scopes = extra.scopes?.length ? extra.scopes : provider === 'google'
       ? ['https://www.googleapis.com/auth/gmail.modify']
       : ['Mail.Read'];
+    // A link without a refresh token (the app re-sends a fresh access token before each Daily Brief) must not erase the one already held:
+    // keep the stored refresh token, from memory or the database.
+    const key = `${userId}:${provider}`;
+    if (!refreshToken) refreshToken = tokenStore.get(key)?.refreshToken || (await this.storedRefreshToken(userId, provider));
 
     // Always store in memory for immediate access
-    const key = `${userId}:${provider}`;
     const record: TokenRecord = {
       userId,
       provider,
@@ -108,6 +112,22 @@ export class TokenManager {
     }
 
     console.log(`   Total tokens in memory: ${tokenStore.size}`);
+  }
+
+  /** The refresh token in the database for this link, or null (none, no database, or a read error). */
+  private async storedRefreshToken(userId: string, provider: string): Promise<string | null> {
+    if (!this.supabase) return null;
+    try {
+      const { data } = await this.supabase
+        .from('linked_accounts')
+        .select('refresh_token')
+        .eq('user_email', userId)
+        .eq('provider', provider)
+        .maybeSingle();
+      return (data as { refresh_token?: string | null } | null)?.refresh_token || null;
+    } catch {
+      return null;
+    }
   }
 
   /**

@@ -203,3 +203,25 @@ test('catalog source fixes: dead or wrong sources are dropped (Twitter in nba, H
   const politico = (contentAggregator as any).applySourceFixes([{ type: 'rss', name: 'Politico', url: 'https://www.politico.com/rss/politicopicks.xml' }], (require('./source-policy.ts') as any).getSourcePolicy('us-politics'));
   assert.equal(politico[0].url, 'https://rss.politico.com/politics-news.xml');
 });
+
+// 2026-12-22: the archive answered {"data":null,"error":"Technical difficulties"}; with OAuth opt-in and the .rss feed dead, tifu-radio and
+// climate-watch had no content and today's English batch came out 33 of 35 (the harness canary audexa-api-content failed).
+test('archive down: a show topic reads its real subreddit through the Reddit OAuth API (on with credentials), score floor kept, no usernames', async () => {
+  process.env.REDDIT_CLIENT_ID = 'id'; process.env.REDDIT_CLIENT_SECRET = 'secret';
+  const listing = { data: { children: [
+    { data: { title: 'TIFU by locking myself out', selftext: 'It started when...', permalink: '/r/tifu/comments/a/', score: 3610, num_comments: 200, created_utc: NOW_S - 7200, author: 'someone', is_self: true, stickied: false, over_18: false, url: 'https://www.reddit.com/r/tifu/comments/a/' } },
+    { data: { title: 'TIFU by microwaving foil', selftext: 'Sparks...', permalink: '/r/tifu/comments/b/', score: 452, num_comments: 40, created_utc: NOW_S - 9000, author: 'other', is_self: true, stickied: false, over_18: false, url: 'https://www.reddit.com/r/tifu/comments/b/' } },
+    { data: { title: 'TIFU by ordering twice', selftext: 'The app...', permalink: '/r/tifu/comments/c/', score: 309, num_comments: 12, created_utc: NOW_S - 9500, author: 'third', is_self: true, stickied: false, over_18: false, url: 'https://www.reddit.com/r/tifu/comments/c/' } },
+    { data: { title: 'TIFU brand new, no votes yet', selftext: 'Just now...', permalink: '/r/tifu/comments/d/', score: 1, num_comments: 0, created_utc: NOW_S - 60, author: 'fourth', is_self: true, stickied: false, over_18: false, url: 'https://www.reddit.com/r/tifu/comments/d/' } },
+  ] } };
+  const down: Route = url => (url.includes('arctic-shift') ? new Response(JSON.stringify({ data: null, error: 'Technical difficulties' }), { status: 200 }) : undefined);
+  const token: Route = url => (url.includes('/api/v1/access_token') ? new Response(JSON.stringify({ access_token: 't', expires_in: 3600 }), { status: 200 }) : undefined);
+  const oauth: Route = url => (url.startsWith('https://oauth.reddit.com/r/tifu/hot') ? new Response(JSON.stringify(listing), { status: 200 }) : undefined);
+  const s = stub(down, token, oauth, redditRss(403, 'dead'), hn(0));
+  const tifu = { id: 'tifu-radio', name: 'TIFU Radio', description: 'Stories', sources: [{ type: 'reddit', name: 'r/tifu-radio', subreddit: 'tifu-radio', maxItems: 8 }] } as any;
+  let c; try { c = await contentAggregator.aggregateTopicContent(tifu); } finally { s.restore(); delete process.env.REDDIT_CLIENT_ID; delete process.env.REDDIT_CLIENT_SECRET; }
+  assert.equal(c.stories.length, 3, 'the score-1 post is under the show floor (20)');
+  assert.ok(c.stories.every(x => x.sourceType === 'reddit' && x.url!.includes('/r/tifu/')));
+  assert.ok(c.stories.every(x => (x as any).author === undefined), 'no username reaches a script');
+  assert.ok(!s.calls.some(u => u.includes('www.reddit.com/r/')), 'the dead feed is not needed');
+});

@@ -161,11 +161,15 @@ test('GOOGLE_NEWS_FALLBACK enables on 1/true/on/yes (case and whitespace toleran
 
 // ---- Reddit public Atom feed (default path) ----
 
-test('redditOAuthEnabled is off by default and needs both the flag and the credentials', () => {
+test('redditOAuthEnabled is on whenever both credentials are set, and REDDIT_USE_OAUTH=0 switches it off', () => {
   oauthOff();
-  assert.equal(redditOAuthEnabled(), false);
+  assert.equal(redditOAuthEnabled(), false, 'no credentials: off');
   process.env.REDDIT_CLIENT_ID = 'id'; process.env.REDDIT_CLIENT_SECRET = 'secret';
-  assert.equal(redditOAuthEnabled(), false, 'credentials alone do not turn OAuth on');
+  assert.equal(redditOAuthEnabled(), true, 'credentials alone turn OAuth on (Fly has them, and no REDDIT_USE_OAUTH)');
+  for (const v of ['0', 'false', ' OFF ', 'no']) {
+    process.env.REDDIT_USE_OAUTH = v;
+    assert.equal(redditOAuthEnabled(), false, `REDDIT_USE_OAUTH=${JSON.stringify(v)}`);
+  }
   process.env.REDDIT_USE_OAUTH = 'yes';
   assert.equal(redditOAuthEnabled(), true);
   delete process.env.REDDIT_CLIENT_SECRET;

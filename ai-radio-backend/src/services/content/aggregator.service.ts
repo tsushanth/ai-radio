@@ -23,12 +23,15 @@ export function redditUserAgent(): string {
 }
 
 /**
- * Opt-in switch for the Reddit OAuth API (needs REDDIT_CLIENT_ID/SECRET). OFF by default: oauth.reddit.com answers 403
- * "blocked by network security" to datacenter addresses even with a valid token, so the public Atom feed is the default path.
+ * The Reddit OAuth API (needs REDDIT_CLIENT_ID/SECRET) as the fallback after the Arctic Shift archive. ON whenever the credentials are
+ * set; REDDIT_USE_OAUTH=0 switches it off. It was opt-in from 2026-11-07, when oauth.reddit.com answered 403 to Fly addresses; on
+ * 2026-12-22 it answered 200 from the Fly machine while the archive said "Technical difficulties", and with it off two English shows
+ * (r/tifu, r/climate) fell through to the dead .rss feed and failed. Any failure here still falls through to the feed.
  */
 export function redditOAuthEnabled(): boolean {
   const v = (process.env.REDDIT_USE_OAUTH ?? '').trim().toLowerCase();
-  return ['1', 'true', 'on', 'yes'].includes(v) && !!process.env.REDDIT_CLIENT_ID && !!process.env.REDDIT_CLIENT_SECRET;
+  if (['0', 'false', 'off', 'no'].includes(v)) return false;
+  return !!process.env.REDDIT_CLIENT_ID && !!process.env.REDDIT_CLIENT_SECRET;
 }
 
 /**
@@ -533,10 +536,12 @@ export class ContentAggregatorService {
 
     const data = (await res.json()) as RedditResponse;
 
-    // Filter out stickied posts and NSFW content
+    // Filter out stickied posts and NSFW content, and posts under the topic's score floor (same floor as the archive path)
+    const minScore = source.archive?.minScore ?? 0;
     const posts = data.data.children
       .filter(post => !post.data.stickied && !post.data.over_18)
       .filter(post => !post.data.is_self || post.data.selftext) // Has content
+      .filter(post => (post.data.score ?? 0) >= minScore)
       .slice(0, maxItems);
 
     return posts.map(post => ({
@@ -550,7 +555,7 @@ export class ContentAggregatorService {
       score: post.data.score,
       commentCount: post.data.num_comments,
       publishedAt: new Date(post.data.created_utc * 1000),
-      author: post.data.author,
+      // author: deliberately not kept, as on the archive path (no username may reach a script)
     }));
   }
 

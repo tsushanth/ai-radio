@@ -10,6 +10,7 @@ import { requireUser } from '../lib/user-auth';
 import { tokenVerifier } from '../lib/user-auth-runtime';
 import { userRef } from '../lib/log-privacy';
 import { requireAccountProof } from '../services/auth/account-proof';
+import { exchangeGoogleServerAuthCode } from '../services/auth/google-server-code';
 
 const router = express.Router();
 
@@ -20,11 +21,13 @@ const authUserParam = (key: string) => requireUser(() => tokenVerifier(), { key,
 // VALIDATION SCHEMAS
 // ================================================
 
-const createLinkedAccountSchema = z.object({
+export const createLinkedAccountSchema = z.object({
   provider: z.enum(['google', 'microsoft']),
   email: z.string().email(),
   access_token: z.string().min(1),
   refresh_token: z.string().optional(),
+  /** Android 12.16.7+: a Google server auth code, traded here for a refresh token (google-server-code.ts). */
+  server_auth_code: z.string().max(2048).nullish(),
   token_expires_at: z.string().datetime().optional(),
   email_enabled: z.boolean().optional().default(true),
   calendar_enabled: z.boolean().optional().default(true),
@@ -88,13 +91,20 @@ router.post('/:userId', authUserParam('linked-accounts.create'), requireAccountP
 
     // Store token in memory and in the Supabase linked_accounts table (token.manager.ts). Tokens are not encrypted at
     // rest there; that belongs in token.manager.ts, not this route.
+    // With a server auth code (Android 12.16.7+), keep Google's refresh token so the Daily Brief keeps working after the first hour.
+    // If the exchange fails, the access token the app sent is stored as before.
+    const exchanged = validated.provider === 'google' && validated.server_auth_code
+      ? await exchangeGoogleServerAuthCode(validated.server_auth_code)
+      : null;
     await tokenManager.storeTokenFromLinkedAccount(
       userId,
       validated.provider,
       validated.email,
-      validated.access_token,
-      validated.refresh_token || null
+      exchanged?.accessToken ?? validated.access_token,
+      exchanged?.refreshToken || validated.refresh_token || null,
+      exchanged ? { expiresAt: exchanged.expiresAt, scopes: exchanged.scopes } : {}
     );
+    if (validated.server_auth_code) console.log(`Server auth code ${exchanged ? (exchanged.refreshToken ? 'exchanged, refresh token kept' : 'exchanged, no refresh token returned') : 'not exchanged'}`);
 
     console.log(`Linked account created: ${validated.provider} - ${userRef(validated.email)}`);
     console.log(`Token stored for user ${userRef(userId)}`);

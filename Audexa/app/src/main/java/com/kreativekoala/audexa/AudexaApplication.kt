@@ -63,7 +63,7 @@ class AudexaApplication : Application() {
         )
         com.kreativekoala.whatsnew.WhatsNew.setEventListener { name, params -> Analytics.track(name, params) }
         // "Enjoying Audexa?" (RatingKit-Android :enjoy): feedback only, never decides whether Play's review card shows.
-        com.kreativekoala.enjoy.Enjoy.init(this, com.kreativekoala.enjoy.Enjoy.Config(appName = "Audexa"))
+        com.kreativekoala.enjoy.Enjoy.init(this, com.kreativekoala.enjoy.Enjoy.Config(appName = "Audexa", replyEmail = "support@kreativekoala.llc"))
         com.kreativekoala.enjoy.Enjoy.setEventListener { name, params -> Analytics.track(name, EnjoyPrompt.analyticsParams(params)) }
     }
 

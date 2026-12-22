@@ -309,6 +309,9 @@ data class LinkAccountRequest(
     val accessToken: String,
     @SerialName("refresh_token")
     val refreshToken: String = "",
+    /** Google server auth code: the server trades it for a refresh token so the Daily Brief keeps working after the first hour. */
+    @SerialName("server_auth_code")
+    val serverAuthCode: String? = null,
     @SerialName("email_enabled")
     val emailEnabled: Boolean = true,
     @SerialName("calendar_enabled")

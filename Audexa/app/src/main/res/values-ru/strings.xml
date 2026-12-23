@@ -417,4 +417,23 @@
     <string name="lifecycle_delete_done">Ваши данные об использовании удалены. Передача отключена.</string>
     <string name="lifecycle_delete_failed">Сейчас удалить не удалось. Ничего не изменилось. Повторите попытку позже.</string>
     <string name="guest_name">Гость</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">Опишите событие или вопрос минимум в %1$d символах.</string>
+    <string name="ask_reason_too_long">Запрос должен быть не длиннее %1$d символов.</string>
+    <string name="ask_reason_unsafe_text">Этот текст нельзя использовать. Опишите событие или новость простыми словами, без ссылок, адресов, телефонных номеров и разметки.</string>
+    <string name="ask_reason_advice">Ведущие говорят о новостях и событиях. Они не могут давать медицинские, юридические, финансовые или личные советы.</string>
+    <string name="ask_reason_private">Ведущие не обсуждают частных лиц и личные данные. Попробуйте публичное событие или новость.</string>
+    <string name="ask_reason_injection">Этот запрос нельзя использовать.</string>
+    <string name="ask_reason_nonsense">Мы не поняли, о каком событии или новости идёт речь. Попробуйте описать это несколькими простыми словами.</string>
+    <string name="ask_reason_not_news">Ведущие говорят о свежих новостях и событиях. Попробуйте новость, матч, запуск или другое текущее событие.</string>
+    <string name="ask_reason_language_unavailable">Этот язык пока недоступен.</string>
+    <string name="ask_reason_no_coverage">Мы не нашли достаточно свежих публикаций об этом, чтобы точно это обсудить, поэтому не сделали выпуск. Попробуйте позже или опишите более крупную или свежую новость.</string>
+    <string name="ask_reason_interrupted">Выпуск был прерван. Попробуйте ещё раз.</string>
+    <string name="ask_reason_daily_limit">Функция «Спросите ведущих» достигла лимита на сегодня. Попробуйте завтра.</string>
+    <string name="ask_reason_studio_busy">Студия сейчас занята. Попробуйте через несколько минут.</string>
+    <string name="ask_reason_could_not_ground">Нам не удалось написать выпуск, который не выходил бы за рамки опубликованных фактов, поэтому мы его не опубликовали. Попробуйте ещё раз.</string>
+    <string name="ask_reason_failed">При создании выпуска что-то пошло не так. Попробуйте ещё раз.</string>
+    <string name="ask_reason_cannot">Ведущие не могут сделать выпуск на эту тему.</string>
+    <string name="ask_notify_ready">Ваш выпуск готов: %1$s</string>
+    <string name="ask_notify_failed">Не удалось сделать ваш выпуск</string>
 </resources>

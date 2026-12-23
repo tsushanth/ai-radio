@@ -94,8 +94,10 @@ data class AskEpisode(
     val audioUrl: String?,
     val durationSeconds: Int?,
     val sources: List<AskSource>,
-    /** The server's own wording for a refusal / no coverage / failure; shown as is. */
-    val message: String?
+    /** The server's English wording for a refusal / no coverage / failure; shown only when [reason] is not a code this build knows. */
+    val message: String?,
+    /** The server's reason code when it is one of [AskReasons.ALL]; translated by the app. Null for unknown codes. */
+    val reason: String? = null
 )
 
 enum class AskFailureKind {
@@ -122,8 +124,11 @@ enum class AskFailureKind {
     FAILED
 }
 
-/** [message] is the server's text, shown verbatim when present; otherwise the screen uses its own string for [kind]. */
-data class AskFailure(val kind: AskFailureKind, val message: String? = null) {
+/**
+ * What to tell the user, in this order (see [AskFailure.text]): the app's own translation of [reason] when the server sent a code this
+ * build knows; else the server's English [message]; else the app's string for [kind].
+ */
+data class AskFailure(val kind: AskFailureKind, val message: String? = null, val reason: String? = null) {
     /** Failures worth an anonymous `error_shown` count: breakage, not the server saying no. */
     val analyticsCode: String?
         get() = when (kind) {

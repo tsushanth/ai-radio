@@ -415,4 +415,23 @@
     <string name="lifecycle_delete_done">A használati adataid törölve lettek. A megosztás ki van kapcsolva.</string>
     <string name="lifecycle_delete_failed">Most nem sikerült törölni. Semmi sem változott. Próbáld újra később.</string>
     <string name="guest_name">Vendég</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">Írd le az eseményt vagy a kérdést legalább %1$d karakterben.</string>
+    <string name="ask_reason_too_long">A kérés legfeljebb %1$d karakter lehet.</string>
+    <string name="ask_reason_unsafe_text">Ez a szöveg nem használható. Írd le az eseményt vagy a hírt egyszerű szavakkal, linkek, címek, telefonszámok és jelölések nélkül.</string>
+    <string name="ask_reason_advice">A műsorvezetők hírekről és eseményekről beszélnek. Nem adhatnak orvosi, jogi, pénzügyi vagy személyes tanácsot.</string>
+    <string name="ask_reason_private">A műsorvezetők nem beszélnek magánszemélyekről vagy személyes adatokról. Próbálj egy nyilvános eseményt vagy hírt.</string>
+    <string name="ask_reason_injection">Ez a kérés nem használható.</string>
+    <string name="ask_reason_nonsense">Nem tudtuk eldönteni, melyik eseményre vagy hírre gondolsz. Próbáld leírni néhány egyszerű szóval.</string>
+    <string name="ask_reason_not_news">A műsorvezetők friss hírekről és eseményekről beszélnek. Próbálj egy hírt, egy meccset, egy bemutatót vagy más aktuális eseményt.</string>
+    <string name="ask_reason_language_unavailable">Ez a nyelv még nem érhető el.</string>
+    <string name="ask_reason_no_coverage">Nem találtunk elég friss hírt erről ahhoz, hogy pontosan beszéljünk róla, ezért nem készítettünk epizódot. Próbáld később, vagy írj le egy nagyobb vagy frissebb hírt.</string>
+    <string name="ask_reason_interrupted">Ez az epizód megszakadt. Próbáld újra.</string>
+    <string name="ask_reason_daily_limit">A Kérdezd a műsorvezetőket elérte a mai korlátot. Próbáld újra holnap.</string>
+    <string name="ask_reason_studio_busy">A stúdió most foglalt. Próbáld újra néhány perc múlva.</string>
+    <string name="ask_reason_could_not_ground">Nem sikerült olyan epizódot írni, amely a közölt tényeknél marad, ezért nem tettünk közzé egyet sem. Próbáld újra.</string>
+    <string name="ask_reason_failed">Hiba történt az epizód készítése közben. Próbáld újra.</string>
+    <string name="ask_reason_cannot">A műsorvezetők nem tudnak epizódot készíteni erről.</string>
+    <string name="ask_notify_ready">Elkészült az epizódod: %1$s</string>
+    <string name="ask_notify_failed">Nem sikerült elkészíteni az epizódodat</string>
 </resources>

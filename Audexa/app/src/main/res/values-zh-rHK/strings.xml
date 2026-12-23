@@ -414,4 +414,23 @@
     <string name="lifecycle_delete_done">你的使用資料已刪除，使用資料分享已關閉。</string>
     <string name="lifecycle_delete_failed">目前無法刪除，沒有任何變更。請稍後再試。</string>
     <string name="guest_name">訪客</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">請用至少 %1$d 個字元描述事件或問題。</string>
+    <string name="ask_reason_too_long">請將請求控制在 %1$d 個字元以內。</string>
+    <string name="ask_reason_unsafe_text">這段文字無法使用。請用簡單的文字描述事件或新聞，不要包含連結、地址、電話號碼或標記。</string>
+    <string name="ask_reason_advice">主持人只談新聞和事件，無法提供醫療、法律、財務或個人建議。</string>
+    <string name="ask_reason_private">主持人不討論一般個人或個人資料。請試試公開事件或新聞。</string>
+    <string name="ask_reason_injection">這個請求無法使用。</string>
+    <string name="ask_reason_nonsense">我們無法判斷你指的是哪個事件或新聞。請試著用幾個簡單的詞描述。</string>
+    <string name="ask_reason_not_news">主持人談論近期的新聞和事件。請試試一則新聞、一場比賽、一場發表會或其他時事。</string>
+    <string name="ask_reason_language_unavailable">這個語言目前還無法使用。</string>
+    <string name="ask_reason_no_coverage">我們找不到足夠的近期報導來準確討論這個話題，所以沒有製作節目。請稍後再試，或描述更大或更新的新聞。</string>
+    <string name="ask_reason_interrupted">這集節目已中斷。請再試一次。</string>
+    <string name="ask_reason_daily_limit">問問主持人今天已達上限。請明天再試。</string>
+    <string name="ask_reason_studio_busy">錄音室目前忙碌中。請過幾分鐘再試。</string>
+    <string name="ask_reason_could_not_ground">我們無法寫出只根據已報導事實的節目，所以沒有發布。請再試一次。</string>
+    <string name="ask_reason_failed">製作這集節目時發生問題。請再試一次。</string>
+    <string name="ask_reason_cannot">主持人無法制作關於這個話題的節目。</string>
+    <string name="ask_notify_ready">你的節目已準備好：%1$s</string>
+    <string name="ask_notify_failed">我們無法製作你的節目</string>
 </resources>

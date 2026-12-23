@@ -416,4 +416,23 @@
     <string name="lifecycle_delete_done">I tuoi dati di utilizzo sono stati eliminati. La condivisione è disattivata.</string>
     <string name="lifecycle_delete_failed">Impossibile eliminare in questo momento. Non è cambiato nulla. Riprova più tardi.</string>
     <string name="guest_name">Ospite</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">Descrivi l\'evento o la domanda con almeno %1$d caratteri.</string>
+    <string name="ask_reason_too_long">La richiesta può contenere al massimo %1$d caratteri.</string>
+    <string name="ask_reason_unsafe_text">Questo testo non può essere usato. Descrivi l\'evento o la notizia con parole semplici, senza link, indirizzi, numeri da chiamare o markup.</string>
+    <string name="ask_reason_advice">I conduttori parlano di notizie ed eventi. Non possono dare consigli medici, legali, finanziari o personali.</string>
+    <string name="ask_reason_private">I conduttori non parlano di privati cittadini né di dati personali. Prova con un evento pubblico o una notizia.</string>
+    <string name="ask_reason_injection">Questa richiesta non può essere usata.</string>
+    <string name="ask_reason_nonsense">Non abbiamo capito a quale evento o notizia ti riferisci. Prova a descriverlo con poche parole semplici.</string>
+    <string name="ask_reason_not_news">I conduttori parlano di notizie ed eventi recenti. Prova con una notizia, una partita, un lancio o un altro fatto di attualità.</string>
+    <string name="ask_reason_language_unavailable">Questa lingua non è ancora disponibile.</string>
+    <string name="ask_reason_no_coverage">Non abbiamo trovato abbastanza notizie recenti su questo argomento per parlarne con precisione, quindi non abbiamo creato un episodio. Riprova più tardi o descrivi una notizia più importante o più recente.</string>
+    <string name="ask_reason_interrupted">Questo episodio è stato interrotto. Riprova.</string>
+    <string name="ask_reason_daily_limit">Chiedi ai conduttori ha raggiunto il limite di oggi. Riprova domani.</string>
+    <string name="ask_reason_studio_busy">Lo studio è occupato in questo momento. Riprova tra qualche minuto.</string>
+    <string name="ask_reason_could_not_ground">Non siamo riusciti a scrivere un episodio che restasse nei fatti riportati, quindi non ne abbiamo pubblicato nessuno. Riprova.</string>
+    <string name="ask_reason_failed">Si è verificato un problema durante la creazione di questo episodio. Riprova.</string>
+    <string name="ask_reason_cannot">I conduttori non possono creare un episodio su questo argomento.</string>
+    <string name="ask_notify_ready">Il tuo episodio è pronto: %1$s</string>
+    <string name="ask_notify_failed">Non siamo riusciti a creare il tuo episodio</string>
 </resources>

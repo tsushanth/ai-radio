@@ -417,4 +417,23 @@
     <string name="lifecycle_delete_done">Ваші дані про використання видалено. Передавання вимкнено.</string>
     <string name="lifecycle_delete_failed">Зараз видалити не вдалося. Нічого не змінено. Спробуйте пізніше.</string>
     <string name="guest_name">Гість</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">Опишіть подію або запитання щонайменше %1$d символами.</string>
+    <string name="ask_reason_too_long">Запит має бути не довшим за %1$d символів.</string>
+    <string name="ask_reason_unsafe_text">Цей текст не можна використати. Опишіть подію або новину простими словами, без посилань, адрес, номерів телефонів і розмітки.</string>
+    <string name="ask_reason_advice">Ведучі говорять про новини та події. Вони не можуть давати медичних, юридичних, фінансових чи особистих порад.</string>
+    <string name="ask_reason_private">Ведучі не обговорюють приватних осіб і персональні дані. Спробуйте публічну подію або новину.</string>
+    <string name="ask_reason_injection">Цей запит не можна використати.</string>
+    <string name="ask_reason_nonsense">Ми не зрозуміли, яку подію чи новину ви маєте на увазі. Спробуйте описати її кількома простими словами.</string>
+    <string name="ask_reason_not_news">Ведучі говорять про свіжі новини та події. Спробуйте новину, матч, запуск або іншу актуальну подію.</string>
+    <string name="ask_reason_language_unavailable">Ця мова поки недоступна.</string>
+    <string name="ask_reason_no_coverage">Ми не знайшли достатньо свіжих публікацій про це, щоб точно це обговорити, тому не зробили епізод. Спробуйте пізніше або опишіть більшу чи свіжішу новину.</string>
+    <string name="ask_reason_interrupted">Епізод перервано. Спробуйте ще раз.</string>
+    <string name="ask_reason_daily_limit">Функція «Запитай ведучих» досягла ліміту на сьогодні. Спробуйте завтра.</string>
+    <string name="ask_reason_studio_busy">Студія зараз зайнята. Спробуйте за кілька хвилин.</string>
+    <string name="ask_reason_could_not_ground">Нам не вдалося написати епізод, який не виходив би за межі повідомлених фактів, тому ми його не опублікували. Спробуйте ще раз.</string>
+    <string name="ask_reason_failed">Під час створення епізоду щось пішло не так. Спробуйте ще раз.</string>
+    <string name="ask_reason_cannot">Ведучі не можуть зробити епізод на цю тему.</string>
+    <string name="ask_notify_ready">Ваш епізод готовий: %1$s</string>
+    <string name="ask_notify_failed">Не вдалося зробити ваш епізод</string>
 </resources>

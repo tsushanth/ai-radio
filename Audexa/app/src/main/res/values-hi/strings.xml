@@ -415,4 +415,23 @@
     <string name="lifecycle_delete_done">आपका उपयोग डेटा हटा दिया गया। उपयोग साझा करना बंद है।</string>
     <string name="lifecycle_delete_failed">अभी हटाया नहीं जा सका। कुछ भी नहीं बदला। कृपया बाद में फिर प्रयास करें।</string>
     <string name="guest_name">अतिथि</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">कृपया घटना या सवाल को कम से कम %1$d अक्षरों में बताएं।</string>
+    <string name="ask_reason_too_long">कृपया अपना अनुरोध %1$d अक्षरों या उससे कम में रखें।</string>
+    <string name="ask_reason_unsafe_text">यह टेक्स्ट इस्तेमाल नहीं किया जा सकता। कृपया घटना या खबर को सरल शब्दों में बताएं, बिना लिंक, पते, फ़ोन नंबर या मार्कअप के।</string>
+    <string name="ask_reason_advice">होस्ट खबरों और घटनाओं के बारे में बात करते हैं। वे चिकित्सा, कानूनी, वित्तीय या निजी सलाह नहीं दे सकते।</string>
+    <string name="ask_reason_private">होस्ट निजी व्यक्तियों या निजी जानकारी पर बात नहीं करते। कोई सार्वजनिक घटना या खबर आज़माएं।</string>
+    <string name="ask_reason_injection">यह अनुरोध इस्तेमाल नहीं किया जा सकता।</string>
+    <string name="ask_reason_nonsense">हम समझ नहीं पाए कि आप किस घटना या खबर की बात कर रहे हैं। इसे कुछ सरल शब्दों में बताकर देखें।</string>
+    <string name="ask_reason_not_news">होस्ट हाल की खबरों और घटनाओं के बारे में बात करते हैं। कोई खबर, मैच, लॉन्च या कोई और ताज़ा घटना आज़माएं।</string>
+    <string name="ask_reason_language_unavailable">यह भाषा अभी उपलब्ध नहीं है।</string>
+    <string name="ask_reason_no_coverage">हमें इस बारे में सटीक चर्चा के लिए हाल की पर्याप्त खबरें नहीं मिलीं, इसलिए हमने एपिसोड नहीं बनाया। बाद में फिर कोशिश करें, या कोई बड़ी या नई खबर बताएं।</string>
+    <string name="ask_reason_interrupted">यह एपिसोड बीच में रुक गया। कृपया फिर कोशिश करें।</string>
+    <string name="ask_reason_daily_limit">होस्ट से पूछें आज की सीमा तक पहुंच गया है। कृपया कल फिर कोशिश करें।</string>
+    <string name="ask_reason_studio_busy">स्टूडियो अभी व्यस्त है। कृपया कुछ मिनट बाद फिर कोशिश करें।</string>
+    <string name="ask_reason_could_not_ground">हम ऐसा एपिसोड नहीं लिख पाए जो बताए गए तथ्यों तक सीमित रहे, इसलिए हमने कोई एपिसोड प्रकाशित नहीं किया। कृपया फिर कोशिश करें।</string>
+    <string name="ask_reason_failed">यह एपिसोड बनाते समय कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।</string>
+    <string name="ask_reason_cannot">होस्ट इस बारे में एपिसोड नहीं बना सकते।</string>
+    <string name="ask_notify_ready">आपका एपिसोड तैयार है: %1$s</string>
+    <string name="ask_notify_failed">हम आपका एपिसोड नहीं बना पाए</string>
 </resources>

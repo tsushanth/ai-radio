@@ -406,11 +406,16 @@ private fun DonePanel(episode: AskEpisode, isPlayingThis: Boolean, viewModel: As
     ) { Text(stringResource(R.string.ask_ask_another)) }
 }
 
-/** The server's own sentence when it sent one (refusals, limits, "no coverage"); otherwise our wording for the kind of failure. */
+/**
+ * Our translation of the server's reason code (refusals, limits, "no coverage"); the server's English sentence only for a code this
+ * build does not know; otherwise our wording for the kind of failure. LocalConfiguration is read so a language change recomposes.
+ */
 @Composable
 private fun ErrorText(failure: AskFailure) {
+    androidx.compose.ui.platform.LocalConfiguration.current
+    val context = LocalContext.current
     Text(
-        text = failure.message ?: stringResource(fallbackRes(failure.kind)),
+        text = com.kreativekoala.audexa.ask.AskReasonStrings.text(context, failure),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.error,
         modifier = Modifier
@@ -419,18 +424,6 @@ private fun ErrorText(failure: AskFailure) {
     )
 }
 
-private fun fallbackRes(kind: AskFailureKind): Int = when (kind) {
-    AskFailureKind.INPUT -> R.string.ask_err_input
-    AskFailureKind.LIMITED -> R.string.ask_err_limited
-    AskFailureKind.UNAVAILABLE -> R.string.ask_unavailable
-    AskFailureKind.NOT_FOUND -> R.string.ask_err_not_found
-    AskFailureKind.OFFLINE -> R.string.ask_err_offline
-    AskFailureKind.TIMEOUT -> R.string.ask_err_timeout
-    AskFailureKind.SERVER -> R.string.ask_err_server
-    AskFailureKind.REFUSED -> R.string.ask_err_refused
-    AskFailureKind.NO_COVERAGE -> R.string.ask_err_no_coverage
-    AskFailureKind.FAILED -> R.string.ask_err_failed
-}
 
 private fun stageRes(status: AskStatus): Int = when (status) {
     AskStatus.QUEUED -> R.string.ask_stage_queued

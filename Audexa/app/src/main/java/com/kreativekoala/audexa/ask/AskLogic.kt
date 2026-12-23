@@ -94,7 +94,8 @@ object AskParsing {
                 val title = s.title?.trim().orEmpty()
                 if (title.isEmpty()) null else AskSource(title, s.publisher?.trim().orEmpty(), safeHttps(s.url))
             },
-            message = dto.message?.trim()?.takeIf { it.isNotEmpty() }
+            message = dto.message?.trim()?.takeIf { it.isNotEmpty() },
+            reason = AskReasons.known(dto.reason)
         )
     }
 
@@ -128,7 +129,14 @@ object AskParsing {
             429, 503 -> AskFailureKind.LIMITED
             else -> AskFailureKind.SERVER
         }
-        return AskFailure(kind, message)
+        return AskFailure(kind, message, AskReasons.known(errorCode(body)))
+    }
+
+    /** The `error` code of an Ask error body ({ success:false, error:"advice", message:... }); null for the limiter's nested form. */
+    fun errorCode(body: String?): String? {
+        if (body.isNullOrBlank()) return null
+        val obj = try { json.parseToJsonElement(body) as? JsonObject } catch (_: Exception) { null } ?: return null
+        return (obj["error"] as? JsonPrimitive)?.takeIf { it.isString }?.content?.trim()
     }
 
     /** A failure for a request that never got an HTTP answer. */
@@ -165,16 +173,28 @@ object AskParsing {
 /** How long to wait between polls, and when to give up. */
 data class PollPolicy(
     val timeoutMs: Long = 8 * 60_000L,
-    val maxConsecutiveErrors: Int = 6
+    val maxConsecutiveErrors: Int = 6,
+    /** Polling after the user left the Ask screen (AskResultWorker): nobody is watching a progress bar, so poll less often. */
+    val background: Boolean = false
 ) {
     /**
      * Gentle on the shared per-IP API limiter (about 100 requests per 15 minutes for everything the app does): 3 s for the first
      * minute, 5 s until minute 3, then 10 s. A full 8 minute wait is about 75 requests.
+     * In the background: 10 s for the first 2 minutes, 20 s until minute 5, then 30 s (a full 30 minute window is about 70 requests).
      */
-    fun delayMs(elapsedMs: Long): Long = when {
+    fun delayMs(elapsedMs: Long): Long = if (background) when {
+        elapsedMs < 120_000 -> 10_000
+        elapsedMs < 300_000 -> 20_000
+        else -> 30_000
+    } else when {
         elapsedMs < 60_000 -> 3_000
         elapsedMs < 180_000 -> 5_000
         else -> 10_000
+    }
+
+    companion object {
+        /** The background poll stops when the request is no longer resumable (the same 30 minute window the screen uses). */
+        val BACKGROUND = PollPolicy(timeoutMs = PendingAsk.MAX_AGE_MS, background = true)
     }
 
     /** 3 s, 6 s, 12 s ... capped at 30 s, for consecutive errors. */
@@ -217,9 +237,9 @@ class AskPollMachine(private val policy: PollPolicy = PollPolicy(), private val 
                 when (ep.status) {
                     AskStatus.COMPLETED ->
                         if (ep.audioUrl != null) PollDecision.Complete(ep) else PollDecision.Failed(AskFailure(AskFailureKind.FAILED))
-                    AskStatus.REJECTED -> PollDecision.Failed(AskFailure(AskFailureKind.REFUSED, ep.message))
-                    AskStatus.NO_COVERAGE -> PollDecision.Failed(AskFailure(AskFailureKind.NO_COVERAGE, ep.message))
-                    AskStatus.FAILED -> PollDecision.Failed(AskFailure(AskFailureKind.FAILED, ep.message))
+                    AskStatus.REJECTED -> PollDecision.Failed(AskFailure(AskFailureKind.REFUSED, ep.message, ep.reason))
+                    AskStatus.NO_COVERAGE -> PollDecision.Failed(AskFailure(AskFailureKind.NO_COVERAGE, ep.message, ep.reason))
+                    AskStatus.FAILED -> PollDecision.Failed(AskFailure(AskFailureKind.FAILED, ep.message, ep.reason))
                     else ->
                         if (elapsed >= policy.timeoutMs) PollDecision.Failed(AskFailure(AskFailureKind.TIMEOUT))
                         else PollDecision.Wait(policy.delayMs(elapsed), ep)
@@ -269,4 +289,86 @@ data class PendingAsk(val id: String, val startedAtMs: Long, val language: Strin
     companion object {
         const val MAX_AGE_MS = 30 * 60_000L
     }
+}
+
+/**
+ * The reason codes the server sends (REJECT_MESSAGES in ai-radio-backend/src/services/ask/ask.ts). Each one has a translated string
+ * (AskReasonStrings). A code this build does not know is dropped, so the server's English sentence is shown instead.
+ */
+object AskReasons {
+    val ALL: List<String> = listOf(
+        "too_short", "too_long", "unsafe_text", "advice", "unsafe", "illegal", "pii", "private_person", "abuse", "injection",
+        "nonsense", "not_news", "rejected", "language_unavailable", "no_coverage", "interrupted", "daily_limit", "studio_busy",
+        "could_not_ground", "failed"
+    )
+
+    /** Error codes of POST /api/ask that mean the same as a reason code. */
+    private val ALIASES = mapOf("busy" to "studio_busy")
+
+    fun known(code: String?): String? {
+        val c = code?.trim()?.lowercase() ?: return null
+        return ALIASES[c] ?: c.takeIf { it in ALL }
+    }
+}
+
+/** Which text to show for a failure; the Android side turns it into a string (AskReasonStrings.text). */
+sealed interface AskText {
+    data class Reason(val code: String) : AskText
+    data class Server(val text: String) : AskText
+    data class Kind(val kind: AskFailureKind) : AskText
+}
+
+/** Our translation of a known reason code first; the server's (English) sentence only for an unknown code; else our text for the kind. */
+fun AskFailure.text(): AskText =
+    AskReasons.known(reason)?.let { AskText.Reason(it) }
+        ?: message?.takeIf { it.isNotBlank() }?.let { AskText.Server(it) }
+        ?: AskText.Kind(kind)
+
+/** What the background poll (AskResultWorker) ends with. */
+sealed interface BackgroundOutcome {
+    data class Ready(val episode: AskEpisode) : BackgroundOutcome
+    data class CouldNotMake(val failure: AskFailure) : BackgroundOutcome
+
+    /** Network or server trouble while the request is still resumable: WorkManager tries again later, with backoff. */
+    data object Retry : BackgroundOutcome
+
+    /** Nothing to tell the user (the request is gone, or the window is over). */
+    data object Stop : BackgroundOutcome
+}
+
+object AskBackground {
+    /** One worker run polls for at most this long (WorkManager stops a run at 10 minutes). */
+    const val RUN_BUDGET_MS = 8 * 60_000L
+
+    /** Runs in total (first + retries); the 30 minute window ends it sooner in practice. */
+    const val MAX_RUNS = 5
+
+    /** First retry delay; WorkManager doubles it (exponential backoff). */
+    const val RETRY_BACKOFF_MS = 60_000L
+
+    /** Maps one poll decision; null means keep polling. [runAttempt] is WorkManager's 0-based run attempt count. */
+    fun outcome(decision: PollDecision, pending: PendingAsk, nowMs: Long, runAttempt: Int): BackgroundOutcome? = when (decision) {
+        is PollDecision.Wait -> null
+        is PollDecision.Complete -> BackgroundOutcome.Ready(decision.episode)
+        is PollDecision.Failed -> when (decision.failure.kind) {
+            AskFailureKind.REFUSED, AskFailureKind.NO_COVERAGE, AskFailureKind.FAILED -> BackgroundOutcome.CouldNotMake(decision.failure)
+            AskFailureKind.OFFLINE, AskFailureKind.SERVER, AskFailureKind.LIMITED -> retryOrStop(pending, nowMs, runAttempt)
+            else -> BackgroundOutcome.Stop // NOT_FOUND, TIMEOUT (window over), anything else
+        }
+    }
+
+    /** A run used its time budget and the episode is still being made. */
+    fun afterBudget(pending: PendingAsk, nowMs: Long, runAttempt: Int): BackgroundOutcome = retryOrStop(pending, nowMs, runAttempt)
+
+    private fun retryOrStop(pending: PendingAsk, nowMs: Long, runAttempt: Int): BackgroundOutcome =
+        if (pending.resumable(nowMs) && runAttempt + 1 < MAX_RUNS) BackgroundOutcome.Retry else BackgroundOutcome.Stop
+
+    /** One notification per request, never while the Ask screen is showing, never without permission. */
+    fun shouldNotify(id: String, lastNotifiedId: String?, screenVisible: Boolean, permitted: Boolean): Boolean =
+        permitted && !screenVisible && id != lastNotifiedId
+}
+
+/** Whether the Ask screen is on screen right now (set by AskViewModel). The background poll never notifies while it is. */
+object AskScreenVisibility {
+    @Volatile var visible: Boolean = false
 }

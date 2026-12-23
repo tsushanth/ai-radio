@@ -414,4 +414,23 @@
     <string name="lifecycle_delete_done">Dữ liệu sử dụng của bạn đã được xóa. Chia sẻ dữ liệu sử dụng đang tắt.</string>
     <string name="lifecycle_delete_failed">Hiện không thể xóa. Không có gì thay đổi. Vui lòng thử lại sau.</string>
     <string name="guest_name">Khách</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">Vui lòng mô tả sự kiện hoặc câu hỏi bằng ít nhất %1$d ký tự.</string>
+    <string name="ask_reason_too_long">Vui lòng giữ yêu cầu của bạn trong tối đa %1$d ký tự.</string>
+    <string name="ask_reason_unsafe_text">Không thể dùng văn bản đó. Vui lòng mô tả sự kiện hoặc tin tức bằng lời đơn giản, không có liên kết, địa chỉ, số điện thoại hay mã định dạng.</string>
+    <string name="ask_reason_advice">Người dẫn nói về tin tức và sự kiện. Họ không thể đưa ra lời khuyên về y tế, pháp lý, tài chính hay cá nhân.</string>
+    <string name="ask_reason_private">Người dẫn không bàn về cá nhân riêng tư hay thông tin cá nhân. Hãy thử một sự kiện công khai hoặc một tin tức.</string>
+    <string name="ask_reason_injection">Không thể dùng yêu cầu đó.</string>
+    <string name="ask_reason_nonsense">Chúng tôi không xác định được bạn muốn nói đến sự kiện hay tin tức nào. Hãy thử mô tả bằng vài từ đơn giản.</string>
+    <string name="ask_reason_not_news">Người dẫn nói về tin tức và sự kiện gần đây. Hãy thử một tin tức, một trận đấu, một lần ra mắt hoặc một sự kiện thời sự khác.</string>
+    <string name="ask_reason_language_unavailable">Ngôn ngữ đó chưa có sẵn.</string>
+    <string name="ask_reason_no_coverage">Chúng tôi không tìm thấy đủ tin tức gần đây về chủ đề này để thảo luận chính xác, nên không tạo tập. Hãy thử lại sau, hoặc mô tả một tin lớn hơn hay mới hơn.</string>
+    <string name="ask_reason_interrupted">Tập này đã bị gián đoạn. Vui lòng thử lại.</string>
+    <string name="ask_reason_daily_limit">Hỏi người dẫn đã đạt giới hạn hôm nay. Vui lòng thử lại vào ngày mai.</string>
+    <string name="ask_reason_studio_busy">Studio hiện đang bận. Vui lòng thử lại sau vài phút.</string>
+    <string name="ask_reason_could_not_ground">Chúng tôi không viết được tập nào bám sát các sự kiện đã được đưa tin, nên không xuất bản. Vui lòng thử lại.</string>
+    <string name="ask_reason_failed">Đã xảy ra lỗi khi tạo tập này. Vui lòng thử lại.</string>
+    <string name="ask_reason_cannot">Người dẫn không thể làm tập về chủ đề đó.</string>
+    <string name="ask_notify_ready">Tập của bạn đã sẵn sàng: %1$s</string>
+    <string name="ask_notify_failed">Chúng tôi không thể tạo tập của bạn</string>
 </resources>

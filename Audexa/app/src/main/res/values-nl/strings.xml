@@ -415,4 +415,23 @@
     <string name="lifecycle_delete_done">Je gebruiksgegevens zijn verwijderd. Het delen van gebruik staat uit.</string>
     <string name="lifecycle_delete_failed">Verwijderen lukt nu niet. Er is niets gewijzigd. Probeer het later opnieuw.</string>
     <string name="guest_name">Gast</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">Beschrijf de gebeurtenis of vraag in minstens %1$d tekens.</string>
+    <string name="ask_reason_too_long">Houd je verzoek op maximaal %1$d tekens.</string>
+    <string name="ask_reason_unsafe_text">Deze tekst kan niet worden gebruikt. Beschrijf de gebeurtenis of het nieuws in gewone woorden, zonder links, adressen, telefoonnummers of opmaakcode.</string>
+    <string name="ask_reason_advice">De presentatoren praten over nieuws en gebeurtenissen. Ze kunnen geen medisch, juridisch, financieel of persoonlijk advies geven.</string>
+    <string name="ask_reason_private">De presentatoren praten niet over privépersonen of persoonlijke gegevens. Probeer een openbare gebeurtenis of een nieuwsverhaal.</string>
+    <string name="ask_reason_injection">Dat verzoek kan niet worden gebruikt.</string>
+    <string name="ask_reason_nonsense">We konden niet achterhalen welke gebeurtenis of welk nieuws je bedoelt. Probeer het in een paar gewone woorden te beschrijven.</string>
+    <string name="ask_reason_not_news">De presentatoren praten over recent nieuws en recente gebeurtenissen. Probeer een nieuwsverhaal, een wedstrijd, een lancering of een andere actuele gebeurtenis.</string>
+    <string name="ask_reason_language_unavailable">Die taal is nog niet beschikbaar.</string>
+    <string name="ask_reason_no_coverage">We vonden niet genoeg recente berichtgeving hierover om het nauwkeurig te bespreken, dus we hebben geen aflevering gemaakt. Probeer het later opnieuw of beschrijf een groter of recenter verhaal.</string>
+    <string name="ask_reason_interrupted">Deze aflevering is onderbroken. Probeer het opnieuw.</string>
+    <string name="ask_reason_daily_limit">Vraag de presentatoren heeft de limiet voor vandaag bereikt. Probeer het morgen opnieuw.</string>
+    <string name="ask_reason_studio_busy">De studio is nu bezet. Probeer het over een paar minuten opnieuw.</string>
+    <string name="ask_reason_could_not_ground">We konden geen aflevering schrijven die binnen de gemelde feiten blijft, dus we hebben er geen gepubliceerd. Probeer het opnieuw.</string>
+    <string name="ask_reason_failed">Er ging iets mis bij het maken van deze aflevering. Probeer het opnieuw.</string>
+    <string name="ask_reason_cannot">De presentatoren kunnen daar geen aflevering over maken.</string>
+    <string name="ask_notify_ready">Je aflevering is klaar: %1$s</string>
+    <string name="ask_notify_failed">We konden je aflevering niet maken</string>
 </resources>

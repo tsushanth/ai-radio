@@ -414,4 +414,23 @@
     <string name="lifecycle_delete_done">Data penggunaan Anda telah dihapus. Berbagi penggunaan dimatikan.</string>
     <string name="lifecycle_delete_failed">Tidak dapat menghapus sekarang. Tidak ada yang diubah. Silakan coba lagi nanti.</string>
     <string name="guest_name">Tamu</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">Jelaskan peristiwa atau pertanyaan dengan minimal %1$d karakter.</string>
+    <string name="ask_reason_too_long">Permintaan Anda maksimal %1$d karakter.</string>
+    <string name="ask_reason_unsafe_text">Teks itu tidak dapat digunakan. Jelaskan peristiwa atau berita dengan kata-kata sederhana, tanpa tautan, alamat, nomor telepon, atau markup.</string>
+    <string name="ask_reason_advice">Para pembawa acara membahas berita dan peristiwa. Mereka tidak dapat memberikan saran medis, hukum, keuangan, atau pribadi.</string>
+    <string name="ask_reason_private">Para pembawa acara tidak membahas individu pribadi atau data pribadi. Coba peristiwa publik atau berita.</string>
+    <string name="ask_reason_injection">Permintaan itu tidak dapat digunakan.</string>
+    <string name="ask_reason_nonsense">Kami tidak tahu peristiwa atau berita mana yang Anda maksud. Coba jelaskan dengan beberapa kata sederhana.</string>
+    <string name="ask_reason_not_news">Para pembawa acara membahas berita dan peristiwa terkini. Coba berita, pertandingan, peluncuran, atau peristiwa terkini lainnya.</string>
+    <string name="ask_reason_language_unavailable">Bahasa itu belum tersedia.</string>
+    <string name="ask_reason_no_coverage">Kami tidak menemukan cukup liputan berita terbaru tentang ini untuk membahasnya secara akurat, jadi kami tidak membuat episode. Coba lagi nanti, atau jelaskan berita yang lebih besar atau lebih baru.</string>
+    <string name="ask_reason_interrupted">Episode ini terputus. Silakan coba lagi.</string>
+    <string name="ask_reason_daily_limit">Tanya pembawa acara telah mencapai batas hari ini. Silakan coba lagi besok.</string>
+    <string name="ask_reason_studio_busy">Studio sedang sibuk. Silakan coba lagi dalam beberapa menit.</string>
+    <string name="ask_reason_could_not_ground">Kami tidak dapat menulis episode yang tetap sesuai fakta yang diberitakan, jadi kami tidak menerbitkannya. Silakan coba lagi.</string>
+    <string name="ask_reason_failed">Terjadi masalah saat membuat episode ini. Silakan coba lagi.</string>
+    <string name="ask_reason_cannot">Para pembawa acara tidak dapat membuat episode tentang itu.</string>
+    <string name="ask_notify_ready">Episode Anda sudah siap: %1$s</string>
+    <string name="ask_notify_failed">Kami tidak dapat membuat episode Anda</string>
 </resources>

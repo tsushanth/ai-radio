@@ -415,4 +415,23 @@
     <string name="lifecycle_delete_done">Dina användningsdata har raderats. Delning av användning är avstängd.</string>
     <string name="lifecycle_delete_failed">Det gick inte att radera just nu. Inget har ändrats. Försök igen senare.</string>
     <string name="guest_name">Gäst</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">Beskriv händelsen eller frågan med minst %1$d tecken.</string>
+    <string name="ask_reason_too_long">Håll din förfrågan till högst %1$d tecken.</string>
+    <string name="ask_reason_unsafe_text">Den texten kan inte användas. Beskriv händelsen eller nyheten med enkla ord, utan länkar, adresser, telefonnummer eller kod.</string>
+    <string name="ask_reason_advice">Värdarna pratar om nyheter och händelser. De kan inte ge medicinska, juridiska, ekonomiska eller personliga råd.</string>
+    <string name="ask_reason_private">Värdarna pratar inte om privatpersoner eller personuppgifter. Prova en offentlig händelse eller nyhet.</string>
+    <string name="ask_reason_injection">Den förfrågan kan inte användas.</string>
+    <string name="ask_reason_nonsense">Vi kunde inte avgöra vilken händelse eller nyhet du menar. Prova att beskriva den med några enkla ord.</string>
+    <string name="ask_reason_not_news">Värdarna pratar om aktuella nyheter och händelser. Prova en nyhet, en match, en lansering eller en annan aktuell händelse.</string>
+    <string name="ask_reason_language_unavailable">Det språket är inte tillgängligt än.</string>
+    <string name="ask_reason_no_coverage">Vi hittade inte tillräckligt med aktuell nyhetsbevakning för att prata om det korrekt, så vi gjorde inget avsnitt. Försök igen senare eller beskriv en större eller nyare nyhet.</string>
+    <string name="ask_reason_interrupted">Avsnittet avbröts. Försök igen.</string>
+    <string name="ask_reason_daily_limit">Fråga värdarna har nått dagens gräns. Försök igen i morgon.</string>
+    <string name="ask_reason_studio_busy">Studion är upptagen just nu. Försök igen om några minuter.</string>
+    <string name="ask_reason_could_not_ground">Vi kunde inte skriva ett avsnitt som höll sig till de rapporterade fakta, så vi publicerade inget. Försök igen.</string>
+    <string name="ask_reason_failed">Något gick fel när avsnittet skapades. Försök igen.</string>
+    <string name="ask_reason_cannot">Värdarna kan inte göra ett avsnitt om det.</string>
+    <string name="ask_notify_ready">Ditt avsnitt är klart: %1$s</string>
+    <string name="ask_notify_failed">Vi kunde inte göra ditt avsnitt</string>
 </resources>

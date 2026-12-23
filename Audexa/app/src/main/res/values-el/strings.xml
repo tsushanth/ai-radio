@@ -415,4 +415,23 @@
     <string name="lifecycle_delete_done">Τα δεδομένα χρήσης σας διαγράφηκαν. Η κοινοποίηση χρήσης είναι απενεργοποιημένη.</string>
     <string name="lifecycle_delete_failed">Δεν ήταν δυνατή η διαγραφή αυτή τη στιγμή. Δεν άλλαξε τίποτα. Δοκιμάστε ξανά αργότερα.</string>
     <string name="guest_name">Επισκέπτης</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">Περιγράψτε το γεγονός ή την ερώτηση με τουλάχιστον %1$d χαρακτήρες.</string>
+    <string name="ask_reason_too_long">Το αίτημα μπορεί να έχει έως %1$d χαρακτήρες.</string>
+    <string name="ask_reason_unsafe_text">Αυτό το κείμενο δεν μπορεί να χρησιμοποιηθεί. Περιγράψτε το γεγονός ή την είδηση με απλά λόγια, χωρίς συνδέσμους, διευθύνσεις, αριθμούς τηλεφώνου ή κώδικα.</string>
+    <string name="ask_reason_advice">Οι παρουσιαστές μιλούν για ειδήσεις και γεγονότα. Δεν μπορούν να δώσουν ιατρικές, νομικές, οικονομικές ή προσωπικές συμβουλές.</string>
+    <string name="ask_reason_private">Οι παρουσιαστές δεν συζητούν για ιδιώτες ή προσωπικά στοιχεία. Δοκιμάστε ένα δημόσιο γεγονός ή μια είδηση.</string>
+    <string name="ask_reason_injection">Αυτό το αίτημα δεν μπορεί να χρησιμοποιηθεί.</string>
+    <string name="ask_reason_nonsense">Δεν καταλάβαμε ποιο γεγονός ή ποια είδηση εννοείτε. Δοκιμάστε να το περιγράψετε με λίγες απλές λέξεις.</string>
+    <string name="ask_reason_not_news">Οι παρουσιαστές μιλούν για πρόσφατες ειδήσεις και γεγονότα. Δοκιμάστε μια είδηση, έναν αγώνα, μια κυκλοφορία ή ένα άλλο τρέχον γεγονός.</string>
+    <string name="ask_reason_language_unavailable">Αυτή η γλώσσα δεν είναι ακόμη διαθέσιμη.</string>
+    <string name="ask_reason_no_coverage">Δεν βρήκαμε αρκετή πρόσφατη ειδησεογραφία γι\' αυτό για να το συζητήσουμε με ακρίβεια, οπότε δεν φτιάξαμε επεισόδιο. Δοκιμάστε αργότερα ή περιγράψτε μια μεγαλύτερη ή πιο πρόσφατη είδηση.</string>
+    <string name="ask_reason_interrupted">Αυτό το επεισόδιο διακόπηκε. Δοκιμάστε ξανά.</string>
+    <string name="ask_reason_daily_limit">Το Ρώτα τους παρουσιαστές έφτασε το σημερινό όριο. Δοκιμάστε ξανά αύριο.</string>
+    <string name="ask_reason_studio_busy">Το στούντιο είναι απασχολημένο αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγα λεπτά.</string>
+    <string name="ask_reason_could_not_ground">Δεν μπορέσαμε να γράψουμε επεισόδιο που να μένει στα γεγονότα που αναφέρθηκαν, οπότε δεν δημοσιεύσαμε κανένα. Δοκιμάστε ξανά.</string>
+    <string name="ask_reason_failed">Κάτι πήγε στραβά κατά τη δημιουργία αυτού του επεισοδίου. Δοκιμάστε ξανά.</string>
+    <string name="ask_reason_cannot">Οι παρουσιαστές δεν μπορούν να φτιάξουν επεισόδιο γι\' αυτό.</string>
+    <string name="ask_notify_ready">Το επεισόδιό σας είναι έτοιμο: %1$s</string>
+    <string name="ask_notify_failed">Δεν μπορέσαμε να φτιάξουμε το επεισόδιό σας</string>
 </resources>

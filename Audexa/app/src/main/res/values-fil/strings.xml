@@ -415,4 +415,23 @@
     <string name="lifecycle_delete_done">Nabura na ang iyong data sa paggamit. Naka-off ang pagbabahagi ng paggamit.</string>
     <string name="lifecycle_delete_failed">Hindi makapagbura ngayon. Walang binago. Subukan ulit mamaya.</string>
     <string name="guest_name">Bisita</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">Pakilarawan ang pangyayari o tanong sa hindi bababa sa %1$d character.</string>
+    <string name="ask_reason_too_long">Panatilihin ang iyong request sa %1$d character o mas kaunti.</string>
+    <string name="ask_reason_unsafe_text">Hindi magagamit ang text na iyan. Ilarawan ang pangyayari o balita sa simpleng salita, nang walang link, address, numerong tatawagan, o markup.</string>
+    <string name="ask_reason_advice">Nag-uusap ang mga host tungkol sa balita at mga pangyayari. Hindi sila makakapagbigay ng payong medikal, legal, pinansyal, o personal.</string>
+    <string name="ask_reason_private">Hindi pinag-uusapan ng mga host ang mga pribadong indibidwal o personal na detalye. Subukan ang isang pampublikong pangyayari o balita.</string>
+    <string name="ask_reason_injection">Hindi magagamit ang request na iyan.</string>
+    <string name="ask_reason_nonsense">Hindi namin matukoy kung anong pangyayari o balita ang ibig mong sabihin. Subukang ilarawan ito sa ilang simpleng salita.</string>
+    <string name="ask_reason_not_news">Nag-uusap ang mga host tungkol sa mga bagong balita at pangyayari. Subukan ang isang balita, laro, launch, o iba pang kasalukuyang pangyayari.</string>
+    <string name="ask_reason_language_unavailable">Hindi pa available ang wikang iyan.</string>
+    <string name="ask_reason_no_coverage">Hindi kami nakahanap ng sapat na bagong balita tungkol dito para pag-usapan ito nang tama, kaya hindi kami gumawa ng episode. Subukan ulit mamaya, o maglarawan ng mas malaki o mas bagong balita.</string>
+    <string name="ask_reason_interrupted">Naputol ang episode na ito. Pakisubukan ulit.</string>
+    <string name="ask_reason_daily_limit">Naabot na ng Magtanong sa mga host ang limitasyon nito para ngayong araw. Pakisubukan ulit bukas.</string>
+    <string name="ask_reason_studio_busy">Abala ang studio ngayon. Pakisubukan ulit pagkalipas ng ilang minuto.</string>
+    <string name="ask_reason_could_not_ground">Hindi kami nakasulat ng episode na nananatili sa mga iniulat na katotohanan, kaya hindi kami nag-publish. Pakisubukan ulit.</string>
+    <string name="ask_reason_failed">May nangyaring mali habang ginagawa ang episode na ito. Pakisubukan ulit.</string>
+    <string name="ask_reason_cannot">Hindi makakagawa ang mga host ng episode tungkol diyan.</string>
+    <string name="ask_notify_ready">Handa na ang iyong episode: %1$s</string>
+    <string name="ask_notify_failed">Hindi namin nagawa ang iyong episode</string>
 </resources>

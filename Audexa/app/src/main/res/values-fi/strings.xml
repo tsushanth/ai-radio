@@ -415,4 +415,23 @@
     <string name="lifecycle_delete_done">Käyttötietosi poistettiin. Käyttötietojen jakaminen on pois päältä.</string>
     <string name="lifecycle_delete_failed">Poistaminen ei onnistunut juuri nyt. Mitään ei muutettu. Yritä myöhemmin uudelleen.</string>
     <string name="guest_name">Vieras</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">Kuvaile tapahtuma tai kysymys vähintään %1$d merkillä.</string>
+    <string name="ask_reason_too_long">Pyynnössä saa olla enintään %1$d merkkiä.</string>
+    <string name="ask_reason_unsafe_text">Tätä tekstiä ei voi käyttää. Kuvaile tapahtuma tai uutinen selkein sanoin ilman linkkejä, osoitteita, puhelinnumeroita tai merkintäkoodia.</string>
+    <string name="ask_reason_advice">Juontajat puhuvat uutisista ja tapahtumista. He eivät voi antaa lääketieteellisiä, oikeudellisia, taloudellisia tai henkilökohtaisia neuvoja.</string>
+    <string name="ask_reason_private">Juontajat eivät puhu yksityishenkilöistä tai henkilötiedoista. Kokeile julkista tapahtumaa tai uutista.</string>
+    <string name="ask_reason_injection">Tätä pyyntöä ei voi käyttää.</string>
+    <string name="ask_reason_nonsense">Emme saaneet selvää, mitä tapahtumaa tai uutista tarkoitat. Kokeile kuvailla sitä muutamalla selkeällä sanalla.</string>
+    <string name="ask_reason_not_news">Juontajat puhuvat tuoreista uutisista ja tapahtumista. Kokeile uutista, ottelua, julkaisua tai muuta ajankohtaista tapahtumaa.</string>
+    <string name="ask_reason_language_unavailable">Tämä kieli ei ole vielä käytettävissä.</string>
+    <string name="ask_reason_no_coverage">Emme löytäneet aiheesta tarpeeksi tuoretta uutisointia, jotta siitä voisi puhua tarkasti, joten jaksoa ei tehty. Yritä myöhemmin uudelleen tai kuvaile isompaa tai tuoreempaa uutista.</string>
+    <string name="ask_reason_interrupted">Jakso keskeytyi. Yritä uudelleen.</string>
+    <string name="ask_reason_daily_limit">Kysy juontajilta on saavuttanut tämän päivän rajan. Yritä huomenna uudelleen.</string>
+    <string name="ask_reason_studio_busy">Studio on juuri nyt varattu. Yritä uudelleen muutaman minuutin päästä.</string>
+    <string name="ask_reason_could_not_ground">Emme pystyneet kirjoittamaan jaksoa, joka pysyisi uutisoiduissa tosiasioissa, joten emme julkaisseet sitä. Yritä uudelleen.</string>
+    <string name="ask_reason_failed">Jakson tekemisessä tapahtui virhe. Yritä uudelleen.</string>
+    <string name="ask_reason_cannot">Juontajat eivät voi tehdä jaksoa tästä aiheesta.</string>
+    <string name="ask_notify_ready">Jaksosi on valmis: %1$s</string>
+    <string name="ask_notify_failed">Jaksoasi ei voitu tehdä</string>
 </resources>

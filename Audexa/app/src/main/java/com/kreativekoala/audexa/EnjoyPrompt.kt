@@ -4,8 +4,9 @@ import android.app.Activity
 import com.kreativekoala.enjoy.Enjoy
 
 /**
- * App glue for "Enjoying Audexa?" (RatingKit-Android `:enjoy`). The module owns eligibility (3 finished listens on 3
- * different days, or 5 in total; once per install; never after an answer or two dismissals) and keeps apart from the
+ * App glue for "Enjoying Audexa?" (RatingKit-Android `:enjoy`). The module owns eligibility: after any finished listen in
+ * this app session (an episode to its end or 10 minutes of radio, AudioManager's ListeningMoments), from the first one, at
+ * most once per session; Yes waits 14 days, No 3 days, a dismissal only until the next session. It keeps apart from the
  * Play review ask and the WhatsNew card (never in the same session).
  *
  * Called only from [com.kreativekoala.audexa.ui.AskForRatingWhenIdle] (Home or a topic page, nothing playing, buffering

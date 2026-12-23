@@ -54,7 +54,7 @@ class AudioManager @Inject constructor(
     private val listeningMoments = ListeningMoments(
         record = {
             com.kreativekoala.ratingkit.RatingKit.recordSuccess(context)
-            // Same finished-listen moment counts towards "Enjoying Audexa?" (3 on 3 days, or 5 in total).
+            // Same finished-listen moment makes "Enjoying Audexa?" eligible for this session (offered on the next idle Home/topic page).
             com.kreativekoala.enjoy.Enjoy.recordSuccess(context)
         },
         schedule = { task, millis -> handler.postDelayed(task, millis) },

@@ -6,8 +6,10 @@ import {
   AskConfig, AskDeps, AskPatch, AskRow, AskSource, AskStore, JobGate, REVIEW_SYSTEM_PROMPT, buildScriptSystemPrompt, buildScriptUserPrompt,
   checkAdmission, fetchNewsItems, isStale, newAskState, parseReview, parseScript, readAskConfig, runAskJob, selectSources, toPublic,
   ungroundedNumbers, validateAskInput, askNewsFeedUrl, buildReviewUserPrompt, tokenInHeadline, REJECT_MESSAGES, reasonCode,
+  dropUngroundedSentences, splitSentences, MIN_KEPT_SENTENCE_SHARE, MIN_KEPT_TURNS,
 } from './ask.ts';
 import { createAskRouter } from './ask.router.ts';
+import type { PodcastScript } from '../../types/database.ts';
 
 const NOW = new Date('2026-11-07T20:00:00.000Z');
 const LANGS = ['en', 'es', 'fr', 'de', 'pt', 'it'];
@@ -195,7 +197,7 @@ test('production case es: "space exploration" now keeps the exploración headlin
   assert.ok(!spanish.some((k) => k.title.startsWith('El peso')));
 });
 
-test('runAskJob logs the numbers it flags, so a could_not_ground failure shows its cause', async () => {
+test('runAskJob logs the numbers it flags, then drops the one sentence that states them and publishes', async () => {
   const rows = new Map<string, AskRow>();
   const base: AskRow = { id: ID, installId: 'i', requestText: 'Warriors Lakers game', language: 'en', status: 'queued', reason: null, title: null, description: null, audioUrl: null, durationSeconds: null, sources: [], inputTokens: 0, outputTokens: 0, ttsSeconds: 0, createdAt: NOW.toISOString(), updatedAt: NOW.toISOString() };
   rows.set(ID, base);
@@ -215,10 +217,10 @@ test('runAskJob logs the numbers it flags, so a could_not_ground failure shows i
     fetchFn: (async () => new Response(RSS(WARRIORS))) as typeof fetch,
     now: () => NOW, log: (m) => logs.push(m),
   };
-  assert.equal(await runAskJob(deps, ID), 'failed');
-  assert.equal(rows.get(ID)!.reason, 'could_not_ground');
+  assert.equal(await runAskJob(deps, ID), 'completed');
   assert.ok(logs.some((l) => /ungrounded numbers \(attempt 1\): 41/.test(l)), logs.join('\n'));
   assert.ok(logs.some((l) => /ungrounded numbers \(attempt 2\): 41/.test(l)));
+  assert.ok(logs.some((l) => /ungrounded_sentences dropped=1 of=8 turns_dropped=1 numbers=41 kept/.test(l)), logs.join('\n'));
 });
 
 test('numbers the headlines do not contain are flagged; headline numbers and tiny numbers are allowed', () => {
@@ -434,13 +436,113 @@ test('a script with numbers the headlines lack is retried once with the offendin
   assert.equal(h.m.rows.get(ID)!.inputTokens, 400 + 1500 * 2, 'both script calls are counted');
 });
 
-test('a script that still invents numbers after the retry is not published (could_not_ground)', async () => {
-  const h = jobHarness({ scripts: [goodScript({ text: 'Curry scored 41 points.' }), goodScript({ text: 'Curry scored 43 points.' })] });
+test('a script that still invents a number after the retry publishes without that sentence (owner 2026-12-23)', async () => {
+  const text = 'According to ESPN the Warriors won in overtime. Curry scored 43 points. The Lakers kept it close.';
+  const h = jobHarness({ scripts: [goodScript({ text: 'Curry scored 41 points.' }), goodScript({ text })] });
+  let spoken: PodcastScript | null = null;
+  h.deps.synthesize = async (s) => { spoken = s; h.calls.tts++; return { audio: Buffer.from('x'), durationSeconds: 120 }; };
+  await startedRow(h);
+  assert.equal(await runAskJob(h.deps, ID), 'completed');
+  assert.equal(h.calls.script, 2, 'never more than one retry (bounded spend)');
+  const said = spoken!.segments.map((s) => s.text).join(' ');
+  assert.doesNotMatch(said, /43/);
+  assert.match(said, /According to ESPN the Warriors won in overtime\. The Lakers kept it close\./);
+  assert.equal(spoken!.segments.length, 10, 'no turn became empty');
+  const saved = h.m.updates.find((u) => u.patch.status === 'completed')!.patch;
+  assert.equal(saved.sentencesDroppedUngroundedNumbers, 1);
+  assert.equal(saved.script, spoken, 'the cleaned script is the one stored');
+});
+
+test('a clean script records 0 dropped sentences and is spoken unchanged', async () => {
+  const h = jobHarness();
+  let spoken: PodcastScript | null = null;
+  h.deps.synthesize = async (s) => { spoken = s; return { audio: Buffer.from('x'), durationSeconds: 120 }; };
+  await startedRow(h);
+  assert.equal(await runAskJob(h.deps, ID), 'completed');
+  assert.deepEqual(spoken, parseScript(goodScript(), NOW).script);
+  assert.equal(h.m.updates.find((u) => u.patch.status === 'completed')!.patch.sentencesDroppedUngroundedNumbers, 0);
+  assert.ok(!h.calls.logs.some((l) => /ungrounded/.test(l)));
+});
+
+test('too many sentences with invented numbers still fail with the old reason code (could_not_ground) and nothing is spoken', async () => {
+  const many = JSON.stringify({
+    title: 'Warriors beat the Lakers in overtime', description: 'The hosts go through what was reported about the game.',
+    segments: Array.from({ length: 10 }, (_, i) => ({ speaker: i % 2 ? 'host2' : 'host1', text: i === 0 || i === 9 ? `Line ${i} of the talk.` : `Someone scored ${40 + i} points.` })),
+  });
+  const h = jobHarness({ scripts: [many, many] });
   await startedRow(h);
   assert.equal(await runAskJob(h.deps, ID), 'failed');
-  assert.equal(h.m.rows.get(ID)!.reason, 'could_not_ground');
+  const row = h.m.rows.get(ID)!;
+  assert.equal(row.reason, 'could_not_ground');
+  assert.equal(toPublic(row).reason, 'could_not_ground', 'the code the apps already translate');
   assert.equal(h.calls.tts, 0);
-  assert.equal(h.calls.script, 2, 'never more than one retry (bounded spend)');
+  assert.equal(h.m.updates.find((u) => u.patch.status === 'failed')!.patch.sentencesDroppedUngroundedNumbers, 8);
+  assert.ok(h.calls.logs.some((l) => /ungrounded_sentences dropped=8 of=10 .*refused \(too_few_sentences\)/.test(l)), h.calls.logs.join('\n'));
+});
+
+test('a parse failure after a flagged attempt falls back to dropping sentences from the flagged attempt', async () => {
+  const h = jobHarness({ scripts: [goodScript({ text: 'Curry scored 41 points. The Warriors won.' }), 'nope', 'still nope'] });
+  await startedRow(h);
+  assert.equal(await runAskJob(h.deps, ID), 'completed');
+  assert.equal(h.calls.script, 3);
+});
+
+// ─── dropping sentences with ungrounded numbers ───────────────────────────────
+
+const SRC: AskSource[] = [{ title: 'Warriors win 112-104 over Lakers', publisher: 'ESPN', url: '', publishedAt: null }];
+const scriptOf = (texts: string[]) => parseScript(JSON.stringify({ title: 'T title', description: 'Desc here', segments: texts.map((text, i) => ({ speaker: i % 2 ? 'host2' : 'host1', text })) }), NOW).script;
+const TALK = ['This is an AI-generated talk about recent headlines.', 'ESPN says the Warriors won.', 'It ended 112 to 104.', 'That is close.', 'Curry was great.', 'The crowd loved it.', 'More games soon.', 'Sources are in the app.'];
+
+test('splitSentences keeps decimals and abbreviations whole', () => {
+  assert.deepEqual(splitSentences('It was 3.5 points. The U.S. team won! Really? "Yes." Done'), ['It was 3.5 points.', 'The U.S. team won!', 'Really?', '"Yes."', 'Done']);
+  assert.deepEqual(splitSentences('One line only'), ['One line only']);
+});
+
+test('drop: one bad sentence inside a turn is removed, the rest of the turn and script stay', () => {
+  const texts = [...TALK];
+  texts[4] = 'Curry was great. He scored 41 points. Fans cheered.';
+  const r = dropUngroundedSentences(scriptOf(texts), SRC, NOW);
+  assert.ok(r.script);
+  assert.deepEqual([r.sentencesTotal, r.sentencesDropped, r.turnsDropped, r.numbers], [10, 1, 0, ['41']]);
+  assert.equal(r.script!.segments[4].text, 'Curry was great. Fans cheered.');
+  assert.equal(r.script!.segments.length, 8);
+});
+
+test('drop: a turn left empty is removed and the same host\'s neighbouring turns are joined so speakers still alternate', () => {
+  const texts = [...TALK, 'Thanks for listening.', 'Check the sources in the app.'];
+  texts[3] = 'Curry scored 41 points.'; // host2's only sentence
+  const r = dropUngroundedSentences(scriptOf(texts), SRC, NOW);
+  assert.ok(r.script);
+  assert.deepEqual([r.sentencesDropped, r.turnsDropped], [1, 1]);
+  const segs = r.script!.segments;
+  assert.equal(segs.length, 8, '10 turns, one empty, two host1 turns joined');
+  assert.equal(segs[2].text, 'It ended 112 to 104. Curry was great.');
+  for (let i = 1; i < segs.length; i++) assert.notEqual(segs[i].speaker, segs[i - 1].speaker);
+  assert.deepEqual(segs.map((s) => s.sequence), [1, 2, 3, 4, 5, 6, 7, 8]);
+  assert.deepEqual([segs[0].type, segs[7].type, segs[3].type], ['intro', 'outro', 'news']);
+  assert.equal(r.script!.total_segments, 8);
+});
+
+test('drop: a clean script comes back unchanged', () => {
+  const s = scriptOf(TALK);
+  const r = dropUngroundedSentences(s, SRC, NOW);
+  assert.equal(r.script, s);
+  assert.deepEqual([r.sentencesDropped, r.turnsDropped], [0, 0]);
+});
+
+test('drop thresholds: under 60% of sentences, under 6 turns, the disclosure or the closing turn => refused', () => {
+  assert.deepEqual([MIN_KEPT_SENTENCE_SHARE, MIN_KEPT_TURNS], [0.6, 6]);
+  // 10 sentences, 4 bad (60% kept) passes; 5 bad fails
+  const ten = (bad: number) => scriptOf(Array.from({ length: 10 }, (_, i) => (i === 0 || i === 9 ? TALK[0] : i <= bad ? `It was ${50 + i} points.` : 'A fine line.')));
+  assert.ok(dropUngroundedSentences(ten(4), SRC, NOW).script);
+  assert.equal(dropUngroundedSentences(ten(5), SRC, NOW).refusal, 'too_few_sentences');
+  // 7 turns with two sentences each, two turns emptied: 10 of 14 sentences kept (71%) but only 5 turns
+  const seven = scriptOf(Array.from({ length: 7 }, (_, i) => (i === 2 || i === 4 ? 'It was 51 points. Then 52 more.' : 'A fine line. Another one.')));
+  assert.equal(dropUngroundedSentences(seven, SRC, NOW).refusal, 'too_few_turns');
+  const disclosure = [...TALK]; disclosure[0] = 'This AI talk covers 41 headlines.';
+  assert.equal(dropUngroundedSentences(scriptOf(disclosure), SRC, NOW).refusal, 'disclosure_dropped');
+  const outro = [...TALK]; outro[7] = 'All 41 sources are in the app.';
+  assert.equal(dropUngroundedSentences(scriptOf(outro), SRC, NOW).refusal, 'outro_dropped');
 });
 
 test('a reply that is not usable JSON is retried once (cheaper models slip now and then); the retry completes', async () => {

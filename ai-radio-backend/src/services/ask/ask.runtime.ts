@@ -63,6 +63,7 @@ export class SupabaseAskStore implements AskStore {
     if (p.inputTokens !== undefined) patch.input_tokens = p.inputTokens;
     if (p.outputTokens !== undefined) patch.output_tokens = p.outputTokens;
     if (p.ttsSeconds !== undefined) patch.tts_seconds = Math.round(p.ttsSeconds);
+    if (p.sentencesDroppedUngroundedNumbers !== undefined) patch.sentences_dropped_ungrounded_numbers = p.sentencesDroppedUngroundedNumbers;
     if (p.status && ['completed', 'rejected', 'no_coverage', 'failed'].includes(p.status)) patch.completed_at = new Date().toISOString();
     const { error } = await this.db.from(TABLE).update(patch).eq('id', id).not('status', 'in', '(completed,rejected,no_coverage,failed)');
     if (error) throw new Error(`ask update: ${error.message}`);

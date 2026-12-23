@@ -25,6 +25,15 @@ class EnjoyPromptTest {
         assertTrue("guarded by idle", idle.indexOf("if (!idle) return") < idle.indexOf("EnjoyPrompt.maybeShow"))
     }
 
+    /** Every finished listen records the review moment and the Enjoy success together; no eligibility override. */
+    @Test fun finishedListenRecordsAnEnjoySuccess() {
+        val audio = File(src, "service/AudioManager.kt").readText()
+        val rk = audio.indexOf("RatingKit.recordSuccess(context)")
+        assertTrue(rk >= 0 && audio.indexOf("com.kreativekoala.enjoy.Enjoy.recordSuccess(context)") > rk)
+        val app = File(src, "AudexaApplication.kt").readText()
+        for (k in listOf("minSuccesses", "minDistinctDays", "totalSuccesses")) assertTrue(k, !app.contains(k))
+    }
+
     @Test fun placementsAreValidIds() {
         for (p in listOf(EnjoyPrompt.PLACEMENT_HOME, EnjoyPrompt.PLACEMENT_TOPIC)) {
             assertTrue(p, Regex("[a-z0-9_]{1,40}").matches(p))

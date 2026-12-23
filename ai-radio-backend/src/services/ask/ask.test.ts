@@ -5,7 +5,7 @@ import express from 'express';
 import {
   AskConfig, AskDeps, AskPatch, AskRow, AskSource, AskStore, JobGate, REVIEW_SYSTEM_PROMPT, buildScriptSystemPrompt, buildScriptUserPrompt,
   checkAdmission, fetchNewsItems, isStale, newAskState, parseReview, parseScript, readAskConfig, runAskJob, selectSources, toPublic,
-  ungroundedNumbers, validateAskInput, askNewsFeedUrl,
+  ungroundedNumbers, validateAskInput, askNewsFeedUrl, buildReviewUserPrompt, tokenInHeadline,
 } from './ask.ts';
 import { createAskRouter } from './ask.router.ts';
 
@@ -134,11 +134,108 @@ test('selectSources keeps relevant, recent, de-duplicated headlines, newest firs
   assert.deepEqual(kept.map((k) => k.title), ['Lakers fall to Warriors at home', 'Warriors beat Lakers in overtime', 'Warriors Lakers preview']);
 });
 
+test('review asks for the search query in the EPISODE language and the user message names it', () => {
+  assert.match(REVIEW_SYSTEM_PROMPT, /EPISODE language/);
+  assert.doesNotMatch(REVIEW_SYSTEM_PROMPT, /request's own language/);
+  assert.match(REVIEW_SYSTEM_PROMPT, /translate the key terms/);
+  assert.match(REVIEW_SYSTEM_PROMPT, /keep names/);
+  assert.match(REVIEW_SYSTEM_PROMPT, /core subject only/);
+  const u = buildReviewUserPrompt('Recent space exploration milestones', 'pt');
+  assert.match(u, /^<request>\n\{.*\}\n<\/request>$/s);
+  assert.deepEqual(JSON.parse(u.slice('<request>\n'.length, -'\n</request>'.length)),
+    { text: 'Recent space exploration milestones', language: 'pt', episode_language: 'Portuguese' });
+  assert.match(buildReviewUserPrompt('x y z news', 'es'), /"episode_language":"Spanish"/);
+});
+
+test('tokenInHeadline: substring, accent folding and cognate stems match; short shared prefixes do not', () => {
+  assert.equal(tokenInHeadline('exploration', 'artemis ii: la mision que marca el futuro de la exploracion espacial'), true);
+  assert.equal(tokenInHeadline('exploration', 'nasa celebra nova era da exploracao espacial'), true);
+  assert.equal(tokenInHeadline('milestone', 'spacex hits new milestones'), true);
+  assert.equal(tokenInHeadline('international', 'internet outage hits europe'), false);
+  assert.equal(tokenInHeadline('election', 'electoral board meets'), false);
+  assert.equal(tokenInHeadline('space', 'exploracion espacial'), false, 'short tokens need a substring match');
+});
+
+// Production 2026-12-22 (pt) and 2026-12-08 (es): an English request, an episode in pt / es, headlines from that edition.
+const PT_HEADLINES = [
+  'NASA divulga balanço da exploração espacial em 2026',
+  'Missão Artemis II marca nova fase da exploração espacial',
+  'China anuncia próximos passos de seu programa espacial',
+  'Exploração espacial: os marcos científicos do ano',
+  'Agência Espacial Brasileira assina acordo com a ESA',
+  'Bolsa fecha em alta com otimismo no exterior', // unrelated
+];
+const ES_HEADLINES = [
+  'Artemis II: La Misión que Marca el Futuro de la Exploración Espacial',
+  'Después de ocho años de viaje, BepiColombo llega a Mercurio: Así comienza nueva era de exploración espacial',
+  'La exploración espacial privada crece en América Latina',
+  'México presenta su nueva estrategia espacial',
+  'El peso mexicano cierra la semana con ganancias', // unrelated
+];
+const asSources = (titles: string[]): AskSource[] => titles.map((title, i) => ({ title, publisher: 'P', url: '', publishedAt: new Date(NOW.getTime() - (i + 1) * 3_600_000).toISOString() }));
+
+test('production case pt: the pt query from the fixed review finds 3+; English words now also stem-match exploração', () => {
+  // The 12-22 failure itself was upstream: the pt edition returned 0 items for "space exploration milestones" (74 for
+  // "exploração espacial"), which only the review-language fix addresses. The stem match is the second line of defence.
+  const items = asSources(PT_HEADLINES);
+  const english = selectSources(items, 'space exploration milestones', NOW, 3);
+  assert.ok(english.length >= 3 && english.every((k) => /Explora/i.test(k.title)), english.map((k) => k.title).join(' | '));
+  const kept = selectSources(items, 'exploração espacial', NOW, 3);
+  assert.ok(kept.length >= 3, `got ${kept.length}`);
+  assert.ok(!kept.some((k) => k.title.startsWith('Bolsa')), 'unrelated headline stays out');
+});
+
+test('production case es: "space exploration" now keeps the exploración headlines; the es query keeps them all', () => {
+  const items = asSources(ES_HEADLINES);
+  const english = selectSources(items, 'space exploration', NOW, 3);
+  assert.equal(english.length, 3, 'stem match: exploration ~ exploracion');
+  assert.ok(english.every((k) => /exploraci/i.test(k.title)));
+  const spanish = selectSources(items, 'exploración espacial', NOW, 3);
+  assert.equal(spanish.length, 4);
+  assert.ok(!spanish.some((k) => k.title.startsWith('El peso')));
+});
+
+test('runAskJob logs the numbers it flags, so a could_not_ground failure shows its cause', async () => {
+  const rows = new Map<string, AskRow>();
+  const base: AskRow = { id: ID, installId: 'i', requestText: 'Warriors Lakers game', language: 'en', status: 'queued', reason: null, title: null, description: null, audioUrl: null, durationSeconds: null, sources: [], inputTokens: 0, outputTokens: 0, ttsSeconds: 0, createdAt: NOW.toISOString(), updatedAt: NOW.toISOString() };
+  rows.set(ID, base);
+  const store: AskStore = {
+    insert: async () => base, get: async (id) => rows.get(id) ?? null,
+    update: async (id, p) => { const r = rows.get(id)!; if (!['completed', 'rejected', 'no_coverage', 'failed'].includes(r.status)) rows.set(id, { ...r, ...(p as Partial<AskRow>) }); },
+    countInstallSince: async () => 0, countStartedSince: async () => 0, tokensSince: async () => 0,
+  };
+  const badScript = JSON.stringify({ title: 'Warriors beat Lakers', description: 'A recap.', segments: Array.from({ length: 8 }, (_, i) => ({ speaker: i % 2 ? 'host2' : 'host1', text: i === 3 ? 'Curry scored 41 points.' : 'A spoken line here.' })) });
+  const logs: string[] = [];
+  const deps: AskDeps = {
+    store, config: CONFIG, state: newAskState(),
+    review: async () => ({ text: '{"decision":"accept","reason":"","search_query":"Warriors Lakers"}', inputTokens: 1, outputTokens: 1 }),
+    writeScript: async () => ({ text: badScript, inputTokens: 1, outputTokens: 1 }),
+    synthesize: async () => ({ audio: Buffer.from('x'), durationSeconds: 1 }),
+    upload: async () => 'https://x.test/a.mp3',
+    fetchFn: (async () => new Response(RSS(WARRIORS))) as typeof fetch,
+    now: () => NOW, log: (m) => logs.push(m),
+  };
+  assert.equal(await runAskJob(deps, ID), 'failed');
+  assert.equal(rows.get(ID)!.reason, 'could_not_ground');
+  assert.ok(logs.some((l) => /ungrounded numbers \(attempt 1\): 41/.test(l)), logs.join('\n'));
+  assert.ok(logs.some((l) => /ungrounded numbers \(attempt 2\): 41/.test(l)));
+});
+
 test('numbers the headlines do not contain are flagged; headline numbers and tiny numbers are allowed', () => {
   const sources: AskSource[] = [{ title: 'Warriors win 112-104 over Lakers', publisher: 'ESPN', url: '', publishedAt: null }];
   const script = (text: string) => parseScript(JSON.stringify({ title: 'T title', description: 'Desc here', segments: Array.from({ length: 6 }, (_, i) => ({ speaker: i % 2 ? 'host2' : 'host1', text: i === 2 ? text : 'Filler line number here.' })) }), NOW).script;
   assert.deepEqual(ungroundedNumbers(script('The final was 112 to 104, about 3 big moments.'), sources), []);
   assert.deepEqual(ungroundedNumbers(script('Curry scored 41 points on 17 shots.'), sources).sort(), ['17', '41']);
+});
+
+test('numbers in publisher names are grounded (production 2026-12-23 "Recent AI technology news": "WEEK 25 News Now")', () => {
+  const sources: AskSource[] = [
+    { title: 'AI technology is reshaping farming; addresses labor shortage', publisher: 'WEEK 25 News Now', url: '', publishedAt: null },
+    { title: 'Hanoi breaks ground on $290 million AI data centre', publisher: 'Asia News Network', url: '', publishedAt: null },
+  ];
+  const script = (text: string) => parseScript(JSON.stringify({ title: 'T title', description: 'Desc here', segments: Array.from({ length: 6 }, (_, i) => ({ speaker: i % 2 ? 'host2' : 'host1', text: i === 2 ? text : 'Filler line number here.' })) }), NOW).script;
+  assert.deepEqual(ungroundedNumbers(script('WEEK 25 News Now reports AI is reshaping farming, and Hanoi plans a 290 million dollar centre.'), sources), []);
+  assert.deepEqual(ungroundedNumbers(script('The centre opens in 2027 with 400 staff.'), sources).sort(), ['2027', '400'], 'years and other numbers are still checked');
 });
 
 test('script parsing: structure, types, whole-number estimate, and bad shapes are rejected', () => {

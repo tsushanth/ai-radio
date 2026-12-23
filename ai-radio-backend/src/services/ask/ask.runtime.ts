@@ -12,7 +12,7 @@ import { finalizeEpisodeAudio } from '../audio/episode-audio';
 import type { ModelCall } from '../scheduler/topic-suggest';
 import { onDemandLanguages } from '../tts/piper-languages';
 import {
-  AskConfig, AskDeps, AskPatch, AskRow, AskState, AskStore, JobGate, REVIEW_SYSTEM_PROMPT,
+  AskConfig, AskDeps, AskPatch, AskRow, AskState, AskStore, JobGate, REVIEW_SYSTEM_PROMPT, buildReviewUserPrompt,
   newAskState, readAskConfig,
 } from './ask';
 
@@ -101,7 +101,7 @@ class AskModels {
   async review(model: string, text: string, language: string): Promise<ModelCall> {
     const reviewProvider = (process.env.ASK_REVIEW_PROVIDER ?? '').trim() ? readProvider(process.env, process.env.ASK_REVIEW_PROVIDER) : undefined;
     return AskModels.toCall(await generateText({
-      feature: 'ask_review', system: REVIEW_SYSTEM_PROMPT, user: `<request>\n${JSON.stringify({ text, language })}\n</request>`,
+      feature: 'ask_review', system: REVIEW_SYSTEM_PROMPT, user: buildReviewUserPrompt(text, language),
       maxTokens: 300, anthropicModel: model, disableThinking: true, provider: reviewProvider,
     }));
   }

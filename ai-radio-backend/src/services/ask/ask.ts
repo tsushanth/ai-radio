@@ -11,7 +11,9 @@
  *  - Facts come ONLY from news headlines this code fetched itself (a Google News search feed built from a validated query). The
  *    model is never asked for sources, and a request with fewer than `minNewsItems` relevant, recent headlines ends as
  *    `no_coverage` instead of an invented episode. Headlines are untrusted too (they are third-party text).
- *  - The script model may only use what the headlines say; numbers that are not in the headlines make the script fail a check.
+ *  - The script model may only use what the headlines say. A script with numbers that are not in the headlines is retried once; if
+ *    the retry still has some, only the sentences that state them are dropped, and the episode fails (could_not_ground) only when
+ *    too little is left (see dropUngroundedSentences).
  */
 import Parser from 'rss-parser';
 import { z } from 'zod';
@@ -56,7 +58,11 @@ export interface AskRow {
 
 export type AskPatch = Partial<Pick<AskRow,
   'status' | 'reason' | 'title' | 'description' | 'audioUrl' | 'durationSeconds' | 'sources' | 'inputTokens' | 'outputTokens' | 'ttsSeconds'
->> & { script?: PodcastScript };
+>> & {
+  script?: PodcastScript;
+  /** Sentences removed because they stated a number no headline supports (0 for a clean script). Written once the script step ends. */
+  sentencesDroppedUngroundedNumbers?: number;
+};
 
 export interface AskStore {
   insert(row: { installId: string | null; requestText: string; language: string }): Promise<AskRow>;
@@ -440,19 +446,106 @@ const digitsOnly = (s: string) => s.replace(/[^0-9]/g, '');
  * "FOX 13"): before 2026-12-23 such an attribution failed the check on both attempts (`could_not_ground`).
  */
 export function ungroundedNumbers(script: PodcastScript, sources: readonly AskSource[]): string[] {
+  const known = knownNumbers(sources);
+  const bad = new Set<string>();
+  for (const seg of script.segments) for (const n of ungroundedIn(seg.text, known)) bad.add(n);
+  return [...bad];
+}
+
+function knownNumbers(sources: readonly AskSource[]): Set<string> {
   const known = new Set<string>();
   for (const s of sources) {
     for (const n of `${s.title} ${s.publisher ?? ''}`.match(/\d[\d.,]*/g) ?? []) known.add(digitsOnly(n));
   }
-  const bad = new Set<string>();
-  for (const seg of script.segments) {
-    for (const n of seg.text.match(/\d[\d.,]*/g) ?? []) {
-      const d = digitsOnly(n);
-      if (d === '' || (d.length <= 2 && Number(d) <= 10) || known.has(d)) continue;
-      bad.add(n.replace(/[.,]+$/, ''));
-    }
+  return known;
+}
+
+function ungroundedIn(text: string, known: ReadonlySet<string>): string[] {
+  const out: string[] = [];
+  for (const n of text.match(/\d[\d.,]*/g) ?? []) {
+    const d = digitsOnly(n);
+    if (d === '' || (d.length <= 2 && Number(d) <= 10) || known.has(d)) continue;
+    out.push(n.replace(/[.,]+$/, ''));
   }
-  return [...bad];
+  return out;
+}
+
+/**
+ * Sentences of one host turn. Splits after . ! ? or … (optionally followed by a closing quote or bracket) when whitespace and then
+ * an upper-case letter, a digit or an opening quote follow, so "3.5" and "U.S. officials" stay whole. Best effort, no model call.
+ */
+export function splitSentences(text: string): string[] {
+  return text.split(/(?<=[.!?…]["'”’»)\]]?)\s+(?=[\p{Lu}\p{N}"“«¿¡(])/u).map((s) => s.trim()).filter((s) => s.length > 0);
+}
+
+/** Share of the script's sentences that must survive dropping, or the episode still fails as could_not_ground. */
+export const MIN_KEPT_SENTENCE_SHARE = 0.6;
+/** Host turns that must remain after empty turns are dropped: the script schema's own minimum (scriptSchema segments.min(6)). */
+export const MIN_KEPT_TURNS = 6;
+
+export interface DropResult {
+  /** The cleaned script, or null when too little is left (the caller fails the episode as could_not_ground). */
+  script: PodcastScript | null;
+  sentencesTotal: number;
+  sentencesDropped: number;
+  turnsDropped: number;
+  numbers: string[];
+  /** Why the cleaned script was refused, for the log. */
+  refusal?: 'too_few_sentences' | 'too_few_turns' | 'disclosure_dropped' | 'outro_dropped';
+}
+
+/**
+ * Owner decision 2026-12-23: a number the headlines do not support drops ONLY the sentence that says it, not the whole episode.
+ * Each sentence with an ungrounded number is removed; a host turn left empty is removed; two turns by the same host that end up next
+ * to each other are joined, so the dialogue still alternates. The result is refused (null) when fewer than 60% of the sentences or
+ * fewer than 6 host turns are left, or when the first sentence (the AI-generated disclosure) or the whole closing turn (the pointer to
+ * the sources) would go. Other checks are untouched. A clean script comes back unchanged (same object).
+ */
+export function dropUngroundedSentences(script: PodcastScript, sources: readonly AskSource[], now: Date = new Date()): DropResult {
+  const known = knownNumbers(sources);
+  let total = 0;
+  let dropped = 0;
+  const numbers = new Set<string>();
+  let disclosureDropped = false;
+  const turns: Array<{ speaker: ScriptSegment['speaker']; text: string }> = [];
+  script.segments.forEach((seg, i) => {
+    const sentences = splitSentences(seg.text);
+    const kept = sentences.filter((s, j) => {
+      const bad = ungroundedIn(s, known);
+      if (bad.length === 0) return true;
+      for (const n of bad) numbers.add(n);
+      if (i === 0 && j === 0) disclosureDropped = true;
+      return false;
+    });
+    total += sentences.length;
+    dropped += sentences.length - kept.length;
+    turns.push({ speaker: seg.speaker, text: kept.join(' ') });
+  });
+  const base = { sentencesTotal: total, sentencesDropped: dropped, numbers: [...numbers] };
+  if (dropped === 0) return { ...base, script, turnsDropped: 0 };
+
+  const nonEmpty = turns.filter((t) => t.text.length > 0);
+  const turnsDropped = turns.length - nonEmpty.length;
+  const res = { ...base, script: null, turnsDropped };
+  if (disclosureDropped) return { ...res, refusal: 'disclosure_dropped' };
+  if (turns[turns.length - 1].text.length === 0) return { ...res, refusal: 'outro_dropped' };
+  if (total - dropped < Math.ceil(total * MIN_KEPT_SENTENCE_SHARE)) return { ...res, refusal: 'too_few_sentences' };
+  if (nonEmpty.length < MIN_KEPT_TURNS) return { ...res, refusal: 'too_few_turns' };
+
+  const merged: typeof nonEmpty = [];
+  for (const t of nonEmpty) {
+    const last = merged[merged.length - 1];
+    if (last && last.speaker === t.speaker) last.text = `${last.text} ${t.text}`;
+    else merged.push({ ...t });
+  }
+  const segments: ScriptSegment[] = merged.map((t, i, all) => ({
+    sequence: i + 1, speaker: t.speaker, text: t.text, type: i === 0 ? 'intro' : i === all.length - 1 ? 'outro' : 'news',
+  }));
+  const words = segments.reduce((n, s) => n + s.text.split(/\s+/).length, 0);
+  return {
+    ...res,
+    script: { segments, total_segments: segments.length, estimated_duration_seconds: Math.ceil((words / 150) * 60), generated_at: now.toISOString() },
+  };
 }
 
 // ─── Concurrency gate ─────────────────────────────────────────────────────────
@@ -582,6 +675,7 @@ export async function runAskJob(deps: AskDeps, id: string): Promise<AskStatus> {
     const system = buildScriptSystemPrompt(row.language, config.targetWords);
     let parsed: ParsedScript | null = null;
     let bad: string[] = [];
+    const flagged: ParsedScript[] = [];
     // Up to three model calls: one retry if the reply is not usable JSON (cheaper models slip now and then), one if it states ungrounded numbers.
     let parseRetried = false;
     let groundRetried = false;
@@ -593,15 +687,30 @@ export async function runAskJob(deps: AskDeps, id: string): Promise<AskStatus> {
         candidate = parseScript(call.text, deps.now());
       } catch (e) {
         if (e instanceof PermanentError && !parseRetried) { parseRetried = true; continue; }
+        if (e instanceof PermanentError && flagged.length > 0) break; // fall back to dropping sentences from the flagged attempt
         throw e;
       }
       bad = ungroundedNumbers(candidate.script, sources);
       if (bad.length === 0) { parsed = candidate; break; }
       log(`[ask] ${id} ungrounded numbers (attempt ${groundRetried ? 2 : 1}): ${bad.slice(0, 12).join(', ')}`);
+      flagged.push(candidate);
       if (groundRetried) break;
       groundRetried = true;
     }
-    if (!parsed) return await finish('failed', { reason: 'could_not_ground' });
+    // Still ungrounded after the retry: drop only the sentences that say those numbers (owner 2026-12-23), from whichever attempt
+    // keeps the most sentences; fail as before when too little is left.
+    let sentencesDropped = 0;
+    if (!parsed && flagged.length > 0) {
+      // fewest sentences dropped, then fewest turns lost, then the later attempt (the one written to avoid the flagged numbers)
+      const tries = flagged.map((c, i) => ({ c, i, r: dropUngroundedSentences(c.script, sources, deps.now()) }));
+      const ok = tries.filter((t) => t.r.script)
+        .sort((a, b) => a.r.sentencesDropped - b.r.sentencesDropped || a.r.turnsDropped - b.r.turnsDropped || b.i - a.i)[0];
+      const shown = ok ?? tries[tries.length - 1];
+      sentencesDropped = shown.r.sentencesDropped;
+      log(`[ask] ${id} ungrounded_sentences dropped=${shown.r.sentencesDropped} of=${shown.r.sentencesTotal} turns_dropped=${shown.r.turnsDropped} numbers=${shown.r.numbers.slice(0, 12).join(', ')} ${ok ? 'kept' : `refused (${shown.r.refusal})`}`);
+      if (ok) parsed = { ...ok.c, script: ok.r.script };
+    }
+    if (!parsed) return await finish('failed', { reason: 'could_not_ground', sentencesDroppedUngroundedNumbers: sentencesDropped });
 
     // 4. speech + upload
     await store.update(id, { status: 'recording', ...usage() });
@@ -619,6 +728,7 @@ export async function runAskJob(deps: AskDeps, id: string): Promise<AskStatus> {
       durationSeconds: Math.round(speech.durationSeconds),
       script: parsed.script,
       sources,
+      sentencesDroppedUngroundedNumbers: sentencesDropped,
     });
   } catch (e) {
     if (e instanceof PermanentError) return await finish('failed', { reason: 'failed' }).then((s) => { log(`[ask] ${id} permanent: ${e.message}`); return s; });

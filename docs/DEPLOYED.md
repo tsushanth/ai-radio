@@ -1,5 +1,11 @@
 # What is deployed (Audexa)
 
+## Backend v80, 2026-12-23 05:24 UTC: Ask returns a stable reason code next to the English message (#242)
+- Fly `ai-radio-backend` v80, image `registry.fly.io/ai-radio-backend:deployment-01MAGNPNFTR4CGM5WT3N64GQ4W`, `flyctl deploy --remote-only` from a clean detached worktree of origin/main `0489bfd`. The `ai-radio-backend/` tree `177599f` equals origin/main. No secret change.
+- Why: Android showed the server's English `message` for refusals and failures in every language. `GET /api/ask/:id` now always sends `reason` as a key of `REJECT_MESSAGES` (null or unknown stored reasons become `failed`), so Android 12.16.9 (73) can show it in the app language. `message` is unchanged for 71/72. Additive only.
+- Verified on v80: `/health` 200. A test request ("Explain how photosynthesis works", pt, install id `TEST-claude-ask73-srv-1222`) ended `rejected` with `reason: not_news` and the English message. Also seen: "Naruto backstory" (pt) no longer gets `not_news`; it completed, because Portuguese outlets reported new Naruto manga news on 12-21/22. Test rows and audio are deleted after the Android 73 phone test. `npm test` 680 pass, tsc clean.
+- Rollback: `flyctl deploy -a ai-radio-backend --image registry.fly.io/ai-radio-backend:deployment-01MAGKFA9WBTFK4KP9EC74N9SF` (v79).
+
 ## Backend v79, 2026-12-23 04:46 UTC: Ask searches in the episode language; publisher numbers count as grounded (#240)
 - Fly `ai-radio-backend` v79, image `registry.fly.io/ai-radio-backend:deployment-01MAGKFA9WBTFK4KP9EC74N9SF`, `flyctl deploy --remote-only` from a clean detached worktree of origin/main `d1e14fc`. The `ai-radio-backend/` tree `f42d59d` equals origin/main. No secret change.
 - Why: English requests for pt/es episodes ended `no_coverage`. The review wrote the search query in the request's language, but the search uses the episode-language Google News edition ("Recent space exploration milestones" pt 12-22 got 0 sources; "Space exploration" es 12-08 got 2). "Recent AI technology news" (en, 12-23 04:13Z, 10 sources) ended `could_not_ground` because the script attributed "WEEK 25 News Now" and `ungroundedNumbers()` knew only numbers from headlines, not from publisher names. A replay of those sources failed 2 of 4 times, both times only on "25". The job now also logs the numbers it flags.

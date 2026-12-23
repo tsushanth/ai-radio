@@ -13,6 +13,8 @@ import com.kreativekoala.audexa.ask.AskParsing
 import com.kreativekoala.audexa.ask.AskPendingStore
 import com.kreativekoala.audexa.ask.AskPollMachine
 import com.kreativekoala.audexa.ask.AskRepository
+import com.kreativekoala.audexa.ask.AskResultScheduler
+import com.kreativekoala.audexa.ask.AskScreenVisibility
 import com.kreativekoala.audexa.ask.AskStatus
 import com.kreativekoala.audexa.ask.PendingAsk
 import com.kreativekoala.audexa.ask.PollDecision
@@ -62,6 +64,7 @@ class AskViewModel @Inject constructor(
     private val pendingStore: AskPendingStore,
     private val audioManager: AudioManager,
     private val preferencesManager: PreferencesManager,
+    private val resultScheduler: AskResultScheduler,
     private val savedState: SavedStateHandle
 ) : ViewModel() {
 
@@ -109,17 +112,24 @@ class AskViewModel @Inject constructor(
         _state.update { it.copy(language = code) }
     }
 
-    /** The screen is visible: poll. Polling stops again when it is not, so nothing runs in the background. */
+    /**
+     * The screen is visible: poll here. When it is not, a bounded background check (AskResultWorker) takes over and posts one
+     * notification when the episode is ready or could not be made.
+     */
     fun onScreenStarted() {
         screenStarted = true
+        AskScreenVisibility.visible = true
+        resultScheduler.cancel()
         val s = _state.value
         if (s.phase is AskPhase.Working && pollJob?.isActive != true) pendingStore.get()?.let { startPolling(it) }
     }
 
     fun onScreenStopped() {
         screenStarted = false
+        AskScreenVisibility.visible = false
         pollJob?.cancel()
         pollJob = null
+        if (_state.value.phase is AskPhase.Working) pendingStore.get()?.let { resultScheduler.start(it.id) }
     }
 
     fun submit() {
@@ -141,6 +151,7 @@ class AskViewModel @Inject constructor(
                 is SubmitOutcome.Accepted -> {
                     _state.update { it.copy(phase = AskPhase.Working(AskStatus.QUEUED, 5)) }
                     if (screenStarted) pendingStore.get()?.let { startPolling(it) }
+                    else resultScheduler.start(outcome.id) // the user left while the request was on its way
                 }
                 is SubmitOutcome.Rejected -> {
                     track(outcome.failure)
@@ -164,13 +175,17 @@ class AskViewModel @Inject constructor(
                         delay(d.delayMs)
                     }
                     is PollDecision.Complete -> {
+                        pendingStore.claimResult(pending.id) // seen on screen: never notified later
                         _state.update { it.copy(phase = AskPhase.Done(d.episode)) }
                         return@launch // the id stays saved for 30 minutes so coming back shows this episode
                     }
                     is PollDecision.Failed -> {
                         val keep = d.failure.kind == AskFailureKind.TIMEOUT || d.failure.kind == AskFailureKind.OFFLINE ||
                             d.failure.kind == AskFailureKind.SERVER
-                        if (!keep) pendingStore.clear()
+                        if (!keep) {
+                            pendingStore.claimResult(pending.id)
+                            pendingStore.clear()
+                        }
                         track(d.failure)
                         _state.update { it.copy(phase = AskPhase.Failed(d.failure, canKeepWaiting = keep)) }
                         return@launch
@@ -196,6 +211,7 @@ class AskViewModel @Inject constructor(
     fun backToForm(clearText: Boolean) {
         pollJob?.cancel()
         pollJob = null
+        resultScheduler.cancel()
         pendingStore.clear()
         if (clearText) savedState[KEY_TEXT] = ""
         _state.update { it.copy(phase = AskPhase.Form, formError = null, text = if (clearText) "" else it.text) }

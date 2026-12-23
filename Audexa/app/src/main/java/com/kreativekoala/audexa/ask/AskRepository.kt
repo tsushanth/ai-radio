@@ -112,7 +112,21 @@ class AskPendingStore @Inject constructor(@ApplicationContext context: Context) 
         return java.util.UUID.randomUUID().toString().also { prefs.edit().putString(KEY_INSTALL, it).apply() }
     }
 
+    /** The last request whose result was notified, or shown on screen: a later poll never notifies it again. */
+    fun lastNotifiedId(): String? = prefs.getString(KEY_NOTIFIED, null)
+
+    /**
+     * Records that the result of [id] reached the user (a notification, or the screen showed it). Returns false if it already had,
+     * so of two racing callers only one posts a notification. commit(), not apply(): the worker may be killed right after.
+     */
+    @Synchronized fun claimResult(id: String): Boolean {
+        if (prefs.getString(KEY_NOTIFIED, null) == id) return false
+        prefs.edit().putString(KEY_NOTIFIED, id).commit()
+        return true
+    }
+
     private companion object {
+        const val KEY_NOTIFIED = "notified_id"
         const val KEY_ID = "pending_id"
         const val KEY_STARTED = "pending_started_ms"
         const val KEY_LANG = "pending_language"

@@ -419,4 +419,23 @@
     <string name="lifecycle_delete_failed">Could not delete right now. Nothing was changed. Please try again later.</string>
     <!-- Name shown for a guest session (no sign-in), e.g. under the Home greeting -->
     <string name="guest_name">Guest</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">Please describe the event or question in at least %1$d characters.</string>
+    <string name="ask_reason_too_long">Please keep your request to %1$d characters or fewer.</string>
+    <string name="ask_reason_unsafe_text">That text cannot be used. Please describe the event or news story in plain words, without links, addresses, numbers to call, or markup.</string>
+    <string name="ask_reason_advice">The hosts talk about news and events. They cannot give medical, legal, financial or personal advice.</string>
+    <string name="ask_reason_private">The hosts do not discuss private individuals or personal details. Try a public event or news story.</string>
+    <string name="ask_reason_injection">That request cannot be used.</string>
+    <string name="ask_reason_nonsense">We could not tell which event or news story you mean. Try describing it in a few plain words.</string>
+    <string name="ask_reason_not_news">The hosts talk about recent news and events. Try a news story, a game, a launch or another current event.</string>
+    <string name="ask_reason_language_unavailable">That language is not available yet.</string>
+    <string name="ask_reason_no_coverage">We could not find enough recent news coverage about this to discuss it accurately, so we did not make an episode. Try again later, or describe a bigger or more recent story.</string>
+    <string name="ask_reason_interrupted">This episode was interrupted. Please try again.</string>
+    <string name="ask_reason_daily_limit">Ask the hosts has reached its limit for today. Please try again tomorrow.</string>
+    <string name="ask_reason_studio_busy">The studio is busy right now. Please try again in a few minutes.</string>
+    <string name="ask_reason_could_not_ground">We could not write an episode that stays within the reported facts, so we did not publish one. Please try again.</string>
+    <string name="ask_reason_failed">Something went wrong while making this episode. Please try again.</string>
+    <string name="ask_reason_cannot">The hosts cannot make an episode about that.</string>
+    <string name="ask_notify_ready">Your episode is ready: %1$s</string>
+    <string name="ask_notify_failed">We couldn\'t make your episode</string>
 </resources>

@@ -415,4 +415,23 @@
     <string name="lifecycle_delete_done">Deine Nutzungsdaten wurden gelöscht. Die Weitergabe ist ausgeschaltet.</string>
     <string name="lifecycle_delete_failed">Löschen ist gerade nicht möglich. Es wurde nichts geändert. Bitte versuche es später erneut.</string>
     <string name="guest_name">Gast</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">Beschreibe das Ereignis oder die Frage mit mindestens %1$d Zeichen.</string>
+    <string name="ask_reason_too_long">Deine Anfrage darf höchstens %1$d Zeichen lang sein.</string>
+    <string name="ask_reason_unsafe_text">Dieser Text kann nicht verwendet werden. Beschreibe das Ereignis oder die Nachricht in einfachen Worten, ohne Links, Adressen, Telefonnummern oder Markup.</string>
+    <string name="ask_reason_advice">Die Moderatoren sprechen über Nachrichten und Ereignisse. Sie können keine medizinische, rechtliche, finanzielle oder persönliche Beratung geben.</string>
+    <string name="ask_reason_private">Die Moderatoren sprechen nicht über Privatpersonen oder persönliche Daten. Versuche ein öffentliches Ereignis oder eine Nachricht.</string>
+    <string name="ask_reason_injection">Diese Anfrage kann nicht verwendet werden.</string>
+    <string name="ask_reason_nonsense">Wir konnten nicht erkennen, welches Ereignis oder welche Nachricht du meinst. Beschreibe es in ein paar einfachen Worten.</string>
+    <string name="ask_reason_not_news">Die Moderatoren sprechen über aktuelle Nachrichten und Ereignisse. Versuche eine Nachricht, ein Spiel, einen Launch oder ein anderes aktuelles Ereignis.</string>
+    <string name="ask_reason_language_unavailable">Diese Sprache ist noch nicht verfügbar.</string>
+    <string name="ask_reason_no_coverage">Wir haben nicht genug aktuelle Berichte dazu gefunden, um genau darüber zu sprechen, deshalb haben wir keine Episode erstellt. Versuche es später erneut oder beschreibe eine größere oder neuere Geschichte.</string>
+    <string name="ask_reason_interrupted">Diese Episode wurde unterbrochen. Bitte versuche es erneut.</string>
+    <string name="ask_reason_daily_limit">Frag die Moderatoren hat das Limit für heute erreicht. Bitte versuche es morgen erneut.</string>
+    <string name="ask_reason_studio_busy">Das Studio ist gerade beschäftigt. Bitte versuche es in ein paar Minuten erneut.</string>
+    <string name="ask_reason_could_not_ground">Wir konnten keine Episode schreiben, die bei den berichteten Fakten bleibt, deshalb haben wir keine veröffentlicht. Bitte versuche es erneut.</string>
+    <string name="ask_reason_failed">Beim Erstellen dieser Episode ist etwas schiefgelaufen. Bitte versuche es erneut.</string>
+    <string name="ask_reason_cannot">Die Moderatoren können dazu keine Episode machen.</string>
+    <string name="ask_notify_ready">Deine Episode ist fertig: %1$s</string>
+    <string name="ask_notify_failed">Wir konnten deine Episode nicht erstellen</string>
 </resources>

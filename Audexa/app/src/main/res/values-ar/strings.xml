@@ -419,4 +419,23 @@
     <string name="lifecycle_delete_done">تم حذف بيانات استخدامك. مشاركة الاستخدام متوقفة.</string>
     <string name="lifecycle_delete_failed">تعذر الحذف الآن. لم يتغير شيء. يُرجى المحاولة لاحقًا.</string>
     <string name="guest_name">ضيف</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">يُرجى وصف الحدث أو السؤال في %1$d أحرف على الأقل.</string>
+    <string name="ask_reason_too_long">يُرجى ألا يتجاوز طلبك %1$d حرفًا.</string>
+    <string name="ask_reason_unsafe_text">لا يمكن استخدام هذا النص. يُرجى وصف الحدث أو الخبر بكلمات بسيطة، دون روابط أو عناوين أو أرقام للاتصال أو رموز تنسيق.</string>
+    <string name="ask_reason_advice">يتحدث المقدّمان عن الأخبار والأحداث. ولا يمكنهما تقديم نصائح طبية أو قانونية أو مالية أو شخصية.</string>
+    <string name="ask_reason_private">لا يتحدث المقدّمان عن الأفراد العاديين أو البيانات الشخصية. جرّب حدثًا عامًا أو خبرًا.</string>
+    <string name="ask_reason_injection">لا يمكن استخدام هذا الطلب.</string>
+    <string name="ask_reason_nonsense">لم نتمكن من معرفة الحدث أو الخبر الذي تقصده. جرّب وصفه ببضع كلمات بسيطة.</string>
+    <string name="ask_reason_not_news">يتحدث المقدّمان عن الأخبار والأحداث الحديثة. جرّب خبرًا أو مباراة أو إطلاقًا أو حدثًا جاريًا آخر.</string>
+    <string name="ask_reason_language_unavailable">هذه اللغة غير متاحة بعد.</string>
+    <string name="ask_reason_no_coverage">لم نجد تغطية إخبارية حديثة كافية عن هذا الموضوع لمناقشته بدقة، لذلك لم نُنشئ حلقة. حاول لاحقًا، أو صِف خبرًا أكبر أو أحدث.</string>
+    <string name="ask_reason_interrupted">انقطعت هذه الحلقة. يُرجى المحاولة مرة أخرى.</string>
+    <string name="ask_reason_daily_limit">بلغت ميزة اسأل المقدّمين حدّها لهذا اليوم. يُرجى المحاولة غدًا.</string>
+    <string name="ask_reason_studio_busy">الاستوديو مشغول الآن. يُرجى المحاولة بعد بضع دقائق.</string>
+    <string name="ask_reason_could_not_ground">لم نتمكن من كتابة حلقة تلتزم بالحقائق المنشورة، لذلك لم ننشر أي حلقة. يُرجى المحاولة مرة أخرى.</string>
+    <string name="ask_reason_failed">حدث خطأ أثناء إنشاء هذه الحلقة. يُرجى المحاولة مرة أخرى.</string>
+    <string name="ask_reason_cannot">لا يستطيع المقدّمان إنشاء حلقة حول هذا الموضوع.</string>
+    <string name="ask_notify_ready">حلقتك جاهزة: %1$s</string>
+    <string name="ask_notify_failed">تعذّر علينا إنشاء حلقتك</string>
 </resources>

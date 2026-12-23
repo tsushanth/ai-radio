@@ -415,4 +415,23 @@
     <string name="lifecycle_delete_done">Kullanım verileriniz silindi. Kullanım paylaşımı kapalı.</string>
     <string name="lifecycle_delete_failed">Şu anda silinemedi. Hiçbir şey değişmedi. Lütfen daha sonra tekrar deneyin.</string>
     <string name="guest_name">Misafir</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">Lütfen olayı veya soruyu en az %1$d karakterle anlatın.</string>
+    <string name="ask_reason_too_long">Lütfen isteğinizi en fazla %1$d karakterle sınırlayın.</string>
+    <string name="ask_reason_unsafe_text">Bu metin kullanılamaz. Lütfen olayı veya haberi bağlantı, adres, aranacak numara ya da işaretleme olmadan sade sözcüklerle anlatın.</string>
+    <string name="ask_reason_advice">Sunucular haberler ve olaylar hakkında konuşur. Tıbbi, hukuki, finansal veya kişisel tavsiye veremezler.</string>
+    <string name="ask_reason_private">Sunucular özel kişiler veya kişisel bilgiler hakkında konuşmaz. Kamuya açık bir olay veya haber deneyin.</string>
+    <string name="ask_reason_injection">Bu istek kullanılamaz.</string>
+    <string name="ask_reason_nonsense">Hangi olayı veya haberi kastettiğinizi anlayamadık. Birkaç sade sözcükle anlatmayı deneyin.</string>
+    <string name="ask_reason_not_news">Sunucular güncel haberler ve olaylar hakkında konuşur. Bir haber, bir maç, bir lansman veya başka güncel bir olay deneyin.</string>
+    <string name="ask_reason_language_unavailable">Bu dil henüz kullanılamıyor.</string>
+    <string name="ask_reason_no_coverage">Bu konuyu doğru biçimde tartışmak için yeterli güncel haber bulamadık, bu yüzden bölüm hazırlamadık. Daha sonra tekrar deneyin veya daha büyük ya da daha yeni bir haberi anlatın.</string>
+    <string name="ask_reason_interrupted">Bu bölüm yarıda kesildi. Lütfen tekrar deneyin.</string>
+    <string name="ask_reason_daily_limit">Sunuculara Sor bugünkü sınırına ulaştı. Lütfen yarın tekrar deneyin.</string>
+    <string name="ask_reason_studio_busy">Stüdyo şu anda meşgul. Lütfen birkaç dakika sonra tekrar deneyin.</string>
+    <string name="ask_reason_could_not_ground">Bildirilen gerçeklerin dışına çıkmayan bir bölüm yazamadık, bu yüzden yayınlamadık. Lütfen tekrar deneyin.</string>
+    <string name="ask_reason_failed">Bu bölüm hazırlanırken bir sorun oluştu. Lütfen tekrar deneyin.</string>
+    <string name="ask_reason_cannot">Sunucular bu konuda bir bölüm yapamaz.</string>
+    <string name="ask_notify_ready">Bölümünüz hazır: %1$s</string>
+    <string name="ask_notify_failed">Bölümünüzü hazırlayamadık</string>
 </resources>

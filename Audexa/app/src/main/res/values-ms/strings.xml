@@ -414,4 +414,23 @@
     <string name="lifecycle_delete_done">Data penggunaan anda telah dipadam. Perkongsian penggunaan dimatikan.</string>
     <string name="lifecycle_delete_failed">Tidak dapat memadam sekarang. Tiada apa yang diubah. Sila cuba lagi nanti.</string>
     <string name="guest_name">Tetamu</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">Sila terangkan peristiwa atau soalan dengan sekurang-kurangnya %1$d aksara.</string>
+    <string name="ask_reason_too_long">Sila hadkan permintaan anda kepada %1$d aksara atau kurang.</string>
+    <string name="ask_reason_unsafe_text">Teks itu tidak boleh digunakan. Sila terangkan peristiwa atau berita dengan perkataan mudah, tanpa pautan, alamat, nombor telefon atau penanda.</string>
+    <string name="ask_reason_advice">Hos bercakap tentang berita dan peristiwa. Mereka tidak boleh memberi nasihat perubatan, undang-undang, kewangan atau peribadi.</string>
+    <string name="ask_reason_private">Hos tidak membincangkan individu persendirian atau butiran peribadi. Cuba peristiwa awam atau berita.</string>
+    <string name="ask_reason_injection">Permintaan itu tidak boleh digunakan.</string>
+    <string name="ask_reason_nonsense">Kami tidak pasti peristiwa atau berita yang anda maksudkan. Cuba terangkan dengan beberapa perkataan mudah.</string>
+    <string name="ask_reason_not_news">Hos bercakap tentang berita dan peristiwa terkini. Cuba berita, perlawanan, pelancaran atau peristiwa semasa yang lain.</string>
+    <string name="ask_reason_language_unavailable">Bahasa itu belum tersedia.</string>
+    <string name="ask_reason_no_coverage">Kami tidak menemui liputan berita terkini yang mencukupi tentang perkara ini untuk membincangkannya dengan tepat, jadi kami tidak membuat episod. Cuba lagi nanti, atau terangkan berita yang lebih besar atau lebih baharu.</string>
+    <string name="ask_reason_interrupted">Episod ini terganggu. Sila cuba lagi.</string>
+    <string name="ask_reason_daily_limit">Tanya hos telah mencapai had untuk hari ini. Sila cuba lagi esok.</string>
+    <string name="ask_reason_studio_busy">Studio sedang sibuk sekarang. Sila cuba lagi dalam beberapa minit.</string>
+    <string name="ask_reason_could_not_ground">Kami tidak dapat menulis episod yang kekal dalam fakta yang dilaporkan, jadi kami tidak menerbitkannya. Sila cuba lagi.</string>
+    <string name="ask_reason_failed">Ada masalah semasa membuat episod ini. Sila cuba lagi.</string>
+    <string name="ask_reason_cannot">Hos tidak dapat membuat episod tentang itu.</string>
+    <string name="ask_notify_ready">Episod anda sudah sedia: %1$s</string>
+    <string name="ask_notify_failed">Kami tidak dapat membuat episod anda</string>
 </resources>

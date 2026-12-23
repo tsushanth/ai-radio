@@ -76,6 +76,8 @@ class MainActivity : AppCompatActivity() {
 
     // Language of a tapped https://audexa.app/live link, until the app can act on it (it has to be past login/onboarding).
     private var pendingLiveLang by mutableStateOf<String?>(null)
+    // Tap on the "Ask the hosts" result notification: open the Ask screen once Home (or any signed-in screen) is up.
+    private var pendingOpenAsk by mutableStateOf(false)
 
     @Inject
     lateinit var briefingManager: BriefingManager
@@ -145,6 +147,7 @@ class MainActivity : AppCompatActivity() {
         if (savedInstanceState == null) {
             Analytics.markTestDevice(this, intent?.dataString)
             pendingLiveLang = LiveShare.parseLiveLink(intent?.dataString)
+            pendingOpenAsk = isAskResultTap(intent)
         }
 
         // Increment app open count once per session (only on fresh create, not config changes)
@@ -189,7 +192,9 @@ class MainActivity : AppCompatActivity() {
                     preferencesManager = preferencesManager,
                     appTheme = appTheme,
                     pendingLiveLang = pendingLiveLang,
-                    onLiveLinkHandled = { pendingLiveLang = null }
+                    onLiveLinkHandled = { pendingLiveLang = null },
+                    pendingOpenAsk = pendingOpenAsk,
+                    onOpenAskHandled = { pendingOpenAsk = false }
                 )
             }
         }
@@ -202,7 +207,13 @@ class MainActivity : AppCompatActivity() {
         PromoCodeManager.handleIntent(intent)
         Analytics.markTestDevice(this, intent.dataString)
         pendingLiveLang = LiveShare.parseLiveLink(intent.dataString)
+        if (isAskResultTap(intent)) pendingOpenAsk = true
     }
+
+    /** Reopening from Recents replays the launch intent; that is not a tap on the notification. */
+    private fun isAskResultTap(intent: Intent?): Boolean =
+        intent?.action == com.kreativekoala.audexa.ask.AskResultNotifier.ACTION_OPEN_ASK &&
+            (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0
 
     override fun onResume() {
         super.onResume()
@@ -340,6 +351,8 @@ fun AudexaApp(
     appTheme: AppTheme = AppTheme.SYSTEM,
     pendingLiveLang: String? = null,
     onLiveLinkHandled: () -> Unit = {},
+    pendingOpenAsk: Boolean = false,
+    onOpenAskHandled: () -> Unit = {},
     mainViewModel: MainViewModel = hiltViewModel()
 ) {
     val navController = rememberNavController()
@@ -419,6 +432,8 @@ fun AudexaApp(
                 onSelectedTopicChange = { selectedTopic = it },
                 pendingLiveLang = pendingLiveLang,
                 onLiveLinkHandled = onLiveLinkHandled,
+                pendingOpenAsk = pendingOpenAsk,
+                onOpenAskHandled = onOpenAskHandled,
                 mainViewModel = mainViewModel
             )
         }
@@ -523,6 +538,8 @@ private fun MainContent(
     onSelectedTopicChange: (Topic?) -> Unit,
     pendingLiveLang: String?,
     onLiveLinkHandled: () -> Unit,
+    pendingOpenAsk: Boolean,
+    onOpenAskHandled: () -> Unit,
     mainViewModel: MainViewModel
 ) {
     // A shared live link opens the live radio (which starts the stream) once the user is on Home.
@@ -538,6 +555,13 @@ private fun MainContent(
             onLiveLinkHandled()
             navController.navigate(Screen.LiveRadio.createRoute(language.radioStreamURL, language.radioStationName))
         }
+    }
+    // "Your episode is ready" / "We couldn't make your episode": the Ask screen resumes the saved request and shows the result.
+    LaunchedEffect(pendingOpenAsk, route) {
+        if (!pendingOpenAsk || route == null) return@LaunchedEffect
+        if (route == Screen.Auth.route || route == Screen.Onboarding.route) return@LaunchedEffect
+        onOpenAskHandled()
+        if (route != Screen.Ask.route) navController.navigate(Screen.Ask.route) { launchSingleTop = true }
     }
 
     Scaffold(

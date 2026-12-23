@@ -417,4 +417,23 @@
     <string name="lifecycle_delete_done">Twoje dane o użytkowaniu zostały usunięte. Udostępnianie jest wyłączone.</string>
     <string name="lifecycle_delete_failed">Nie można teraz usunąć. Nic nie zostało zmienione. Spróbuj ponownie później.</string>
     <string name="guest_name">Gość</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">Opisz wydarzenie lub pytanie, używając co najmniej %1$d znaków.</string>
+    <string name="ask_reason_too_long">Prośba może mieć najwyżej %1$d znaków.</string>
+    <string name="ask_reason_unsafe_text">Tego tekstu nie można użyć. Opisz wydarzenie lub wiadomość prostymi słowami, bez linków, adresów, numerów telefonów i znaczników.</string>
+    <string name="ask_reason_advice">Prowadzący mówią o wiadomościach i wydarzeniach. Nie mogą udzielać porad medycznych, prawnych, finansowych ani osobistych.</string>
+    <string name="ask_reason_private">Prowadzący nie rozmawiają o osobach prywatnych ani danych osobowych. Spróbuj wydarzenia publicznego lub wiadomości.</string>
+    <string name="ask_reason_injection">Tej prośby nie można użyć.</string>
+    <string name="ask_reason_nonsense">Nie udało się ustalić, o jakie wydarzenie lub wiadomość chodzi. Spróbuj opisać to kilkoma prostymi słowami.</string>
+    <string name="ask_reason_not_news">Prowadzący mówią o najnowszych wiadomościach i wydarzeniach. Spróbuj wiadomości, meczu, premiery lub innego bieżącego wydarzenia.</string>
+    <string name="ask_reason_language_unavailable">Ten język nie jest jeszcze dostępny.</string>
+    <string name="ask_reason_no_coverage">Nie znaleźliśmy wystarczająco wielu najnowszych doniesień na ten temat, by rzetelnie o nim mówić, więc nie przygotowaliśmy odcinka. Spróbuj później albo opisz większe lub nowsze wydarzenie.</string>
+    <string name="ask_reason_interrupted">Ten odcinek został przerwany. Spróbuj ponownie.</string>
+    <string name="ask_reason_daily_limit">Zapytaj prowadzących osiągnęło dzisiejszy limit. Spróbuj ponownie jutro.</string>
+    <string name="ask_reason_studio_busy">Studio jest teraz zajęte. Spróbuj ponownie za kilka minut.</string>
+    <string name="ask_reason_could_not_ground">Nie udało się napisać odcinka, który trzymałby się podanych faktów, więc żaden nie został opublikowany. Spróbuj ponownie.</string>
+    <string name="ask_reason_failed">Coś poszło nie tak podczas tworzenia tego odcinka. Spróbuj ponownie.</string>
+    <string name="ask_reason_cannot">Prowadzący nie mogą przygotować odcinka na ten temat.</string>
+    <string name="ask_notify_ready">Twój odcinek jest gotowy: %1$s</string>
+    <string name="ask_notify_failed">Nie udało się przygotować Twojego odcinka</string>
 </resources>

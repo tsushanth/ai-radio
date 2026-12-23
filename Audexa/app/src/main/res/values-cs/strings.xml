@@ -417,4 +417,23 @@
     <string name="lifecycle_delete_done">Vaše data o používání byla smazána. Sdílení je vypnuto.</string>
     <string name="lifecycle_delete_failed">Nyní nelze smazat. Nic se nezměnilo. Zkuste to prosím později.</string>
     <string name="guest_name">Host</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">Popište událost nebo otázku alespoň %1$d znaky.</string>
+    <string name="ask_reason_too_long">Žádost může mít nejvýše %1$d znaků.</string>
+    <string name="ask_reason_unsafe_text">Tento text nelze použít. Popište událost nebo zprávu jednoduchými slovy, bez odkazů, adres, telefonních čísel a značek.</string>
+    <string name="ask_reason_advice">Moderátoři mluví o zprávách a událostech. Nemohou poskytovat lékařské, právní, finanční ani osobní rady.</string>
+    <string name="ask_reason_private">Moderátoři nemluví o soukromých osobách ani osobních údajích. Zkuste veřejnou událost nebo zprávu.</string>
+    <string name="ask_reason_injection">Tuto žádost nelze použít.</string>
+    <string name="ask_reason_nonsense">Nepoznali jsme, jakou událost nebo zprávu myslíte. Zkuste ji popsat několika jednoduchými slovy.</string>
+    <string name="ask_reason_not_news">Moderátoři mluví o aktuálních zprávách a událostech. Zkuste zprávu, zápas, uvedení novinky nebo jinou aktuální událost.</string>
+    <string name="ask_reason_language_unavailable">Tento jazyk zatím není k dispozici.</string>
+    <string name="ask_reason_no_coverage">Nenašli jsme dost aktuálních zpráv, abychom o tom mohli přesně mluvit, proto jsme epizodu nevytvořili. Zkuste to později nebo popište větší či novější událost.</string>
+    <string name="ask_reason_interrupted">Tato epizoda byla přerušena. Zkuste to prosím znovu.</string>
+    <string name="ask_reason_daily_limit">Zeptej se moderátorů dosáhlo dnešního limitu. Zkuste to prosím zítra.</string>
+    <string name="ask_reason_studio_busy">Studio je teď obsazené. Zkuste to prosím za pár minut.</string>
+    <string name="ask_reason_could_not_ground">Nepodařilo se napsat epizodu, která by se držela uváděných faktů, proto jsme žádnou nezveřejnili. Zkuste to prosím znovu.</string>
+    <string name="ask_reason_failed">Při vytváření této epizody se něco pokazilo. Zkuste to prosím znovu.</string>
+    <string name="ask_reason_cannot">Moderátoři o tomhle epizodu vytvořit nemohou.</string>
+    <string name="ask_notify_ready">Vaše epizoda je hotová: %1$s</string>
+    <string name="ask_notify_failed">Vaši epizodu se nepodařilo vytvořit</string>
 </resources>

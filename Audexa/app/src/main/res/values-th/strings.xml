@@ -414,4 +414,23 @@
     <string name="lifecycle_delete_done">ลบข้อมูลการใช้งานของคุณแล้ว การแชร์ข้อมูลการใช้งานปิดอยู่</string>
     <string name="lifecycle_delete_failed">ไม่สามารถลบได้ในขณะนี้ ไม่มีการเปลี่ยนแปลงใดๆ โปรดลองอีกครั้งในภายหลัง</string>
     <string name="guest_name">ผู้เยี่ยมชม</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">โปรดอธิบายเหตุการณ์หรือคำถามอย่างน้อย %1$d ตัวอักษร</string>
+    <string name="ask_reason_too_long">โปรดเขียนคำขอไม่เกิน %1$d ตัวอักษร</string>
+    <string name="ask_reason_unsafe_text">ใช้ข้อความนั้นไม่ได้ โปรดอธิบายเหตุการณ์หรือข่าวด้วยคำง่ายๆ โดยไม่มีลิงก์ ที่อยู่ เบอร์โทร หรือมาร์กอัป</string>
+    <string name="ask_reason_advice">พิธีกรพูดคุยเรื่องข่าวและเหตุการณ์ ไม่สามารถให้คำแนะนำด้านการแพทย์ กฎหมาย การเงิน หรือเรื่องส่วนตัวได้</string>
+    <string name="ask_reason_private">พิธีกรไม่พูดถึงบุคคลทั่วไปหรือข้อมูลส่วนบุคคล ลองเลือกเหตุการณ์สาธารณะหรือข่าว</string>
+    <string name="ask_reason_injection">ใช้คำขอนั้นไม่ได้</string>
+    <string name="ask_reason_nonsense">เราไม่แน่ใจว่าคุณหมายถึงเหตุการณ์หรือข่าวใด ลองอธิบายด้วยคำง่ายๆ ไม่กี่คำ</string>
+    <string name="ask_reason_not_news">พิธีกรพูดคุยเรื่องข่าวและเหตุการณ์ล่าสุด ลองเลือกข่าว การแข่งขัน การเปิดตัว หรือเหตุการณ์ปัจจุบันอื่นๆ</string>
+    <string name="ask_reason_language_unavailable">ภาษานั้นยังไม่พร้อมใช้งาน</string>
+    <string name="ask_reason_no_coverage">เราไม่พบข่าวล่าสุดมากพอที่จะพูดถึงเรื่องนี้ได้อย่างถูกต้อง จึงไม่ได้ทำตอนนี้ ลองใหม่ภายหลัง หรืออธิบายข่าวที่ใหญ่กว่าหรือใหม่กว่า</string>
+    <string name="ask_reason_interrupted">ตอนนี้ถูกขัดจังหวะ โปรดลองอีกครั้ง</string>
+    <string name="ask_reason_daily_limit">ถามพิธีกรถึงขีดจำกัดของวันนี้แล้ว โปรดลองอีกครั้งพรุ่งนี้</string>
+    <string name="ask_reason_studio_busy">สตูดิโอไม่ว่างในขณะนี้ โปรดลองอีกครั้งในอีกไม่กี่นาที</string>
+    <string name="ask_reason_could_not_ground">เราเขียนตอนที่อยู่ในขอบเขตข้อเท็จจริงที่มีการรายงานไม่ได้ จึงไม่ได้เผยแพร่ โปรดลองอีกครั้ง</string>
+    <string name="ask_reason_failed">เกิดข้อผิดพลาดระหว่างการทำตอนนี้ โปรดลองอีกครั้ง</string>
+    <string name="ask_reason_cannot">พิธีกรไม่สามารถทำตอนเกี่ยวกับเรื่องนั้นได้</string>
+    <string name="ask_notify_ready">ตอนของคุณพร้อมแล้ว: %1$s</string>
+    <string name="ask_notify_failed">เราทำตอนของคุณไม่ได้</string>
 </resources>

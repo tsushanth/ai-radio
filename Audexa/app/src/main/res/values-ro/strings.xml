@@ -416,4 +416,23 @@
     <string name="lifecycle_delete_done">Datele tale de utilizare au fost șterse. Partajarea este dezactivată.</string>
     <string name="lifecycle_delete_failed">Acum nu s-a putut șterge. Nu s-a modificat nimic. Încearcă din nou mai târziu.</string>
     <string name="guest_name">Invitat</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">Descrie evenimentul sau întrebarea în cel puțin %1$d caractere.</string>
+    <string name="ask_reason_too_long">Cererea poate avea cel mult %1$d caractere.</string>
+    <string name="ask_reason_unsafe_text">Acest text nu poate fi folosit. Descrie evenimentul sau știrea în cuvinte simple, fără linkuri, adrese, numere de telefon sau marcaje.</string>
+    <string name="ask_reason_advice">Prezentatorii vorbesc despre știri și evenimente. Nu pot oferi sfaturi medicale, juridice, financiare sau personale.</string>
+    <string name="ask_reason_private">Prezentatorii nu vorbesc despre persoane private sau date personale. Încearcă un eveniment public sau o știre.</string>
+    <string name="ask_reason_injection">Această cerere nu poate fi folosită.</string>
+    <string name="ask_reason_nonsense">Nu ne-am dat seama la ce eveniment sau știre te referi. Încearcă să o descrii în câteva cuvinte simple.</string>
+    <string name="ask_reason_not_news">Prezentatorii vorbesc despre știri și evenimente recente. Încearcă o știre, un meci, o lansare sau alt eveniment actual.</string>
+    <string name="ask_reason_language_unavailable">Această limbă nu este încă disponibilă.</string>
+    <string name="ask_reason_no_coverage">Nu am găsit suficiente știri recente despre asta pentru a discuta corect, așa că nu am făcut un episod. Încearcă mai târziu sau descrie o știre mai importantă sau mai recentă.</string>
+    <string name="ask_reason_interrupted">Acest episod a fost întrerupt. Încearcă din nou.</string>
+    <string name="ask_reason_daily_limit">Întreabă prezentatorii a atins limita pentru azi. Încearcă din nou mâine.</string>
+    <string name="ask_reason_studio_busy">Studioul este ocupat acum. Încearcă din nou peste câteva minute.</string>
+    <string name="ask_reason_could_not_ground">Nu am putut scrie un episod care să rămână la faptele relatate, așa că nu am publicat niciunul. Încearcă din nou.</string>
+    <string name="ask_reason_failed">Ceva n-a mers bine la realizarea acestui episod. Încearcă din nou.</string>
+    <string name="ask_reason_cannot">Prezentatorii nu pot face un episod despre asta.</string>
+    <string name="ask_notify_ready">Episodul tău e gata: %1$s</string>
+    <string name="ask_notify_failed">Nu am putut face episodul tău</string>
 </resources>

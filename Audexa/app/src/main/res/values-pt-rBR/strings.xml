@@ -416,4 +416,23 @@
     <string name="lifecycle_delete_done">Seus dados de uso foram excluídos. O compartilhamento está desativado.</string>
     <string name="lifecycle_delete_failed">Não foi possível excluir agora. Nada foi alterado. Tente novamente mais tarde.</string>
     <string name="guest_name">Convidado</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">Descreva o evento ou a pergunta com pelo menos %1$d caracteres.</string>
+    <string name="ask_reason_too_long">Mantenha seu pedido com no máximo %1$d caracteres.</string>
+    <string name="ask_reason_unsafe_text">Esse texto não pode ser usado. Descreva o evento ou a notícia com palavras simples, sem links, endereços, números de telefone ou marcação.</string>
+    <string name="ask_reason_advice">Os apresentadores falam de notícias e eventos. Eles não podem dar conselhos médicos, jurídicos, financeiros ou pessoais.</string>
+    <string name="ask_reason_private">Os apresentadores não falam de pessoas privadas nem de dados pessoais. Tente um evento público ou uma notícia.</string>
+    <string name="ask_reason_injection">Esse pedido não pode ser usado.</string>
+    <string name="ask_reason_nonsense">Não conseguimos entender de qual evento ou notícia você está falando. Tente descrever em poucas palavras simples.</string>
+    <string name="ask_reason_not_news">Os apresentadores falam de notícias e eventos recentes. Tente uma notícia, um jogo, um lançamento ou outro acontecimento atual.</string>
+    <string name="ask_reason_language_unavailable">Esse idioma ainda não está disponível.</string>
+    <string name="ask_reason_no_coverage">Não encontramos cobertura recente suficiente sobre isso para discutir com precisão, então não fizemos um episódio. Tente mais tarde ou descreva uma notícia maior ou mais recente.</string>
+    <string name="ask_reason_interrupted">Este episódio foi interrompido. Tente novamente.</string>
+    <string name="ask_reason_daily_limit">Pergunte aos apresentadores atingiu o limite de hoje. Tente novamente amanhã.</string>
+    <string name="ask_reason_studio_busy">O estúdio está ocupado agora. Tente novamente em alguns minutos.</string>
+    <string name="ask_reason_could_not_ground">Não conseguimos escrever um episódio que se limitasse aos fatos noticiados, então não publicamos nenhum. Tente novamente.</string>
+    <string name="ask_reason_failed">Algo deu errado ao fazer este episódio. Tente novamente.</string>
+    <string name="ask_reason_cannot">Os apresentadores não podem fazer um episódio sobre isso.</string>
+    <string name="ask_notify_ready">Seu episódio está pronto: %1$s</string>
+    <string name="ask_notify_failed">Não conseguimos fazer seu episódio</string>
 </resources>

@@ -414,4 +414,23 @@
     <string name="lifecycle_delete_done">使用データを削除しました。使用データの共有はオフです。</string>
     <string name="lifecycle_delete_failed">現在は削除できません。何も変更されていません。後でもう一度お試しください。</string>
     <string name="guest_name">ゲスト</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">出来事や質問を%1$d文字以上で入力してください。</string>
+    <string name="ask_reason_too_long">リクエストは%1$d文字以内にしてください。</string>
+    <string name="ask_reason_unsafe_text">このテキストは使用できません。リンク、住所、電話番号、マークアップを含めずに、出来事やニュースを簡単な言葉で説明してください。</string>
+    <string name="ask_reason_advice">ホストはニュースや出来事について話します。医療、法律、金融、個人的なアドバイスはできません。</string>
+    <string name="ask_reason_private">ホストは一般の個人や個人情報については話しません。公的な出来事やニュースを試してください。</string>
+    <string name="ask_reason_injection">このリクエストは使用できません。</string>
+    <string name="ask_reason_nonsense">どの出来事やニュースのことか分かりませんでした。いくつかの簡単な言葉で説明してみてください。</string>
+    <string name="ask_reason_not_news">ホストは最近のニュースや出来事について話します。ニュース、試合、新製品の発表など、最近の出来事を試してください。</string>
+    <string name="ask_reason_language_unavailable">その言語はまだ利用できません。</string>
+    <string name="ask_reason_no_coverage">正確に話せるだけの最近の報道が見つからなかったため、エピソードは作成しませんでした。後でもう一度試すか、より大きな、または新しいニュースを入力してください。</string>
+    <string name="ask_reason_interrupted">このエピソードは中断されました。もう一度お試しください。</string>
+    <string name="ask_reason_daily_limit">「ホストに質問」は本日の上限に達しました。明日もう一度お試しください。</string>
+    <string name="ask_reason_studio_busy">スタジオは現在混み合っています。数分後にもう一度お試しください。</string>
+    <string name="ask_reason_could_not_ground">報道された事実の範囲内でエピソードを書けなかったため、公開しませんでした。もう一度お試しください。</string>
+    <string name="ask_reason_failed">このエピソードの作成中に問題が発生しました。もう一度お試しください。</string>
+    <string name="ask_reason_cannot">ホストはそのテーマのエピソードを作成できません。</string>
+    <string name="ask_notify_ready">エピソードの準備ができました：%1$s</string>
+    <string name="ask_notify_failed">エピソードを作成できませんでした</string>
 </resources>

@@ -416,4 +416,23 @@
     <string name="lifecycle_delete_done">Vos données d\'utilisation ont été supprimées. Le partage est désactivé.</string>
     <string name="lifecycle_delete_failed">Suppression impossible pour le moment. Rien n\'a été modifié. Réessayez plus tard.</string>
     <string name="guest_name">Invité</string>
+    <!-- Ask the hosts: the server's reason codes (GET /api/ask/:id `reason`), shown in the app language; and the result notification -->
+    <string name="ask_reason_too_short">Décrivez l\'événement ou la question en au moins %1$d caractères.</string>
+    <string name="ask_reason_too_long">Limitez votre demande à %1$d caractères maximum.</string>
+    <string name="ask_reason_unsafe_text">Ce texte ne peut pas être utilisé. Décrivez l\'événement ou l\'actualité avec des mots simples, sans liens, adresses, numéros à appeler ni balises.</string>
+    <string name="ask_reason_advice">Les animateurs parlent d\'actualités et d\'événements. Ils ne peuvent pas donner de conseils médicaux, juridiques, financiers ou personnels.</string>
+    <string name="ask_reason_private">Les animateurs ne parlent pas de particuliers ni de données personnelles. Essayez un événement public ou une actualité.</string>
+    <string name="ask_reason_injection">Cette demande ne peut pas être utilisée.</string>
+    <string name="ask_reason_nonsense">Nous n\'avons pas compris de quel événement ou de quelle actualité il s\'agit. Essayez de le décrire en quelques mots simples.</string>
+    <string name="ask_reason_not_news">Les animateurs parlent d\'actualités et d\'événements récents. Essayez une actualité, un match, un lancement ou un autre événement en cours.</string>
+    <string name="ask_reason_language_unavailable">Cette langue n\'est pas encore disponible.</string>
+    <string name="ask_reason_no_coverage">Nous n\'avons pas trouvé assez d\'articles récents sur ce sujet pour en parler avec exactitude, nous n\'avons donc pas créé d\'épisode. Réessayez plus tard ou décrivez une actualité plus importante ou plus récente.</string>
+    <string name="ask_reason_interrupted">Cet épisode a été interrompu. Veuillez réessayer.</string>
+    <string name="ask_reason_daily_limit">Demandez aux animateurs a atteint sa limite pour aujourd\'hui. Réessayez demain.</string>
+    <string name="ask_reason_studio_busy">Le studio est occupé pour le moment. Réessayez dans quelques minutes.</string>
+    <string name="ask_reason_could_not_ground">Nous n\'avons pas pu écrire un épisode qui s\'en tienne aux faits rapportés, nous n\'en avons donc publié aucun. Veuillez réessayer.</string>
+    <string name="ask_reason_failed">Un problème est survenu pendant la création de cet épisode. Veuillez réessayer.</string>
+    <string name="ask_reason_cannot">Les animateurs ne peuvent pas faire d\'épisode à ce sujet.</string>
+    <string name="ask_notify_ready">Votre épisode est prêt : %1$s</string>
+    <string name="ask_notify_failed">Nous n\'avons pas pu créer votre épisode</string>
 </resources>

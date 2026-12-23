@@ -1,5 +1,11 @@
 # What is deployed (Audexa)
 
+## Backend v79, 2026-12-23 04:46 UTC: Ask searches in the episode language; publisher numbers count as grounded (#240)
+- Fly `ai-radio-backend` v79, image `registry.fly.io/ai-radio-backend:deployment-01MAGKFA9WBTFK4KP9EC74N9SF`, `flyctl deploy --remote-only` from a clean detached worktree of origin/main `d1e14fc`. The `ai-radio-backend/` tree `f42d59d` equals origin/main. No secret change.
+- Why: English requests for pt/es episodes ended `no_coverage`. The review wrote the search query in the request's language, but the search uses the episode-language Google News edition ("Recent space exploration milestones" pt 12-22 got 0 sources; "Space exploration" es 12-08 got 2). "Recent AI technology news" (en, 12-23 04:13Z, 10 sources) ended `could_not_ground` because the script attributed "WEEK 25 News Now" and `ungroundedNumbers()` knew only numbers from headlines, not from publisher names. A replay of those sources failed 2 of 4 times, both times only on "25". The job now also logs the numbers it flags.
+- Verified on v79: `/health` 200. One real `POST /api/ask` ("Recent space exploration milestones", language pt, install id `TEST-claude-ask-lang-1222`) went queued, writing, recording, then completed, with 10 Portuguese sources and 165 s of audio. Afterwards the row and `topic-podcasts/ask/<id>.mp3` were deleted: GET returns `not_found` and the file 400. `npm test` 679 pass, tsc clean.
+- Rollback: `flyctl deploy -a ai-radio-backend --image registry.fly.io/ai-radio-backend:deployment-01MAFY2FJB0N1Y1ES7P3QXPFTD` (v78).
+
 ## Backend v78, 2026-12-22: store the enjoy_* events (#236)
 - Fly `ai-radio-backend` v78, image `registry.fly.io/ai-radio-backend:deployment-01MAFY2FJB0N1Y1ES7P3QXPFTD`, `flyctl deploy --remote-only` from a clean worktree of origin/main `a2a630a`; `ai-radio-backend/` tree `dc101f1` = origin/main. No secret change.
 - Why: 12-22 rating audit. Android has sent `enjoy_prompt_shown/yes/no/dismissed/feedback_sent/email_opened` since 12.16.2 (66) but the allowlist rejected them, so "Enjoying Audexa?" answers were never measured. Now stored with `placement` (`home`, `topic_detail`) and `has_text` (boolean) only.

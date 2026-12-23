@@ -1,5 +1,11 @@
 # What is deployed (Audexa)
 
+## Backend v82, 2026-12-23 21:33 UTC: enjoy_skip and enjoy_abandoned are stored (#247)
+- Fly `ai-radio-backend` v82, image `registry.fly.io/ai-radio-backend:deployment-01MAJD00Y32DFAM4JC9T79N9SZ`, `flyctl deploy --remote-only` from a clean detached worktree of origin/main `c187f09`. The `ai-radio-backend/` tree `ff49a09` equals origin/main. No secret change. claudevin deploy-notes: nothing waiting. Only #247 rides since v81.
+- Change: `/api/events` allowlists `enjoy_skip` (`placement`, `via`) and `enjoy_abandoned` (`placement`, `step`, `how`); `via`/`step`/`how` are lowercase snake_case codes. The six enjoy events of #236 (merged `a2a630a`) were already live since v78 and are in v81/v82.
+- Verified on v82: `/health` 200. One test `POST /api/events` (fresh random install id, `app_version` `0.0.0-test`, `test_device: true`, all eight enjoy events) answered 202 `{"accepted":8,"rejected":0}`; the 8 rows (`is_test` true) were read back and deleted through the Supabase management API (`delete ... where install_id=<test id> and app_version='0.0.0-test'`: 8 rows; recount 0). Tests: tsc clean; `npm test` 660 pass plus the two files that hit the node 25 runner error ("Unable to deserialize cloned data") passing alone (12/12, 21/21).
+- Rollback: `flyctl deploy -a ai-radio-backend --image registry.fly.io/ai-radio-backend:deployment-01MAJ99268D1Z512EFZAB7J87A` (v81; it rejects only the two new events).
+
 ## Backend v81, 2026-12-23 20:26 UTC: Ask drops sentences with unsupported numbers instead of failing the episode (#245)
 - Fly `ai-radio-backend` v81, image `registry.fly.io/ai-radio-backend:deployment-01MAJ99268D1Z512EFZAB7J87A`, `flyctl deploy --remote-only` from a clean detached worktree of origin/main `0f83173`. The `ai-radio-backend/` tree `f47432b` equals origin/main. No secret change. claudevin deploy-notes: nothing waiting.
 - Why: owner decision 12-23. After the one retry, a script that still states a number no headline supports now loses only those sentences (empty host turns dropped, the same host's neighbouring turns joined). It still fails `could_not_ground` (the code the apps translate) when under 60% of the sentences or under 6 host turns (the script schema minimum) are left, or when the AI-generated disclosure sentence or the whole closing turn would go.

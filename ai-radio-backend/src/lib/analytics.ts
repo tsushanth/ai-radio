@@ -78,6 +78,8 @@ const TOPIC_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 const LANG_RE = /^[a-z]{2,3}$/;
 const LOCALE_RE = /^[a-z]{2,3}([-_][A-Za-z0-9]{2,8})?$/;
 const CODE_RE = /^[A-Za-z0-9_.:-]{1,40}$/;
+/** RatingKit-Android :enjoy codes (`via`, `step`, `how`): lowercase snake_case only, so no address, URL or sentence fits. */
+const ENJOY_CODE_RE = /^[a-z][a-z0-9_]{0,39}$/;
 
 type Props = Record<string, unknown>;
 type PropSpec = { required: boolean; check: (v: unknown) => boolean };
@@ -156,6 +158,9 @@ export const EVENT_SCHEMAS: Record<string, Record<string, PropSpec>> = {
   enjoy_dismissed: { placement: req(oneOf(ENJOY_PLACEMENTS)) },
   enjoy_feedback_sent: { placement: req(oneOf(ENJOY_PLACEMENTS)), has_text: req(bool) },
   enjoy_email_opened: { placement: req(oneOf(ENJOY_PLACEMENTS)), has_text: req(bool) },
+  // The "What could be better?" step was skipped (`via`: how), or the card was left part-way (`step`: which one, `how`: how it was left).
+  enjoy_skip: { placement: req(oneOf(ENJOY_PLACEMENTS)), via: req(str(ENJOY_CODE_RE)) },
+  enjoy_abandoned: { placement: req(oneOf(ENJOY_PLACEMENTS)), step: req(str(ENJOY_CODE_RE)), how: req(str(ENJOY_CODE_RE)) },
 };
 
 export const EVENT_NAMES = Object.keys(EVENT_SCHEMAS);

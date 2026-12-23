@@ -73,6 +73,7 @@ test('every allowlisted event name is exactly the agreed list', () => {
     'first_audio', 'stream_fallback', 'rating_prompt',
     'reminder_permission', 'reminder_shown', 'reminder_tapped',
     'enjoy_prompt_shown', 'enjoy_yes', 'enjoy_no', 'enjoy_dismissed', 'enjoy_feedback_sent', 'enjoy_email_opened',
+    'enjoy_skip', 'enjoy_abandoned',
   ].sort());
 });
 
@@ -164,6 +165,8 @@ test('enjoy_*: placement and has_text only, never the typed text', () => {
     { name: 'enjoy_dismissed', props: { placement: 'home' } },
     { name: 'enjoy_feedback_sent', props: { placement: 'home', has_text: true } },
     { name: 'enjoy_email_opened', props: { placement: 'topic_detail', has_text: false } },
+    { name: 'enjoy_skip', props: { placement: 'home', via: 'skip_button' } },
+    { name: 'enjoy_abandoned', props: { placement: 'topic_detail', step: 'feedback', how: 'back' } },
   ];
   for (const e of ok) assert.equal(validateEvent(e).ok, true, JSON.stringify(e));
   const bad: unknown[] = [
@@ -173,6 +176,12 @@ test('enjoy_*: placement and has_text only, never the typed text', () => {
     { name: 'enjoy_feedback_sent', props: { placement: 'home' } },
     { name: 'enjoy_feedback_sent', props: { placement: 'home', has_text: true, text: 'it crashes' } },
     { name: 'enjoy_no', props: { placement: 'home', email: 'a@b.c' } },
+    { name: 'enjoy_skip', props: { placement: 'home' } },
+    { name: 'enjoy_skip', props: { placement: 'home', via: 'a@b.c' } },
+    { name: 'enjoy_skip', props: { placement: 'home', via: 'Skip It' } },
+    { name: 'enjoy_abandoned', props: { placement: 'home', step: 'feedback' } },
+    { name: 'enjoy_abandoned', props: { placement: 'home', step: 'feedback', how: 'https://x.y' } },
+    { name: 'enjoy_abandoned', props: { placement: 'home', step: 'feedback', how: 'back', text: 'meh' } },
   ];
   for (const e of bad) assert.equal(validateEvent(e).ok, false, JSON.stringify(e));
 });

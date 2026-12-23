@@ -5,7 +5,7 @@ import express from 'express';
 import {
   AskConfig, AskDeps, AskPatch, AskRow, AskSource, AskStore, JobGate, REVIEW_SYSTEM_PROMPT, buildScriptSystemPrompt, buildScriptUserPrompt,
   checkAdmission, fetchNewsItems, isStale, newAskState, parseReview, parseScript, readAskConfig, runAskJob, selectSources, toPublic,
-  ungroundedNumbers, validateAskInput, askNewsFeedUrl, buildReviewUserPrompt, tokenInHeadline,
+  ungroundedNumbers, validateAskInput, askNewsFeedUrl, buildReviewUserPrompt, tokenInHeadline, REJECT_MESSAGES, reasonCode,
 } from './ask.ts';
 import { createAskRouter } from './ask.router.ts';
 
@@ -514,6 +514,26 @@ test('toPublic: duration is always a whole number, sources only when finished, n
   const mid = toPublic({ ...base, status: 'writing', durationSeconds: null });
   assert.deepEqual([mid.title, mid.audioUrl, mid.sources.length, mid.message], [null, null, 0, null]);
   assert.ok(!JSON.stringify(done).includes('secret request'));
+});
+
+test('toPublic: reason is always a stable code next to the English message, for refused / no-coverage / failed rows only', () => {
+  const base = { id: ID, installId: 'i', requestText: 'r', language: 'pt', title: null, description: null, audioUrl: null, durationSeconds: null, sources: [], inputTokens: 0, outputTokens: 0, ttsSeconds: 0, createdAt: 'c', updatedAt: 'u' };
+  for (const code of Object.keys(REJECT_MESSAGES)) {
+    const pub = toPublic({ ...base, status: code === 'no_coverage' ? 'no_coverage' : 'rejected', reason: code });
+    assert.deepEqual([pub.reason, pub.message], [code, REJECT_MESSAGES[code]], code);
+  }
+  // A missing or unknown reason (old rows, a model that answered off-list) is reported as "failed", matching the message.
+  for (const reason of [null, '', 'something_new', 'toString', '__proto__']) {
+    const pub = toPublic({ ...base, status: 'failed', reason });
+    assert.deepEqual([pub.reason, pub.message], ['failed', REJECT_MESSAGES.failed], String(reason));
+  }
+  assert.deepEqual([toPublic({ ...base, status: 'writing', reason: 'not_news' }).reason, toPublic({ ...base, status: 'completed', reason: 'not_news' }).reason], [null, null]);
+  assert.equal(reasonCode('not_news'), 'not_news');
+  // The codes the apps translate. Adding a code here means adding it to the Android app's AskReasons (and its strings) too.
+  assert.deepEqual(Object.keys(REJECT_MESSAGES).sort(), [
+    'abuse', 'advice', 'could_not_ground', 'daily_limit', 'failed', 'illegal', 'injection', 'interrupted', 'language_unavailable', 'no_coverage',
+    'nonsense', 'not_news', 'pii', 'private_person', 'rejected', 'studio_busy', 'too_long', 'too_short', 'unsafe', 'unsafe_text',
+  ]);
 });
 
 // ─── HTTP ─────────────────────────────────────────────────────────────────────

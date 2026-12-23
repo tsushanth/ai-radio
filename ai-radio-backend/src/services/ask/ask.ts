@@ -179,7 +179,11 @@ export const REJECT_MESSAGES: Record<string, string> = {
   failed: 'Something went wrong while making this episode. Please try again.',
 };
 
-export const messageFor = (reason: string | null | undefined): string => REJECT_MESSAGES[reason ?? ''] ?? REJECT_MESSAGES.failed;
+/** The stable reason code for a row: a key of REJECT_MESSAGES, or "failed" for a missing or unknown one. Apps translate this code. */
+export const reasonCode = (reason: string | null | undefined): string =>
+  reason && Object.prototype.hasOwnProperty.call(REJECT_MESSAGES, reason) ? reason : 'failed';
+
+export const messageFor = (reason: string | null | undefined): string => REJECT_MESSAGES[reasonCode(reason)];
 
 /** Trims, collapses whitespace and runs the deterministic checks. `languages` is the set that may be generated (en plus the Piper languages). */
 export function validateAskInput(rawText: unknown, rawLanguage: unknown, languages: readonly string[]): AskInput {
@@ -643,7 +647,9 @@ export interface AskPublic {
   audioUrl: string | null;
   durationSeconds: number | null;
   sources: Array<{ title: string; publisher: string; url: string; publishedAt: string | null }>;
+  /** Stable code (a key of REJECT_MESSAGES) for a refused / no-coverage / failed row, so apps can show it in their own language. */
   reason: string | null;
+  /** English sentence for the same reason; kept for app versions that do not translate `reason`. */
   message: string | null;
   createdAt: string;
 }
@@ -662,7 +668,7 @@ export function toPublic(row: AskRow): AskPublic {
     audioUrl: finished ? row.audioUrl : null,
     durationSeconds: finished && row.durationSeconds != null ? Math.round(row.durationSeconds) : null,
     sources: finished || row.status === 'no_coverage' ? row.sources.map((s) => ({ title: s.title, publisher: s.publisher, url: s.url, publishedAt: s.publishedAt })) : [],
-    reason: failedLike ? row.reason : null,
+    reason: failedLike ? reasonCode(row.reason) : null,
     message: failedLike ? messageFor(row.reason) : null,
     createdAt: row.createdAt,
   };

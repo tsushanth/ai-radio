@@ -46,8 +46,8 @@ android {
         applicationId = "com.kreativekoala.audexa"
         minSdk = 26
         targetSdk = 36
-        versionCode = 71
-        versionName = "12.16.7"
+        versionCode = 72
+        versionName = "12.16.8"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

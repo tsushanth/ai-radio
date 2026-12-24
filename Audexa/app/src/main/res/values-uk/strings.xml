@@ -79,6 +79,16 @@
     <string name="lifecycle_a_busy">Я просто був зайнятий</string>
     <string name="lifecycle_note_hint">Ще щось? (необов\'язково, без особистих даних)</string>
     <string name="lifecycle_never">Більше не питати</string>
+    <string name="feedback_row_title">Надіслати відгук</string>
+    <string name="feedback_row_subtitle">Розкажіть, що не працює</string>
+    <string name="lifecycle_q_exit_settings">Що вас не влаштовує?</string>
+    <string name="lifecycle_q_exit_delete">Шкода, що ви йдете. Чому ви видалили акаунт?</string>
+    <string name="lifecycle_a_broken_now">Щось не працює</string>
+    <string name="lifecycle_a_episodes">Випуски мені не корисні</string>
+    <string name="lifecycle_a_voice">Голос або якість звуку</string>
+    <string name="lifecycle_a_missing">Чогось бракує</string>
+    <string name="lifecycle_a_price">Ціна або обмеження</string>
+    <string name="lifecycle_a_privacy">Конфіденційність</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Вимкни рекламу</string>
     <string name="ad_free">Без реклами</string>

@@ -79,6 +79,16 @@
     <string name="lifecycle_a_busy">मैं बस व्यस्त था</string>
     <string name="lifecycle_note_hint">कुछ और? (वैकल्पिक, निजी जानकारी नहीं)</string>
     <string name="lifecycle_never">दोबारा न पूछें</string>
+    <string name="feedback_row_title">फ़ीडबैक भेजें</string>
+    <string name="feedback_row_subtitle">हमें बताएं कि क्या काम नहीं कर रहा है</string>
+    <string name="lifecycle_q_exit_settings">आपके लिए क्या काम नहीं कर रहा है?</string>
+    <string name="lifecycle_q_exit_delete">आपको जाते देखकर दुख है। आपने अपना खाता क्यों हटाया?</string>
+    <string name="lifecycle_a_broken_now">कुछ काम नहीं कर रहा है</string>
+    <string name="lifecycle_a_episodes">एपिसोड मेरे काम के नहीं हैं</string>
+    <string name="lifecycle_a_voice">आवाज़ या ऑडियो की गुणवत्ता</string>
+    <string name="lifecycle_a_missing">कुछ कमी है</string>
+    <string name="lifecycle_a_price">कीमत या सीमाएं</string>
+    <string name="lifecycle_a_privacy">निजता</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">विज्ञापन-मुक्त बनें</string>
     <string name="ad_free">विज्ञापन-मुक्त</string>

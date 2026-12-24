@@ -79,6 +79,16 @@
     <string name="lifecycle_a_busy">Saya hanya sedang sibuk</string>
     <string name="lifecycle_note_hint">Ada lagi? (opsional, tanpa data pribadi)</string>
     <string name="lifecycle_never">Jangan tanya lagi</string>
+    <string name="feedback_row_title">Kirim masukan</string>
+    <string name="feedback_row_subtitle">Beri tahu kami apa yang tidak berfungsi</string>
+    <string name="lifecycle_q_exit_settings">Apa yang tidak berfungsi untuk Anda?</string>
+    <string name="lifecycle_q_exit_delete">Sayang sekali Anda pergi. Mengapa Anda menghapus akun Anda?</string>
+    <string name="lifecycle_a_broken_now">Ada yang tidak berfungsi</string>
+    <string name="lifecycle_a_episodes">Episodenya tidak berguna bagi saya</string>
+    <string name="lifecycle_a_voice">Suara atau kualitas audio</string>
+    <string name="lifecycle_a_missing">Ada yang kurang</string>
+    <string name="lifecycle_a_price">Harga atau batasan</string>
+    <string name="lifecycle_a_privacy">Privasi</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Bebas Iklan</string>
     <string name="ad_free">Bebas Iklan</string>

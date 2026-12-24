@@ -79,6 +79,16 @@
     <string name="lifecycle_a_busy">Jag hade bara fullt upp</string>
     <string name="lifecycle_note_hint">Något mer? (valfritt, inga personuppgifter)</string>
     <string name="lifecycle_never">Fråga inte igen</string>
+    <string name="feedback_row_title">Skicka feedback</string>
+    <string name="feedback_row_subtitle">Berätta vad som inte fungerar</string>
+    <string name="lifecycle_q_exit_settings">Vad fungerar inte för dig?</string>
+    <string name="lifecycle_q_exit_delete">Tråkigt att du lämnar oss. Varför raderade du ditt konto?</string>
+    <string name="lifecycle_a_broken_now">Något fungerar inte</string>
+    <string name="lifecycle_a_episodes">Avsnitten är inte användbara för mig</string>
+    <string name="lifecycle_a_voice">Rösten eller ljudkvaliteten</string>
+    <string name="lifecycle_a_missing">Något saknas</string>
+    <string name="lifecycle_a_price">Pris eller begränsningar</string>
+    <string name="lifecycle_a_privacy">Integritet</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Bli reklamfri</string>
     <string name="ad_free">Reklamfri</string>

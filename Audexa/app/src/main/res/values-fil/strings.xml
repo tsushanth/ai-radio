@@ -79,6 +79,16 @@
     <string name="lifecycle_a_busy">Abala lang ako</string>
     <string name="lifecycle_note_hint">May iba pa? (opsyonal, walang personal na detalye)</string>
     <string name="lifecycle_never">Huwag nang magtanong muli</string>
+    <string name="feedback_row_title">Magpadala ng feedback</string>
+    <string name="feedback_row_subtitle">Sabihin sa amin kung ano ang hindi gumagana</string>
+    <string name="lifecycle_q_exit_settings">Ano ang hindi gumagana para sa iyo?</string>
+    <string name="lifecycle_q_exit_delete">Nalulungkot kaming makita kang umalis. Bakit mo binura ang iyong account?</string>
+    <string name="lifecycle_a_broken_now">May hindi gumagana</string>
+    <string name="lifecycle_a_episodes">Hindi kapaki-pakinabang sa akin ang mga episode</string>
+    <string name="lifecycle_a_voice">Ang boses o kalidad ng audio</string>
+    <string name="lifecycle_a_missing">May kulang</string>
+    <string name="lifecycle_a_price">Presyo o mga limitasyon</string>
+    <string name="lifecycle_a_privacy">Pagkapribado</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Walang Ads</string>
     <string name="ad_free">Walang Ads</string>

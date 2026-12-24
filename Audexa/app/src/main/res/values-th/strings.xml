@@ -79,6 +79,16 @@
     <string name="lifecycle_a_busy">ฉันแค่ยุ่ง</string>
     <string name="lifecycle_note_hint">มีอะไรเพิ่มเติมไหม (ไม่บังคับ ไม่ต้องใส่ข้อมูลส่วนตัว)</string>
     <string name="lifecycle_never">ไม่ต้องถามอีก</string>
+    <string name="feedback_row_title">ส่งความคิดเห็น</string>
+    <string name="feedback_row_subtitle">บอกเราว่าอะไรใช้งานไม่ได้</string>
+    <string name="lifecycle_q_exit_settings">อะไรที่ใช้งานไม่ได้สำหรับคุณ</string>
+    <string name="lifecycle_q_exit_delete">เสียดายที่คุณจะไป ทำไมคุณจึงลบบัญชี</string>
+    <string name="lifecycle_a_broken_now">มีบางอย่างใช้งานไม่ได้</string>
+    <string name="lifecycle_a_episodes">ตอนต่างๆ ไม่มีประโยชน์สำหรับฉัน</string>
+    <string name="lifecycle_a_voice">เสียงพูดหรือคุณภาพเสียง</string>
+    <string name="lifecycle_a_missing">มีบางอย่างขาดหายไป</string>
+    <string name="lifecycle_a_price">ราคาหรือข้อจำกัด</string>
+    <string name="lifecycle_a_privacy">ความเป็นส่วนตัว</string>
     <string name="premium">พรีเมียม</string>
     <string name="go_ad_free">ไร้โฆษณา</string>
     <string name="ad_free">ไร้โฆษณา</string>

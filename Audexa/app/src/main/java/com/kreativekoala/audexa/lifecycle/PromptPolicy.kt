@@ -71,3 +71,18 @@ object PromptPolicy {
 
     fun onNever(history: PromptHistory) = history.copy(never = true)
 }
+
+/**
+ * Limits for the exit questions ([FeedbackForms.EXIT]). They follow something the user did, so the automatic limits (gap between
+ * prompts, snooze, one per session) do not hold them back. A user-requested one (the Send feedback row) always opens; one that
+ * follows an action (account deleted) is skipped after "Don't ask again" and after [FeedbackForm.maxShows] shows.
+ */
+object ExitPolicy {
+    fun check(form: FeedbackForm, history: PromptHistory, userRequested: Boolean): PromptDenial? = when {
+        form.family != FeedbackForms.FAMILY_EXIT -> PromptDenial.UNKNOWN_FORM
+        userRequested -> null
+        history.never -> PromptDenial.NEVER_ASK
+        (history.shows[form.trigger] ?: 0) >= form.maxShows -> PromptDenial.TOO_MANY_SHOWS
+        else -> null
+    }
+}

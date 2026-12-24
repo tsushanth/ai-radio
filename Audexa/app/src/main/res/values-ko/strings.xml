@@ -79,6 +79,16 @@
     <string name="lifecycle_a_busy">그냥 바빴어요</string>
     <string name="lifecycle_note_hint">더 하실 말씀이 있나요? (선택 사항, 개인 정보 제외)</string>
     <string name="lifecycle_never">다시 묻지 않기</string>
+    <string name="feedback_row_title">피드백 보내기</string>
+    <string name="feedback_row_subtitle">작동하지 않는 부분을 알려 주세요</string>
+    <string name="lifecycle_q_exit_settings">어떤 점이 불편하신가요?</string>
+    <string name="lifecycle_q_exit_delete">떠나신다니 아쉽습니다. 계정을 삭제하신 이유가 무엇인가요?</string>
+    <string name="lifecycle_a_broken_now">작동하지 않는 부분이 있음</string>
+    <string name="lifecycle_a_episodes">에피소드가 도움이 되지 않음</string>
+    <string name="lifecycle_a_voice">음성 또는 오디오 품질</string>
+    <string name="lifecycle_a_missing">부족한 기능이 있음</string>
+    <string name="lifecycle_a_price">가격 또는 사용 제한</string>
+    <string name="lifecycle_a_privacy">개인정보 보호</string>
     <string name="premium">프리미엄</string>
     <string name="go_ad_free">광고 제거</string>
     <string name="ad_free">광고 없음</string>

@@ -79,6 +79,16 @@
     <string name="lifecycle_a_busy">忙しかっただけ</string>
     <string name="lifecycle_note_hint">ほかにありますか？（任意、個人情報は書かないでください）</string>
     <string name="lifecycle_never">今後は表示しない</string>
+    <string name="feedback_row_title">フィードバックを送信</string>
+    <string name="feedback_row_subtitle">うまく動かない点を教えてください</string>
+    <string name="lifecycle_q_exit_settings">うまくいかないのはどんな点ですか?</string>
+    <string name="lifecycle_q_exit_delete">ご利用ありがとうございました。アカウントを削除した理由を教えてください。</string>
+    <string name="lifecycle_a_broken_now">うまく動かないところがある</string>
+    <string name="lifecycle_a_episodes">エピソードが役に立たない</string>
+    <string name="lifecycle_a_voice">声や音質</string>
+    <string name="lifecycle_a_missing">足りない機能がある</string>
+    <string name="lifecycle_a_price">価格や制限</string>
+    <string name="lifecycle_a_privacy">プライバシー</string>
     <string name="premium">プレミアム</string>
     <string name="go_ad_free">広告なしにする</string>
     <string name="ad_free">広告なし</string>

@@ -79,6 +79,16 @@
     <string name="lifecycle_a_busy">Měl jsem jen hodně práce</string>
     <string name="lifecycle_note_hint">Ještě něco? (volitelné, žádné osobní údaje)</string>
     <string name="lifecycle_never">Příště se neptat</string>
+    <string name="feedback_row_title">Odeslat zpětnou vazbu</string>
+    <string name="feedback_row_subtitle">Řekněte nám, co nefunguje</string>
+    <string name="lifecycle_q_exit_settings">Co vám nefunguje?</string>
+    <string name="lifecycle_q_exit_delete">Je nám líto, že odcházíte. Proč jste smazali svůj účet?</string>
+    <string name="lifecycle_a_broken_now">Něco nefunguje</string>
+    <string name="lifecycle_a_episodes">Epizody pro mě nejsou užitečné</string>
+    <string name="lifecycle_a_voice">Hlas nebo kvalita zvuku</string>
+    <string name="lifecycle_a_missing">Něco chybí</string>
+    <string name="lifecycle_a_price">Cena nebo omezení</string>
+    <string name="lifecycle_a_privacy">Soukromí</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Přejít na verzi bez reklam</string>
     <string name="ad_free">Bez reklam</string>

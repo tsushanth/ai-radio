@@ -205,6 +205,21 @@ fun ProfileScreen(
                     }
                 }
                 HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+                // "What is not working for you?" (lifecycle/FeedbackForms.kt, trigger settings_feedback). Builds that cannot send the
+                // answer (no ingest key compiled in) open an email instead, so feedback is always reachable.
+                SettingsRow(
+                    icon = Icons.Default.Feedback,
+                    title = stringResource(R.string.feedback_row_title),
+                    subtitle = stringResource(R.string.feedback_row_subtitle),
+                    onClick = {
+                        if (!com.kreativekoala.audexa.lifecycle.LifecycleReporter.onSettingsFeedback()) {
+                            val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:support@kreativekoala.llc"))
+                                .putExtra(Intent.EXTRA_SUBJECT, "Audexa feedback (${BuildConfig.VERSION_NAME})") // i18n-ok: email subject to support
+                            runCatching { context.startActivity(intent) }
+                        }
+                    }
+                )
+                HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
                 SettingsRow(
                     icon = Icons.Default.Description,
                     title = stringResource(R.string.terms_of_service),

@@ -79,6 +79,16 @@
     <string name="lifecycle_a_busy">Tôi chỉ đang bận</string>
     <string name="lifecycle_note_hint">Còn gì nữa không? (không bắt buộc, không có thông tin cá nhân)</string>
     <string name="lifecycle_never">Đừng hỏi lại</string>
+    <string name="feedback_row_title">Gửi phản hồi</string>
+    <string name="feedback_row_subtitle">Cho chúng tôi biết điều gì không hoạt động</string>
+    <string name="lifecycle_q_exit_settings">Điều gì không phù hợp với bạn?</string>
+    <string name="lifecycle_q_exit_delete">Rất tiếc khi bạn rời đi. Vì sao bạn xóa tài khoản?</string>
+    <string name="lifecycle_a_broken_now">Có gì đó không hoạt động</string>
+    <string name="lifecycle_a_episodes">Các tập không hữu ích với tôi</string>
+    <string name="lifecycle_a_voice">Giọng đọc hoặc chất lượng âm thanh</string>
+    <string name="lifecycle_a_missing">Còn thiếu tính năng</string>
+    <string name="lifecycle_a_price">Giá hoặc giới hạn</string>
+    <string name="lifecycle_a_privacy">Quyền riêng tư</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Không quảng cáo</string>
     <string name="ad_free">Không quảng cáo</string>

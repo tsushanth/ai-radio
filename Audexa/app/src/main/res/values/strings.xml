@@ -80,6 +80,16 @@
     <string name="lifecycle_a_busy">I was just busy</string>
     <string name="lifecycle_note_hint">Anything else? (optional, no personal details)</string>
     <string name="lifecycle_never">Don\'t ask again</string>
+    <string name="feedback_row_title">Send feedback</string>
+    <string name="feedback_row_subtitle">Tell us what is not working</string>
+    <string name="lifecycle_q_exit_settings">What is not working for you?</string>
+    <string name="lifecycle_q_exit_delete">Sorry to see you go. Why did you delete your account?</string>
+    <string name="lifecycle_a_broken_now">Something is not working</string>
+    <string name="lifecycle_a_episodes">The episodes are not useful to me</string>
+    <string name="lifecycle_a_voice">The voice or audio quality</string>
+    <string name="lifecycle_a_missing">Something is missing</string>
+    <string name="lifecycle_a_price">Price or limits</string>
+    <string name="lifecycle_a_privacy">Privacy</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Go Ad-Free</string>
     <string name="ad_free">Ad-Free</string>

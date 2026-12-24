@@ -79,6 +79,16 @@
     <string name="lifecycle_a_busy">J\'étais simplement occupé</string>
     <string name="lifecycle_note_hint">Autre chose ? (facultatif, sans informations personnelles)</string>
     <string name="lifecycle_never">Ne plus demander</string>
+    <string name="feedback_row_title">Envoyer un avis</string>
+    <string name="feedback_row_subtitle">Dites-nous ce qui ne fonctionne pas</string>
+    <string name="lifecycle_q_exit_settings">Qu\'est-ce qui ne fonctionne pas pour vous ?</string>
+    <string name="lifecycle_q_exit_delete">Dommage de vous voir partir. Pourquoi avez-vous supprimé votre compte ?</string>
+    <string name="lifecycle_a_broken_now">Quelque chose ne fonctionne pas</string>
+    <string name="lifecycle_a_episodes">Les épisodes ne me sont pas utiles</string>
+    <string name="lifecycle_a_voice">La voix ou la qualité audio</string>
+    <string name="lifecycle_a_missing">Il manque quelque chose</string>
+    <string name="lifecycle_a_price">Prix ou limites</string>
+    <string name="lifecycle_a_privacy">Confidentialité</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Sans publicité</string>
     <string name="ad_free">Sans publicité</string>

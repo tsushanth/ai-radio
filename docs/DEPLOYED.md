@@ -1,5 +1,12 @@
 # What is deployed (Audexa)
 
+## Web v32, 2026-12-24 03:41 UTC: Cloudflare Web Analytics beacon on the public pages (#251)
+- Fly `audexa-web` v32, image `registry.fly.io/audexa-web:deployment-01MAK25T2FBGG660GDXPGVNSXM`, `flyctl deploy --remote-only --build-arg NEXT_PUBLIC_POSTHOG_KEY=<public phc_ key, PostHog project 619676> --build-arg NEXT_PUBLIC_FAILURE_REPORTER_KEY=<public reporter key>` from a clean detached worktree of origin/main `59db8d2` (`web-app/` tree `c87ce44` = origin/main). Both build args carry the same public values v31 shipped (read from the v31 bundle), so PostHog and the failure reporter stay on. No secret or `fly.toml` change. Since v31 only #251 changed `web-app/`.
+- Change: audexa.app is DNS-only on Cloudflare, so Cloudflare cannot inject the RUM beacon. `components/analytics/CloudflareWebAnalytics.tsx` renders `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"<public beacon token, see CF_BEACON_TOKEN>"}'>` server-side, last in the page, on `/`, `/about`, `/auth`, `/live`, `/es`, `/pt`, `/de` only. Gaugemint and PostHog unchanged. The site sends no Content-Security-Policy.
+- Verified live: the HTML of `https://audexa.app/`, `https://www.audexa.app/`, `/about`, `/auth`, `/live?lang=en`, `/es`, `/pt`, `/de` has exactly one beacon tag with the token; `/episodes`, `/settings`, `/admin` have none. The new `/episodes` bundle still carries the PostHog and reporter keys. Tests 179/179, `tsc` clean, `next build` OK.
+- Note: the beacon follows single-page navigation, so a visitor who moves from a public page into the app client-side keeps reporting page views (path only) for that page load. Gaugemint avoids this with `data-include`; the beacon has no allowlist.
+- Rollback image: v31 `registry.fly.io/audexa-web:deployment-01MA553P6KDM23TVRN00GQKT15` (deploy with `--image`).
+
 ## Backend v82, 2026-12-23 21:33 UTC: enjoy_skip and enjoy_abandoned are stored (#247)
 - Fly `ai-radio-backend` v82, image `registry.fly.io/ai-radio-backend:deployment-01MAJD00Y32DFAM4JC9T79N9SZ`, `flyctl deploy --remote-only` from a clean detached worktree of origin/main `c187f09`. The `ai-radio-backend/` tree `ff49a09` equals origin/main. No secret change. claudevin deploy-notes: nothing waiting. Only #247 rides since v81.
 - Change: `/api/events` allowlists `enjoy_skip` (`placement`, `via`) and `enjoy_abandoned` (`placement`, `step`, `how`); `via`/`step`/`how` are lowercase snake_case codes. The six enjoy events of #236 (merged `a2a630a`) were already live since v78 and are in v81/v82.

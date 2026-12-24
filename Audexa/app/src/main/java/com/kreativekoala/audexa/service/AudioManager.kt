@@ -55,7 +55,7 @@ class AudioManager @Inject constructor(
         record = {
             com.kreativekoala.ratingkit.RatingKit.recordSuccess(context)
             // Same finished-listen moment makes "Enjoying Audexa?" eligible for this session (offered on the next idle Home/topic page).
-            com.kreativekoala.enjoy.Enjoy.recordSuccess(context)
+            com.kreativekoala.enjoy.Enjoy.recordSuccess(context, "listen_finished")
         },
         schedule = { task, millis -> handler.postDelayed(task, millis) },
         cancel = { task -> handler.removeCallbacks(task) },

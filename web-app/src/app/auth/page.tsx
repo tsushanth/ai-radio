@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { GaugemintTag } from '@/components/analytics/GaugemintTag';
+import { CloudflareWebAnalytics } from '@/components/analytics/CloudflareWebAnalytics';
 import { Radio, Headphones, Mail, Calendar } from 'lucide-react';
 
 export default function AuthPage() {
@@ -77,6 +78,8 @@ export default function AuthPage() {
           </p>
         </CardContent>
       </Card>
+      {/* Cloudflare Web Analytics: public pages only, last in the page (components/analytics/CloudflareWebAnalytics.tsx). */}
+      <CloudflareWebAnalytics />
     </div>
   );
 }

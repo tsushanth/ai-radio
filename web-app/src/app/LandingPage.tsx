@@ -7,6 +7,7 @@ import { playUrl } from '@/lib/playLinks';
 import { COPY, HTML_LANG, LANG_PAGES } from '@/lib/lang-pages';
 import Link from 'next/link';
 import { GaugemintTag } from '@/components/analytics/GaugemintTag';
+import { CloudflareWebAnalytics } from '@/components/analytics/CloudflareWebAnalytics';
 import { HomePlayItem } from '@/components/home/HomePlayItem';
 import {
   Play,
@@ -327,6 +328,8 @@ export default function LandingPage() {
           </div>
         </div>
       </footer>
+      {/* Cloudflare Web Analytics: public pages only, last in the page (components/analytics/CloudflareWebAnalytics.tsx). */}
+      <CloudflareWebAnalytics />
     </div>
   );
 }

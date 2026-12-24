@@ -3,6 +3,7 @@ import { RADIO_STATUS_URL } from '@/lib/radio';
 import { SITE, liveMeta, parseLang, readUtm, topicFromStatus } from '@/lib/share';
 import { LivePlayer } from './LivePlayer';
 import { GaugemintTag } from '@/components/analytics/GaugemintTag';
+import { CloudflareWebAnalytics } from '@/components/analytics/CloudflareWebAnalytics';
 
 // Landing page for shared "what's playing" links: https://audexa.app/live?lang=en&utm_source=...
 // Plays the live stream in the browser and offers the Android app. Public: no sign-in.
@@ -43,6 +44,8 @@ export default async function LivePage({ searchParams }: { searchParams: SearchP
     <>
       <GaugemintTag />
       <LivePlayer lang={lang} utm={utm} initialTopic={topic} />
+      {/* Cloudflare Web Analytics: public pages only, last in the page (components/analytics/CloudflareWebAnalytics.tsx). */}
+      <CloudflareWebAnalytics />
     </>
   );
 }

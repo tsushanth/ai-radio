@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GaugemintTag } from '@/components/analytics/GaugemintTag';
+import { CloudflareWebAnalytics } from '@/components/analytics/CloudflareWebAnalytics';
 import { notFound } from 'next/navigation';
 import { EpisodeAudio } from '@/components/lang/EpisodeAudio';
 import { ALTERNATES, COPY, HTML_LANG, LANG_PAGES, episodesFrom, isLangPage, langPlayUrl, type LangPage, type PageEpisode } from '@/lib/lang-pages';
@@ -106,6 +107,8 @@ export default async function LanguagePage({ params }: { params: Params }) {
         <Link href="/" hrefLang="en" className="hover:text-white">{t.about}</Link>
         <a href="https://kreativekoala.llc/privacy" className="hover:text-white">{t.privacy}</a>
       </footer>
+      {/* Cloudflare Web Analytics: public pages only, last in the page (components/analytics/CloudflareWebAnalytics.tsx). */}
+      <CloudflareWebAnalytics />
     </div>
   );
 }

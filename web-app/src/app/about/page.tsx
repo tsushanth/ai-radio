@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { playUrl } from '@/lib/playLinks';
 import { GaugemintTag } from '@/components/analytics/GaugemintTag';
+import { CloudflareWebAnalytics } from '@/components/analytics/CloudflareWebAnalytics';
 import { Radio, Smartphone, Mail, Calendar, Headphones, ArrowLeft } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -138,6 +139,8 @@ export default function AboutPage() {
           <p className="mt-1">© {new Date().getFullYear()} Audexa. All rights reserved.</p>
         </div>
       </div>
+      {/* Cloudflare Web Analytics: public pages only, last in the page (components/analytics/CloudflareWebAnalytics.tsx). */}
+      <CloudflareWebAnalytics />
     </div>
   );
 }

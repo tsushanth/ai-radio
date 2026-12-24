@@ -14,7 +14,10 @@ const nextConfig: NextConfig = {
   },
 
   async headers() {
+    // Sign-in and signed-in app pages answer 200 but are not search results (Search Console audit 2026-12-23).
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex" }];
     return [
+      ...["/auth", "/episodes", "/episodes/:path*", "/topics/:path*", "/settings"].map((source) => ({ source, headers: noindex })),
       {
         source: "/:path*",
         headers: [

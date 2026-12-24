@@ -79,6 +79,16 @@
     <string name="lifecycle_a_busy">Ik had het gewoon druk</string>
     <string name="lifecycle_note_hint">Nog iets? (optioneel, geen persoonlijke gegevens)</string>
     <string name="lifecycle_never">Niet meer vragen</string>
+    <string name="feedback_row_title">Feedback sturen</string>
+    <string name="feedback_row_subtitle">Vertel ons wat niet werkt</string>
+    <string name="lifecycle_q_exit_settings">Wat werkt er niet voor je?</string>
+    <string name="lifecycle_q_exit_delete">Jammer dat je weggaat. Waarom heb je je account verwijderd?</string>
+    <string name="lifecycle_a_broken_now">Er werkt iets niet</string>
+    <string name="lifecycle_a_episodes">De afleveringen zijn niet nuttig voor mij</string>
+    <string name="lifecycle_a_voice">De stem of de geluidskwaliteit</string>
+    <string name="lifecycle_a_missing">Er ontbreekt iets</string>
+    <string name="lifecycle_a_price">Prijs of limieten</string>
+    <string name="lifecycle_a_privacy">Vanwege privacy</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Advertentievrij worden</string>
     <string name="ad_free">Advertentievrij</string>

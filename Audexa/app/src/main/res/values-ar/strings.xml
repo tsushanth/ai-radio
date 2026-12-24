@@ -79,6 +79,16 @@
     <string name="lifecycle_a_busy">كنت مشغولًا فقط</string>
     <string name="lifecycle_note_hint">هل هناك شيء آخر؟ (اختياري، بدون معلومات شخصية)</string>
     <string name="lifecycle_never">لا تسأل مرة أخرى</string>
+    <string name="feedback_row_title">إرسال ملاحظات</string>
+    <string name="feedback_row_subtitle">أخبرنا بما لا يعمل</string>
+    <string name="lifecycle_q_exit_settings">ما الذي لا يعمل بالنسبة لك؟</string>
+    <string name="lifecycle_q_exit_delete">يؤسفنا رحيلك. لماذا حذفت حسابك؟</string>
+    <string name="lifecycle_a_broken_now">هناك شيء لا يعمل</string>
+    <string name="lifecycle_a_episodes">الحلقات غير مفيدة لي</string>
+    <string name="lifecycle_a_voice">الصوت أو جودة الصوت</string>
+    <string name="lifecycle_a_missing">هناك شيء ناقص</string>
+    <string name="lifecycle_a_price">السعر أو الحدود</string>
+    <string name="lifecycle_a_privacy">الخصوصية</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">إزالة الإعلانات</string>
     <string name="ad_free">بدون إعلانات</string>

@@ -67,11 +67,28 @@ fun LifecycleHost(
     }
 
     val ui by LifecycleReporter.ui.collectAsState()
-    when (val current = ui) {
+    val exit by LifecycleReporter.exitPrompt.collectAsState()
+    // An exit question follows a tap (Send feedback) or an action (account deleted): it shows at once and wins over the others.
+    val pendingExit = exit
+    if (pendingExit != null) ExitDialog(pendingExit) else when (val current = ui) {
         null -> Unit
         is LifecycleUi.Notice -> NoticeBanner(current.consent, canShowNotice)
         is LifecycleUi.Prompt -> PromptDialog(current.pending, canShow)
     }
+}
+
+@Composable
+private fun ExitDialog(pending: PendingPrompt) {
+    var visible by remember(pending) { mutableStateOf(false) }
+    LaunchedEffect(pending) { if (LifecycleReporter.exitShown(pending)) visible = true }
+    if (!visible) return
+    QuestionDialog(
+        form = pending.form,
+        key = pending,
+        onSend = { option, note -> LifecycleReporter.answerExit(pending, option, note) },
+        onNotNow = { LifecycleReporter.dismissExit(pending) },
+        onNever = { LifecycleReporter.neverAskExit(pending) },
+    )
 }
 
 /**
@@ -117,8 +134,6 @@ private fun NoticeBanner(consent: Boolean, canShow: Boolean) {
 private fun PromptDialog(pending: PendingPrompt, canShow: Boolean) {
     val form = pending.form
     var visible by remember(pending) { mutableStateOf(false) }
-    var selected by remember(pending) { mutableStateOf<String?>(null) }
-    var note by remember(pending) { mutableStateOf("") }
 
     // Wait out the delay (so Retry can be pressed first) with nothing playing; audio starting cancels the wait.
     LaunchedEffect(pending, canShow) {
@@ -132,9 +147,28 @@ private fun PromptDialog(pending: PendingPrompt, canShow: Boolean) {
         if (!visible) LifecycleReporter.dropPrompt(pending)
     }
     if (!visible) return
+    QuestionDialog(
+        form = form,
+        key = pending,
+        onSend = { option, note -> LifecycleReporter.answerPrompt(pending, option, note) },
+        onNotNow = { LifecycleReporter.dismissPrompt(pending) },
+        onNever = { LifecycleReporter.neverAskAgain(pending) },
+    )
+}
 
+/** One question, its options, an optional note, Send / Not now / Don't ask again. Each button records its outcome at the tap. */
+@Composable
+private fun QuestionDialog(
+    form: FeedbackForm,
+    key: Any,
+    onSend: (optionId: String, note: String) -> Unit,
+    onNotNow: () -> Unit,
+    onNever: () -> Unit,
+) {
+    var selected by remember(key) { mutableStateOf<String?>(null) }
+    var note by remember(key) { mutableStateOf("") }
     AlertDialog(
-        onDismissRequest = { LifecycleReporter.dismissPrompt(pending) },
+        onDismissRequest = onNotNow,
         title = { Text(stringResource(form.question)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -154,16 +188,16 @@ private fun PromptDialog(pending: PendingPrompt, canShow: Boolean) {
                     maxLines = 3,
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 )
-                TextButton(onClick = { LifecycleReporter.neverAskAgain(pending) }) {
+                TextButton(onClick = onNever) {
                     Text(stringResource(R.string.lifecycle_never), style = MaterialTheme.typography.bodySmall)
                 }
             }
         },
         confirmButton = {
-            TextButton(enabled = selected != null, onClick = { selected?.let { LifecycleReporter.answerPrompt(pending, it, note) } }) {
+            TextButton(enabled = selected != null, onClick = { selected?.let { onSend(it, note) } }) {
                 Text(stringResource(R.string.send))
             }
         },
-        dismissButton = { TextButton(onClick = { LifecycleReporter.dismissPrompt(pending) }) { Text(stringResource(R.string.briefing_optin_decline)) } },
+        dismissButton = { TextButton(onClick = onNotNow) { Text(stringResource(R.string.briefing_optin_decline)) } },
     )
 }

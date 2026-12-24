@@ -79,6 +79,16 @@
     <string name="lifecycle_a_busy">Minulla oli vain kiire</string>
     <string name="lifecycle_note_hint">Muuta? (valinnainen, ei henkilötietoja)</string>
     <string name="lifecycle_never">Älä kysy uudelleen</string>
+    <string name="feedback_row_title">Lähetä palautetta</string>
+    <string name="feedback_row_subtitle">Kerro, mikä ei toimi</string>
+    <string name="lifecycle_q_exit_settings">Mikä ei toimi sinulle?</string>
+    <string name="lifecycle_q_exit_delete">Ikävä nähdä sinun lähtevän. Miksi poistit tilisi?</string>
+    <string name="lifecycle_a_broken_now">Jokin ei toimi</string>
+    <string name="lifecycle_a_episodes">Jaksot eivät ole minulle hyödyllisiä</string>
+    <string name="lifecycle_a_voice">Ääni tai äänenlaatu</string>
+    <string name="lifecycle_a_missing">Jotain puuttuu</string>
+    <string name="lifecycle_a_price">Hinta tai rajoitukset</string>
+    <string name="lifecycle_a_privacy">Yksityisyys</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Poista mainokset</string>
     <string name="ad_free">Mainoksiton</string>

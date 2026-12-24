@@ -79,6 +79,16 @@
     <string name="lifecycle_a_busy">只是太忙了</string>
     <string name="lifecycle_note_hint">还有别的吗？（可选，请勿填写个人信息）</string>
     <string name="lifecycle_never">不再询问</string>
+    <string name="feedback_row_title">发送反馈</string>
+    <string name="feedback_row_subtitle">告诉我们哪里有问题</string>
+    <string name="lifecycle_q_exit_settings">哪些地方让你不满意?</string>
+    <string name="lifecycle_q_exit_delete">很遗憾你要离开。你为什么删除了账号?</string>
+    <string name="lifecycle_a_broken_now">有功能无法正常使用</string>
+    <string name="lifecycle_a_episodes">节目对我没有用</string>
+    <string name="lifecycle_a_voice">声音或音质</string>
+    <string name="lifecycle_a_missing">缺少某些功能</string>
+    <string name="lifecycle_a_price">价格或使用限制</string>
+    <string name="lifecycle_a_privacy">隐私</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">去除广告</string>
     <string name="ad_free">无广告</string>

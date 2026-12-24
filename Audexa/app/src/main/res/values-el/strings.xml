@@ -79,6 +79,16 @@
     <string name="lifecycle_a_busy">Απλώς είχα δουλειές</string>
     <string name="lifecycle_note_hint">Κάτι άλλο; (προαιρετικό, χωρίς προσωπικά στοιχεία)</string>
     <string name="lifecycle_never">Να μην ξαναρωτηθώ</string>
+    <string name="feedback_row_title">Αποστολή σχολίων</string>
+    <string name="feedback_row_subtitle">Πείτε μας τι δεν λειτουργεί</string>
+    <string name="lifecycle_q_exit_settings">Τι δεν λειτουργεί για εσάς;</string>
+    <string name="lifecycle_q_exit_delete">Λυπούμαστε που φεύγετε. Γιατί διαγράψατε τον λογαριασμό σας;</string>
+    <string name="lifecycle_a_broken_now">Κάτι δεν λειτουργεί</string>
+    <string name="lifecycle_a_episodes">Τα επεισόδια δεν μου είναι χρήσιμα</string>
+    <string name="lifecycle_a_voice">Η φωνή ή η ποιότητα ήχου</string>
+    <string name="lifecycle_a_missing">Κάτι λείπει</string>
+    <string name="lifecycle_a_price">Τιμή ή όρια</string>
+    <string name="lifecycle_a_privacy">Απόρρητο</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Χωρίς διαφημίσεις</string>
     <string name="ad_free">Χωρίς διαφημίσεις</string>

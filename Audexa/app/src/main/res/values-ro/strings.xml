@@ -79,6 +79,16 @@
     <string name="lifecycle_a_busy">Am fost doar ocupat</string>
     <string name="lifecycle_note_hint">Altceva? (opțional, fără date personale)</string>
     <string name="lifecycle_never">Nu mai întreba</string>
+    <string name="feedback_row_title">Trimite feedback</string>
+    <string name="feedback_row_subtitle">Spune-ne ce nu funcționează</string>
+    <string name="lifecycle_q_exit_settings">Ce nu funcționează pentru tine?</string>
+    <string name="lifecycle_q_exit_delete">Ne pare rău că pleci. De ce ți-ai șters contul?</string>
+    <string name="lifecycle_a_broken_now">Ceva nu funcționează</string>
+    <string name="lifecycle_a_episodes">Episoadele nu îmi sunt utile</string>
+    <string name="lifecycle_a_voice">Vocea sau calitatea audio</string>
+    <string name="lifecycle_a_missing">Lipsește ceva</string>
+    <string name="lifecycle_a_price">Prețul sau limitele</string>
+    <string name="lifecycle_a_privacy">Confidențialitate</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Fără reclame</string>
     <string name="ad_free">Fără reclame</string>

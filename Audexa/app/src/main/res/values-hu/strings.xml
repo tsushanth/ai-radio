@@ -79,6 +79,16 @@
     <string name="lifecycle_a_busy">Csak elfoglalt voltam</string>
     <string name="lifecycle_note_hint">Van még valami? (nem kötelező, személyes adatok nélkül)</string>
     <string name="lifecycle_never">Ne kérdezzen többször</string>
+    <string name="feedback_row_title">Visszajelzés küldése</string>
+    <string name="feedback_row_subtitle">Mondd el, mi nem működik</string>
+    <string name="lifecycle_q_exit_settings">Mi nem működik számodra?</string>
+    <string name="lifecycle_q_exit_delete">Sajnáljuk, hogy távozol. Miért törölted a fiókodat?</string>
+    <string name="lifecycle_a_broken_now">Valami nem működik</string>
+    <string name="lifecycle_a_episodes">Az epizódok nem hasznosak számomra</string>
+    <string name="lifecycle_a_voice">A hang vagy a hangminőség</string>
+    <string name="lifecycle_a_missing">Valami hiányzik</string>
+    <string name="lifecycle_a_price">Ár vagy korlátok</string>
+    <string name="lifecycle_a_privacy">Adatvédelem</string>
     <string name="premium">Premium</string>
     <string name="go_ad_free">Reklámmentesség</string>
     <string name="ad_free">Reklámmentes</string>

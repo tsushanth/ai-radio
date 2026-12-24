@@ -122,6 +122,9 @@ class ProfileViewModel @Inject constructor(
                         isDeleting = false,
                         isSignedOut = true
                     )
+                    // "Why did you delete your account?" right after the deletion succeeded (never before it). The question lives
+                    // at the Activity root (LifecycleHost), so it survives the navigation to sign-in. Asked once per install.
+                    com.kreativekoala.audexa.lifecycle.LifecycleReporter.onAccountDeleted()
                 }
                 .onFailure { e ->
                     _uiState.value = _uiState.value.copy(

@@ -299,20 +299,88 @@ object LifecycleReporter {
         if (cur.pending.form.family == "friction") _ui.value = null
     }
 
-    private fun send(body: String, queueIfFailed: Boolean) {
+    /** [exit]: an exit question's send. It carries no install id, so a 410 says nothing about this install's record. */
+    private fun send(body: String, queueIfFailed: Boolean, exit: Boolean = false) {
         val c = appCtx ?: return
         io.execute {
             try {
                 val sender = LifecycleSender(BuildConfig.LIFECYCLE_BASE_URL, BuildConfig.LIFECYCLE_APP_KEY)
                 if (!sender.configured) return@execute
-                when (sender.sendSignal(body)) {
+                val outcome = sender.sendSignal(body)
+                if (exit) Log.i(TAG, "exit signal: $outcome")
+                when (outcome) {
                     SendOutcome.RETRY_LATER -> if (queueIfFailed) queueAnswer(c, body)
-                    SendOutcome.DELETED -> onServerDeleted()
+                    SendOutcome.DELETED -> if (!exit) onServerDeleted()
                     SendOutcome.SENT -> {}
                 }
             } catch (_: Throwable) {
             }
         }
+    }
+
+    // ---- exit questions ("why are you leaving?") ----
+
+    private val _exit = MutableStateFlow<PendingPrompt?>(null)
+
+    /** The exit question waiting to be shown (separate from [ui]: the notice card never holds it back). */
+    val exitPrompt: StateFlow<PendingPrompt?> = _exit.asStateFlow()
+
+    /**
+     * Profile > "Send feedback". True when the question will show. False when this build cannot send answers (no endpoint or key
+     * compiled in, or the build switch off): the caller then opens an email instead. Not tied to the usage-statistics switch or the
+     * notice: the person asked to send it, and the answer carries no install id or context.
+     */
+    fun onSettingsFeedback(): Boolean = requestExit(FeedbackForms.TRIGGER_SETTINGS, userRequested = true)
+
+    /** The account was deleted on the server. Asked once per install, never before or instead of the deletion. */
+    fun onAccountDeleted() { requestExit(FeedbackForms.TRIGGER_DELETE, userRequested = false) }
+
+    private fun requestExit(trigger: String, userRequested: Boolean): Boolean {
+        val c = appCtx ?: return false
+        if (!feature || !compiledIn()) return false
+        val form = FeedbackForms.exitByTrigger(trigger) ?: return false
+        if (ExitPolicy.check(form, history(c), userRequested) != null) return false
+        val now = System.currentTimeMillis()
+        _exit.value = PendingPrompt(form, now, now + form.expiresAfterMs)
+        return true
+    }
+
+    /** The host calls this right before showing an exit question. Records the show; false = do not show. */
+    fun exitShown(p: PendingPrompt): Boolean {
+        val c = appCtx ?: return false
+        if (_exit.value != p || System.currentTimeMillis() > p.expiresAtMs) { dropExit(p); return false }
+        shownThisSession = true
+        saveHistory(c, PromptPolicy.onShown(history(c), p.form.trigger, System.currentTimeMillis()))
+        send(FeedbackPayload.event(p.form, "shown"), queueIfFailed = false, exit = true)
+        return true
+    }
+
+    /** Send. The answer and the counter go out at once. */
+    fun answerExit(p: PendingPrompt, optionId: String, note: String?) {
+        dropExit(p)
+        val body = FeedbackPayload.exitAnswer(p.form, optionId, note, BuildConfig.LIFECYCLE_VERSION, Build.VERSION.SDK_INT, systemLocale().language) ?: return
+        send(body, queueIfFailed = true, exit = true)
+        send(FeedbackPayload.event(p.form, "answered"), queueIfFailed = false, exit = true)
+    }
+
+    /** "Not now" or a tap outside. Also snoozes the automatic questions, like [dismissPrompt]. */
+    fun dismissExit(p: PendingPrompt) {
+        val c = appCtx ?: return
+        dropExit(p)
+        saveHistory(c, PromptPolicy.onDismissed(history(c), System.currentTimeMillis()))
+        send(FeedbackPayload.event(p.form, "dismissed"), queueIfFailed = false, exit = true)
+    }
+
+    /** "Don't ask again": no automatic or action question again. The Send feedback row still opens it, because the user asks. */
+    fun neverAskExit(p: PendingPrompt) {
+        val c = appCtx ?: return
+        dropExit(p)
+        saveHistory(c, PromptPolicy.onNever(history(c)))
+        send(FeedbackPayload.event(p.form, "dismissed"), queueIfFailed = false, exit = true)
+    }
+
+    fun dropExit(p: PendingPrompt) {
+        if (_exit.value == p) _exit.value = null
     }
 
     // ---- heartbeat ----

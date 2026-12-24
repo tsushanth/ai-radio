@@ -15,6 +15,8 @@ import com.kreativekoala.enjoy.Enjoy
  * answer, placement and the optional text.
  */
 object EnjoyPrompt {
+    private val ANALYTICS_KEYS = setOf("placement", "has_text", "via", "step", "how")
+
     const val PLACEMENT_HOME = "home"
     const val PLACEMENT_TOPIC = "topic_detail"
 
@@ -26,7 +28,11 @@ object EnjoyPrompt {
         Enjoy.maybeShow(activity, placement)
     }
 
-    /** The module sends string params; `has_text` goes to analytics as a boolean. Never carries the typed text. */
+    /**
+     * The module sends string params; `has_text` goes to analytics as a boolean. Never carries the typed text. Only the keys the
+     * analytics server accepts for enjoy_* pass (it rejects an event with any other key): the No step's `reasons` go with the
+     * answer to kreativekoala.llc/api/feedback, not to analytics.
+     */
     fun analyticsParams(params: Map<String, String>): Map<String, Any> =
-        params.mapValues { (k, v) -> if (k == "has_text") v.toBoolean() else v }
+        params.filterKeys { it in ANALYTICS_KEYS }.mapValues { (k, v) -> if (k == "has_text") v.toBoolean() else v }
 }

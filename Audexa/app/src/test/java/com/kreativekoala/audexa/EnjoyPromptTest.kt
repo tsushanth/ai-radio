@@ -10,6 +10,8 @@ class EnjoyPromptTest {
         assertEquals(mapOf<String, Any>("has_text" to true), EnjoyPrompt.analyticsParams(mapOf("has_text" to "true")))
         assertEquals(mapOf<String, Any>("has_text" to false), EnjoyPrompt.analyticsParams(mapOf("has_text" to "false")))
         assertEquals(mapOf<String, Any>("placement" to "home"), EnjoyPrompt.analyticsParams(mapOf("placement" to "home")))
+        // The No step's reasons never go to analytics (the server rejects unknown keys); they go with the answer.
+        assertEquals(mapOf<String, Any>("placement" to "home", "has_text" to true), EnjoyPrompt.analyticsParams(mapOf("placement" to "home", "has_text" to "true", "reasons" to "too_slow")))
     }
 
     private val src = File("src/main/java/com/kreativekoala/audexa")
@@ -29,7 +31,7 @@ class EnjoyPromptTest {
     @Test fun finishedListenRecordsAnEnjoySuccess() {
         val audio = File(src, "service/AudioManager.kt").readText()
         val rk = audio.indexOf("RatingKit.recordSuccess(context)")
-        assertTrue(rk >= 0 && audio.indexOf("com.kreativekoala.enjoy.Enjoy.recordSuccess(context)") > rk)
+        assertTrue(rk >= 0 && audio.indexOf("com.kreativekoala.enjoy.Enjoy.recordSuccess(context, \"listen_finished\")") > rk)
         val app = File(src, "AudexaApplication.kt").readText()
         for (k in listOf("minSuccesses", "minDistinctDays", "totalSuccesses")) assertTrue(k, !app.contains(k))
     }

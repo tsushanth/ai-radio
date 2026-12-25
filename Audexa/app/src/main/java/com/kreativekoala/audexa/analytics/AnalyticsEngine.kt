@@ -3,6 +3,7 @@ package com.kreativekoala.audexa.analytics
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
@@ -46,9 +47,14 @@ class AnalyticsEngine(
     private val newId: () -> String,
     private val appVersion: String,
     private val platform: String = "android",
-    private val testDevice: () -> Boolean = { false }
+    private val testDevice: () -> Boolean = { false },
+    /** Robot filtering (owner 2026-12-25): the six contract keys (device_model, sdk_int, installer, is_test_lab, robot_suspect,
+     *  prtest), sent top level next to install_id. The server accepts exactly these; any other key would 400 the batch. */
+    private val device: () -> Map<String, Any?> = { emptyMap() }
 ) {
     companion object {
+        /** The only device keys /api/events accepts (server contract 2026-12-25). */
+        val DEVICE_KEYS = listOf("device_model", "sdk_int", "installer", "is_test_lab", "robot_suspect", "prtest")
         const val LISTEN_BUCKET_S = 30
         const val LISTEN_MAX_S = 3600
         const val CHECKPOINT_MS = 5 * 60_000L
@@ -227,6 +233,13 @@ class AnalyticsEngine(
         put("platform", platform)
         put("app_version", appVersion)
         if (testDevice()) put("test_device", true)
+        val dev = try { device() } catch (_: Throwable) { emptyMap() }
+        for (k in DEVICE_KEYS) if (dev.containsKey(k)) when (val v = dev[k]) {
+            null -> put(k, JsonNull)
+            is Boolean -> put(k, v)
+            is Number -> put(k, v)
+            else -> put(k, v.toString())
+        }
         put("events", JsonArray(batch.map { q ->
             buildJsonObject {
                 put("name", q.name)

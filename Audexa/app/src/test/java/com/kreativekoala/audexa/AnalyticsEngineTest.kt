@@ -26,7 +26,7 @@ class AnalyticsEngineTest {
         override fun remove(key: String) { m.remove(key) }
     }
 
-    private class Rig(val store: MemStore = MemStore(), var status: Int = 202) {
+    private class Rig(val store: MemStore = MemStore(), var status: Int = 202, val device: () -> Map<String, Any?> = { emptyMap() }) {
         var t = 1_000_000_000_000L
         var ids = 0
         val sent = ArrayList<JsonObject>()
@@ -39,7 +39,8 @@ class AnalyticsEngineTest {
             },
             now = { t },
             newId = { "00000000-0000-4000-8000-" + (++ids).toString().padStart(12, '0') },
-            appVersion = "12.9.2"
+            appVersion = "12.9.2",
+            device = device
         )
         fun events(i: Int = 0): JsonArray = sent[i]["events"]!!.jsonArray
         fun listenSeconds(): Int = sent.flatMap { it["events"]!!.jsonArray }
@@ -271,5 +272,18 @@ class AnalyticsEngineTest {
         assertEquals("a_b_c", AnalyticsEngine.cleanCode("a b c"))
         assertEquals(40, AnalyticsEngine.cleanCode("x".repeat(100)).length)
         assertEquals("unknown", AnalyticsEngine.cleanCode(""))
+    }
+
+    @Test fun onlyTheSixContractDeviceKeysAreSentTopLevel() {
+        val r = Rig(device = { mapOf("device_model" to "OnePlus OnePlus8Pro", "sdk_int" to 30, "installer" to null, "is_test_lab" to false,
+            "robot_suspect" to true, "prtest" to false, "robot_reason" to "model", "app_version_code" to 76L) })
+        r.engine.track("app_open", mapOf("locale" to "en-US"))
+        r.engine.flush(force = true)
+        val b = r.sent[0]
+        assertEquals(setOf("install_id", "platform", "app_version", "events", "device_model", "sdk_int", "installer", "is_test_lab", "robot_suspect", "prtest"), b.keys)
+        assertEquals("OnePlus OnePlus8Pro", b["device_model"]!!.jsonPrimitive.content)
+        assertEquals(30, b["sdk_int"]!!.jsonPrimitive.int)
+        assertEquals(kotlinx.serialization.json.JsonNull, b["installer"])
+        assertEquals("true", b["robot_suspect"]!!.jsonPrimitive.content)
     }
 }

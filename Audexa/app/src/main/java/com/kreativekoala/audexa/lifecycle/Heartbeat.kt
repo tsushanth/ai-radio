@@ -98,7 +98,7 @@ class LifecycleSender(
         return try {
             val code = http.post(
                 b + path, mapOf("Content-Type" to "application/json; charset=utf-8", "X-Report-Key" to appKey),
-                body.toByteArray(Charsets.UTF_8), 8_000, 8_000,
+                (if (path == PATH_DELETE) body else withExtras(body)).toByteArray(Charsets.UTF_8), 8_000, 8_000,
             )
             if (code in 200..299) SendOutcome.SENT else if (code == 410) SendOutcome.DELETED else SendOutcome.RETRY_LATER
         } catch (e: IOException) {
@@ -109,6 +109,23 @@ class LifecycleSender(
     }
 
     companion object {
+        /**
+         * Top-level keys added to every heartbeat and signal body: RatingKit DeviceTags (device_model, sdk_int, installer,
+         * is_test_lab, app_version_code, prtest, robot_suspect, robot_reason), so robots and test phones can be left out
+         * (owner 2026-12-25). Set once in Application.onCreate; runs on the sending thread; never overrides a body key.
+         */
+        @Volatile var extras: (() -> Map<String, Any?>)? = null
+
+        fun withExtras(body: String): String {
+            val e = try { extras?.invoke() } catch (_: Throwable) { null }
+            if (e.isNullOrEmpty()) return body
+            return try {
+                val o = org.json.JSONObject(body)
+                for ((k, v) in e) if (!o.has(k)) o.put(k, v ?: org.json.JSONObject.NULL)
+                o.toString()
+            } catch (_: Throwable) { body }
+        }
+
         const val PATH_HEARTBEAT = "/v1/heartbeat"
         const val PATH_SIGNAL = "/v1/signal"
         const val PATH_DELETE = "/v1/delete"

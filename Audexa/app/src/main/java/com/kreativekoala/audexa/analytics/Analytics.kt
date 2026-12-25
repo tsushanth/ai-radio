@@ -49,7 +49,8 @@ object Analytics {
             now = { System.currentTimeMillis() },
             newId = { UUID.randomUUID().toString() },
             appVersion = appVersion.takeIf { Regex("^[0-9A-Za-z._-]{1,20}$").matches(it) } ?: "unknown",
-            testDevice = { testDevice || prefs.getBoolean(KEY_TEST_DEVICE, false) }
+            testDevice = { testDevice || prefs.getBoolean(KEY_TEST_DEVICE, false) },
+            device = { com.kreativekoala.ratingkit.DeviceTags.fields(app) }
         )
         engine = e
 

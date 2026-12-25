@@ -29,6 +29,8 @@ class AudexaApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // Device facts on every lifecycle heartbeat and signal (robot filtering, owner 2026-12-25). Evaluated on the sender's thread.
+        com.kreativekoala.audexa.lifecycle.LifecycleSender.extras = { com.kreativekoala.ratingkit.DeviceTags.fields(this) }
         com.kreativekoala.audexa.monitoring.FailureReporter.init(
             this, "audexa", FAILURE_REPORTER_KEY,
             runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull() ?: "unknown"

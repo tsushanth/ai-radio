@@ -42,19 +42,27 @@ has a name, a small property object, and `ago_s` (how many seconds earlier it ha
 `deepdive` is on the server allowlist for the iOS-only Deep Dive feature; neither the Android nor the web client sends it today.
 
 The server stores `received_at`, `install_id`, `platform`, `app_version`, `name`, `props` and `day` (UTC day the event happened) in the
-table `analytics_events`, plus `is_test` (true when the request said `test_device: true`). Nothing else.
+table `analytics_events`, plus `is_test` (true when the request said `test_device: true`), plus the device fields below. Nothing else.
+
+**Device fields (from 2026-12-25, migration 025).** So that robot traffic (Google Play pre-launch and Firebase Test Lab devices,
+emulators, sideloaded and PR test builds) can be left out of the numbers, a request may carry, at the top level or on each event:
+`device_model` (the phone model name, e.g. "SM-S901U"), `sdk_int` (Android SDK level), `installer` (the package name of the store
+that installed the app, e.g. `com.android.vending`), `is_test_lab`, `prtest` (debug / PR test build) and `robot_suspect` (the app's
+own guess). The server stores them in their own columns and recomputes `robot_suspect` (app's guess, a known robot model, an
+installer other than Google Play, or Test Lab). All optional; older app versions send none. No device id, Android id or advertising
+id is added. `analytics_events_real` also leaves out robot rows.
 
 **Test devices.** A client marks itself as a test device so that summaries leave it out: the web app does so in an automated browser
 (`navigator.webdriver`) or after the page was opened once with `?test_device=1` (`?test_device=0` clears it). Android (from
 12.14.5 (62)) does so in debug builds, on the Android SDK's emulators, in Firebase Test Lab, on two robot device identities
 that run the app after each Play upload (`analytics/TestDevice.kt`), and on a phone where `https://audexa.app/live?test_device=1` was
 opened in the app (`?test_device=0` clears it; switching usage statistics off does not). The check happens on the device; only true or
-false is sent, never the model or Android version. Summaries and checks read the view `analytics_events_real`, which drops every row of an install that ever sent it.
+false is sent for test_device (the device fields above are separate). Summaries and checks read the view `analytics_events_real`, which drops every row of an install that ever sent it.
 
 ## Exactly what is NOT collected
 
 Email address, name, account or user id, phone number, contacts, calendar or mail content, location (neither GPS nor derived from
-the IP), IP address (not stored; see "Network metadata" below), device model, OS version, Android id, advertising id, Google/Firebase
+the IP), IP address (not stored; see "Network metadata" below), Android id, advertising id, Google/Firebase
 installation id, push token, the text of suggestions or any other text the user types, the titles or content of episodes, search
 text. The server rejects any event name or property that is not on the allowlist (`ai-radio-backend/src/lib/analytics.ts`), so a
 future code change cannot start collecting more without a visible change to that file and to this document.

@@ -6,11 +6,14 @@
  *    device identifier or advertising id is accepted or stored (the IP is used in memory by the request limiter and never written);
  *  - a small allowlist of event names, each with a typed allowlist of properties; anything else is rejected, not stored;
  *  - batched: clients send a few requests per session, never one per event;
- *  - a client may mark itself as a test device (`test_device: true`); summaries leave that install out (analytics_events_real).
+ *  - a client may mark itself as a test device (`test_device: true`); summaries leave that install out (analytics_events_real);
+ *  - optional device fields for robot filtering (lib/deviceTags.ts): device_model, sdk_int, installer, is_test_lab, robot_suspect,
+ *    prtest, at the top level of the body and/or on each event (event wins). A bad type is stored as null, never refused.
  *
  * This file is pure (no env import, no database import) so it can be unit-tested: the route wires the database in.
  */
 import type { Request, Response } from 'express';
+import { DEVICE_KEYS, deviceColumns, hasDeviceKeys, type DeviceColumns } from './deviceTags';
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Configuration (read per request so the kill switch and limits can change without a code change)
@@ -182,6 +185,11 @@ export interface AnalyticsRow {
   is_test?: true; // only set for a client that says it is a test device (the column defaults to false)
 }
 
+/** A row from a request that carried device keys holds all six device columns (null where not sent). */
+export type AnalyticsRowWithDevice = AnalyticsRow & Partial<DeviceColumns>;
+
+const isDeviceKey = (k: string) => (DEVICE_KEYS as string[]).includes(k);
+
 export type EventCheck = { ok: true; props: Props; agoS: number } | { ok: false; reason: string };
 
 const isPlainObject = (v: unknown): v is Props => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -190,7 +198,7 @@ const isPlainObject = (v: unknown): v is Props => typeof v === 'object' && v !==
 export function validateEvent(ev: unknown): EventCheck {
   if (!isPlainObject(ev)) return { ok: false, reason: 'event must be an object' };
   for (const k of Object.keys(ev)) {
-    if (k !== 'name' && k !== 'props' && k !== 'ago_s') return { ok: false, reason: `unknown field ${k.slice(0, 30)}` };
+    if (k !== 'name' && k !== 'props' && k !== 'ago_s' && !isDeviceKey(k)) return { ok: false, reason: `unknown field ${k.slice(0, 30)}` };
   }
   const name = ev.name;
   if (typeof name !== 'string' || !Object.prototype.hasOwnProperty.call(EVENT_SCHEMAS, name)) {
@@ -224,13 +232,13 @@ export type BatchCheck =
 const utcDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 
 /**
- * Validates a whole request body: { install_id, platform, app_version, test_device?, events: [...] }.
+ * Validates a whole request body: { install_id, platform, app_version, test_device?, <device keys>?, events: [...] }.
  * Envelope problems reject the request; individual bad events are dropped and counted (rejected), the good ones are kept.
  */
 export function validateBatch(body: unknown, cfg: Pick<AnalyticsConfig, 'maxEventsPerRequest'>, nowMs: number): BatchCheck {
   if (!isPlainObject(body)) return { ok: false, status: 400, error: 'body must be a JSON object' };
   for (const k of Object.keys(body)) {
-    if (k !== 'install_id' && k !== 'platform' && k !== 'app_version' && k !== 'events' && k !== 'test_device') {
+    if (k !== 'install_id' && k !== 'platform' && k !== 'app_version' && k !== 'events' && k !== 'test_device' && !isDeviceKey(k)) {
       return { ok: false, status: 400, error: `unknown field ${k.slice(0, 30)}` };
     }
   }
@@ -242,9 +250,10 @@ export function validateBatch(body: unknown, cfg: Pick<AnalyticsConfig, 'maxEven
   if (body.events.length > cfg.maxEventsPerRequest) {
     return { ok: false, status: 413, error: `at most ${cfg.maxEventsPerRequest} events per request` };
   }
-  const rows: AnalyticsRow[] = [];
+  const rows: AnalyticsRowWithDevice[] = [];
   const reasons: string[] = [];
   let rejected = 0;
+  const withDevice = hasDeviceKeys(body, body.events);
   for (const ev of body.events) {
     const r = validateEvent(ev);
     if ('reason' in r) {
@@ -260,6 +269,7 @@ export function validateBatch(body: unknown, cfg: Pick<AnalyticsConfig, 'maxEven
       props: r.props,
       day: utcDay(nowMs - r.agoS * 1000),
       ...(body.test_device === true ? { is_test: true as const } : {}),
+      ...(withDevice ? deviceColumns(body, ev) : {}),
     });
   }
   return { ok: true, rows, rejected, reasons };

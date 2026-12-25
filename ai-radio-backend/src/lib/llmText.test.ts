@@ -28,8 +28,9 @@ const REQ = { feature: 'topic_script', system: 'SYS', user: 'USR', maxTokens: 30
 
 beforeEach(async () => {
   calls.length = 0;
-  for (const k of ['LLM_PROVIDER', 'OPENROUTER_API_KEY', 'OPENROUTER_MODEL', 'OPENROUTER_FALLBACK_MODEL', 'ASK_REVIEW_PROVIDER', 'LLM_DAILY_CAP_USD', 'LLM_DAILY_CAP_CALLS', 'LLM_BUDGET']) delete process.env[k];
+  for (const k of ['LLM_PROVIDER', 'OPENROUTER_API_KEY', 'OPENROUTER_MODEL', 'OPENROUTER_FALLBACK_MODEL', 'OPENROUTER_REFUSAL_FALLBACK_MODEL', 'ASK_REVIEW_PROVIDER', 'LLM_DAILY_CAP_USD', 'LLM_DAILY_CAP_CALLS', 'LLM_BUDGET']) delete process.env[k];
   (await import('./llmBudget.ts')).llmBudget.reset();
+  (await import('./llmText.ts')).resetAccountRefusals();
 });
 
 test('provider: explicit value wins; unset + key = openrouter; unset + no key = anthropic (a deploy before the key is set keeps working)', async () => {
@@ -86,7 +87,7 @@ test('both models fail: the error reaches the caller, no Anthropic call is made,
   const { generateText, OpenRouterError } = await import('./llmText.ts');
   handler = () => new Response('{"error":"down"}', { status: 502 });
   await assert.rejects(generateText(REQ), (e: unknown) => e instanceof OpenRouterError && e.status === 502);
-  assert.equal(calls.length, 2);
+  assert.deepEqual(calls.map((c) => c.body.model), ['openai/gpt-6-luna', 'openai/gpt-5.6-luna', 'anthropic/claude-haiku-5.5']);
   assert.ok(calls.every((c) => !c.url.includes('anthropic')), 'never falls back to Anthropic');
 
   calls.length = 0;
@@ -176,4 +177,35 @@ test('truncated replies are flagged; a body-level error and malformed JSON are f
   await assert.rejects(generateText(REQ), /error in body/);
   handler = () => new Response('not json', { status: 200 });
   await assert.rejects(generateText(REQ), /malformed/);
+});
+
+test('account refusal (provider Terms Of Service 403): luna skipped for an hour, Claude via OpenRouter serves, luna retried after the hour', async () => {
+  process.env.OPENROUTER_API_KEY = 'sk-or-test';
+  const { generateText, ACCOUNT_REFUSAL_MS, openRouterChain } = await import('./llmText.ts');
+  assert.deepEqual(openRouterChain({}), ['openai/gpt-6-luna', 'openai/gpt-5.6-luna', 'anthropic/claude-haiku-5.5']);
+  assert.deepEqual(openRouterChain({}, true), ['openai/gpt-5.6-luna', 'openai/gpt-6-luna', 'anthropic/claude-haiku-5.5']);
+  assert.deepEqual(openRouterChain({ OPENROUTER_REFUSAL_FALLBACK_MODEL: '' }), ['openai/gpt-6-luna', 'openai/gpt-5.6-luna'], 'empty = none');
+  let refuse = true;
+  const tos = '{"error":{"message":"The request is prohibited due to a violation of provider Terms Of Service.","code":403,"metadata":{"provider_name":null}}}';
+  handler = (c) => (refuse && String(c.body.model).startsWith('openai/') ? new Response(tos, { status: 403 }) : orOk('ok'));
+  let t = 1_000_000;
+  const deps = { now: () => t };
+  const r1 = await generateText(REQ, deps);
+  assert.equal(r1.model, 'anthropic/claude-haiku-5.5');
+  assert.ok(Math.abs(r1.costUsd - (800 * 0.1 + 200 * 0.01 + 500 * 0.5) / 1e6) < 1e-12, 'priced at the Haiku 5.5 table entry');
+  assert.deepEqual(calls.map((c) => c.body.model), ['openai/gpt-6-luna', 'openai/gpt-5.6-luna', 'anthropic/claude-haiku-5.5']);
+  calls.length = 0; t += 60_000;
+  assert.equal((await generateText(REQ, deps)).model, 'anthropic/claude-haiku-5.5');
+  assert.deepEqual(calls.map((c) => c.body.model), ['anthropic/claude-haiku-5.5'], 'no repeated 403 calls within the hour');
+  calls.length = 0; t += ACCOUNT_REFUSAL_MS; refuse = false;
+  assert.equal((await generateText(REQ, deps)).model, 'openai/gpt-6-luna', 'back on luna once the account is let in');
+  assert.deepEqual(calls.map((c) => c.body.model), ['openai/gpt-6-luna']);
+});
+
+test('a 403 that is not an account refusal still stops at the first model (key problem)', async () => {
+  process.env.OPENROUTER_API_KEY = 'sk-or-test';
+  const { generateText, OpenRouterError } = await import('./llmText.ts');
+  handler = () => new Response('{"error":{"message":"Key limit exceeded"}}', { status: 403 });
+  await assert.rejects(generateText(REQ), (e: unknown) => e instanceof OpenRouterError && e.status === 403);
+  assert.equal(calls.length, 1);
 });

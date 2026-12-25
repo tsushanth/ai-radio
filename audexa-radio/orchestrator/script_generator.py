@@ -9,6 +9,7 @@ Script Generator — auto-switching backend:
 
 import asyncio
 import json
+import re
 import logging
 import os
 import shutil
@@ -48,6 +49,15 @@ OPENROUTER_MAX_TOKENS = 4096
 # After this many consecutive failures the tier is skipped for the cooldown.
 OPENROUTER_FAIL_THRESHOLD = 3
 OPENROUTER_COOLDOWN_SEC = 300
+# A refusal of the whole account, not of one request: since 2026-12-25 ~08:41 UTC every openai/* call through this
+# OpenRouter account answers 403 "The request is prohibited due to a violation of provider Terms Of Service", even
+# "Say OK". Such a model is skipped for an hour at a time (then luna is tried again, so scripts return to luna on their
+# own once the account is let back in), and the refusal fallback serves meanwhile. Same pattern as VibeBuild #630.
+ACCOUNT_REFUSAL = re.compile(r"terms of service|account (?:is )?(?:suspended|disabled|banned)", re.IGNORECASE)
+ACCOUNT_REFUSAL_SEC = 3600
+# Last model in the OpenRouter tier, used when luna errors or is refused. A different provider from luna on purpose.
+# Claude Haiku 5.5 costs the same as gpt-6-luna ($0.10/M in, $0.50/M out). Blank disables. Override with OPENROUTER_REFUSAL_FALLBACK_MODEL.
+OPENROUTER_REFUSAL_FALLBACK_MODEL = "anthropic/claude-haiku-5.5"
 
 
 class OpenRouterError(RuntimeError):
@@ -88,6 +98,11 @@ class RadioScriptGenerator:
         fb = os.environ.get("OPENROUTER_FALLBACK_MODEL")
         fb = OPENROUTER_FALLBACK_MODEL if fb is None else fb.strip()
         self._openrouter_fallback_model = fb if fb and fb != self._openrouter_model else ""
+        rf = os.environ.get("OPENROUTER_REFUSAL_FALLBACK_MODEL")
+        rf = OPENROUTER_REFUSAL_FALLBACK_MODEL if rf is None else rf.strip()
+        self._openrouter_refusal_model = rf if rf and rf not in (self._openrouter_model, self._openrouter_fallback_model) else ""
+        # model -> time until which it is skipped because the provider refuses this account (ACCOUNT_REFUSAL)
+        self._openrouter_refused_until: dict[str, float] = {}
         # SCRIPT_CLAUDE=off removes both Claude tiers (CLI/broker and Anthropic API key), so
         # the generator needs no broker and no Anthropic credentials. Default "on" keeps today's behaviour.
         self._claude_enabled = (os.environ.get("SCRIPT_CLAUDE") or "on").strip().lower() not in ("off", "0", "false", "no")
@@ -101,6 +116,8 @@ class RadioScriptGenerator:
             backends.append(f"OpenRouter ({self._openrouter_model})")
             if self._openrouter_fallback_model:
                 backends.append(f"OpenRouter ({self._openrouter_fallback_model})")
+            if self._openrouter_refusal_model:
+                backends.append(f"OpenRouter ({self._openrouter_refusal_model})")
         else:
             logger.info("OpenRouter tier disabled: OPENROUTER_API_KEY not set")
         if self._check_ollama_available():
@@ -223,19 +240,10 @@ class RadioScriptGenerator:
                     logger.warning(f"CLI error (attempt {self._cli_fail_count}): {str(e)[:100]}")
                     raise
 
-        # 2. Try OpenRouter (cheap hosted model)
+        # 2. Try OpenRouter (cheap hosted model): luna, the luna fallback, then the refusal fallback (another provider).
         if self._openrouter_key and now >= self._openrouter_skip_until:
             try:
-                try:
-                    used_model = self._openrouter_model
-                    result = await self._call_openrouter(prompt)
-                except Exception as primary_err:
-                    fatal_primary = isinstance(primary_err, OpenRouterError) and primary_err.status in (401, 402, 403)
-                    if not self._openrouter_fallback_model or fatal_primary:
-                        raise
-                    logger.warning(f"OpenRouter {self._openrouter_model} failed ({self._scrub(str(primary_err))[:100]}); trying {self._openrouter_fallback_model}")
-                    used_model = self._openrouter_fallback_model
-                    result = await self._call_openrouter(prompt, model=used_model)
+                result, used_model = await self._call_openrouter_chain(prompt)
                 if self._openrouter_fail_count > 0:
                     logger.info("OpenRouter recovered")
                 self._openrouter_fail_count = 0
@@ -270,6 +278,42 @@ class RadioScriptGenerator:
             return self._used("anthropic-api", await self._call_api(prompt))
 
         raise RuntimeError("All backends failed: CLI unavailable or disabled, OpenRouter/Ollama failed, no API key")
+
+    def _openrouter_chain(self) -> list[str]:
+        return [m for m in (self._openrouter_model, self._openrouter_fallback_model, self._openrouter_refusal_model) if m]
+
+    @staticmethod
+    def _is_account_refusal(err: Exception) -> bool:
+        return isinstance(err, OpenRouterError) and err.status in (401, 403) and bool(ACCOUNT_REFUSAL.search(str(err)))
+
+    async def _call_openrouter_chain(self, prompt: str) -> tuple[str, str]:
+        """Each model in turn. A model the provider refuses for the whole account is skipped for an hour (then tried
+        again). Any other 401/402/403 (bad key, no credit) ends the tier at once, as before. Returns (text, model)."""
+        last_err: Exception | None = None
+        chain = self._openrouter_chain()
+        for i, model in enumerate(chain):
+            now = time.time()
+            if self._openrouter_refused_until.get(model, 0.0) > now:
+                continue
+            try:
+                text = await (self._call_openrouter(prompt) if model == self._openrouter_model else self._call_openrouter(prompt, model=model))
+                if model in self._openrouter_refused_until:
+                    self._openrouter_refused_until.pop(model, None)
+                    logger.info(f"OpenRouter {model} accepted again after an account refusal")
+                return text, model
+            except Exception as err:
+                last_err = err
+                if self._is_account_refusal(err):
+                    self._openrouter_refused_until[model] = now + ACCOUNT_REFUSAL_SEC
+                    logger.warning(f"OpenRouter {model} refused for the account (provider Terms Of Service); skipped for {ACCOUNT_REFUSAL_SEC}s")
+                elif isinstance(err, OpenRouterError) and err.status in (401, 402, 403):
+                    raise
+                nxt = next((m for m in chain[i + 1:] if self._openrouter_refused_until.get(m, 0.0) <= time.time()), None)
+                if nxt:
+                    logger.warning(f"OpenRouter {model} failed ({self._scrub(str(err))[:100]}); trying {nxt}")
+        if last_err is None:
+            raise OpenRouterError("every OpenRouter model is refused for the account; retrying hourly")
+        raise last_err
 
     def _used(self, backend: str, text: str) -> str:
         self.last_backend = backend

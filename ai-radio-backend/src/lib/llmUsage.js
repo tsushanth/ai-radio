@@ -32,6 +32,9 @@ const PRICES = {
   // OpenRouter (checked against openrouter.ai/api/v1/models on 2026-11-12; prompts over 272k tokens pay more, which no script here reaches).
   'openai/gpt-6-luna': P(0.1, 0.5, 0.125, 0.125, 0.01),
   'openai/gpt-5.6-luna': P(0.2, 1.2, 0.25, 0.25, 0.02),
+  // Checked against openrouter.ai/api/v1/models on 2026-12-25 (used while openai/* is refused on this account, see fly.toml).
+  'anthropic/claude-haiku-5.5': P(0.1, 0.5, 0.125, 0.2, 0.01),
+  'anthropic/claude-sonnet-5.5': P(2, 10, 2.5, 4, 0.1),
 };
 const HAIKU_55_LONG = P(0.5, 2.5, 0.625, 1, 0.05);
 const WEB_SEARCH_USD = 0.01; // $10 per 1,000 searches

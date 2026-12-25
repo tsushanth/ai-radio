@@ -37,6 +37,7 @@ export interface DeletionResult {
 /** Things this backend deliberately does not (or cannot) remove; returned to the caller and documented in the privacy policy. */
 export const RETAINED_NOTES: readonly string[] = [
   'Anonymous usage statistics keyed only by a random install id (not linked to the account) are deleted on their own 180-day schedule.',
+  'Language requests made before signing in are keyed only by a random install id (not linked to the account) and are not part of the account.',
   'Shared topic episodes are not personal data and stay.',
   'Server logs and database backups age out on the hosting providers\' own schedule.',
 ];
@@ -197,6 +198,7 @@ export async function deleteUserData(
   await deleteIn('ad_impressions', 'user_id', emails);
   await deleteIn('linked_accounts', 'user_email', emails); // stored Google / Microsoft tokens (also removed by the revoke above)
   await deleteIn('oauth_tokens', 'user_id', uuidKeys);
+  await deleteIn('language_interest', 'user_id', uuidKeys); // "coming soon" language picks filed under the sign-in id (uuid column)
 
   // ---- 8. the account row itself, last of the database steps -------------------------------------------------------------------
   await deleteIn('users', 'email', emails);

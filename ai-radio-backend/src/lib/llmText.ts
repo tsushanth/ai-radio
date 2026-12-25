@@ -4,7 +4,9 @@
  *   LLM_PROVIDER = openrouter | anthropic
  *     openrouter  (default once OPENROUTER_API_KEY is set) OpenRouter chat completions, model OPENROUTER_MODEL (default openai/gpt-6-luna),
  *                 then OPENROUTER_FALLBACK_MODEL (default openai/gpt-5.6-luna; empty string = none): the same pair, env names and
- *                 request body (reasoning off) as the radio orchestrator. A failure NEVER falls through to Anthropic.
+ *                 request body (reasoning off) as the radio orchestrator, then OPENROUTER_REFUSAL_FALLBACK_MODEL (default
+ *                 anthropic/claude-haiku-5.5, also through OpenRouter). A model refused for the whole account is skipped for an hour.
+ *                 A failure NEVER falls through to the direct Anthropic API.
  *     anthropic   the previous behaviour (Claude, model chosen by the caller). Rollback = set LLM_PROVIDER=anthropic.
  *   If LLM_PROVIDER is unset AND there is no OPENROUTER_API_KEY, the provider is anthropic (and a warning says so): a deploy made before
  *   the key is set keeps working exactly as before instead of failing every script. An explicit LLM_PROVIDER=openrouter without a key fails.
@@ -23,6 +25,18 @@ export type LlmProvider = 'openrouter' | 'anthropic';
 export const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 export const OPENROUTER_DEFAULT_MODEL = 'openai/gpt-6-luna';
 export const OPENROUTER_FALLBACK_MODEL = 'openai/gpt-5.6-luna';
+/** Last model, tried after the pair: another provider, so an account-wide refusal of openai/* (below) still gets scripts written.
+ *  Claude Haiku 5.5 costs the same as gpt-6-luna. Env OPENROUTER_REFUSAL_FALLBACK_MODEL replaces it; empty string = none. */
+export const OPENROUTER_REFUSAL_FALLBACK_MODEL = 'anthropic/claude-haiku-5.5';
+
+/** A refusal of the whole account, not of one request: since 2026-12-25 ~08:41 UTC every openai/* call through this OpenRouter account
+ *  answers 403 "The request is prohibited due to a violation of provider Terms Of Service", even "Say OK". Such a model is skipped for an
+ *  hour at a time and then tried again, so scripts go back to luna on their own once the account is let back in (VibeBuild #630). */
+export const ACCOUNT_REFUSAL = /terms of service|account (?:is )?(?:suspended|disabled|banned)/i;
+export const ACCOUNT_REFUSAL_MS = 60 * 60 * 1000;
+const refusedUntil = new Map<string, number>();
+/** Test hook. */
+export function resetAccountRefusals(): void { refusedUntil.clear(); }
 
 let warnedDefault = false;
 
@@ -80,6 +94,8 @@ export interface LlmTextDeps {
   fetch?: typeof fetch;
   /** Test hook: replaces the Anthropic client. */
   anthropic?: Pick<Anthropic, 'messages'>;
+  /** Test hook: clock for the account-refusal skip. */
+  now?: () => number;
 }
 
 let sharedAnthropic: Anthropic | null = null;
@@ -98,6 +114,14 @@ export function openRouterModels(env: NodeJS.ProcessEnv = process.env): string[]
   const fbRaw = env.OPENROUTER_FALLBACK_MODEL;
   const fallback = fbRaw === undefined ? OPENROUTER_FALLBACK_MODEL : fbRaw.trim();
   return fallback && fallback !== primary ? [primary, fallback] : [primary];
+}
+
+/** The model order for one call: the pair (reversed for preferFallbackModel), then the refusal fallback. */
+export function openRouterChain(env: NodeJS.ProcessEnv = process.env, preferFallbackModel = false): string[] {
+  const pair = preferFallbackModel ? openRouterModels(env).reverse() : openRouterModels(env);
+  const rfRaw = env.OPENROUTER_REFUSAL_FALLBACK_MODEL;
+  const rf = rfRaw === undefined ? OPENROUTER_REFUSAL_FALLBACK_MODEL : rfRaw.trim();
+  return rf && !pair.includes(rf) ? [...pair, rf] : pair;
 }
 
 interface OpenRouterBody {
@@ -147,19 +171,32 @@ async function callOpenRouter(req: TextRequest, model: string, key: string, deps
 async function viaOpenRouter(req: TextRequest, deps: LlmTextDeps, env: NodeJS.ProcessEnv): Promise<TextResult> {
   const key = (env.OPENROUTER_API_KEY ?? '').trim();
   if (!key) throw new OpenRouterError('LLM_PROVIDER is openrouter but OPENROUTER_API_KEY is not set', undefined, 'config');
-  const models = req.preferFallbackModel ? openRouterModels(env).reverse() : openRouterModels(env);
+  const models = openRouterChain(env, req.preferFallbackModel);
+  const now = deps.now ?? Date.now;
   let last: unknown;
   for (let i = 0; i < models.length; i++) {
+    const model = models[i];
+    if ((refusedUntil.get(model) ?? 0) > now()) continue;
     try {
-      return await callOpenRouter(req, models[i], key, deps, env);
+      const res = await callOpenRouter(req, model, key, deps, env);
+      if (refusedUntil.delete(model)) console.warn(`[llm] OpenRouter ${model} accepted again after an account refusal`);
+      // Which model served each call, so cost and quality can be compared while luna is refused (no prompt or reply is logged).
+      console.log(`[llm] served feature=${req.feature} model=${model} in=${res.inputTokens} out=${res.outputTokens} cost_usd=${res.costUsd.toFixed(6)}${i > 0 ? ' fallback' : ''}`);
+      return res;
     } catch (e) {
       last = e;
-      llm.record({ model: models[i], feature: req.feature, ok: false });
+      llm.record({ model, feature: req.feature, ok: false });
       const status = e instanceof OpenRouterError ? e.status : undefined;
-      if (status === 401 || status === 402 || status === 403) break; // key or credit problem: a second model on the same key cannot help
-      if (i + 1 < models.length) console.warn(`[llm] OpenRouter ${models[i]} failed (${(e as Error).message.slice(0, 100)}); trying ${models[i + 1]}`);
+      const refused = (status === 401 || status === 403) && ACCOUNT_REFUSAL.test((e as Error).message);
+      if (refused) {
+        refusedUntil.set(model, now() + ACCOUNT_REFUSAL_MS);
+        console.warn(`[llm] OpenRouter ${model} refused for the account (provider Terms Of Service); skipped for ${ACCOUNT_REFUSAL_MS / 60000} min`);
+      } else if (status === 401 || status === 402 || status === 403) break; // key or credit problem: a second model on the same key cannot help
+      const next = models.slice(i + 1).find((m) => (refusedUntil.get(m) ?? 0) <= now());
+      if (next) console.warn(`[llm] OpenRouter ${model} failed (${(e as Error).message.slice(0, 100)}); trying ${next}`);
     }
   }
+  if (last === undefined) last = new OpenRouterError('every OpenRouter model is refused for the account; retrying hourly', 403, 'http');
   reportLlmError(last); // one alert per failure class (401/402 credit, 429, 5xx); request-level problems are not provider-wide
   throw last;
 }

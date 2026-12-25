@@ -41,12 +41,13 @@ def ok_payload(text="[]"):
     }
 
 
-def make_gen(key=FAKE_KEY, claude_bin="", api_key=None, fallback_model="", script_claude=None):
+def make_gen(key=FAKE_KEY, claude_bin="", api_key=None, fallback_model="", script_claude=None, refusal_model=""):
     env = {"OPENROUTER_API_KEY": key} if key else {}
     clean = {k: v for k, v in os.environ.items() if not k.startswith("OPENROUTER_")}
     clean.pop("ANTHROPIC_FALLBACK_KEY", None)
     clean.pop("SCRIPT_CLAUDE", None)
     clean["OPENROUTER_FALLBACK_MODEL"] = fallback_model  # blank by default: one HTTP call per attempt
+    clean["OPENROUTER_REFUSAL_FALLBACK_MODEL"] = refusal_model  # blank by default too
     if script_claude:
         clean["SCRIPT_CLAUDE"] = script_claude
     if api_key:
@@ -123,6 +124,52 @@ class TierTests(unittest.IsolatedAsyncioTestCase):
         with mock.patch("urllib.request.urlopen", side_effect=err) as u:
             self.assertEqual(await gen._call_smart("p"), "ollama-text")
         self.assertEqual(u.call_count, 1)  # 402 means no credits: a second model would fail the same way
+
+    async def test_account_refusal_skips_luna_for_an_hour_then_retries(self):
+        gen = make_gen(fallback_model="openai/gpt-5.6-luna", refusal_model="anthropic/claude-haiku-5.5", script_claude="off")
+        seen = []
+        refuse = {"on": True}
+        tos = b'{"error":{"message":"The request is prohibited due to a violation of provider Terms Of Service.","code":403}}'
+
+        def fake_urlopen(req, timeout=None):
+            model = json.loads(req.data)["model"]
+            seen.append(model)
+            if model.startswith("openai/") and refuse["on"]:
+                raise urllib.error.HTTPError(sg.OPENROUTER_URL, 403, "Forbidden", {}, io.BytesIO(tos))
+            return FakeResp(ok_payload(f"{model}-text"))
+
+        clock = [1000.0]
+        with mock.patch("urllib.request.urlopen", side_effect=fake_urlopen), mock.patch.object(sg.time, "time", lambda: clock[0]):
+            self.assertEqual(await gen._call_smart("p"), "anthropic/claude-haiku-5.5-text")
+            self.assertEqual(seen, ["openai/gpt-6-luna", "openai/gpt-5.6-luna", "anthropic/claude-haiku-5.5"])
+            self.assertEqual(gen.last_backend, "openrouter:anthropic/claude-haiku-5.5")
+            seen.clear()
+            clock[0] += 60  # within the hour: both luna models skipped, no extra 403 calls
+            self.assertEqual(await gen._call_smart("p"), "anthropic/claude-haiku-5.5-text")
+            self.assertEqual(seen, ["anthropic/claude-haiku-5.5"])
+            seen.clear()
+            refuse["on"] = False  # account let back in
+            clock[0] += sg.ACCOUNT_REFUSAL_SEC
+            self.assertEqual(await gen._call_smart("p"), "openai/gpt-6-luna-text")
+            self.assertEqual(seen, ["openai/gpt-6-luna"])
+            self.assertEqual(gen.last_backend, "openrouter:openai/gpt-6-luna")
+            self.assertNotIn("openai/gpt-6-luna", gen._openrouter_refused_until)
+
+    async def test_plain_403_still_ends_the_tier(self):
+        gen = make_gen(fallback_model="openai/gpt-5.6-luna", refusal_model="anthropic/claude-haiku-5.5", script_claude="off")
+        gen._call_ollama = mock.AsyncMock(return_value="ollama-text")
+        err = urllib.error.HTTPError(sg.OPENROUTER_URL, 403, "Forbidden", {}, io.BytesIO(b'{"error":{"message":"Key limit exceeded"}}'))
+        with mock.patch("urllib.request.urlopen", side_effect=err) as u:
+            self.assertEqual(await gen._call_smart("p"), "ollama-text")
+        self.assertEqual(u.call_count, 1)
+
+    async def test_refusal_model_default_is_claude(self):
+        env = {k: v for k, v in os.environ.items() if not k.startswith("OPENROUTER_")}
+        env["OPENROUTER_API_KEY"] = FAKE_KEY
+        with mock.patch.dict(os.environ, env, clear=True), \
+                mock.patch.object(sg.RadioScriptGenerator, "_check_ollama_available", return_value=False):
+            gen = sg.RadioScriptGenerator(claude_bin="/nonexistent/claude")
+        self.assertEqual(gen._openrouter_chain(), ["openai/gpt-6-luna", "openai/gpt-5.6-luna", "anthropic/claude-haiku-5.5"])
 
     async def test_cli_success_short_circuits(self):
         gen = make_gen(claude_bin="/bin/claude")

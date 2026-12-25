@@ -7,7 +7,7 @@ import express, { Request, Response } from 'express';
 import { storageService } from '../services/storage/storage.service';
 import { openaiTTS } from '../services/tts/openai.tts';
 import { scriptGenerator } from '../services/ai/script.generator';
-import { readProvider, openRouterModels } from '../lib/llmText';
+import { readProvider, openRouterChain } from '../lib/llmText';
 
 const router = express.Router();
 
@@ -54,7 +54,7 @@ router.get('/detailed', async (req: Request, res: Response) => {
         status: readProvider() === 'openrouter' && !(process.env.OPENROUTER_API_KEY ?? '').trim() ? 'not_configured' : 'configured',
         provider: readProvider(),
         openrouter_key_set: Boolean((process.env.OPENROUTER_API_KEY ?? '').trim()),
-        models: readProvider() === 'openrouter' ? openRouterModels() : ['claude-sonnet-4-6'],
+        models: readProvider() === 'openrouter' ? openRouterChain() : ['claude-sonnet-4-6'],
       },
     },
     environment: {

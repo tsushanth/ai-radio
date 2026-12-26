@@ -1,5 +1,12 @@
 # What is deployed (Audexa)
 
+## Backend v85, 2026-12-26 ~00:45 UTC: Exa news fallback for four news-premised show topics (#262)
+- Fly `ai-radio-backend` v85, image `registry.fly.io/ai-radio-backend:deployment-01MAQW9Z2BPXHM3Q46A2SKJT7P`, `flyctl deploy --remote-only` from a clean detached worktree of origin/main `ca6192e`. The `ai-radio-backend/` tree `b85bad5` equals origin/main. No secret or fly.toml change. Only #262 rides since v84.
+- Why: future-shock failed `No content found` on 23-25 Dec (en/es/pt/de); Arctic Shift answers 500 "Technical difficulties" to every request on 25-26 Dec, so the archive-fed show topics can lose their only source.
+- Change: future-shock, climate-watch, simulate-this, dead-founders-club take an Exa news search only when the feeds are thin (Reddit first, once a day per topic, inside EXA_DAILY_CAP 80; 3-4/day used before). Cost: at most 4 extra searches a day.
+- Verified: with the archive still down, `POST /api/topics/future-shock/generate` (en) completed in 47 s: 205 s episode, 8 stories (Popsci, Scientific American, Euronews, ...). Tests 701/701, tsc clean.
+- Rollback: `flyctl deploy -a ai-radio-backend --image registry.fly.io/ai-radio-backend:deployment-01MAQG9WBB0P9KWERBTKR0MBCY` (v84).
+
 ## Backend v84 + radio v16, 2026-12-25 ~21:05 UTC: luna refused for the account, Claude Haiku 5.5 via OpenRouter serves meanwhile (#260)
 - Why: since ~08:41 UTC OpenRouter answers 403 "The request is prohibited due to a violation of provider Terms Of Service" (provider_name null) for every `openai/*` model on our key; `anthropic/*` and `deepseek/*` work on the same key. Radio: no script since 04:3x UTC; 120 "All backends failed" in the 10:30 and 16:30 runs (60 + 2 + 118 lines in hours 10/15/16), station re-aired its 68-segment pool. Backend: no topic episode row since the 07:24 batch (133 completed / 4 failed 03:00-08:41, 0 rows after); next batch would have failed.
 - Change: luna stays configured (fly.toml untouched). New last model `OPENROUTER_REFUSAL_FALLBACK_MODEL` (default `anthropic/claude-haiku-5.5`, same list price as gpt-6-luna). An account-refusal 401/403 skips that model for 1 h, then luna is retried, so both services return to luna automatically. Served model + cost logged per call (backend `[llm] served ...`). Backend price table gains Haiku 5.5 / Sonnet 5.5.

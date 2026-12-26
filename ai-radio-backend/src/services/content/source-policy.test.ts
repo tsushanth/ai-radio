@@ -28,9 +28,9 @@ test('46 topics are Reddit-fed in the catalog: 15 with a valid subreddit name an
   assert.equal(entries.filter(p => p.reddit === 'invalid').length, 31);
 });
 
-test('Exa topics match the radio (us-politics, world-update first; ai-ml, coding-dev, startups-vc, markets-finance fallback) plus cricket-updates', () => {
+test('Exa topics match the radio (us-politics, world-update first; ai-ml, coding-dev, startups-vc, markets-finance fallback) plus cricket-updates and four news-premised shows', () => {
   const exaIds = Object.keys(TOPIC_SOURCE_POLICY).filter(id => TOPIC_SOURCE_POLICY[id].exa);
-  assert.deepEqual(exaIds.sort(), ['ai-ml', 'coding-dev', 'cricket-updates', 'markets-finance', 'startups-vc', 'us-politics', 'world-update']);
+  assert.deepEqual(exaIds.sort(), ['ai-ml', 'climate-watch', 'coding-dev', 'cricket-updates', 'dead-founders-club', 'future-shock', 'markets-finance', 'simulate-this', 'startups-vc', 'us-politics', 'world-update']);
   for (const id of exaIds) assert.ok(getExaConfig(id)!.query.split(' ').length >= 5);
   assert.deepEqual(['us-politics', 'world-update', 'cricket-updates'].map(id => getExaConfig(id)!.position), ['first', 'first', 'first']);
   assert.deepEqual(['ai-ml', 'coding-dev', 'startups-vc', 'markets-finance'].map(id => getExaConfig(id)!.position), ['fallback', 'fallback', 'fallback', 'fallback']);
@@ -110,4 +110,17 @@ test('repairs for the Spanish and Portuguese shows: dead feeds out, real outlets
   // a row somebody already repaired does not read the same feed twice
   assert.deepEqual(fix([rss('ge do Brasil', 'https://ge.globo.com/rss/ge/futebol/')], 'futbol-mundial'), ['ge do Brasil', 'Mundo Deportivo']);
   assert.equal(getSourcePolicy('constructor'), undefined);
+});
+
+test('news-premised shows keep their subreddit first and use Exa news only as a fallback', () => {
+  for (const id of ['future-shock', 'climate-watch', 'simulate-this', 'dead-founders-club']) {
+    const p = TOPIC_SOURCE_POLICY[id];
+    assert.equal(p.group, 'show', id);
+    assert.ok(p.archive?.subreddit, id);
+    assert.equal(p.exa?.position, 'fallback', id);
+    assert.equal(p.exa?.category, 'news', id);
+    assert.ok(p.exa!.query.split(' ').length >= 5, id);
+  }
+  // discussion shows (no news premise) stay off Exa
+  for (const id of ['eli5', 'tifu-radio', 'would-you-rather', 'plot-twist']) assert.equal(getExaConfig(id), undefined, id);
 });

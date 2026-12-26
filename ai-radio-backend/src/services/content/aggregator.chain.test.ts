@@ -225,3 +225,22 @@ test('archive down: a show topic reads its real subreddit through the Reddit OAu
   assert.ok(c.stories.every(x => (x as any).author === undefined), 'no username reaches a script');
   assert.ok(!s.calls.some(u => u.includes('www.reddit.com/r/')), 'the dead feed is not needed');
 });
+
+test('news-premised show (future-shock): archive outage (500) + reddit.com blocked + no HN match -> Exa news fallback keeps the show on air', async () => {
+  process.env.SOURCE_EXA_ENABLED = '1'; process.env.EXA_API_KEY = 'test-key';
+  const topic = { id: 'future-shock', name: 'Future Shock', description: 'The future, today', sources: [{ type: 'reddit', name: 'r/future-shock', subreddit: 'future-shock', maxItems: 8 }] } as any;
+  const s = stub(archive(null, 500), redditRss(403, 'blocked'), hn(0), exa(Array.from({ length: 8 }, (_, i) => article(i + 1))));
+  let c; try { c = await contentAggregator.aggregateTopicContent(topic); } finally { s.restore(); }
+  assert.ok(s.calls.some(u => u.includes('arctic-shift') && u.includes('subreddit=Futurology')), 'reads the real community first');
+  assert.ok(s.calls.some(u => u.includes('api.exa.ai')), 'Exa asked only after the feeds came back empty');
+  assert.ok(c.stories.length >= 5, `stories: ${c.stories.length}`);
+});
+
+test('news-premised show with a healthy archive never calls Exa', async () => {
+  process.env.SOURCE_EXA_ENABLED = '1'; process.env.EXA_API_KEY = 'test-key';
+  const topic = { id: 'simulate-this', name: 'Simulate This', description: 'x', sources: [{ type: 'reddit', name: 'r/simulate-this', subreddit: 'simulate-this', maxItems: 8 }] } as any;
+  const s = stub(archive(posts(10, 300)), exa(Array.from({ length: 8 }, (_, i) => article(i + 1))));
+  let c; try { c = await contentAggregator.aggregateTopicContent(topic); } finally { s.restore(); }
+  assert.ok(!s.calls.some(u => u.includes('api.exa.ai')));
+  assert.ok(c.stories.every(x => x.source === 'discussion on r/worldnews'));
+});

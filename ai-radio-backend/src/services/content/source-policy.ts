@@ -73,6 +73,16 @@ export interface TopicSourcePolicy {
 
 const feeds = (reason: string, extra: Partial<TopicSourcePolicy> = {}, reddit: 'none' | 'ok' = 'ok'): TopicSourcePolicy => ({ group: 'feeds', reason, reddit, ...extra });
 const archived = (archive: ArchiveTopicConfig, reason: string, reddit: 'ok' | 'invalid' = 'invalid'): TopicSourcePolicy => ({ group: 'show', archive, reason, reddit });
+/**
+ * News-premised show topics: when the archive is down or thin (Arctic Shift answered 500 "Technical difficulties" on 2026-12-25 and
+ * future-shock failed "No content found" on 23-25 Dec), an Exa news search keeps the show on air. Reddit stays first; Exa runs only
+ * when the feeds leave fewer than MIN_STORIES fresh stories, once a day per topic (shared by every language), inside the daily cap.
+ */
+const withExaFallback = (p: TopicSourcePolicy, query: string): TopicSourcePolicy => ({
+  ...p,
+  exa: { query, category: 'news', position: 'fallback' },
+  reason: `${p.reason} Exa news search when the archive is down or thin.`,
+});
 const off = (disabled: string, reddit: 'ok' | 'invalid' = 'invalid'): TopicSourcePolicy => ({ group: 'disabled', disabled, reason: disabled, reddit });
 
 export const TOPIC_SOURCE_POLICY: Record<string, TopicSourcePolicy> = {
@@ -152,13 +162,17 @@ export const TOPIC_SOURCE_POLICY: Record<string, TopicSourcePolicy> = {
   'life-hacks': archived({ subreddit: 'LifeProTips', comments: true, minScore: 20 }, 'Real community is r/LifeProTips (live: 27 posts, top 1635). Replies help the "genius or wreck" verdict.'),
   'would-you-rather': archived({ subreddit: 'wouldyourather', comments: true, minScore: 10 }, 'Real community is r/wouldyourather (live: 87 posts, top 384). Replies carry the two sides.'),
   'plot-twist': archived({ subreddit: 'WritingPrompts', minScore: 20 }, 'Real community is r/WritingPrompts (live: 100 posts, top 979); prompts only, no replies.'),
-  'future-shock': archived({ subreddit: 'Futurology', minScore: 50 }, 'Real community is r/Futurology (live: 29 posts, top 11903).'),
+  'future-shock': withExaFallback(archived({ subreddit: 'Futurology', minScore: 50 }, 'Real community is r/Futurology (live: 29 posts, top 11903).'),
+    'future technology and science news: breakthroughs, emerging technologies, and how they could change everyday life'),
   'now-streaming': archived({ subreddit: 'movies', minScore: 100 }, 'Real community is r/movies (live: 100 posts, top 6203).'),
   'open-source-spotlight': archived({ subreddit: 'opensource', minScore: 10 }, 'Real community is r/opensource (live: 100 posts, top 143).'),
-  'climate-watch': archived({ subreddit: 'climate', minScore: 50 }, 'Real community is r/climate (live: 79 posts in 48 h, top 1964; one request timed out in testing, so it can fail soft).'),
+  'climate-watch': withExaFallback(archived({ subreddit: 'climate', minScore: 50 }, 'Real community is r/climate (live: 79 posts in 48 h, top 1964; one request timed out in testing, so it can fail soft).'),
+    'climate and environment news: climate science, extreme weather, emissions policy, clean energy'),
   'crypto-corner': archived({ subreddit: 'CryptoCurrency', minScore: 20 }, 'Real community is r/CryptoCurrency (live: 100 posts, top 355). Overlaps crypto-blockchain, as the show does.'),
-  'simulate-this': archived({ subreddit: 'worldnews', minScore: 200, maxItems: 8 }, 'News-premised show ("historical figures react to today\'s news"), the most-played topic. Reads r/worldnews headlines (live: 100 posts, top 4532). Owner may veto.'),
-  'dead-founders-club': archived({ subreddit: 'technology', minScore: 200, maxItems: 8 }, 'News-premised show ("react to headlines"): reads r/technology headlines (live: 100 posts, top 14665). Owner may veto.'),
+  'simulate-this': withExaFallback(archived({ subreddit: 'worldnews', minScore: 200, maxItems: 8 }, 'News-premised show ("historical figures react to today\'s news"), the most-played topic. Reads r/worldnews headlines (live: 100 posts, top 4532). Owner may veto.'),
+    'world news today: international affairs, conflicts, diplomacy, major global stories'),
+  'dead-founders-club': withExaFallback(archived({ subreddit: 'technology', minScore: 200, maxItems: 8 }, 'News-premised show ("react to headlines"): reads r/technology headlines (live: 100 posts, top 14665). Owner may veto.'),
+    'technology industry news: big tech companies, product launches, startups, regulation'),
   'ai-research-frontier': archived({ subreddit: 'MachineLearning', minScore: 20 }, 'AI-papers show: reads r/MachineLearning (valid, already used by ai-ml; live data).'),
 
   'unpopular-opinions': off('Disabled: the real community r/unpopularopinion has live data (100 posts, top 1409) but unmoderated hot takes would be read out as a published podcast. Re-enable with an archive entry once the owner agrees.'),

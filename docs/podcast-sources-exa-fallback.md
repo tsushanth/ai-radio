@@ -103,13 +103,13 @@ are not changed here.
 | life-hacks | r/life-hacks | archive r/LifeProTips + top replies -> .rss -> HN fallback -> cache | Real community is r/LifeProTips (live: 27 posts, top 1635). Replies help the "genius or wreck" verdict. |
 | would-you-rather | r/would-you-rather | archive r/wouldyourather + top replies -> .rss -> HN fallback -> cache | Real community is r/wouldyourather (live: 87 posts, top 384). Replies carry the two sides. |
 | plot-twist | r/plot-twist | archive r/WritingPrompts -> .rss -> HN fallback -> cache | Real community is r/WritingPrompts (live: 100 posts, top 979); prompts only, no replies. |
-| future-shock | r/future-shock | archive r/Futurology -> .rss -> HN fallback -> cache | Real community is r/Futurology (live: 29 posts, top 11903). |
+| future-shock | r/future-shock | archive r/Futurology -> .rss -> HN fallback -> Exa news (fallback) -> cache | Real community is r/Futurology (live: 29 posts, top 11903). |
 | now-streaming | r/now-streaming | archive r/movies -> .rss -> HN fallback -> cache | Real community is r/movies (live: 100 posts, top 6203). |
 | open-source-spotlight | r/open-source-spotlight | archive r/opensource -> .rss -> HN fallback -> cache | Real community is r/opensource (live: 100 posts, top 143). |
-| climate-watch | r/climate-watch | archive r/climate -> .rss -> HN fallback -> cache | Real community is r/climate (live: 79 posts in 48 h, top 1964; one request timed out in testing, so it can fail soft). |
+| climate-watch | r/climate-watch | archive r/climate -> .rss -> HN fallback -> Exa news (fallback) -> cache | Real community is r/climate (live: 79 posts in 48 h, top 1964; one request timed out in testing, so it can fail soft). |
 | crypto-corner | r/crypto-corner | archive r/CryptoCurrency -> .rss -> HN fallback -> cache | Real community is r/CryptoCurrency (live: 100 posts, top 355). Overlaps crypto-blockchain, as the show does. |
-| simulate-this | r/simulate-this | archive r/worldnews -> .rss -> HN fallback -> cache | News-premised show ("historical figures react to today's news"), the most-played topic. Reads r/worldnews headlines (live: 100 posts, top 4532). Owner may veto. |
-| dead-founders-club | r/dead-founders-club | archive r/technology -> .rss -> HN fallback -> cache | News-premised show ("react to headlines"): reads r/technology headlines (live: 100 posts, top 14665). Owner may veto. |
+| simulate-this | r/simulate-this | archive r/worldnews -> .rss -> HN fallback -> Exa news (fallback) -> cache | News-premised show ("historical figures react to today's news"), the most-played topic. Reads r/worldnews headlines (live: 100 posts, top 4532). Owner may veto. |
+| dead-founders-club | r/dead-founders-club | archive r/technology -> .rss -> HN fallback -> Exa news (fallback) -> cache | News-premised show ("react to headlines"): reads r/technology headlines (live: 100 posts, top 14665). Owner may veto. |
 | ai-research-frontier | r/ai-research-frontier | archive r/MachineLearning -> .rss -> HN fallback -> cache | AI-papers show: reads r/MachineLearning (valid, already used by ai-ml; live data). |
 | unpopular-opinions | r/unpopular-opinions | DISABLED (hidden from the list, not generated) | Disabled: the real community r/unpopularopinion has live data (100 posts, top 1409) but unmoderated hot takes would be read out as a published podcast. Re-enable with an archive entry once the owner agrees. |
 | money-matters | r/money-matters | DISABLED (hidden from the list, not generated) | Disabled: r/personalfinance has live data (100 posts) but is individuals' finances (personal details). Re-enable with an archive entry once the owner agrees. |
@@ -138,3 +138,12 @@ returned 0 posts for them (and for r/eli5). The live data quoted in the table is
 
 1. Review the table (19 topics are disabled, 13 show topics change source). 2. Apply `supabase/migrations/013_source_state_and_exa_usage.sql`.
 3. Deploy. 4. Set `EXA_API_KEY` as a Fly secret, then `SOURCE_EXA_ENABLED=1` and `SOURCE_CACHE_ENABLED=1`.
+
+## 2026-12-25: Exa news fallback for four news-premised shows
+
+future-shock, climate-watch, simulate-this and dead-founders-club read headlines from one subreddit through the Arctic Shift archive. On
+2026-12-25 the archive answered 500 "Technical difficulties" for every request, and future-shock had already failed "No content found" on
+23, 24 and 25 Dec (the HN keyword fallback has nothing for "Future Shock" and the last good text was older than the cache window). These
+four now take an Exa news search as a fallback, only when the archive and feeds leave fewer than MIN_STORIES fresh stories. Reddit stays
+first. At most one search per topic per day (shared by every language), inside EXA_DAILY_CAP (80; 3-4 used per day before this change).
+Discussion shows (eli5, tifu-radio, would-you-rather, plot-twist, ...) stay off Exa: a news search does not fit them.

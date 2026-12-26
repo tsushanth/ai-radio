@@ -567,6 +567,7 @@ class TopicDetailViewModel @Inject constructor(
                 .onSuccess { response ->
                     val episode = response.data?.episode
                     val ads = response.data?.ads ?: emptyList()
+                    if (reportUnplayable(episode, topic.id, language)) return@onSuccess
                     trackGenerate("topic_generate_succeeded", topic.id, language)
                     if (episode != null) {
                         _uiState.value = _uiState.value.copy(
@@ -597,6 +598,20 @@ class TopicDetailViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Polling can end on "failed" or still "generating": that is not a success. Count it as topic_generate_failed and show the existing
+     * "Generation failed" text instead of leaving the spinner gone with nothing playing. Returns true when it handled the result.
+     */
+    private fun reportUnplayable(episode: TopicEpisode?, topicId: String, language: String): Boolean {
+        val code = GenerateOutcome.failureCode(episode) ?: return false
+        trackGenerate("topic_generate_failed", topicId, language, code)
+        _uiState.value = _uiState.value.copy(
+            isGenerating = false,
+            error = appContext.getString(com.kreativekoala.audexa.R.string.generation_failed)
+        )
+        return true
+    }
+
     /** Anonymous stats: topic id and language only (a code, never an error message). */
     private fun trackGenerate(event: String, topicId: String, language: String, code: String? = null) {
         val props = HashMap<String, Any>()
@@ -621,6 +636,7 @@ class TopicDetailViewModel @Inject constructor(
                 .onSuccess { response ->
                     val episode = response.data?.episode
                     val ads = response.data?.ads ?: emptyList()
+                    if (reportUnplayable(episode, topic.id, language)) return@onSuccess
                     trackGenerate("topic_generate_succeeded", topic.id, language)
                     if (episode != null) {
                         _uiState.value = _uiState.value.copy(
